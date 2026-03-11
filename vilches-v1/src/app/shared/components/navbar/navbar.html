@@ -1,11 +1,40 @@
 <!-- <p>navbar works!</p> -->
 
+<div class="wrapper">
+<div class="iq-sidebar  sidebar-default ">
+    <div id="sidebar-scrollbar">
+        <nav class="iq-sidebar-menu">
+            <ul id="iq-sidebar-toggle" class="iq-menu">
+                <li class=""> <!-- active color para opciones -->
+                    <a routerLink="/" class=" ">
+                        <i class="las la-user"></i><span>Profile</span>
+                    </a>
+                </li>
+                <li class=" ">
+                    <a href="#mailbox" data-bs-toggle="collapse" class="  collapsed" aria-expanded="false">
+                        <i class="ri-mail-line"></i><span>Email</span><i
+                            class="ri-arrow-right-s-line iq-arrow-right"></i>
+                    </a>
+                    <ul id="mailbox" class="iq-submenu collapse" data-bs-parent="#iq-sidebar-toggle">
+                        <li class="">
+                            <a routerLink="/"><i class="  ri-inbox-line"></i>Inbox</a>
+                        </li>
+                        <li class="">
+                            <a routerLink="/"><i class="ri-edit-line"></i>Email Compose</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+            </nav>
+            <div class="p-5"></div>
+        </div>
+    </div>
 <div class="iq-top-navbar">
     <div class="iq-navbar-custom">
         <nav class="navbar navbar-expand-lg navbar-light p-0">
             <div class="iq-navbar-logo d-flex justify-content-between">
                 <a href="">
-                    <!-- <img src="assets/images/logo.png" class="img-fluid" alt=""> -->
+                    <img src="assets/images/logo.png" class="img-fluid" alt="">
                     <span>Vilches</span>
                 </a>
                 <div class="iq-menu-bt align-self-center">
@@ -22,9 +51,14 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav  ms-auto navbar-list">
                     <li>
-                        <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Alojamiento</button>
+                        <a routerLink="/" class="  d-flex align-items-center">
+                            <!-- <i class="ri-home-line"></i> -->
+                        </a>
+                        <!-- <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Alojamiento</button>
                         <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Servicios</button>
-                        <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Eventos</button>
+                        <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Eventos</button> -->
+                    </li>
+                    <li>
                         <button type="button" class="btn btn-success mb-1" style="margin-left: 25px;" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">Iniciar Sesión</button>
                     </li>
                 </ul>               
@@ -32,7 +66,7 @@
         </nav>
     </div>
 </div>
-
+</div>
 <!-- MODAL LOGIN -->
 <div class="card-body">
     <!-- Modal -->
@@ -40,28 +74,39 @@
     <div class="modal-dialog modal-dialog-scrollable" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalScrollableTitle"><h1><b class="text-success">Iniciar Sesión</b></h1></h5>
+                <h5 class="modal-title" id="exampleModalScrollableTitle"><h1 class="mb-0">Iniciar Sesión</h1></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
                 
                 </button>
             </div>
             <div class="modal-body">
-                <form (ngSubmit)="ProcessLogin()">
-                    <div class="form-group">
-                        <label class="form-label" for="exampleInputText1"> <p class="text-success">Número de teléfono</p> </label>
-                        <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el número... ej: +56987654321" required="">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="exampleInputText1"> <p class="text-success">Usuario</p> </label>
-                        <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el Usuario... ej: Nombre Apellido" required="">
-                    </div>
-                    <button type="submit" class="btn btn-success btn-lg mt-1" data-bs-toggle="modal" style="margin-left: 50px; padding-right: 150px; padding-left: 150px;"> Entrar </button>
-                </form>
+                <div class="sign-in-from">
+                    <form (ngSubmit)="ProcessLogin()" class="mt-4">
+                        <div class="form-group">
+                            <label class="form-label" for="exampleInputText1">Usuario</label>
+                            <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el Usuario... ej: Nombre Apellido" required="">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="exampleInputText1">Número de teléfono</label>
+                            <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el número... ej: +56987654321" required="">
+                        </div>
+                        <div class="d-inline-block w-100">
+                            <div class="form-check d-inline-block mt-2 pt-1">
+                                <input type="checkbox" class="form-check-input" id="customCheck11">
+                                <label class="form-check-label" for="customCheck11">Soy Administrador</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg mt-1" style="margin-left: 100px;">Entrar</button>
+                        </div>
+                        <div class="sign-info">
+                            <span class="dark-color d-inline-block line-height-2">¿No tienes una cuenta? <a routerLink="/" class="text-primary" data-bs-toggle="modal"> REGÍSTRATE AQUÍ! </a></span>
+                        </div>
+                    </form>
+                </div>
 
-                <br>
+                <!-- <br>
 
                 <p><a href="" class="text-success">¿No tienes una cuenta? REGÍSTRATE AQUÍ!</a></p>
-                <p><a href="" class="text-success">Soy Trabajador</a></p>
+                <p><a href="" class="text-success">Soy Trabajador</a></p> -->
             </div>
             <!-- <div class="modal-footer">
                 <div class="modal-footer">

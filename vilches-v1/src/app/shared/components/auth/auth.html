@@ -1,0 +1,53 @@
+<!-- <p>auth works!</p> -->
+<button type="button" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">BOTÓN LOGIN</button>
+
+<!-- MODAL LOGIN -->
+<div class="card-body">
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModalScrollable" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalScrollableTitle"><h1 class="mb-0">Iniciar Sesión</h1></h5>
+                <!-- <h1><b class="text-success">Iniciar Sesión</b></h1> -->
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="sign-in-from">
+                    
+                    <form (ngSubmit)="ProcessLogin()" class="mt-4">
+                        <div class="form-group">
+                            <label class="form-label" for="exampleInputText1">Usuario</label>
+                            <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el Usuario... ej: Nombre Apellido" required="">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="exampleInputText1">Número de teléfono</label>
+                            <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el número... ej: +56987654321" required="">
+                        </div>
+                        <div class="d-inline-block w-100">
+                            <div class="form-check d-inline-block mt-2 pt-1">
+                                <input type="checkbox" class="form-check-input" id="customCheck11">
+                                <label class="form-check-label" for="customCheck11">Soy Administrador</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg mt-1" style="margin-left: 100px;">Entrar</button>
+                        </div>
+                        <div class="sign-info">
+                            <span class="dark-color d-inline-block line-height-2">¿No tienes una cuenta? <a routerLink="/" class="text-primary" data-bs-dismiss="modal"> REGÍSTRATE AQUÍ! </a></span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- <p><a href="" class="text-success">¿No tienes una cuenta? REGÍSTRATE AQUÍ!</a></p>
+                <p><a href="" class="text-success">Soy Trabajador</a></p> -->
+            </div>
+            <!-- <div class="modal-footer">
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div> -->
+        </div>
+    </div>
+    </div>
+</div>
