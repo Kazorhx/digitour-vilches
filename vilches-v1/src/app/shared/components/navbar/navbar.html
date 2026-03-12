@@ -49,15 +49,15 @@
                 <i class="ri-menu-3-line"></i>
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav  ms-auto navbar-list">
-                    <li>
+                <ul class="navbar-nav  ms-auto navbar-list" style="padding-top: 5px;">
+                    <!--<li>
                         <a routerLink="/" class="  d-flex align-items-center">
-                            <!-- <i class="ri-home-line"></i> -->
+                            <i class="ri-home-line"></i>
                         </a>
-                        <!-- <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Alojamiento</button>
+                         <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Alojamiento</button>
                         <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Servicios</button>
-                        <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Eventos</button> -->
-                    </li>
+                        <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Eventos</button> 
+                    </li>-->
                     <li>
                         <button type="button" class="btn btn-success mb-1" style="margin-left: 25px;" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">Iniciar Sesión</button>
                     </li>
@@ -82,24 +82,66 @@
             <div class="modal-body">
                 <div class="sign-in-from">
                     <form (ngSubmit)="ProcessLogin()" class="mt-4">
-                        <div class="form-group">
-                            <label class="form-label" for="exampleInputText1">Usuario</label>
-                            <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el Usuario... ej: Nombre Apellido" required="">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="exampleInputText1">Número de teléfono</label>
-                            <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el número... ej: +56987654321" required="">
-                        </div>
-                        <div class="d-inline-block w-100">
-                            <div class="form-check d-inline-block mt-2 pt-1">
-                                <input type="checkbox" class="form-check-input" id="customCheck11">
-                                <label class="form-check-label" for="customCheck11">Soy Administrador</label>
+                        @if (login_admin === false)
+                        {
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputText1">Usuario</label>
+                                <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el Usuario... ej: Nombre Apellido" required="">
                             </div>
-                            <button type="submit" class="btn btn-primary btn-lg mt-1" style="margin-left: 100px;">Entrar</button>
-                        </div>
-                        <div class="sign-info">
-                            <span class="dark-color d-inline-block line-height-2">¿No tienes una cuenta? <a routerLink="/" class="text-primary" data-bs-toggle="modal"> REGÍSTRATE AQUÍ! </a></span>
-                        </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputText1">Número de teléfono</label>
+                                <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el número... ej: +56987654321" required="">
+                            </div>
+
+                            @if (change_modal === false)
+                            {
+                                <div class="d-inline-block w-100">
+                                    <button type="submit" class="btn btn-primary btn-lg mt-1" style="margin-left: 250px;">
+                                        Entrar
+                                    </button>
+                                    <br>
+                                    <div class="form-check d-inline-block mt-2 pt-1">
+                                        <span class="dark-color d-inline-block line-height-2"><a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToAdmin()"> Ingreso Administrador </a></span>
+                                    </div>
+                                </div>
+                                <div class="sign-info">
+                                    <span class="dark-color d-inline-block line-height-2">¿No tienes una cuenta? <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToRegistry()"> REGÍSTRATE AQUÍ! </a></span>
+                                </div>
+                            }
+                            @else
+                            {
+                                <div class="d-inline-block w-100">
+                                    <button type="submit" class="btn btn-primary btn-lg mt-1" style="margin-left: 250px;">
+                                        Registrarse
+                                    </button>
+                                    <br>
+                                </div>
+                                <div class="sign-info">
+                                    <span class="dark-color d-inline-block line-height-2"><a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToLogin()"> Ya tengo una Cuenta! </a></span>
+                                </div>
+                            }
+                        }
+                        @else 
+                        {
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputText1">Correo</label>
+                                <input type="email" class="form-control" id="exampleInputText1" placeholder="Ingrese su correo... ej: correo@email.com" required="">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputText1">Contraseña</label>
+                                <input type="password" class="form-control" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                            </div>
+
+                            <div class="d-inline-block w-100">
+                                <button type="submit" class="btn btn-primary btn-lg mt-1" style="margin-left: 250px;">
+                                    Entrar
+                                </button>
+                                <br>
+                                <div class="form-check d-inline-block mt-2 pt-1">
+                                    <span class="dark-color d-inline-block line-height-2"><a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToLogin()"> Ingreso Turista </a></span>
+                                </div>
+                            </div>
+                        }
                     </form>
                 </div>
 
