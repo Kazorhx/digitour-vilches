@@ -2,14 +2,15 @@ import { Routes } from '@angular/router';
 import { MainLayout } from './core/layout/main-layout/main-layout';
 import { PrivateLayout } from './core/layout/private-layout/private-layout';
 import { Auth } from './shared/components/auth/auth';
-// IMPORTAR COMPONENTE!!!!
+import { OrganizacionComponent } from './features/organizacion/organizacion.component'; // Importación de Juan
 
 export const routes: Routes = [
     {
         path: '', 
         component: MainLayout,
         children: [
-            // { path: 'nombre_ruta', componente: NombreComponente }
+            // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
+            { path: 'organizacion', component: OrganizacionComponent }
         ]
     },
     {
@@ -20,7 +21,7 @@ export const routes: Routes = [
         path: 'privatelayout',
         component: PrivateLayout,
         children: [
-            // { path: 'nombre_ruta', componente: NombreComponente }
+            // RUTAS PRIVADAS (ADMINISTRADORES)
         ]
     },
 ];
