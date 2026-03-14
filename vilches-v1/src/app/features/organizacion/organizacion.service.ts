@@ -1,0 +1,52 @@
+import { Injectable } from '@angular/core';
+import { Observable, of } from 'rxjs';
+import { delay } from 'rxjs/operators';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class OrganizacionService {
+
+  constructor() { }
+
+  // Simulación del Endpoint de Promociones
+  getPromociones(): Observable<any[]> {
+    const promociones = [
+      { id: 1, titulo: '2x1 en Cabañas', categoria: 'Alojamiento', fecha: 'Todo el Mes', url_imagen: 'assets/images/page-img/cabins.png' },
+      { id: 2, titulo: 'Menú Degustación', categoria: 'Gastronomía', fecha: 'Fines de semana', url_imagen: 'assets/images/page-img/gastronomia.png' },
+      { id: 3, titulo: 'Descuento Miel', categoria: 'Souvenirs', fecha: 'Viernes', url_imagen: 'assets/images/page-img/artesanato.png' },
+      { id: 4, titulo: 'Cabalgata Familiar', categoria: 'Aventura', fecha: 'Sábados', url_imagen: 'assets/images/page-img/cabalgata.png' },
+      { id: 5, titulo: 'Tour Fotográfico', categoria: 'Actividades', fecha: '15 Mar', url_imagen: 'assets/images/page-img/noche_estrellas.png' },
+      { id: 6, titulo: 'Senderismo Guiado', categoria: 'Aventura', fecha: 'Domingos', url_imagen: 'assets/images/page-img/trekking.png' }
+    ];
+    // .pipe(delay(500)) emula el tiempo de latencia de red al pedir 
+    // estos JSONs a un Backend real
+    return of(promociones).pipe(delay(500)); 
+  }
+
+  // Simulación del Endpoint de Panoramas (Versión Carrusel Pequeño)
+  getPanoramasCarrusel(): Observable<any[]> {
+    const panoramas = [
+      { id: 1, titulo: 'Tours Guiados "El Peumo"', categoria: 'Actividades', url_imagen: 'assets/images/page-img/trekking.png' },
+      { id: 2, titulo: 'Cabañas Los Troncos', categoria: 'Alojamiento', url_imagen: 'assets/images/page-img/cabins.png' },
+      { id: 3, titulo: 'Restaurante El Mirador', categoria: 'Gastronomía', url_imagen: 'assets/images/page-img/gastronomia.png' },
+      { id: 4, titulo: 'Cabalgata hacia Enladrillado', categoria: 'Actividades', url_imagen: 'assets/images/page-img/cabalgata.png' },
+      { id: 5, titulo: 'Refugio del Llaima', categoria: 'Alojamiento', url_imagen: 'assets/images/page-img/cabins.png' },
+      { id: 6, titulo: 'Cafetería Sendero Rojo', categoria: 'Gastronomía', url_imagen: 'assets/images/page-img/hero.png' }
+    ];
+    return of(panoramas).pipe(delay(500));
+  }
+
+  // Simulación del Endpoint de Panoramas
+  getPanoramas(): Observable<any[]> {
+    const panoramas = [
+      { id: 1, nombre: 'Cabañas Los Troncos', descripcion: 'Hermosas cabañas equipadas en medio del bosque. Disfruta de la tranquilidad y la naturaleza con tu familia.', imagen_portada: 'assets/images/page-img/cabins.png', categoria: 'Alojamiento' },
+      { id: 2, nombre: 'Restaurante El Mirador', descripcion: 'Comida típica chilena con la mejor vista de la reserva. Especialidad en pastel de choclo y empanadas.', imagen_portada: 'assets/images/page-img/gastronomia.png', categoria: 'Gastronomía' },
+      { id: 3, nombre: 'Tours Guiados "El Peumo"', descripcion: 'Recorridos guiados por los senderos de la reserva. Observación de flora y fauna nativa.', imagen_portada: 'assets/images/page-img/trekking.png', categoria: 'Actividades' },
+      { id: 4, nombre: 'Refugio del Llaima', descripcion: 'Acogedor refugio para aventureros. Desayunos campestres y conexión directa con rutas de alta montaña.', imagen_portada: 'assets/images/page-img/cabins.png', categoria: 'Alojamiento' },
+      { id: 5, nombre: 'Cafetería Sendero Rojo', descripcion: 'El mejor café de especialidad y pastelería casera rodeado de un entorno de bosque nativo inigualable.', imagen_portada: 'assets/images/page-img/hero.png', categoria: 'Gastronomía' },
+      { id: 6, nombre: 'Cabalgata hacia Enladrillado', descripcion: 'Paseo en caballo tradicional chileno pasando por la diversa geografía hasta la mítica explanada del Enladrillado.', imagen_portada: 'assets/images/page-img/cabalgata.png', categoria: 'Actividades' }
+    ];
+    return of(panoramas).pipe(delay(500));
+  }
+}
