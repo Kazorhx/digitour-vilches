@@ -3,6 +3,7 @@ import { MainLayout } from './core/layout/main-layout/main-layout';
 import { PrivateLayout } from './core/layout/private-layout/private-layout';
 import { Auth } from './shared/components/auth/auth';
 import { OrganizacionComponent } from './features/organizacion/organizacion.component'; // Importación de Juan
+import { Negocio } from './features/negocio/negocio';
 
 export const routes: Routes = [
     {
@@ -10,7 +11,8 @@ export const routes: Routes = [
         component: MainLayout,
         children: [
             // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
-            { path: 'organizacion', component: OrganizacionComponent }
+            { path: 'organizacion', component: OrganizacionComponent },
+            { path: 'negocio', component:Negocio }
         ]
     },
     {

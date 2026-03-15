@@ -1,0 +1,30 @@
+{
+  "nombre": "Spa & Wellness Cordillera",
+  "imagen_principal": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200",
+  "texto_banner": "Pausa tu mundo. El descanso que mereces está en medio del bosque.",
+  "titulo_seccion": "Tu Templo de Paz",
+  "descripcion_seccion": "Instalaciones diseñadas para armonizar tu cuerpo con la energía del bosque nativo.",
+  "titulo_servicios": "Calidad y Compromiso",
+  "descripcion_servicios": "Todos nuestros servicios están diseñados para garantizar su comodidad. Contamos con protocolos de seguridad y personal capacitado para que su única preocupación sea disfrutar del entorno natural.",
+  "direccion": "Sector Alto Las Piedras, Parcela 12",
+  "googleMapsUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3264.123456789!2d-71.0!3d-35.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDMwJzAwLjAiUyA3McKwMDAnMDAuMCJX!5e0!3m2!1ses!2scl!4v1234567890",
+  "canjes": [
+    { "titulo": "Masaje de Manos", "descripcion": "Relajación rápida de 15 minutos.", "imagen": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=400", "puntos": 400 },
+    { "titulo": "Infusión Premium", "descripcion": "Mezcla secreta de hierbas cordilleranas.", "imagen": "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?q=80&w=400", "puntos": 150 },
+    { "titulo": "Aceite Esencial", "descripcion": "Frasco de 10ml de esencia de Eucaliptus.", "imagen": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?q=80&w=400", "puntos": 600 }
+  ],
+  "eventos": [
+    { "titulo": "Yoga al Amanecer", "descripcion": "Clase abierta frente al río los domingos.", "imagen": "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800" },
+    { "titulo": "Noche de Meditación", "descripcion": "Cuencos de cuarzo bajo la luna llena.", "imagen": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800" },
+    { "titulo": "Charla Nutrición", "descripcion": "Alimentación consciente y detox.", "imagen": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=800" }
+  ],
+  "servicios": [
+    { "titulo": "Tinajas de Caliente", "descripcion": "Baños de agua caliente en exterior.", "imagen": "https://images.unsplash.com/photo-1560512823-829485b8bf24?q=80&w=400" },
+    { "titulo": "Sauna Seco", "descripcion": "Elimina toxinas con calor de piedra volcánica.", "imagen": "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=400" },
+    { "titulo": "Masajes de Piedras", "descripcion": "Tratamiento completo de relajación muscular.", "imagen": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=400" }
+  ],
+  "galeria": [
+  { "url_imagen": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=800", "titulo": "Nuestras Instalaciones" },
+  { "url_imagen": "https://images.unsplash.com/photo-1531983412531-1f49a365ffed?q=80&w=800", "titulo": "Momentos de Relax" }
+  ]
+}

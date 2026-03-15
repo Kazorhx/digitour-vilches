@@ -1,0 +1,41 @@
+{
+  "nombre": "La Casona de Vilches",
+  "imagen_principal": "https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200",
+  "texto_banner": "Sabores que cuentan historias. Ven a disfrutar de la mejor mesa de la región.",
+  "titulo_seccion": "Nuestra Herencia",
+  "descripcion_seccion": "Rescatamos recetas centenarias combinándolas con técnicas modernas para ofrecerte una experiencia inolvidable.",
+  "titulo_servicios": "Calidad y Compromiso",
+  "descripcion_servicios": "Todos nuestros servicios están diseñados para garantizar su comodidad. Contamos con protocolos de seguridad y personal capacitado para que su única preocupación sea disfrutar del entorno natural.",
+  "direccion": "Ruta K-705, Km 18, Sector El Limo",
+  "googleMapsUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13098.345678901234!2d-71.1956543!3d-35.6021234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96688f986427df1b%3A0x6b70123456789012!2sVilches%2C%20San%20Clemente%2C%20Maule!5e0!3m2!1ses-419!2scl!4v1700000000000!5m2!1ses-419!2scl",
+  "canjes": [
+    { "titulo": "Copa de Vino", "descripcion": "Reserva de la casa, cepa a elección.", "imagen": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=400", "puntos": 200 },
+    { "titulo": "Postre Artesanal", "descripcion": "Mousse de castañas recolectadas en Vilches.", "imagen": "https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=400", "puntos": 350 },
+    { "titulo": "Tabla Picoteo", "descripcion": "Selección de quesos y frutos secos para dos.", "imagen": "https://images.unsplash.com/photo-1541529086526-db283c563270?q=80&w=400", "puntos": 800 },
+    { "titulo": "Café de Grano", "descripcion": "Café tostado localmente servido con galletas caseras.", "imagen": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=400", "puntos": 150 },
+    { "titulo": "Jugo Natural", "descripcion": "Frutas de la estación recién exprimidas.", "imagen": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=400", "puntos": 180 },
+    { "titulo": "Empanada de Horno", "descripcion": "Clásica empanada de pino cocida en horno de leña.", "imagen": "https://images.unsplash.com/photo-1628510118714-d2124aea4b8a?q=80&w=400", "puntos": 400 }
+  ],
+  "eventos": [
+    { "titulo": "Taller de Amasado", "descripcion": "Aprende a hacer pan de campo en horno de barro.", "imagen": "https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800" },
+    { "titulo": "Degustación Nocturna", "descripcion": "Cata guiada por sommelier profesional.", "imagen": "https://images.unsplash.com/photo-1543007630-9710e4a00a20?q=80&w=800" },
+    { "titulo": "Cena de Luna Llena", "descripcion": "Experiencia gastronómica bajo las estrellas.", "imagen": "https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?q=80&w=800" },
+    { "titulo": "Feria de Artesanos", "descripcion": "Exposición de productos locales de la precordillera.", "imagen": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?q=80&w=800" },
+    { "titulo": "Música al Aire Libre", "descripcion": "Jazz en vivo todos los sábados de marzo.", "imagen": "https://images.unsplash.com/photo-1511192336575-5a79af67a629?q=80&w=800" },
+    {"titulo": "Fogata Temática", "descripcion": "Relatos y leyendas de Vilches junto al fuego.", "imagen": "https://images.unsplash.com/photo-1476108621677-3c620901b5e7?q=80&w=800" }
+  ],
+  "servicios": [
+    { "titulo": "Estacionamiento Privado", "descripcion": "Seguridad total para tu vehículo.", "imagen": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=400" },
+    { "titulo": "Zona de Juegos", "descripcion": "Espacio seguro para los más pequeños.", "imagen": "https://images.unsplash.com/photo-1596464716127-f2a82984de30?q=80&w=400" },
+    { "titulo": "Wi-Fi Gratuito", "descripcion": "Conéctate mientras disfrutas de tu café.", "imagen": "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=400" },
+    { "titulo": "Pet Friendly", "descripcion": "Tus mascotas son bienvenidas en nuestra terraza.", "imagen": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?q=80&w=400" },
+    { "titulo": "Terraza Techada", "descripcion": "Disfruta del aire libre protegido del sol o lluvia.", "imagen": "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=400" },
+    { "titulo": "Acceso Universal", "descripcion": "Instalaciones diseñadas para movilidad reducida.", "imagen": "https://images.unsplash.com/photo-1534723452862-4c874018d66d?q=80&w=400" }
+  ],
+  "galeria": [
+    { "url_imagen": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800", "titulo": "Nuestro Comedor Principal" },
+    { "url_imagen": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=800", "titulo": "Detalle de Platos" },
+    { "url_imagen": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=800", "titulo": "Barra de Tragos" },
+    { "url_imagen": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=800", "titulo": "Vistas al Bosque" }
+  ]
+}
