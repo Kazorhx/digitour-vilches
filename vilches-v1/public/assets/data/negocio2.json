@@ -8,15 +8,17 @@
   "googleMapsUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.585721151609!2d-71.0450!3d-35.6020!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDM2JzA3LjIiUyA3McKwMDInNDIuMCJX!5e0!3m2!1ses!2scl!4v1700000000000",
   "canjes": [
     { "titulo": "Mapa del Sector", "descripcion": "Mapa físico detallado con senderos y hitos.", "imagen": "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=400", "puntos": 100 }, 
-    { "titulo": "Préstamo de Linterna",  "descripcion": "Linterna frontal profesional para caminatas nocturnas o cuevas.", "imagen": "https://images.unsplash.com/photo-1554189097-ffe88e998a2b?q=80&w=400", "puntos": 150 },
+    { "titulo": "Préstamo de Linterna", "descripcion": "Linterna frontal profesional para caminatas nocturnas o cuevas.", "imagen": "https://images.unsplash.com/photo-1554189097-ffe88e998a2b?q=80&w=400", "puntos": 150 },
     { "titulo": "Llavero Recuerdo", "descripcion": "Llavero tallado a mano en madera nativa.", "imagen": "https://images.unsplash.com/photo-1534073828943-f801091bb18c?q=80&w=400", "puntos": 200 },
-    { "titulo": "Botella Reutilizable", "descripcion": "Caramañola de aluminio para hidratación constante.", "imagen": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?q=80&w=400", "puntos": 500 }
+    { "titulo": "Botella Reutilizable", "descripcion": "Caramañola de aluminio para hidratación constante.", "imagen": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?q=80&w=400", "puntos": 500 },
+    { "titulo": "Mochila de Ataque", "descripcion": "Mochila ligera de 20L para caminatas por el día.", "imagen": "https://plus.unsplash.com/premium_photo-1723649902593-471185415b4e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", "puntos": 800 }   
   ],
   "servicios": [
     { "titulo": "Arriendo de Equipo", "descripcion": "Bastones, carpas y mochilas técnicas.", "imagen": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=400" },
     { "titulo": "Transporte 4x4", "descripcion": "Traslado a los puntos de inicio más lejanos.", "imagen": "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=400" },
     { "titulo": "Guías Bilingües", "descripcion": "Servicio de guiado en Inglés y Francés.", "imagen": "https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=400" },
-    { "titulo": "Primeros Auxilios", "descripcion": "Personal WFR capacitado para emergencias en montaña.", "imagen": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=400" }
+    { "titulo": "Primeros Auxilios", "descripcion": "Personal WFR capacitado para emergencias en montaña.", "imagen": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=400" },
+    { "titulo": "Fotografía de Expedición", "descripcion": "Registro digital de alta calidad de tu travesía.", "imagen": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=400" }
   ],
   "galeria": [
     { "url_imagen": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800", "titulo": "Vistas del Enladrillado" },

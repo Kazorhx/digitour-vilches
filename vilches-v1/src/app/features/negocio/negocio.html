@@ -60,7 +60,7 @@
 
         @if (eventos.length > 0) {
         <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-calendar-event-line text-success me-2"></i>Próximos Eventos</h3>
-        <div class="row justify-content-start gx-3">
+        <div class="row justify-content-center gx-3">
             @for (ev of eventos; track $index) {
                 <div class="col-auto mb-4">
                     <div class="card card-block shadow-sm border-0 h-100 rounded-4" 
@@ -78,7 +78,7 @@
         }
 
         <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-customer-service-2-line text-success me-2"></i>Nuestros Servicios</h3>
-        <div class="row justify-content-start gx-3">
+        <div class="row justify-content-center gx-3">
             @for (servicio of servicios; track $index) {
                 <div class="col-auto mb-4">
                     <div class="card card-block shadow-sm border-0 h-100 rounded-4" 
