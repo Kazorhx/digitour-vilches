@@ -9,9 +9,7 @@
   "canjes": [
     { "titulo": "Mapa del Sector", "descripcion": "Mapa físico detallado con senderos y hitos.", "imagen": "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=400", "puntos": 100 }, 
     { "titulo": "Préstamo de Linterna", "descripcion": "Linterna frontal profesional para caminatas nocturnas o cuevas.", "imagen": "https://images.unsplash.com/photo-1554189097-ffe88e998a2b?q=80&w=400", "puntos": 150 },
-    { "titulo": "Llavero Recuerdo", "descripcion": "Llavero tallado a mano en madera nativa.", "imagen": "https://images.unsplash.com/photo-1534073828943-f801091bb18c?q=80&w=400", "puntos": 200 },
-    { "titulo": "Botella Reutilizable", "descripcion": "Caramañola de aluminio para hidratación constante.", "imagen": "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?q=80&w=400", "puntos": 500 },
-    { "titulo": "Mochila de Ataque", "descripcion": "Mochila ligera de 20L para caminatas por el día.", "imagen": "https://plus.unsplash.com/premium_photo-1723649902593-471185415b4e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", "puntos": 800 }   
+    { "titulo": "Llavero Recuerdo", "descripcion": "Llavero tallado a mano en madera nativa.", "imagen": "https://images.unsplash.com/photo-1534073828943-f801091bb18c?q=80&w=400", "puntos": 200 }
   ],
   "servicios": [
     { "titulo": "Arriendo de Equipo", "descripcion": "Bastones, carpas y mochilas técnicas.", "imagen": "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=400" },
