@@ -1,11 +1,91 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { Auth } from '../../../core/services/auth';
+import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+
+declare var bootstrap: any;
 
 @Component({
   selector: 'app-login',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
 export class Login {
 
+  constructor(){}
+
+  private Router_Process_Login = inject(Router); 
+  private Auth_Login = inject(Auth); 
+  private Form_Builder = inject(FormBuilder);
+  
+  change_modal = false;
+  login_admin = false;
+  
+  response_code!: number;
+  
+  error_login = '';
+
+  Form_Login = this.Form_Builder.nonNullable.group({
+    correo: ['', [Validators.required, Validators.email]],
+    contrasena: ['', [Validators.required]]
+  });
+
+  ProcessLogin(): void
+  {
+    const body = this.Form_Login.getRawValue();
+    
+    this.Auth_Login.login(body).subscribe({
+      next: (login_response: any) => {
+        if (login_response.success)
+        {
+          this.error_login = '';
+          const modalElement = document.getElementById('exampleModalScrollable');
+          if (modalElement) {
+            const modalInstance = bootstrap.Modal.getInstance(modalElement)
+            || new bootstrap.Modal(modalElement);
+            modalInstance.hide();
+          }
+
+          document.body.classList.remove('modal-open');
+          const backdrops = document.getElementsByClassName('modal-backdrop');
+          while (backdrops.length > 0) {
+            backdrops[0].remove();
+          }
+          this.Router_Process_Login.navigate(['/privatelayout']);
+          // console.log(login_response.data);
+        }
+        else
+        {
+          this.response_code = login_response.code;
+          this.error_login = login_response.message;
+        }
+      },
+      error: (err_login) => {
+        this.error_login = 'Error Interno del Servidor';
+        console.log(this.error_login + ": " + err_login);
+      }
+    });
+  }
+
+  ChangeToAdmin(): void
+  {
+    this.login_admin = true;
+  }
+
+  ChangeToRegistry(): void
+  {
+    this.change_modal = true;
+  }
+
+  ChangeToLogin(): void
+  {
+    this.login_admin = false;
+    
+    if (this.change_modal === true)
+    {
+      this.change_modal = false;
+    }
+  }
 }
