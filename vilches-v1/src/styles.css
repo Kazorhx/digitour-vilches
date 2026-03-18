@@ -1,1 +1,115 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Swiper CSS */
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+@import "swiper/css/effect-fade";
+
+/* ── Banner Triple: estilos globales (fuera del encapsulamiento Angular) ── */
+.triple-banner-wrapper { width: 100%; }
+
+.triple-banner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.banner-card {
+  position: relative;
+  height: 300px;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.banner-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+}
+
+/* El Swiper y sus slides deben ocupar el 100% de la card */
+.banner-card.swiper,
+.banner-card .swiper-wrapper,
+.banner-card .swiper-slide {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.banner-slide {
+  width: 100%;
+  height: 100%;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.slide-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.2rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.0) 100%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.banner-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.badge-eventos    { background-color: #198754; color: #fff; }
+.badge-panoramas  { background-color: #0d6efd; color: #fff; }
+.badge-promociones { background-color: #ffc107; color: #1a1a1a; }
+
+.banner-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.3;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+}
+
+.banner-date {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.75);
+  margin: 0 0 0.75rem 0;
+}
+
+.banner-btn {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.5);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.banner-btn:hover { background: rgba(255,255,255,0.3); }
+
+/* Dots de paginacion */
+.banner-card .swiper-pagination { bottom: 8px !important; }
+.banner-card .swiper-pagination-bullet { background: rgba(255,255,255,0.5); opacity: 1; }
+.banner-card .swiper-pagination-bullet-active { background: #fff; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .triple-banner-grid { grid-template-columns: 1fr; }
+  .banner-card { height: 220px; }
+}
+
