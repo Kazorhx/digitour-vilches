@@ -7,21 +7,26 @@
         <nav class="iq-sidebar-menu">
             <ul id="iq-sidebar-toggle" class="iq-menu">
                 <li routerLinkActive="active"> <!-- active color para opciones -->
+                    <a routerLink="/privatelayout/dashboard/" class=" ">
+                        <i class="ri-pages-line"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                <li routerLinkActive="active"> <!-- active color para opciones -->
                     <a routerLink="auth" class=" ">
                         <i class="las la-user"></i><span>Profile</span>
                     </a>
                 </li>
                 <li routerLinkActive="active">
                     <a href="#mailbox" data-bs-toggle="collapse" class="  collapsed" aria-expanded="false">
-                        <i class="las la-users"></i><span>Administradores</span><i
-                            class="ri-arrow-right-s-line iq-arrow-right"></i>
+                        <i class="las la-users"></i><span>Admins. Negocio</span>
+                        <i class="ri-arrow-right-s-line iq-arrow-right"></i>
                     </a>
                     <ul id="mailbox" class="iq-submenu collapse" data-bs-parent="#iq-sidebar-toggle">
                         <li routerLinkActive="active">
-                            <a routerLink="/administradores/negocio"><i class="  ri-inbox-line"></i>Admins. Zona</a>
+                            <a routerLink="/privatelayout/adminzone/index/"><i class="  ri-inbox-line"></i>Formulario Admins.</a>
                         </li>
                         <li routerLinkActive="active">
-                            <a routerLink="/administradores/zona"><i class="ri-edit-line"></i>Admins. Negocio</a>
+                            <a routerLink="/privatelayout/adminzone/store/"><i class="ri-edit-line"></i>Lista Admins.</a>
                         </li>
                     </ul>
                 </li>
@@ -53,7 +58,7 @@
                 <ul class="navbar-nav  ms-auto navbar-list" style="padding-top: 5px;">
                     <li class="nav-item dropdown">
                         <a href="#" class="   d-flex align-items-center dropdown-toggle" id="drop-down-arrow" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <img src="assets/images/user/1.jpg" class="img-fluid rounded-circle me-3" alt="user">
+                            <i class="las la-user" alt="user"></i>
                             <div class="caption">
                                 <h6 class="mb-0 line-height">Administrador</h6>
                             </div>

@@ -62,6 +62,7 @@
 #error-login
 {
     margin-left: 50px;
+    min-height: 25px;
 }
 
 #exampleModalScrollable
