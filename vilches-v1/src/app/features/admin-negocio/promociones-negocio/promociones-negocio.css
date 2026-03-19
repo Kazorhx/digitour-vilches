@@ -1,0 +1,16 @@
+/* Card vacía para agregar */
+.admin-add-card {
+  border: 2px dashed #dee2e6 !important;
+  background: #f8f9fa;
+}
+.admin-add-card:hover {
+  border-color: var(--iq-primary, #4788ff) !important;
+  background: #f0f6ff;
+}
+
+.content-page {
+  padding-top: 100px;
+  margin-left: 260px;
+  min-height: 100vh;
+  background-color: #f4f5fa;
+}

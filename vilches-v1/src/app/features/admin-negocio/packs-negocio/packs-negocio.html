@@ -1,0 +1,106 @@
+<div class="content-page">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="iq-card">
+          <div class="iq-card-body">
+             <h4 class="mb-1 fw-bold"><i class="ri-suitcase-line text-primary me-2"></i>Packs Turísticos</h4>
+             <p class="mb-0 text-muted">Cabañas del Bosque Vilches &nbsp;·&nbsp; Agrupa experiencias y ofrécelas de forma consolidada</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0">Listado de Packs</h5>
+          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPack"><i class="ri-add-line me-1"></i>Crear pack</button>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="iq-card">
+          <div class="iq-card-body">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="badge" style="background:#f3e8ff;color:#7c3aed">Pack Premium</span>
+              <div class="d-flex gap-1"><button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPack"><i class="ri-edit-line"></i></button><button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button></div>
+            </div>
+            <h5 class="fw-bold mb-1">Pack Aventura Vilches</h5>
+            <p class="text-muted mb-3" style="font-size:.85rem">2 noches cabaña + trekking guiado + fogón</p>
+            <div class="mb-3">
+              <span class="badge badge-primary me-1">2 Noches</span>
+              <span class="badge badge-success me-1">Trekking</span>
+              <span class="badge badge-info me-1">Fogón</span>
+              <span class="badge badge-warning">Desayuno</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div><span class="h4 text-primary fw-bold mb-0">$89.900</span><span class="text-muted" style="font-size:.8rem"> / persona</span></div>
+              <span class="badge badge-success">Disponible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="iq-card">
+          <div class="iq-card-body">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="badge badge-info">Pack Estándar</span>
+              <div class="d-flex gap-1"><button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPack"><i class="ri-edit-line"></i></button><button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button></div>
+            </div>
+            <h5 class="fw-bold mb-1">Escapada de Fin de Semana</h5>
+            <p class="text-muted mb-3" style="font-size:.85rem">1 noche cabaña + paseo en bicicleta + picnic</p>
+            <div class="mb-3">
+              <span class="badge badge-primary me-1">1 Noche</span>
+              <span class="badge badge-warning me-1">Bicicleta</span>
+              <span class="badge badge-success">Picnic</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <div><span class="h4 text-primary fw-bold mb-0">$54.500</span><span class="text-muted" style="font-size:.8rem"> / persona</span></div>
+              <span class="badge badge-success">Disponible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nuevo Pack -->
+<div class="modal fade" id="modalPack" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">
+        <h5 class="modal-title text-white"><i class="ri-suitcase-line me-2"></i>Crear Pack Turístico</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="form-group"><label class="control-label">Nombre del pack</label><input class="form-control" placeholder="Ej: Pack Aventura Vilches"></div>
+        <div class="form-group"><label class="control-label">Descripción</label><textarea class="form-control" rows="2" placeholder="¿Qué incluye este pack?"></textarea></div>
+        <div class="row">
+          <div class="col-6"><div class="form-group"><label class="control-label">Precio por persona</label><input class="form-control" placeholder="$"></div></div>
+          <div class="col-6"><div class="form-group"><label class="control-label">Duración</label>
+            <select class="form-control"><option>1 día</option><option>2 días / 1 noche</option><option>3 días / 2 noches</option></select>
+          </div></div>
+        </div>
+        <div class="form-group">
+          <label class="control-label">Servicios incluidos</label>
+          <div id="packServiciosModal" class="mb-2">
+            <span class="badge badge-success me-1">Alojamiento <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
+            <span class="badge badge-success me-1">Guía turístico <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
+          </div>
+          <input class="form-control form-control-sm" id="packServicioInput" #packInput placeholder="+ Agregar servicio (Enter)" (keydown.enter)="addPackServicioModal(packInput)">
+        </div>
+        <div class="form-group">
+          <label class="control-label">Imagen del pack</label>
+          <div class="admin-upload-zone admin-upload-sm" onclick="alert('Seleccionar imagen...')">
+            <i class="ri-image-add-line"></i><small>Subir imagen de portada</small>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-primary" data-bs-dismiss="modal" onclick="alert('¡Pack creado!')"><i class="ri-save-line me-1"></i>Guardar pack</button>
+      </div>
+    </div>
+  </div>
+</div>

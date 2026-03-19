@@ -1,0 +1,34 @@
+/* Zona de carga (upload) */
+.admin-upload-zone {
+  border: 2px dashed #dee2e6;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #f8f9fa;
+}
+.admin-upload-zone:hover {
+  border-color: var(--iq-primary, #4788ff);
+  background: #f0f6ff;
+}
+.admin-upload-zone i {
+  font-size: 2rem;
+  color: #9baacf;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.admin-upload-zone.admin-upload-sm {
+  padding: 0.85rem;
+}
+.admin-upload-zone.admin-upload-sm i {
+  font-size: 1.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.content-page {
+  padding-top: 100px;
+  margin-left: 260px;
+  min-height: 100vh;
+  background-color: #f4f5fa;
+}

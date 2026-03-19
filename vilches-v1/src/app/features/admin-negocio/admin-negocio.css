@@ -1,0 +1,68 @@
+/* admin-negocio.css */
+.content-page {
+  padding-top: 100px;
+  margin-left: 260px;
+  min-height: 100vh;
+  background-color: #f4f5fa;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, var(--iq-primary, #4788ff) 0%, #2e66d4 100%);
+  border-radius: 15px;
+  padding: 2.5rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(71, 136, 255, 0.3);
+}
+
+.hero-banner::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+}
+
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  right: 15%;
+  width: 150px;
+  height: 150px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+}
+
+.quick-card {
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.05);
+  cursor: pointer;
+}
+
+.quick-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  border-color: var(--iq-primary, #4788ff);
+}
+
+.quick-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.bg-soft-primary { background: rgba(71, 136, 255, 0.1); color: var(--iq-primary, #4788ff); }
+.bg-soft-success { background: rgba(0, 208, 148, 0.1); color: #00d094; }
+.bg-soft-warning { background: rgba(255, 151, 119, 0.1); color: #ff9777; }
+.bg-soft-info { background: rgba(61, 213, 243, 0.1); color: #3dd5f3; }

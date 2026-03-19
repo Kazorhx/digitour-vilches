@@ -1,0 +1,59 @@
+<div class="content-page">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="iq-card">
+          <div class="iq-card-body">
+            <h4 class="mb-1 fw-bold"><i class="ri-store-2-line text-primary me-2"></i>Información General</h4>
+            <p class="mb-0 text-muted">Cabañas del Bosque Vilches &nbsp;·&nbsp; Gestiona los datos básicos de tu negocio</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="iq-card">
+          <div class="iq-card-header d-flex justify-content-between">
+            <div class="iq-header-title"><h4 class="card-title"><i class="ri-file-text-line text-primary me-2"></i>Información principal</h4></div>
+            <button class="btn btn-primary btn-sm" onclick="alert('¡Información guardada!')"><i class="ri-save-line me-1"></i>Guardar cambios</button>
+          </div>
+          <div class="iq-card-body">
+            <div class="form-group"><label class="control-label">Nombre del negocio</label><input class="form-control" value="Cabañas del Bosque Vilches"></div>
+            <div class="form-group"><label class="control-label">Categoría</label>
+              <select class="form-control"><option>Alojamiento</option><option>Gastronomía</option><option>Actividades</option></select>
+            </div>
+            <div class="form-group"><label class="control-label">Descripción corta</label><input class="form-control" value="Cabañas rodeadas de naturaleza en el corazón de Vilches"></div>
+            <div class="form-group"><label class="control-label">Descripción completa</label>
+              <textarea class="form-control" rows="4">Nuestras cabañas están ubicadas en un entorno natural único, rodeado de bosque nativo. Ofrecemos descanso, tranquilidad y una experiencia auténtica en la precordillera de la Región del Maule.</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="iq-card mb-3">
+          <div class="iq-card-header"><div class="iq-header-title"><h4 class="card-title"><i class="ri-phone-line text-primary me-2"></i>Contacto y horarios</h4></div></div>
+          <div class="iq-card-body">
+            <div class="form-group"><label class="control-label">Teléfono</label><input class="form-control" value="+56 9 8765 4321"></div>
+            <div class="form-group"><label class="control-label">Instagram</label><input class="form-control" value="@cabanasbosquevilches"></div>
+            <div class="row">
+              <div class="col-6"><div class="form-group"><label class="control-label">Apertura</label><input class="form-control" type="time" value="08:00"></div></div>
+              <div class="col-6"><div class="form-group"><label class="control-label">Cierre</label><input class="form-control" type="time" value="20:00"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="iq-card">
+          <div class="iq-card-header"><div class="iq-header-title"><h4 class="card-title"><i class="ri-service-line text-primary me-2"></i>Servicios destacados</h4></div></div>
+          <div class="iq-card-body">
+            <div class="mb-2" id="serviciosContainer">
+              <span class="badge badge-success me-1 mb-1">Wifi <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
+              <span class="badge badge-success me-1 mb-1">Estacionamiento <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
+              <span class="badge badge-success me-1 mb-1">Parrilla <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
+              <span class="badge badge-success me-1 mb-1">Piscina <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
+            </div>
+            <input class="form-control form-control-sm" placeholder="+ Agregar servicio (Enter)" id="servicioInput" #servicioInput (keydown.enter)="addServicio(servicioInput)">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

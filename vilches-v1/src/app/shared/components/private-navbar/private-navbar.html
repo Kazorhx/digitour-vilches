@@ -30,6 +30,33 @@
                         </li>
                     </ul>
                 </li>
+                <!-- MENÚ DEL NEGOCIO (AGRUPADO) -->
+                <li routerLinkActive="active">
+                    <a href="#menu-negocio" data-bs-toggle="collapse" class="collapsed" aria-expanded="false">
+                        <i class="las la-store"></i><span>Mi Negocio</span><i
+                            class="ri-arrow-right-s-line iq-arrow-right"></i>
+                    </a>
+                    <ul id="menu-negocio" class="iq-submenu collapse" data-bs-parent="#iq-sidebar-toggle">
+                        <li routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                            <a routerLink="/privatelayout/admin-negocio"><i class="las la-home"></i>Inicio (Dashboard)</a>
+                        </li>
+                        <li routerLinkActive="active">
+                            <a routerLink="/privatelayout/negocio-info"><i class="las la-info-circle"></i>Información General</a>
+                        </li>
+                        <li routerLinkActive="active">
+                            <a routerLink="/privatelayout/negocio-multimedia"><i class="las la-image"></i>Contenido Multimedia</a>
+                        </li>
+                        <li routerLinkActive="active">
+                            <a routerLink="/privatelayout/negocio-eventos"><i class="las la-calendar-check"></i>Eventos</a>
+                        </li>
+                        <li routerLinkActive="active">
+                            <a routerLink="/privatelayout/negocio-promociones"><i class="las la-tags"></i>Promociones</a>
+                        </li>
+                        <li routerLinkActive="active">
+                            <a routerLink="/privatelayout/negocio-packs"><i class="las la-suitcase"></i>Packs Turísticos</a>
+                        </li>
+                    </ul>
+                </li>
             </ul>
             </nav>
             <div class="p-5"></div>

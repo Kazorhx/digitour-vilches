@@ -1,0 +1,101 @@
+<div class="content-page">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="iq-card">
+          <div class="iq-card-body">
+             <h4 class="mb-1 fw-bold"><i class="ri-price-tag-3-line text-primary me-2"></i>Promociones Activas</h4>
+             <p class="mb-0 text-muted">Cabañas del Bosque Vilches &nbsp;·&nbsp; Gestiona descuentos y beneficios para incentivar ventas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0">Listado de Promociones</h5>
+          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPromocion"><i class="ri-add-line me-1"></i>Nueva promoción</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="iq-card">
+          <div class="iq-card-body">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="badge badge-success">Activa</span>
+              <div class="d-flex gap-1"><button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPromocion"><i class="ri-edit-line"></i></button><button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button></div>
+            </div>
+            <h5 class="fw-bold mt-2 mb-1">2x1 Noche de Cabañas</h5>
+            <p class="text-muted mb-3" style="font-size:.82rem">Válido lunes a jueves · Hasta el 30 Abr</p>
+            <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
+              <h2 class="text-primary fw-bold mb-0">50% OFF</h2>
+              <small class="text-muted">en 2da noche</small>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <small class="text-muted">Usos disponibles</small><small class="text-muted">32 / 50</small>
+            </div>
+            <div class="iq-progress-bar"><span class="bg-primary iq-progress progress-1" style="width:65%" data-value="65"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="iq-card">
+          <div class="iq-card-body">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="badge badge-success">Activa</span>
+              <div class="d-flex gap-1"><button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPromocion"><i class="ri-edit-line"></i></button><button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button></div>
+            </div>
+            <h5 class="fw-bold mt-2 mb-1">Desayuno incluido</h5>
+            <p class="text-muted mb-3" style="font-size:.82rem">Con estadía de 2+ noches · Indefinido</p>
+            <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
+              <h2 class="text-primary fw-bold mb-0">GRATIS</h2>
+              <small class="text-muted">desayuno familiar</small>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <small class="text-muted">Usos disponibles</small><small class="text-muted">15 / 50</small>
+            </div>
+            <div class="iq-progress-bar"><span class="bg-info iq-progress progress-1" style="width:30%" data-value="30"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="iq-card admin-add-card" data-bs-toggle="modal" data-bs-target="#modalPromocion" style="cursor:pointer;min-height:200px">
+          <div class="iq-card-body d-flex flex-column align-items-center justify-content-center h-100">
+            <i class="ri-add-circle-line" style="font-size:2.5rem;color:#c8c8c8"></i>
+            <p class="text-muted mt-2 mb-0">Nueva promoción</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nueva Promoción -->
+<div class="modal fade" id="modalPromocion" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title text-dark"><i class="ri-price-tag-3-line me-2"></i>Nueva Promoción</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="form-group"><label class="control-label">Título de la promoción</label><input class="form-control" placeholder="Ej: 2x1 Noche de Cabañas"></div>
+        <div class="form-group"><label class="control-label">Descripción</label><textarea class="form-control" rows="2" placeholder="Condiciones de la promoción..."></textarea></div>
+        <div class="row">
+          <div class="col-6"><div class="form-group"><label class="control-label">Tipo de descuento</label>
+            <select class="form-control"><option>Porcentaje (%)</option><option>Monto fijo ($)</option><option>Producto gratis</option></select>
+          </div></div>
+          <div class="col-6"><div class="form-group"><label class="control-label">Valor</label><input class="form-control" placeholder="Ej: 50"></div></div>
+        </div>
+        <div class="row">
+          <div class="col-6"><div class="form-group"><label class="control-label">Válido desde</label><input class="form-control" type="date"></div></div>
+          <div class="col-6"><div class="form-group"><label class="control-label">Válido hasta</label><input class="form-control" type="date"></div></div>
+        </div>
+        <div class="form-group"><label class="control-label">Usos máximos</label><input class="form-control" type="number" placeholder="Dejar vacío = ilimitado"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button class="btn btn-primary" data-bs-dismiss="modal" onclick="alert('¡Promoción creada!')"><i class="ri-save-line me-1"></i>Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>

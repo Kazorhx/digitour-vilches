@@ -1,51 +1,96 @@
-<!-- Banner Triple: 3 columnas simultaneas - Eventos | Panoramas | Promociones -->
-<div class="triple-banner-wrapper mb-5">
-  <div class="triple-banner-grid">
+<!-- Banner Unificado: 1 Swiper alargado, 2 slides, cada slide muestra las 3 secciones -->
+<div class="unified-banner mb-5">
+  <div class="swiper unified-swiper">
+    <div class="swiper-wrapper">
 
-    <!-- === COLUMNA 1: EVENTOS === -->
-    <div class="banner-card swiper banner-swiper-eventos">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide banner-slide" style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80');"></div>
-        <div class="swiper-slide banner-slide" style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80');"></div>
-      </div>
-      <div class="slide-overlay">
-        <span class="banner-badge badge-eventos">Eventos</span>
-        <h3 class="banner-title">Carnaval de la Cereza</h3>
-        <p class="banner-date">15 Noviembre 2026</p>
-        <button class="banner-btn">Ver mas &rarr;</button>
-      </div>
-      <div class="swiper-pagination banner-dots-eventos"></div>
-    </div>
+      <!-- ===== SLIDE 1: Primera foto de cada seccion ===== -->
+      <div class="swiper-slide">
+        <div class="unified-grid">
 
-    <!-- === COLUMNA 2: PANORAMAS === -->
-    <div class="banner-card swiper banner-swiper-panoramas">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide banner-slide" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');"></div>
-        <div class="swiper-slide banner-slide" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80');"></div>
-      </div>
-      <div class="slide-overlay">
-        <span class="banner-badge badge-panoramas">Panoramas</span>
-        <h3 class="banner-title">Ruta del Enladrillado</h3>
-        <p class="banner-date">Trekking Avanzado</p>
-        <button class="banner-btn">Ver mas &rarr;</button>
-      </div>
-      <div class="swiper-pagination banner-dots-panoramas"></div>
-    </div>
+          <!-- Eventos - Foto 1 -->
+          <div class="unified-card"
+               style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80');">
+            <div class="unified-overlay">
+              <span class="banner-badge badge-eventos">Eventos</span>
+              <h3 class="banner-title">Carnaval de la Cereza</h3>
+              <p class="banner-date">15 Noviembre 2026</p>
+              <button class="banner-btn">Ver mas &rarr;</button>
+            </div>
+          </div>
 
-    <!-- === COLUMNA 3: PROMOCIONES === -->
-    <div class="banner-card swiper banner-swiper-promociones">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide banner-slide" style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80');"></div>
-        <div class="swiper-slide banner-slide" style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80');"></div>
-      </div>
-      <div class="slide-overlay">
-        <span class="banner-badge badge-promociones">Promociones</span>
-        <h3 class="banner-title">2x1 Cabanas del Bosque</h3>
-        <p class="banner-date">Valido hasta el viernes</p>
-        <button class="banner-btn">Ver mas &rarr;</button>
-      </div>
-      <div class="swiper-pagination banner-dots-promociones"></div>
-    </div>
+          <!-- Panoramas - Foto 1 -->
+          <div class="unified-card"
+               style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');">
+            <div class="unified-overlay">
+              <span class="banner-badge badge-panoramas">Panoramas</span>
+              <h3 class="banner-title">Ruta del Enladrillado</h3>
+              <p class="banner-date">Trekking Avanzado</p>
+              <button class="banner-btn">Ver mas &rarr;</button>
+            </div>
+          </div>
 
-  </div>
+          <!-- Promociones - Foto 1 -->
+          <div class="unified-card"
+               style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80');">
+            <div class="unified-overlay">
+              <span class="banner-badge badge-promociones">Promociones</span>
+              <h3 class="banner-title">2x1 Cabanas del Bosque</h3>
+              <p class="banner-date">Valido hasta el viernes</p>
+              <button class="banner-btn">Ver mas &rarr;</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== SLIDE 2: Segunda foto de cada seccion ===== -->
+      <div class="swiper-slide">
+        <div class="unified-grid">
+
+          <!-- Eventos - Foto 2 -->
+          <div class="unified-card"
+               style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80');">
+            <div class="unified-overlay">
+              <span class="banner-badge badge-eventos">Eventos</span>
+              <h3 class="banner-title">Festival de la Montana</h3>
+              <p class="banner-date">22 Diciembre 2026</p>
+              <button class="banner-btn">Ver mas &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Panoramas - Foto 2 -->
+          <div class="unified-card"
+               style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80');">
+            <div class="unified-overlay">
+              <span class="banner-badge badge-panoramas">Panoramas</span>
+              <h3 class="banner-title">Laguna del Alto</h3>
+              <p class="banner-date">Senderismo Moderado</p>
+              <button class="banner-btn">Ver mas &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Promociones - Foto 2 -->
+          <div class="unified-card"
+               style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80');">
+            <div class="unified-overlay">
+              <span class="banner-badge badge-promociones">Promociones</span>
+              <h3 class="banner-title">Noche Gratis en Glamping</h3>
+              <p class="banner-date">Solo este mes</p>
+              <button class="banner-btn">Ver mas &rarr;</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /swiper-wrapper -->
+
+    <!-- Flechas de navegacion -->
+    <div class="swiper-button-prev unified-arrow"></div>
+    <div class="swiper-button-next unified-arrow"></div>
+
+    <!-- Paginacion -->
+    <div class="swiper-pagination unified-pagination"></div>
+
+  </div><!-- /swiper -->
 </div>
