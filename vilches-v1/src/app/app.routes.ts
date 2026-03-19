@@ -16,12 +16,12 @@ import { AdminNegocio } from './features/admin-negocio/admin-negocio';
 
 export const routes: Routes = [
     {
-        path: '', 
+        path: '',
         component: MainLayout,
         children: [
             // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
             { path: 'organizacion', component: OrganizacionComponent },
-            { path: 'negocio', component:Negocio }
+            { path: 'negocio', component: Negocio }
         ]
     },
     {
@@ -36,7 +36,7 @@ export const routes: Routes = [
             { path: 'dashboard', component: Dashboard },
             { path: 'adminzone/index', component: IndexAdminZone },
             { path: 'adminzone/store', component: StoreAdminZone },
-            { path: 'admin-negocio', component: AdminNegocio }, // Dashboard Principal Restaurado
+            { path: 'admin-negocio', component: AdminNegocio },
             { path: 'negocio-info', component: InfoNegocioComponent },
             { path: 'negocio-multimedia', component: MultimediaNegocioComponent },
             { path: 'negocio-eventos', component: EventosNegocioComponent },

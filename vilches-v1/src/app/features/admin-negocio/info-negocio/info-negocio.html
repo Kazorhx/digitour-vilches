@@ -1,21 +1,22 @@
 <div class="content-page">
-  <div class="container-fluid">
-    <div class="row">
-      <div class="col-sm-12">
-        <div class="iq-card">
-          <div class="iq-card-body">
-            <h4 class="mb-1 fw-bold"><i class="ri-store-2-line text-primary me-2"></i>Información General</h4>
-            <p class="mb-0 text-muted">Cabañas del Bosque Vilches &nbsp;·&nbsp; Gestiona los datos básicos de tu negocio</p>
-          </div>
-        </div>
-      </div>
+  <div class="container-fluid pt-4 pb-5">
+    
+    <!-- Cabecera transparente armónica -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+       <div>
+         <h3 class="fw-bold text-dark"><i class="ri-store-2-line text-primary me-2"></i>Información General</h3>
+         <p class="text-secondary mb-0">Cabañas del Bosque Vilches · Gestiona los datos básicos y servicios de tu perfil</p>
+       </div>
+       <div>
+         <button class="btn btn-primary px-4 py-2" onclick="alert('¡Todos los cambios guardados!')"><i class="ri-save-line me-1"></i>Guardar Cambios</button>
+       </div>
     </div>
+
     <div class="row">
       <div class="col-lg-7">
-        <div class="iq-card">
-          <div class="iq-card-header d-flex justify-content-between">
-            <div class="iq-header-title"><h4 class="card-title"><i class="ri-file-text-line text-primary me-2"></i>Información principal</h4></div>
-            <button class="btn btn-primary btn-sm" onclick="alert('¡Información guardada!')"><i class="ri-save-line me-1"></i>Guardar cambios</button>
+        <div class="iq-card border-0 shadow-sm rounded-4">
+          <div class="iq-card-header border-0 pt-4 pb-2">
+            <div class="iq-header-title"><h5 class="card-title fw-bold"><i class="ri-file-text-line text-primary me-2"></i>Información principal</h5></div>
           </div>
           <div class="iq-card-body">
             <div class="form-group"><label class="control-label">Nombre del negocio</label><input class="form-control" value="Cabañas del Bosque Vilches"></div>
@@ -30,8 +31,8 @@
         </div>
       </div>
       <div class="col-lg-5">
-        <div class="iq-card mb-3">
-          <div class="iq-card-header"><div class="iq-header-title"><h4 class="card-title"><i class="ri-phone-line text-primary me-2"></i>Contacto y horarios</h4></div></div>
+        <div class="iq-card border-0 shadow-sm rounded-4 mb-4">
+          <div class="iq-card-header border-0 pt-4 pb-2"><div class="iq-header-title"><h5 class="card-title fw-bold"><i class="ri-phone-line text-primary me-2"></i>Contacto y horarios</h5></div></div>
           <div class="iq-card-body">
             <div class="form-group"><label class="control-label">Teléfono</label><input class="form-control" value="+56 9 8765 4321"></div>
             <div class="form-group"><label class="control-label">Instagram</label><input class="form-control" value="@cabanasbosquevilches"></div>
@@ -41,8 +42,8 @@
             </div>
           </div>
         </div>
-        <div class="iq-card">
-          <div class="iq-card-header"><div class="iq-header-title"><h4 class="card-title"><i class="ri-service-line text-primary me-2"></i>Servicios destacados</h4></div></div>
+        <div class="iq-card border-0 shadow-sm rounded-4">
+          <div class="iq-card-header border-0 pt-4 pb-2"><div class="iq-header-title"><h5 class="card-title fw-bold"><i class="ri-service-line text-primary me-2"></i>Servicios destacados</h5></div></div>
           <div class="iq-card-body">
             <div class="mb-2" id="serviciosContainer">
               <span class="badge badge-success me-1 mb-1">Wifi <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
