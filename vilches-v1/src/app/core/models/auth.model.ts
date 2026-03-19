@@ -1,15 +1,15 @@
 export interface AuthLoginRequest
 {
-    correo: string;
-    contrasena: string;
+    email: string;
+    password: string;
 }
 
 export interface AuthResponse
 {
     id: number;
-    nombre: string;
-    apellido: string;
-    tipouser: number;
+    name: string;
+    email: string;
+    role_id: number;
 }
 
 export interface APIResponseBase

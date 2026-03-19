@@ -28,8 +28,8 @@ export class Login {
   error_login = '';
 
   Form_Login = this.Form_Builder.nonNullable.group({
-    correo: ['', [Validators.required, Validators.email]],
-    contrasena: ['', [Validators.required]]
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required]]
   });
 
   ProcessLogin(): void
@@ -41,6 +41,7 @@ export class Login {
         if (login_response.success)
         {
           this.error_login = '';
+          
           const modalElement = document.getElementById('exampleModalScrollable');
           if (modalElement) {
             const modalInstance = bootstrap.Modal.getInstance(modalElement)
@@ -53,7 +54,7 @@ export class Login {
           while (backdrops.length > 0) {
             backdrops[0].remove();
           }
-          this.Router_Process_Login.navigate(['/privatelayout']);
+          this.Router_Process_Login.navigate(['/privatelayout/dashboard']);
           // console.log(login_response.data);
         }
         else
@@ -64,7 +65,7 @@ export class Login {
       },
       error: (err_login) => {
         this.error_login = 'Error Interno del Servidor';
-        console.log(this.error_login + ": " + err_login);
+        console.log(err_login);
       }
     });
   }
