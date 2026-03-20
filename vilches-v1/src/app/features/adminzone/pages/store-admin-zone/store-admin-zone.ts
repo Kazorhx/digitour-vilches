@@ -18,10 +18,6 @@ export class StoreAdminZone {
 
   ngOnInit()
   {
-    if (this.Form_Admin.invalid)
-    {
-      return;
-    }
     
     this.Form_Admin = this.Form_Builder.group({
       name: ['', Validators.required],
@@ -31,9 +27,14 @@ export class StoreAdminZone {
       confirmpassword: ['', Validators.required],
     });
   }
-
+  
   onSubmit(): void
   {
+    if (this.Form_Admin.invalid)
+    {
+      return;
+    }
+    
     this.Route_To_Index.navigate(['/privatelayout/adminzone/index/']);
   }
 }

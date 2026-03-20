@@ -14,4 +14,9 @@ export class Api {
   {
     return this.http.post<T>(`${this.Endpoint_Base}${path}`, body);
   }
+
+  get<T>(path: string): Observable<T>
+  {
+    return this.http.get<T>(`${this.Endpoint_Base}${path}`);
+  }
 }

@@ -3,7 +3,7 @@
 <div class="container">
 
     <div class="row">
-        
+
         <div class="col-sm-12">
             <div class="card">
                 <div class="card-header d-flex justify-content-between">
@@ -21,6 +21,7 @@
                         <table id="datatable" class="table table-striped table-bordered">
                             <thead>
                                 <tr>
+                                    <th>ID</th>
                                     <th>Nombre</th>
                                     <th>Teléfono</th>
                                     <th>Correo</th>
@@ -30,35 +31,40 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>ADMIN2</td>
-                                    <td>+56922222222</td>
-                                    <td>admin2@email.com</td>
-                                    <td>
-                                        <button class="btn btn-success rounded-pill mb-1">
-                                            <i class="las la-edit"></i>
-                                            Editar
-                                        </button>
-                                            
-                                    </td>
-                                    <td>
-                                        <button class="btn btn-primary rounded-pill mb-1">
-                                            <i class="ri-file-line"></i>
-                                            Detalles
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <span class="table-remove">
-                                            <button class="btn btn-danger rounded-pill mb-1">
-                                                <i class="fa fa-trash"></i>
-                                                Eliminar
+                                @for (user of users(); track user.id)
+                                {
+                                    <tr>
+                                        <td> {{ user.id }} </td>
+                                        <td> {{ user.name }} </td>
+                                        <td> {{ user.phone }} </td>
+                                        <td> {{ user.email }} </td>
+                                        <td>
+                                            <button class="btn btn-success rounded-pill mb-1">
+                                                <i class="las la-edit"></i>
+                                                Editar
                                             </button>
-                                        </span>
-                                    </td>
-                                </tr>
+                                                
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-primary rounded-pill mb-1">
+                                                <i class="ri-file-line"></i>
+                                                Detalles
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <span class="table-remove">
+                                                <button class="btn btn-danger rounded-pill mb-1">
+                                                    <i class="fa fa-trash"></i>
+                                                    Eliminar
+                                                </button>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
                             </tbody>
                             <tfoot>
                                 <tr>
+                                    <th>ID</th>
                                     <th>Nombre</th>
                                     <th>Teléfono</th>
                                     <th>Correo</th>
