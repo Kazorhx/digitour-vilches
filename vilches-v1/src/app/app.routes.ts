@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { MainLayout } from './core/layout/main-layout/main-layout';
 import { PrivateLayout } from './core/layout/private-layout/private-layout';
+import { AdminBusinessLayout } from './core/layout/admin-business-layout/admin-business-layout';
 import { Auth } from './shared/components/auth/auth';
 import { OrganizacionComponent } from './features/organizacion/organizacion.component'; // Importación de Juan
 import { Negocio } from './features/negocio/negocio';
@@ -37,13 +38,20 @@ export const routes: Routes = [
             // RUTAS PRIVADAS (ADMINISTRADORES)
             { path: 'dashboard', component: Dashboard },
             { path: 'adminzone/index', component: IndexAdminZone },
-            { path: 'adminzone/store', component: StoreAdminZone },
-            { path: 'admin-negocio', component: AdminNegocio },
-            { path: 'negocio-info', component: InfoNegocioComponent },
-            { path: 'negocio-multimedia', component: MultimediaNegocioComponent },
-            { path: 'negocio-eventos', component: EventosNegocioComponent },
-            { path: 'negocio-promociones', component: PromocionesNegocioComponent },
-            { path: 'negocio-packs', component: PacksNegocioComponent }
+            { path: 'adminzone/store', component: StoreAdminZone }
+        ]
+    },
+    {
+        path: 'admin-business',
+        component: AdminBusinessLayout,
+        children: [
+            // RUTAS PRIVADAS (MI NEGOCIO)
+            { path: 'dashboard', component: AdminNegocio },
+            { path: 'info', component: InfoNegocioComponent },
+            { path: 'multimedia', component: MultimediaNegocioComponent },
+            { path: 'eventos', component: EventosNegocioComponent },
+            { path: 'promociones', component: PromocionesNegocioComponent },
+            { path: 'packs', component: PacksNegocioComponent }
         ]
     },
 ];
