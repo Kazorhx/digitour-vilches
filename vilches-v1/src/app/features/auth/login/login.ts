@@ -41,7 +41,12 @@ export class Login {
         if (login_response.success)
         {
           this.error_login = '';
+
+          // Name Administrador Logueado
+          localStorage.setItem('user', JSON.stringify(login_response.data));
           
+          console.log(login_response);
+
           const modalElement = document.getElementById('exampleModalScrollable');
           if (modalElement) {
             const modalInstance = bootstrap.Modal.getInstance(modalElement)
@@ -61,6 +66,7 @@ export class Login {
         {
           this.response_code = login_response.code;
           this.error_login = login_response.message;
+          console.log(login_response.data);
         }
       },
       error: (err_login) => {
