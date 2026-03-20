@@ -8,12 +8,12 @@
             <ul id="iq-sidebar-toggle" class="iq-menu">
                 <li routerLinkActive="active"> <!-- active color para opciones -->
                     <a routerLink="/privatelayout/dashboard/" class=" ">
-                        <i class="ri-pages-line"></i><span>Dashboard</span>
+                        <i class="fa fa-home"></i><span>Dashboard</span>
                     </a>
                 </li>
                 <li routerLinkActive="active"> <!-- active color para opciones -->
                     <a routerLink="auth" class=" ">
-                        <i class="las la-user"></i><span>Profile</span>
+                        <i class="ri-account-box-fill"></i><span>Profile</span>
                     </a>
                 </li>
                 <li routerLinkActive="active">
@@ -23,10 +23,10 @@
                     </a>
                     <ul id="mailbox" class="iq-submenu collapse" data-bs-parent="#iq-sidebar-toggle">
                         <li routerLinkActive="active">
-                            <a routerLink="/privatelayout/adminzone/index/"><i class="  ri-inbox-line"></i>Formulario Admins.</a>
+                            <a routerLink="/privatelayout/adminzone/store/"><i class="  ri-inbox-line"></i>Formulario Admins.</a>
                         </li>
                         <li routerLinkActive="active">
-                            <a routerLink="/privatelayout/adminzone/store/"><i class="ri-edit-line"></i>Lista Admins.</a>
+                            <a routerLink="/privatelayout/adminzone/index/"><i class="ri-edit-line"></i>Lista Admins.</a>
                         </li>
                     </ul>
                 </li>
@@ -85,7 +85,7 @@
                 <ul class="navbar-nav  ms-auto navbar-list" style="padding-top: 5px;">
                     <li class="nav-item dropdown">
                         <a href="#" class="   d-flex align-items-center dropdown-toggle" id="drop-down-arrow" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <i class="las la-user" alt="user"></i>
+                            <i class="fa fa-user-circle" alt="user"></i>
                             <div class="caption">
                                 <h6 class="mb-0 line-height">{{ user?.name }}</h6><!-- Administrador -->
                             </div>

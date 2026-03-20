@@ -3,34 +3,28 @@
 <div class="container">
     <div class="row">
         <div class="col-lg-4">
-            <div class="card text-white bg-primary mb-3">
+            <div class="card custom-card border-primary mb-3">
                 <div class="card-body">
-                    <h1 class="card-title text-white"><b>Edad Frecuente</b></h1>   
-                    <blockquote class="blockquote mb-0">
-                        <h1 class="card-title text-white">
-                            <b>30</b>
-                        </h1>
-                    </blockquote>
+                    <h5 class="card-title text-dark"><b>Edad Frecuente</b></h5>   
+                    <h1 class="text-primary"><b>30</b></h1>
                 </div>
             </div>
         </div>
+
         <div class="col-lg-4">
-            <div class="card mb-3 text-white bg-secondary" >
+            <div class="card custom-card border-secondary mb-3">
                 <div class="card-body">
-                    <h1 class="card-title text-white"><b>Género Frecuente</b></h1>
-                    <blockquote class="blockquote mb-0">
-                        <h1 class="card-title text-white"><b>M</b></h1>
-                    </blockquote>
+                    <h5 class="card-title text-dark"><b>Género Frecuente</b></h5>
+                    <h1 class="text-secondary"><b>M</b></h1>
                 </div>
             </div>
         </div>
+
         <div class="col-lg-4">
-            <div class="card mb-3 text-white bg-success" >
+            <div class="card custom-card border-success mb-3">
                 <div class="card-body">
-                    <h1 class="card-title text-white"><b>Comuna Frecuentes</b></h1>
-                    <blockquote class="blockquote mb-0">
-                        <h1 class="card-title text-white"><b>Talca</b></h1>
-                    </blockquote>
+                    <h5 class="card-title text-dark"><b>Comuna Frecuente</b></h5>
+                    <h1 class="text-success"><b>Talca</b></h1>
                 </div>
             </div>
         </div>
@@ -66,31 +60,29 @@
     </div> -->
         <div class="col-sm-12">
             <div class="card">
-                <h3 class="card-header text-center font-weight-bold text-uppercase py-4">
-                    Métricas Administradores de Negocios
-                </h3>
+                <div class="card-header d-flex justify-content-between">
+                    <div class="header-title">
+                        <h4 class="card-title">Métricas Administradores de Negocios</h4>
+                    </div>
+                </div>
                 <div class="card-body">
-                    <div id="table" class="table-editable">
-                        <table class="table table-bordered table-responsive-md table-striped text-center">
+                    <div id="table" class="table-responsive">
+                        <table id="datatable" class="table table-striped table-bordered">
                             <thead>
                                 <tr>
-                                    <th>Nombre</th>
-                                    <th>Apellido</th>
                                     <th>Negocio</th>
-                                    <th>Eventos</th>
-                                    <th>Packs</th>
-                                    <th>Promociones</th>
+                                    <th>Eventos Activos</th>
+                                    <th>Packs Activos</th>
+                                    <th>Promociones Activos</th>
                                     <th>SORT</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr class="">
-                                    <td contenteditable="true">admin2</td>
-                                    <td contenteditable="true">admin2</td>
-                                    <td contenteditable="true">empresa2</td>
-                                    <td contenteditable="true">fiesta2</td>
-                                    <td contenteditable="true">publicación2</td>
-                                    <td contenteditable="true">promoción2</td>
+                                <tr>
+                                    <td>empresa2</td>
+                                    <td>2</td>
+                                    <td>12</td>
+                                    <td>22</td>
                                     <td>
                                         <span class="table-up">
                                             <a routerLink="/privatelayout/dashboard/" class="indigo-text">
@@ -104,13 +96,11 @@
                                         </span>
                                     </td>
                                 </tr>
-                                <tr class="">
-                                    <td contenteditable="true">admin3</td>
-                                    <td contenteditable="true">admin3</td>
-                                    <td contenteditable="true">empresa3</td>
-                                    <td contenteditable="true">fiesta3</td>
-                                    <td contenteditable="true">publicación3</td>
-                                    <td contenteditable="true">promoción3</td>
+                                <tr>
+                                    <td>empresa3</td>
+                                    <td>3</td>
+                                    <td>13</td>
+                                    <td>23</td>
                                     <td>
                                         <span class="table-up">
                                             <a routerLink="/privatelayout/dashboard/" class="indigo-text">
@@ -124,13 +114,11 @@
                                         </span>
                                     </td>
                                 </tr>
-                                <tr class="">
-                                    <td contenteditable="true">admin4</td>
-                                    <td contenteditable="true">admin4</td>
-                                    <td contenteditable="true">empresa4</td>
-                                    <td contenteditable="true">fiesta4</td>
-                                    <td contenteditable="true">publicación4</td>
-                                    <td contenteditable="true">promoción4</td>
+                                <tr>
+                                    <td>empresa4</td>
+                                    <td>4</td>
+                                    <td>14</td>
+                                    <td>24</td>
                                     <td>
                                         <span class="table-up">
                                             <a routerLink="/privatelayout/dashboard/" class="indigo-text">
@@ -144,13 +132,11 @@
                                         </span>
                                     </td>
                                 </tr>
-                                <tr class="">
-                                    <td contenteditable="true">admin5</td>
-                                    <td contenteditable="true">admin5</td>
-                                    <td contenteditable="true">empresa5</td>
-                                    <td contenteditable="true">fiesta5</td>
-                                    <td contenteditable="true">publicación5</td>
-                                    <td contenteditable="true">promoción5</td>
+                                <tr>
+                                    <td>empresa5</td>
+                                    <td>5</td>
+                                    <td>15</td>
+                                    <td>25</td>
                                     <td>
                                         <span class="table-up">
                                             <a routerLink="/privatelayout/dashboard/" class="indigo-text">
@@ -165,6 +151,15 @@
                                     </td>
                                 </tr>
                             </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Negocio</th>
+                                    <th>Eventos Activos</th>
+                                    <th>Packs Activos</th>
+                                    <th>Promociones Activos</th>
+                                    <th>SORT</th>
+                                </tr>
+                            </tfoot>
                         </table>
                     </div>
                 </div>

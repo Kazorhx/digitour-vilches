@@ -41,3 +41,28 @@ h1
         opacity: 1;
     }
 }
+
+.custom-card {
+    background-color: #ffffff;
+    border-width: 5px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover elegante */
+.custom-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Opcional: mejora visual del título */
+.custom-card .card-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* Número grande */
+.custom-card h1 {
+    font-size: 40px;
+}

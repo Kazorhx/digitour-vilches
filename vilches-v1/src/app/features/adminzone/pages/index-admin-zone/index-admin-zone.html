@@ -1,3 +1,76 @@
 <!-- <p>index-admin-zone works!</p> -->
 
+<div class="container">
 
+    <div class="row">
+        
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <div class="header-title">
+                        <h4 class="card-title">Métricas Administradores de Negocios</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="table" class="table-responsive">
+                        <button (click)="ToForm()" class="btn btn-success rounded-pill mb-1">
+                            <i class="ri-add-fill">
+                                <span class="ps-1">Nuevo Administrador Negocio</span>
+                            </i>
+                        </button>
+                        <table id="datatable" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Teléfono</th>
+                                    <th>Correo</th>
+                                    <th>Actualizar</th>
+                                    <th>Detalles</th>
+                                    <th>Eliminar</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ADMIN2</td>
+                                    <td>+56922222222</td>
+                                    <td>admin2@email.com</td>
+                                    <td>
+                                        <button class="btn btn-success rounded-pill mb-1">
+                                            <i class="las la-edit"></i>
+                                            Editar
+                                        </button>
+                                            
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-primary rounded-pill mb-1">
+                                            <i class="ri-file-line"></i>
+                                            Detalles
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <span class="table-remove">
+                                            <button class="btn btn-danger rounded-pill mb-1">
+                                                <i class="fa fa-trash"></i>
+                                                Eliminar
+                                            </button>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Teléfono</th>
+                                    <th>Correo</th>
+                                    <th>Actualizar</th>
+                                    <th>Detalles</th>
+                                    <th>Eliminar</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
