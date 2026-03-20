@@ -1,6 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { inject } from '@angular/core';
 import { Auth } from '../../../core/services/auth';
 
 @Component({
@@ -9,14 +8,14 @@ import { Auth } from '../../../core/services/auth';
   templateUrl: './private-navbar.html',
   styleUrl: './private-navbar.css',
 })
-export class PrivateNavbar {
+export class PrivateNavbar implements OnInit {
   
-  private Auth = inject(Auth);
+  private authService = inject(Auth);
 
-  user: any;
+  public user: any;
 
   ngOnInit() {
-    this.user = this.Auth.getUser();
+    this.user = this.authService.getUser();
   }
 
   // líneas de arriba para el Administrador logueado
