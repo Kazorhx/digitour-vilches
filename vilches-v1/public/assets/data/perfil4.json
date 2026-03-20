@@ -5,7 +5,7 @@
   "telefono": "+56 9 3333 2222",
   "comuna": "Santiago",
   "codigo": "A-R-T-7",
-  "qrImagen": "assets/data/qrs/qr_usuario_1.png",
+  "qrImagen": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Rickrolling_QR_code.png",
   "anioNacimiento": "1990",
   "genero": "Femenino",
   "puntos": "3,000",

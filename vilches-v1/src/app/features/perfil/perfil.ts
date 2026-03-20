@@ -16,6 +16,7 @@ export class Perfil implements OnInit {
   telefono: string = '';
   comuna: string = '';
   codigo: string = '';
+  codigoArray: string[] = [];
   qrImagenUrl: string = '';
   anioNacimiento: string = '';
   genero: string = '';
@@ -38,6 +39,10 @@ export class Perfil implements OnInit {
       this.puntos = res.puntos || '0';
       this.codigo = res.codigo;
       this.qrImagenUrl = res.qrImagen || 'assets/img/qr-default.png';
+
+      if (this.codigo) {
+        this.codigoArray = this.codigo.split('');
+      }
       
       // Asignación de arreglos con fallback a vacío para evitar errores de iteración
       this.movimientosPuntos = res.movimientosPuntos || [];

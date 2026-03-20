@@ -5,7 +5,7 @@
   "telefono": "+56 9 1234 5678",
   "comuna": "",
   "codigo": "A-L-5-F",
-  "qrImagen": "assets/data/qrs/qr_usuario_1.png",
+  "qrImagen": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Rickrolling_QR_code.png",
   "anioNacimiento": "",
   "genero": "",
   "puntos": "0",

@@ -5,7 +5,7 @@
   "telefono": "+56 9 8765 4321",
   "comuna": "Providencia",
   "codigo": "5-R-#-F",
-  "qrImagen": "assets/data/qrs/qr_usuario_1.png",
+  "qrImagen": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Rickrolling_QR_code.png",
   "anioNacimiento": "1995",
   "genero": "Femenino",
   "puntos": "1,250",
