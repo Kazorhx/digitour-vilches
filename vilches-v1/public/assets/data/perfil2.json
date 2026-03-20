@@ -1,0 +1,17 @@
+{
+  "id": 2,
+  "comentario": "Usuario completo pero SIN eventos",
+  "nickName": "Carla_Pro",
+  "telefono": "+56 9 8765 4321",
+  "comuna": "Providencia",
+  "codigo": "5-R-#-F",
+  "qrImagen": "assets/data/qrs/qr_usuario_1.png",
+  "anioNacimiento": "1995",
+  "genero": "Femenino",
+  "puntos": "1,250",
+  "movimientosPuntos": [
+    { "fecha": "15/03/2026", "negocio": "Starbucks", "movimiento": "Compra café", "puntos": "+ 50" },
+    { "fecha": "10/03/2026", "negocio": "Cine Hoyts", "movimiento": "Canje de articulo", "puntos": "- 500" }
+  ],
+  "eventos": []
+}

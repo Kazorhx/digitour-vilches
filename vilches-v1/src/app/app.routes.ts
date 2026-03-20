@@ -13,6 +13,7 @@ import { EventosNegocioComponent } from './features/admin-negocio/eventos-negoci
 import { PromocionesNegocioComponent } from './features/admin-negocio/promociones-negocio/promociones-negocio';
 import { PacksNegocioComponent } from './features/admin-negocio/packs-negocio/packs-negocio';
 import { AdminNegocio } from './features/admin-negocio/admin-negocio';
+import { Perfil } from './features/perfil/perfil';
 
 export const routes: Routes = [
     {
@@ -21,7 +22,8 @@ export const routes: Routes = [
         children: [
             // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
             { path: 'organizacion', component: OrganizacionComponent },
-            { path: 'negocio', component: Negocio }
+            { path: 'negocio', component: Negocio },
+            { path: 'perfil', component: Perfil }
         ]
     },
     {

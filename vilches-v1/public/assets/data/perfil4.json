@@ -1,0 +1,38 @@
+{
+  "id": 4,
+  "comentario": "Usuario con 3 eventos",
+  "nickName": "Maria_Cultura",
+  "telefono": "+56 9 3333 2222",
+  "comuna": "Santiago",
+  "codigo": "A-R-T-7",
+  "qrImagen": "assets/data/qrs/qr_usuario_1.png",
+  "anioNacimiento": "1990",
+  "genero": "Femenino",
+  "puntos": "3,000",
+  "movimientosPuntos": [
+    { "fecha": "19/03/2026", "negocio": "Museo Bellas Artes", "movimiento": "Participación evento", "puntos": "+ 200" }
+  ],
+  "eventos": [
+    {
+      "titulo": "Concierto Filarmónica",
+      "imagen": "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=350&h=220&auto=format&fit=crop",
+      "descripcion": "Noche de gala con las mejores piezas de Beethoven y Mozart en un entorno único.",
+      "fecha": "02 de Mayo, 2026",
+      "lugar": "Teatro Municipal"
+    },
+    {
+      "titulo": "Feria del Libro Usado",
+      "imagen": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=350&h=220&auto=format&fit=crop",
+      "descripcion": "Intercambio y venta de libros clásicos y contemporáneos. ¡Trae tus libros para donar!",
+      "fecha": "15 de Mayo, 2026",
+      "lugar": "Parque Forestal"
+    },
+    {
+      "titulo": "Taller de Pintura Óleo",
+      "imagen": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=350&h=220&auto=format&fit=crop",
+      "descripcion": "Aprende técnicas básicas de pintura al óleo con artistas locales destacados.",
+      "fecha": "20 de Junio, 2026",
+      "lugar": "Centro Cultural"
+    }
+  ]
+}

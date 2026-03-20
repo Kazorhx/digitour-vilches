@@ -1,0 +1,33 @@
+{
+  "id": 5,
+  "comentario": "Turista con perfil básico (Incompleto)",
+  "nickName": "Vajero_Austral",
+  "telefono": "+56 9 9887 7665",
+  "puntos": "850",
+  "codigo": "T-R-5-Y",
+  "qrImagenUrl": "assets/data/qrs/qr_usuario_5.png",
+  "comuna": "",
+  "anioNacimiento": "",
+  "genero": "",
+  "movimientosPuntos": [
+    {
+      "fecha": "18/03/2026",
+      "negocio": "Cafetería El Faro",
+      "movimiento": "Compra de Desayuno",
+      "puntos": "+ 45"
+    },
+    {
+      "fecha": "12/03/2026",
+      "negocio": "Artesanías Maule",
+      "movimiento": "Canje de Recuerdo",
+      "puntos": "- 200"
+    },
+    {
+      "fecha": "05/03/2026",
+      "negocio": "Restaurante La Costa",
+      "movimiento": "Cena Familiar",
+      "puntos": "+ 120"
+    }
+  ],
+  "eventos": []
+}
