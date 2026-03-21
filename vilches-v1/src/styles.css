@@ -284,16 +284,16 @@ th.dt-ordering-desc .dt-column-order::after {
 
 /* ESTILO NAVBAR SUPERIOR */
 
-.iq-top-navbar {
+/* .iq-top-navbar {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 9999;
-}
+} */
 
-.wrapper {
-  padding-top: 70px; /* ajusta según la altura de tu navbar */
-}
+/*.wrapper {
+  padding-top: 70px;  ajusta según la altura de tu navbar 
+}*/
 
 /* FIN ESTILO NAVBAR SUPERIOR */
