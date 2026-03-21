@@ -238,3 +238,62 @@
   .banner-card { height: 220px; }
 }
 
+/* ESTILOS DATATABLE FILTROS TH */
+/* Resetear icono default */
+.dt-column-order {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+/* Flecha arriba */
+.dt-column-order::before {
+  content: "▲";
+  font-family: "bootstrap-icons";
+  font-size: 10px;
+  position: absolute;
+  top: -4px;
+  left: 0;
+  opacity: 0.3;
+}
+
+/* Flecha abajo */
+.dt-column-order::after {
+  content: "▼";
+  font-family: "bootstrap-icons";
+  font-size: 10px;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  opacity: 0.3;
+}
+
+/* Activo ASC */
+th.dt-ordering-asc .dt-column-order::before {
+  opacity: 1;
+  color: var(--bs-primary);
+}
+
+/* Activo DESC */
+th.dt-ordering-desc .dt-column-order::after {
+  opacity: 1;
+  color: var(--bs-primary);
+}
+
+/* FIN ESTILOS DATATABLE FILTROS TH */
+
+/* ESTILO NAVBAR SUPERIOR */
+
+.iq-top-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+.wrapper {
+  padding-top: 70px; /* ajusta según la altura de tu navbar */
+}
+
+/* FIN ESTILO NAVBAR SUPERIOR */
