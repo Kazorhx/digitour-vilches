@@ -4,6 +4,7 @@ import { ResponseAdminBusiness } from '../../responses/responseadminbusiness';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { Inject, inject } from '@angular/core';
+import DataTable from 'datatables.net-bs5';
 
 @Component({
   selector: 'app-index-admin-zone',

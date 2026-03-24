@@ -1,7 +1,10 @@
-import { Component, AfterViewInit } from '@angular/core';
+import { Component, AfterViewInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import DataTable from 'datatables.net-bs5';
 // import DataTables from 'datatables.net';
+import { Inject, inject } from '@angular/core';
+import { DashboardService } from './services/dashboard-service';
+import { DashboardResponseAges, DashboardResponseGenders, DashboardResponseCommunes } from './responses/dashboardresponses';
 
 @Component({
   selector: 'app-dashboard',
@@ -11,6 +14,100 @@ import DataTable from 'datatables.net-bs5';
 })
 export class Dashboard implements AfterViewInit {
 
+  private Dashboard_Service = inject(DashboardService);
+
+  public ages = signal<string | null>(null);
+  public genders = signal<string | null>(null);
+  public communes = signal<string | null>(null);
+
+  public isLoading = signal<boolean>(true);
+  public errorMessage = signal<string | null>(null);
+
+  ngOnInit(): void
+  {
+    this.loadAges();
+    this.loadGenders();
+    this.loadCommunes();
+  }
+
+  loadAges(): void
+  {
+    this.isLoading.set(true);
+
+    this.Dashboard_Service.getAges().subscribe({
+      next: (response_ages) => {
+        if (response_ages.success)
+        {
+          this.ages.set(response_ages.data.age_frecuente);
+          console.log(response_ages);
+        }
+        else
+        {
+          this.errorMessage.set(response_ages.message);
+        }
+
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        this.errorMessage.set('Error al cargar usuarios!');
+        console.log(err);
+        this.isLoading.set(false);
+      }
+    });
+  }
+
+  loadGenders(): void
+  {
+    this.isLoading.set(true);
+
+    this.Dashboard_Service.getGenders().subscribe({
+      next: (response_genders) => {
+        if (response_genders.success)
+        {
+          this.genders.set(response_genders.data.gender);
+          console.log(response_genders);
+        }
+        else
+        {
+          this.errorMessage.set(response_genders.message);
+        }
+
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        this.errorMessage.set('Error al cargar usuarios!');
+        console.log(err);
+        this.isLoading.set(false);
+      }
+    });
+  }
+
+  loadCommunes(): void
+  {
+    this.isLoading.set(true);
+
+    this.Dashboard_Service.getCommunes().subscribe({
+      next: (response_communes) => {
+        if (response_communes.success)
+        {
+          this.communes.set(response_communes.data.name);
+          console.log(response_communes);
+        }
+        else
+        {
+          this.errorMessage.set(response_communes.message);
+        }
+
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        this.errorMessage.set('Error al cargar usuarios!');
+        console.log(err);
+        this.isLoading.set(false);
+      }
+    });
+  }
+  
   ngAfterViewInit(): void {
     setTimeout(() => {
       this.initTable();

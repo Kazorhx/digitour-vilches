@@ -1,0 +1,10 @@
+/* Asegura que la tabla use el 100% del ancho disponible */
+.table {
+    width: 100% !important;
+    vertical-align: middle;
+}
+
+/* Evita que los botones se peguen en pantallas pequeñas */
+.gap-2 {
+    gap: 0.5rem !important;
+}
