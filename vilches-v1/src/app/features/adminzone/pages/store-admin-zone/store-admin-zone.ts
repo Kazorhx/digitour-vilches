@@ -16,6 +16,8 @@ export class StoreAdminZone {
 
   Form_Admin!: FormGroup;
 
+  modo_edit = false;
+
   ngOnInit()
   {
     
@@ -35,6 +37,6 @@ export class StoreAdminZone {
       return;
     }
     
-    this.Route_To_Index.navigate(['/privatelayout/adminzone/index/']);
+    // this.Route_To_Index.navigate(['/privatelayout/adminzone/index/']);
   }
 }

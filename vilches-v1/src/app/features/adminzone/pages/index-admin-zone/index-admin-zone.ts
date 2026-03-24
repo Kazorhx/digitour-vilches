@@ -1,18 +1,19 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, AfterViewInit } from '@angular/core';
 import { AdminZoneService } from '../../services/admin-zone-service';
 import { ResponseAdminBusiness } from '../../responses/responseadminbusiness';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { Inject, inject } from '@angular/core';
 import DataTable from 'datatables.net-bs5';
+import { StoreAdminZone } from '../store-admin-zone/store-admin-zone';
 
 @Component({
   selector: 'app-index-admin-zone',
-  imports: [],
+  imports: [StoreAdminZone],
   templateUrl: './index-admin-zone.html',
   styleUrl: './index-admin-zone.css',
 })
-export class IndexAdminZone {
+export class IndexAdminZone implements AfterViewInit {
 
   private Route_To_Form = inject(Router);
   private Admin_Zone_Service = inject(AdminZoneService);
@@ -50,10 +51,70 @@ export class IndexAdminZone {
       }
     });
   }
+
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      this.initTable();
+    }, 200); // evita errores de render
+  }
+
+  initTable() {
+    new DataTable('#datatable', {
+      paging: true,
+      searching: true,
+      ordering: true,
+      pageLength: 5,
+
+      lengthMenu: [
+        [5, 10, 25, 50, -1],
+        [5, 10, 25, 50, "Todos"]
+      ],
+
+      columnDefs: [
+        {
+          targets: 4,
+          orderable: false
+        }
+      ],
+
+      language: {
+        search: "Buscar:",
+        lengthMenu: "Mostrar _MENU_ registros",
+        info: "Mostrando _START_ a _END_ de _TOTAL_",
+        paginate: {
+          next: "Siguiente",
+          previous: "Anterior"
+        }
+      },
+
+      initComplete: function () {
+        this.api().columns().every(function () {
+          let column = this;
+          
+          let footer = column.footer();
+
+          if (!footer) return;
+
+          let title = footer.textContent;
+
+          let input = document.createElement('input');
+          input.placeholder = title;
+          input.style.width = '100%';
+          input.classList.add('form-control', 'form-control-sm');
+
+          column.footer().replaceChildren(input);
+
+          input.addEventListener('keyup', () => {
+            column.search(input.value).draw();
+          });
+        });
+      }
+    });
+  }
   
-  ToForm(): void
+  /*ToForm(): void
   {
     this.Route_To_Form.navigate(['privatelayout/adminzone/store/']);
-  }
+  }*/
 
 }
