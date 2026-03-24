@@ -79,9 +79,9 @@
     <!-- ─── DESCRIPCIÓN ─── -->
     <div class="text-center my-5 px-3 py-5 rounded-4 shadow-sm"
          style="background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%); border: 1px solid rgba(25, 135, 84, 0.15);">
-      <h2 class="fw-bold text-dark mb-4">Descubre Vilches</h2>
-      <p class="lead mx-auto text-secondary"
-         style="max-width: 800px; font-size: 1.15rem; line-height: 1.8;">
+      <h2 class="fw-bold text-dark mb-4" style="font-size: clamp(1.5rem, 4vw, 2.2rem);">Descubre Vilches</h2>
+      <p class="lead mx-auto text-secondary mb-0"
+         style="max-width: 800px; font-size: clamp(1.1rem, 2.5vw, 1.4rem); line-height: 1.6;">
         Somos una comunidad enfocada en resaltar el valor turístico y fomentar el comercio local mediante una economía de puntos colaborativa. Explora nuestros hermosos rincones y sé parte de la experiencia.
       </p>
     </div>
@@ -90,14 +90,14 @@
     <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-landscape-line text-success me-2"></i>Panoramas</h3>
 
     <!-- Pestañas de Categorías -->
-    <ul class="nav nav-tabs justify-content-center mb-5" role="tablist" style="border-bottom: 1px solid #dee2e6;">
+    <ul class="nav nav-tabs justify-content-center mb-5" role="tablist" style="border-bottom: 2px solid #e9ecef;">
       <li class="nav-item" *ngFor="let cat of categorias">
-        <button class="nav-link bg-transparent fs-6"
+        <button class="nav-link bg-transparent fs-5"
                 [ngClass]="categoriaSeleccionada === cat ? 'active fw-bold' : 'text-secondary hover-success'"
                 (click)="seleccionarCategoria(cat)"
                 role="tab"
                 [attr.aria-selected]="categoriaSeleccionada === cat ? 'true' : 'false'"
-                style="border: none; border-bottom: 3px solid transparent; transition: all 0.3s ease; padding: 0.8rem 1.5rem; border-radius: 0;"
+                style="border: none; border-bottom: 4px solid transparent; transition: all 0.3s ease; padding: 1rem 2rem; border-radius: 0;"
                 [style.border-bottom-color]="categoriaSeleccionada === cat ? '#198754' : 'transparent'"
                 [style.color]="categoriaSeleccionada === cat ? '#198754' : ''">
           {{ cat }}
@@ -105,22 +105,24 @@
       </li>
     </ul>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, 350px); justify-content: center; gap: 4rem 2rem; margin-bottom: 4rem;">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mb-5">
       <ng-container *ngFor="let panorama of panoramasFiltrados">
-          <div class="card card-block shadow-sm border-0 h-100 rounded-4"
-               style="width: 350px; background-color: #ffffff; overflow: hidden; border-bottom: 3px solid #198754 !important;">
+        <div class="col">
+          <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden"
+               style="border-bottom: 3px solid #198754 !important;">
             <div class="position-relative">
               <img [src]="panorama.imagen_portada" class="card-img-top" alt="Imágen del panorama" style="height: 220px; object-fit: cover;">
-              <div class="position-absolute top-0 end-0 p-3">
-                <span class="badge bg-success px-2 py-1 bg-opacity-90 shadow-sm" style="font-size: 0.85rem;">{{panorama.categoria}}</span>
-              </div>
             </div>
             <div class="card-body d-flex flex-column p-3">
               <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ panorama.nombre }}</h5>
               <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ panorama.descripcion | slice:0:100 }}...</p>
-              <button class="btn btn-outline-success w-100 mt-2 rounded-pill fw-bold border-2 btn-sm">Ver Detalles</button>
+              <div class="text-center mt-2 mb-3">
+                 <span class="badge bg-success px-3 py-2 bg-opacity-90 shadow-sm" style="font-size: 0.95rem; border-radius: 8px;">{{panorama.categoria}}</span>
+              </div>
+              <button class="btn btn-outline-success w-100 rounded-pill fw-bold border-2 py-2">Ver Detalles</button>
             </div>
           </div>
+        </div>
       </ng-container>
     </div>
 

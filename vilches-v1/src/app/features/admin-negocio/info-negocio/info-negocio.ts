@@ -15,8 +15,8 @@ export class InfoNegocioComponent {
     const container = document.getElementById('serviciosContainer');
     if (container) {
       const span = document.createElement('span');
-      span.className = 'badge badge-success me-1 mb-1';
-      span.innerHTML = `${val} <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span>`;
+      span.className = 'service-pill me-2 mb-2';
+      span.innerHTML = `<i class="ri-check-line me-1"></i> ${val} <span class="remove-btn" onclick="this.parentElement.remove()">&times;</span>`;
       container.appendChild(span);
     }
     input.value = '';

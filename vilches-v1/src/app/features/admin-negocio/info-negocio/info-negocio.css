@@ -1,8 +1,73 @@
-.content-page {
-  padding-top: 110px;
-  padding-left: 2.5rem;
-  padding-right: 2.5rem;
-  margin-left: 260px;
-  min-height: 100vh;
-  background-color: #f4f5fa;
+/* info-negocio.css - Estilo Turístico y Cálido */
+.custom-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 0.4rem;
+}
+
+.custom-input {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: #2d3748;
+    font-size: 0.95rem;
+    transition: all 0.2s ease-in-out;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.custom-input:focus {
+    background-color: #ffffff;
+    border-color: #10b981; /* Esmeralda Cálido */
+    box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.15); /* Foco verde suave */
+    outline: none;
+}
+
+.input-group-text.custom-addon {
+    background-color: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-right: none;
+    border-radius: 0.75rem 0 0 0.75rem;
+    color: #718096;
+    padding-left: 1.25rem;
+}
+
+.custom-input.with-addon {
+    border-left: none;
+    padding-left: 0.5rem;
+    background-color: #ffffff;
+}
+
+/* Service tag estilo naturaleza */
+.service-pill {
+    background-color: #d1fae5; /* Fondo esmeralda pálido */
+    color: #065f46; /* Texto verde bosque */
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 50rem;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.05);
+    transition: transform 0.2s;
+    border: 1px solid #bbf7d0;
+}
+.service-pill:hover {
+    transform: translateY(-2px);
+}
+.service-pill .remove-btn {
+    margin-left: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    opacity: 0.6;
+    line-height: 1;
+}
+.service-pill .remove-btn:hover {
+    opacity: 1;
+}
+
+/* Decoración cálida para la cabecera */
+.tourist-card-header {
+    border-bottom: 2px solid #f1f5f9;
 }
