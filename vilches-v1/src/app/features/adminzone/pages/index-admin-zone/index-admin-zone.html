@@ -13,22 +13,28 @@
                         d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
                 </symbol>
             </svg>
-            <div class="alert alert-solid alert-success d-flex align-items-center" role="alert">
-                <svg class="bi flex-shrink-0 me-2" width="24" height="24">
-                    <use xlink:href="#check-circle-fill" />
-                </svg>
-                <div>
-                    Administrador Registrado
+            @if (Success_Message)
+            {
+                <div class="alert alert-success d-flex align-items-center" role="alert">
+                    <svg class="bi flex-shrink-0 me-2" width="24" height="24">
+                        <use xlink:href="#check-circle-fill" />
+                    </svg>
+                    <div>
+                        {{ Success_Message }}
+                    </div>
                 </div>
-            </div>
-            <div class="alert alert-solid alert-danger d-flex align-items-center" role="alert">
-                <svg class="bi flex-shrink-0 me-2" width="24" height="24">
-                        <use xlink:href="#exclamation-triangle-fill" />
-                </svg>
-                <div>
-                        Acción Desecha no se ha realizado ninguna acción!
+            }
+            @if (Cancel_Message)
+            {
+                <div class="alert alert-danger d-flex align-items-center" role="alert">
+                    <svg class="bi flex-shrink-0 me-2" width="24" height="24">
+                            <use xlink:href="#exclamation-triangle-fill" />
+                    </svg>
+                    <div>
+                        {{ Cancel_Message }}
+                    </div>
                 </div>
-            </div>
+            }
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <div class="header-title">
@@ -38,10 +44,8 @@
                 <div class="card-body">
                     <div id="table" class="table-responsive">
                         <div class="d-flex justify-content-end mb-3">
-                            <button class="btn btn-success rounded-pill" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">
-                                <i class="ri-add-fill">
-                                    <span class="ps-1">Nuevo Administrador Negocio</span>
-                                </i>
+                            <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">
+                                + Nuevo Administrador Negocio
                             </button>
                         </div>
                         <table id="datatable" class="table table-striped table-bordered">
@@ -52,9 +56,6 @@
                                     <th>Teléfono</th>
                                     <th>Correo</th>
                                     <th class="text-center">Acciones</th>
-                                    <!-- <th>Actualizar</th>
-                                    <th>Detalles</th>
-                                    <th>Eliminar</th> -->
                                 </tr>
                             </thead>
                             <tbody>
@@ -67,24 +68,20 @@
                                         <td> {{ user.email }} </td>
                                         <td>
                                             <div class="d-flex justify-content-center gap-2">
-                                                <button class="btn btn-success mb-1">
+                                                <button class="btn btn-outline-success mb-1" (click)="LoadEdition()">
                                                     <i class="las la-edit me-0"></i>
                                                     <!-- Editar -->
                                                 </button>
-                                                <button class="btn btn-primary mb-1">
+                                                <button class="btn btn-outline-primary mb-1">
                                                     <i class="ri-file-line me-0"></i>
                                                     <!-- Detalles -->
                                                 </button>
-                                                <button class="btn btn-danger mb-1">
+                                                <button class="btn btn-outline-danger mb-1">
                                                     <i class="fa fa-trash me-0"></i>
                                                     <!-- Eliminar -->
                                                 </button>
                                             </div>
                                         </td>
-                                        <!-- <td>
-                                        </td>
-                                        <td>
-                                        </td> -->
                                     </tr>
                                 }
                             </tbody>
@@ -95,9 +92,6 @@
                                     <th>Teléfono</th>
                                     <th>Correo</th>
                                     <th class="text-center">Acciones</th>
-                                    <!-- <th>Actualizar</th>
-                                    <th>Detalles</th>
-                                    <th>Eliminar</th> -->
                                 </tr>
                             </tfoot>
                         </table>

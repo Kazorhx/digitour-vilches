@@ -1,11 +1,13 @@
 import { Component, signal, AfterViewInit } from '@angular/core';
 import { AdminZoneService } from '../../services/admin-zone-service';
+import { AdminZoneBridgeService } from '../../services/admin-zone-bridge-service';
 import { ResponseAdminBusiness } from '../../responses/responseadminbusiness';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { Inject, inject } from '@angular/core';
 import DataTable from 'datatables.net-bs5';
 import { StoreAdminZone } from '../store-admin-zone/store-admin-zone';
+import { effect } from '@angular/core';
 
 @Component({
   selector: 'app-index-admin-zone',
@@ -17,14 +19,46 @@ export class IndexAdminZone implements AfterViewInit {
 
   private Route_To_Form = inject(Router);
   private Admin_Zone_Service = inject(AdminZoneService);
+  private Bridge_Index = inject(AdminZoneBridgeService);
 
   public users = signal<ResponseAdminBusiness[]>([]);
   public isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
 
+  modo_edit = false;
+  Success_Message = ''; //Administrador Registrado / Actualizado / Eliminado
+  Cancel_Message = ''; //Acción Desecha no se ha realizado ninguna acción!
+
+  constructor()
+  {
+    effect(() => {
+      if (this.Bridge_Index.Cancel_Action())
+      {
+        this.CancelAction();
+
+        this.Bridge_Index.ResetCancel();
+      }
+    });
+  }
+
   ngOnInit(): void
   {
     this.loadUsers();
+
+    
+  }
+
+  LoadEdition(): void
+  {
+    this.modo_edit = true;
+  }
+
+  CancelAction(): void
+  {
+    this.Cancel_Message = 'Acción Desecha no se ha realizado ninguna acción!';
+    setTimeout(() => {
+      this.Cancel_Message = '';
+    }, 4000);
   }
 
   loadUsers(): void
@@ -36,6 +70,10 @@ export class IndexAdminZone implements AfterViewInit {
         if (response.success)
         {
           this.users.set(response.data);
+          this.Success_Message = 'Administradores Listados';
+          setTimeout(() => {
+            this.Success_Message = '';
+          }, 4000);
         }
         else
         {

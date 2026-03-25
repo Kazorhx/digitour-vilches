@@ -1,0 +1,49 @@
+#exampleModalScrollable
+{
+    backdrop-filter: blur(5px);
+    background-color: rgba(0,0,0,0.3);
+}
+
+/* animación cuando cambie el contenido */
+.modal-body.animate-change,
+.modal-header.animate-change{
+    animation: slideModalContent 0.55s ease;
+}
+
+/* estado inicial del contenido */
+.modal.fade .modal-body{
+    transform: translateX(-60px);
+    opacity: 0;
+}
+
+/* cuando bootstrap muestra el modal */
+.modal.show .modal-body{
+    animation: slideModalContent 0.45s ease forwards;
+}
+
+/* estado inicial del contenido */
+.modal.fade .modal-header{
+    transform: translateX(-60px);
+    opacity: 0;
+}
+
+/* cuando bootstrap muestra el modal */
+.modal.show .modal-header{
+    animation: slideModalContent 0.45s ease forwards;
+}
+
+.modal-animated{
+    animation: slideModalContent 0.5s ease;
+}
+
+/* animación */
+@keyframes slideModalContent{
+    from{
+        transform: translateX(-120px);
+        opacity: 0;
+    }
+    to{
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

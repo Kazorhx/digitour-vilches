@@ -39,7 +39,7 @@ export class Dashboard implements AfterViewInit {
         if (response_ages.success)
         {
           this.ages.set(response_ages.data.age_frecuente);
-          console.log(response_ages);
+          // console.log(response_ages);
         }
         else
         {
@@ -65,7 +65,7 @@ export class Dashboard implements AfterViewInit {
         if (response_genders.success)
         {
           this.genders.set(response_genders.data.gender);
-          console.log(response_genders);
+          // console.log(response_genders);
         }
         else
         {
@@ -91,7 +91,7 @@ export class Dashboard implements AfterViewInit {
         if (response_communes.success)
         {
           this.communes.set(response_communes.data.name);
-          console.log(response_communes);
+          // console.log(response_communes);
         }
         else
         {

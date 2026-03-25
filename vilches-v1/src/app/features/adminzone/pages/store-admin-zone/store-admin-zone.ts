@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { AdminZoneBridgeService } from '../../services/admin-zone-bridge-service';
 
 @Component({
   selector: 'app-store-admin-zone',
@@ -13,6 +14,7 @@ export class StoreAdminZone {
   
   private Route_To_Index = inject(Router);
   private Form_Builder = inject(FormBuilder);
+  private Bridge_Store = inject(AdminZoneBridgeService);
 
   Form_Admin!: FormGroup;
 
@@ -30,7 +32,12 @@ export class StoreAdminZone {
     });
   }
   
-  onSubmit(): void
+  CancelForm(): void
+  {
+    this.Bridge_Store.TriggerCancel();
+  }
+  
+  create(): void
   {
     if (this.Form_Admin.invalid)
     {
@@ -39,4 +46,7 @@ export class StoreAdminZone {
     
     // this.Route_To_Index.navigate(['/privatelayout/adminzone/index/']);
   }
+
+  edit(): void
+  {}
 }
