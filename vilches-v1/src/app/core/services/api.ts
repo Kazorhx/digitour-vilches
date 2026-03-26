@@ -19,6 +19,16 @@ export class Api {
   {
     return this.http.get<T>(`${this.Endpoint_Base}${path}`);
   }
+  
+  poost<T>(path: string, body: any): Observable<T>
+  {
+    return this.http.post<T>(`${this.Endpoint_Base}${path}`, body);
+  }
+
+  put<T>(path: string, body: any): Observable<T>
+  {
+    return this.http.put<T>(`${this.Endpoint_Base}${path}`, body);
+  }
 
   delete<T>(path: string): Observable<T>
   {

@@ -35,6 +35,7 @@ export class IndexAdminZone implements AfterViewInit {
 
   constructor()
   {
+    // EFECTO PARA LA OPCIÓN DE CANCELAR
     effect(() => {
       if (this.Bridge_Index.Cancel_Action())
       {
@@ -43,18 +44,35 @@ export class IndexAdminZone implements AfterViewInit {
         this.Bridge_Index.ResetCancel();
       }
     });
+
+    // EFECTO PARA INSERTAR EN EL FORM
+    effect(() => {
+      const message = this.Bridge_Index.Success_Action();
+
+      if (message)
+      {
+        this.Success_Message = message; // Mensaje que devuelve la API
+
+        setTimeout(() => {
+          this.Success_Message = '';
+        }, 4000);
+
+        this.Bridge_Index.ResetSuccess();
+      }
+    });
   }
 
   ngOnInit(): void
   {
     this.loadUsers();
-
     
   }
 
-  LoadEditionEvent(): void
+  LoadEditionEvent(user: ResponseAdminBusiness): void
   {
     this.modo_edit = true;
+    
+    this.Bridge_Index.TriggerEdit(user);
   }
 
   CancelAction(): void
