@@ -24,9 +24,13 @@ export class IndexAdminZone implements AfterViewInit {
   public users = signal<ResponseAdminBusiness[]>([]);
   public isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
+  public user = signal<ResponseAdminBusiness | null>(null); // SEÑAL PARA EL GET BY ID....
+  public userToDelete = signal<number | null>(null);
 
   modo_edit = false;
+
   Success_Message = ''; //Administrador Registrado / Actualizado / Eliminado
+  Delete_Message = '';
   Cancel_Message = ''; //Acción Desecha no se ha realizado ninguna acción!
 
   constructor()
@@ -48,37 +52,57 @@ export class IndexAdminZone implements AfterViewInit {
     
   }
 
-  LoadEdition(): void
+  LoadEditionEvent(): void
   {
     this.modo_edit = true;
   }
 
   CancelAction(): void
   {
-    this.Cancel_Message = 'Acción Desecha no se ha realizado ninguna acción!';
+    this.Cancel_Message = 'Acción Cancelada no se ha realizado ninguna acción!';
     setTimeout(() => {
       this.Cancel_Message = '';
     }, 4000);
   }
-
-  loadUsers(): void
+  
+  DetailsUser(id: number): void
   {
-    this.isLoading.set(true);
+    this.Admin_Zone_Service.getUsersById(id).subscribe({
+      next: (getid_response) => {
 
-    this.Admin_Zone_Service.getUsers().subscribe({
-      next: (response) => {
-        if (response.success)
+        if (getid_response.success)
         {
-          this.users.set(response.data);
-          this.Success_Message = 'Administradores Listados';
-          setTimeout(() => {
-            this.Success_Message = '';
-          }, 4000);
+          this.user.set(getid_response.data);
         }
         else
         {
-          this.errorMessage.set(response.message);
+          this.errorMessage.set(getid_response.message);
         }
+      },
+      error: (getid_response_error) => {
+        console.log(getid_response_error);
+      }
+    });
+  }
+  
+  loadUsers(): void
+  {
+    this.isLoading.set(true);
+    
+    this.Admin_Zone_Service.getUsers().subscribe({
+      next: (response) => {
+        if (response.success)
+          {
+            this.users.set(response.data);
+            this.Success_Message = 'Administradores Listados';
+            setTimeout(() => {
+              this.Success_Message = '';
+            }, 4000);
+          }
+          else
+          {
+            this.errorMessage.set(response.message);
+          }
 
         this.isLoading.set(false);
       },
@@ -90,6 +114,36 @@ export class IndexAdminZone implements AfterViewInit {
     });
   }
 
+  SetUserToDelete(id: number): void
+  {
+    this.userToDelete.set(id); // rápido y funcional
+  }
+  
+  ConfirmDeleteUser(id: number): void
+  {
+    this.Admin_Zone_Service.deleteUser(id).subscribe({
+      next: (response_delete) => {
+        
+        if (response_delete.success)
+        {
+          this.Delete_Message = 'Administrador Eliminado!';
+          setTimeout(() => {
+            this.Delete_Message = '';
+          }, 4000);
+
+          this.loadUsers();
+        }
+        else
+        {
+          this.errorMessage.set(response_delete.message);
+        }
+      },
+      error: (response_delete_error) => {
+        console.log(response_delete_error);
+      }
+    });
+  }
+  
   ngAfterViewInit(): void {
     setTimeout(() => {
       this.initTable();
@@ -126,7 +180,41 @@ export class IndexAdminZone implements AfterViewInit {
       },
 
       initComplete: function () {
-        this.api().columns().every(function () {
+        const api = this.api();
+
+        api.columns().every(function (index) {
+          let column = this;
+
+          // tomar la segunda fila del thead
+          let header = api.table().header();
+          let secondRow = header.querySelectorAll('tr')[1];
+
+          if (!secondRow) return;
+
+          let cell = secondRow.children[index];
+
+          // evitar filtro en columna acciones
+          if (index === 4) {
+            cell.innerHTML = '';
+            return;
+          }
+
+          let title = column.header().textContent?.trim();
+          let input = document.createElement('input');
+          input.placeholder = 'Filtrar ' + title;
+          input.className = 'form-control form-control-sm';
+
+          cell.innerHTML = '';
+          cell.appendChild(input);
+
+          input.addEventListener('click', (e) => e.stopPropagation());
+          input.addEventListener('mousedown', (e) => e.stopPropagation());
+
+          input.addEventListener('keyup', () => {
+            column.search(input.value).draw();
+          });
+        });
+        /*this.api().columns().every(function () {
           let column = this;
           
           let footer = column.footer();
@@ -145,7 +233,7 @@ export class IndexAdminZone implements AfterViewInit {
           input.addEventListener('keyup', () => {
             column.search(input.value).draw();
           });
-        });
+        });*/
       }
     });
   }

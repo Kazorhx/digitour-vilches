@@ -24,6 +24,17 @@
                     </div>
                 </div>
             }
+            @if (Delete_Message)
+            {
+                <div class="alert alert-success d-flex align-items-center" role="alert">
+                    <svg class="bi flex-shrink-0 me-2" width="24" height="24">
+                        <use xlink:href="#check-circle-fill" />
+                    </svg>
+                    <div>
+                        {{ Delete_Message }}
+                    </div>
+                </div>
+            }
             @if (Cancel_Message)
             {
                 <div class="alert alert-danger d-flex align-items-center" role="alert">
@@ -57,6 +68,13 @@
                                     <th>Correo</th>
                                     <th class="text-center">Acciones</th>
                                 </tr>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Teléfono</th>
+                                    <th>Correo</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
                             </thead>
                             <tbody>
                                 @for (user of users(); track user.id)
@@ -68,15 +86,15 @@
                                         <td> {{ user.email }} </td>
                                         <td>
                                             <div class="d-flex justify-content-center gap-2">
-                                                <button class="btn btn-outline-success mb-1" (click)="LoadEdition()">
+                                                <button class="btn btn-outline-success mb-1" (click)="LoadEditionEvent()" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">
                                                     <i class="las la-edit me-0"></i>
                                                     <!-- Editar -->
                                                 </button>
-                                                <button class="btn btn-outline-primary mb-1">
+                                                <button class="btn btn-outline-primary mb-1" data-bs-toggle="modal" data-bs-target="#exampleModalCenter" (click)="DetailsUser(user.id)">
                                                     <i class="ri-file-line me-0"></i>
                                                     <!-- Detalles -->
                                                 </button>
-                                                <button class="btn btn-outline-danger mb-1">
+                                                <button class="btn btn-outline-danger mb-1" data-bs-toggle="modal" data-bs-target="#exampleModal" (click)="SetUserToDelete(user.id)">
                                                     <i class="fa fa-trash me-0"></i>
                                                     <!-- Eliminar -->
                                                 </button>
@@ -86,13 +104,6 @@
                                 }
                             </tbody>
                             <tfoot>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Nombre</th>
-                                    <th>Teléfono</th>
-                                    <th>Correo</th>
-                                    <th class="text-center">Acciones</th>
-                                </tr>
                             </tfoot>
                         </table>
                     </div>
@@ -100,6 +111,47 @@
             </div>
         </div>
     </div>
+</div>
+
+<!-- Modal Detalles -->
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+        <div class="modal-header bg-primary">
+            <h5 class="modal-title text-white" id="exampleModalCenterTitle">Información de Administrador </h5>
+        </div>
+        <div class="modal-body">
+            <!-- User -->
+                <p><strong>Nombre:</strong> {{ user()?.name }} </p>
+                <p><strong>Teléfono:</strong> {{ user()?.phone }} </p>
+                <p><strong>Email:</strong> {{ user()?.email }} </p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK!</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<!--  Eliminar -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal-dialog" role="document">
+    <div class="modal-content">
+        <div class="modal-header bg-primary">
+            <h5 class="modal-title text-white" id="exampleModalLabel">Confirmación</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+            
+            </button>
+        </div>
+        <div class="modal-body">
+            ¿Seguro que quieres eliminar este Administrador?
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal" (click)="ConfirmDeleteUser(userToDelete()!)">Sí, Eliminar</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="CancelAction()">No, Cancelar</button>
+        </div>
+    </div>
+</div>
 </div>
 
 <app-store-admin-zone />

@@ -36,6 +36,11 @@
     animation: slideModalContent 0.5s ease;
 }
 
+.modal-footer .btn {
+    margin-left: 25px;
+    margin-right: -15px;
+}
+
 /* animación */
 @keyframes slideModalContent{
     from{

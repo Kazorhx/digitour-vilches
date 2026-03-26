@@ -45,7 +45,7 @@ export class Login {
           // Name Administrador Logueado
           localStorage.setItem('user', JSON.stringify(login_response.data));
           
-          console.log(login_response);
+          // console.log(login_response);
 
           const modalElement = document.getElementById('exampleModalScrollable');
           if (modalElement) {

@@ -17,4 +17,14 @@ export class AdminZoneService {
     return this.api.get<AdminBusinessResponseBase<ResponseAdminBusiness[]>>(this.Base_Path);
   }
 
+  getUsersById(id: number): Observable<AdminBusinessResponseBase<ResponseAdminBusiness>>
+  {
+    return this.api.get<AdminBusinessResponseBase<ResponseAdminBusiness>>(`${this.Base_Path}/${id}`);
+  }
+  
+  deleteUser(id: number): Observable<AdminBusinessResponseBase<null>>
+  {
+    return this.api.delete<AdminBusinessResponseBase<null>>(`${this.Base_Path}/${id}`);
+  }
+
 }

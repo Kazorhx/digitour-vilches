@@ -32,6 +32,11 @@ export class StoreAdminZone {
     });
   }
   
+  LoadEdition(): void
+  {
+    this.modo_edit = true;
+  }
+  
   CancelForm(): void
   {
     this.Bridge_Store.TriggerCancel();

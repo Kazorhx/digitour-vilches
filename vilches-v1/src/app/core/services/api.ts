@@ -19,4 +19,9 @@ export class Api {
   {
     return this.http.get<T>(`${this.Endpoint_Base}${path}`);
   }
+
+  delete<T>(path: string): Observable<T>
+  {
+    return this.http.delete<T>(`${this.Endpoint_Base}${path}`);
+  }
 }
