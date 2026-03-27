@@ -1,0 +1,43 @@
+/* Private Layout — Sidebar dinámico */
+:host {
+  display: block;
+}
+
+/* Base del wrapper */
+.private-content-wrapper {
+  padding-top: 90px;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease-in-out, transform 0.3s ease-in-out !important;
+}
+
+/* ESCRITORIO — sidebar-main = EXPANDIDO (260px) */
+:host-context(body.sidebar-main) .private-content-wrapper {
+  margin-left: 260px !important;
+}
+
+/* ESCRITORIO — sin clase = RETRAÍDO (73px) */
+:host-context(body:not(.sidebar-main)) .private-content-wrapper {
+  margin-left: 73px !important;
+}
+
+/* MODO CELULAR */
+@media (max-width: 991px) {
+
+  ::ng-deep .iq-sidebar {
+    transform: translateX(-260px) !important;
+  }
+
+  :host-context(body.sidebar-main) ::ng-deep .iq-sidebar {
+    transform: translateX(0) !important;
+  }
+
+  .private-content-wrapper {
+    margin-left: 0 !important;
+    transform: translateX(0) !important;
+  }
+
+  :host-context(body.sidebar-main) .private-content-wrapper {
+    margin-left: 0 !important;
+    transform: translateX(260px) !important;
+  }
+}

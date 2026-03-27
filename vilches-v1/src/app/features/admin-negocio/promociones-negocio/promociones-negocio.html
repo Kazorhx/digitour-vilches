@@ -62,11 +62,25 @@ np<div class="content-page">
         </div>
       </div>
       <div class="col-md-4">
-        <div class="card bg-white shadow-sm border-0 rounded-4 mb-4 admin-add-card" data-bs-toggle="modal" data-bs-target="#modalPromocion"
-          style="cursor:pointer;min-height:200px">
-          <div class="card-body p-4 d-flex flex-column align-items-center justify-content-center h-100">
-            <i class="ri-add-circle-line" style="font-size:2.5rem;color:#c8c8c8"></i>
-            <p class="text-muted mt-2 mb-0">Nueva promoción</p>
+        <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="badge badge-warning">Por vencer</span>
+              <div class="d-flex gap-1"><button class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                  data-bs-target="#modalPromocion"><i class="ri-edit-line"></i></button><button
+                  class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button></div>
+            </div>
+            <h5 class="fw-bold mt-2 mb-1">Semana de Otoño</h5>
+            <p class="text-muted mb-3" style="font-size:.82rem">Válido solo en abril · Hasta el 30 Abr</p>
+            <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
+              <h2 class="text-warning fw-bold mb-0">20% OFF</h2>
+              <small class="text-muted">en estadía completa</small>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <small class="text-muted">Usos disponibles</small><small class="text-muted">8 / 30</small>
+            </div>
+            <div class="iq-progress-bar"><span class="bg-warning iq-progress progress-1" style="width:27%"
+                data-value="27"></span></div>
           </div>
         </div>
       </div>
@@ -80,46 +94,67 @@ np<div class="content-page">
     <div class="modal-content">
       <div class="modal-header bg-primary">
         <h5 class="modal-title text-white"><i class="ri-price-tag-3-line me-2"></i>Nueva Promoción</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
-      <div class="modal-body p-4">
-        <div class="form-group"><label class="control-label">Título de la promoción</label><input class="form-control"
-            placeholder="Ej: 2x1 Noche de Cabañas"></div>
-        <div class="form-group"><label class="control-label">Descripción</label><textarea class="form-control" rows="2"
-            placeholder="Condiciones de la promoción..."></textarea></div>
-        <div class="row">
-          <div class="col-6">
-            <div class="form-group"><label class="control-label">Tipo de descuento</label>
-              <select class="form-control">
-                <option>Porcentaje (%)</option>
-                <option>Monto fijo ($)</option>
-                <option>Producto gratis</option>
-              </select>
+      <form class="needs-validation" novalidate>
+        <div class="modal-body p-4 modal-animated">
+          <div class="form-group mb-3">
+            <label class="control-label">Título de la promoción</label>
+            <input class="form-control" placeholder="Ej: 2x1 Noche de Cabañas" required>
+            <div class="invalid-feedback">Debes ingresar el título de la promoción.</div>
+          </div>
+          <div class="form-group mb-3">
+            <label class="control-label">Descripción</label>
+            <textarea class="form-control" rows="2" placeholder="Condiciones de la promoción..." required></textarea>
+            <div class="invalid-feedback">Debes ingresar una descripción.</div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group mb-3">
+                <label class="control-label">Tipo de descuento</label>
+                <select class="form-control" required>
+                  <option value="">Seleccionar...</option>
+                  <option>Porcentaje (%)</option>
+                  <option>Monto fijo ($)</option>
+                  <option>Producto gratis</option>
+                </select>
+                <div class="invalid-feedback">Selecciona un tipo de descuento.</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group mb-3">
+                <label class="control-label">Valor</label>
+                <input class="form-control" placeholder="Ej: 50" required>
+                <div class="invalid-feedback">Ingresa el valor del descuento.</div>
+              </div>
             </div>
           </div>
-          <div class="col-6">
-            <div class="form-group"><label class="control-label">Valor</label><input class="form-control"
-                placeholder="Ej: 50"></div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group mb-3">
+                <label class="control-label">Válido desde</label>
+                <input class="form-control" type="date" required>
+                <div class="invalid-feedback">Selecciona la fecha de inicio.</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group mb-3">
+                <label class="control-label">Válido hasta</label>
+                <input class="form-control" type="date" required>
+                <div class="invalid-feedback">Selecciona la fecha de término.</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="control-label">Usos máximos</label>
+            <input class="form-control" type="number" placeholder="Dejar vacío = ilimitado">
           </div>
         </div>
-        <div class="row">
-          <div class="col-6">
-            <div class="form-group"><label class="control-label">Válido desde</label><input class="form-control"
-                type="date"></div>
-          </div>
-          <div class="col-6">
-            <div class="form-group"><label class="control-label">Válido hasta</label><input class="form-control"
-                type="date"></div>
-          </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" onclick="const f=this.closest('form');f.classList.add('was-validated');if(!f.checkValidity()){return;}bootstrap.Modal.getInstance(this.closest('.modal')).hide();"><i class="ri-save-line me-1"></i>Guardar</button>
         </div>
-        <div class="form-group"><label class="control-label">Usos máximos</label><input class="form-control"
-            type="number" placeholder="Dejar vacío = ilimitado"></div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-        <button class="btn btn-primary" data-bs-dismiss="modal"><i
-            class="ri-save-line me-1"></i>Guardar</button>
-      </div>
+      </form>
     </div>
   </div>
 </div>

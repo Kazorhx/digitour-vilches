@@ -68,34 +68,59 @@
         <h5 class="modal-title text-white"><i class="ri-suitcase-line me-2"></i>Crear Pack Turístico</h5>
         <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
-      <div class="modal-body p-4">
-        <div class="form-group"><label class="control-label">Nombre del pack</label><input class="form-control" placeholder="Ej: Pack Aventura Vilches"></div>
-        <div class="form-group"><label class="control-label">Descripción</label><textarea class="form-control" rows="2" placeholder="¿Qué incluye este pack?"></textarea></div>
-        <div class="row">
-          <div class="col-6"><div class="form-group"><label class="control-label">Precio por persona</label><input class="form-control" placeholder="$"></div></div>
-          <div class="col-6"><div class="form-group"><label class="control-label">Duración</label>
-            <select class="form-control"><option>1 día</option><option>2 días / 1 noche</option><option>3 días / 2 noches</option></select>
-          </div></div>
-        </div>
-        <div class="form-group">
-          <label class="control-label">Servicios incluidos</label>
-          <div id="packServiciosModal" class="mb-2">
-            <span class="badge badge-success me-1">Alojamiento <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
-            <span class="badge badge-success me-1">Guía turístico <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
+      <form class="needs-validation" novalidate>
+        <div class="modal-body p-4 modal-animated">
+          <div class="form-group mb-3">
+            <label class="control-label">Nombre del pack</label>
+            <input class="form-control" placeholder="Ej: Pack Aventura Vilches" required>
+            <div class="invalid-feedback">Debes ingresar el nombre del pack.</div>
           </div>
-          <input class="form-control form-control-sm" id="packServicioInput" #packInput placeholder="+ Agregar servicio (Enter)" (keydown.enter)="addPackServicioModal(packInput)">
-        </div>
-        <div class="form-group">
-          <label class="control-label">Imagen del pack</label>
-          <div class="admin-upload-zone admin-upload-sm">
-            <i class="ri-image-add-line"></i><small>Subir imagen de portada</small>
+          <div class="form-group mb-3">
+            <label class="control-label">Descripción</label>
+            <textarea class="form-control" rows="2" placeholder="¿Qué incluye este pack?" required></textarea>
+            <div class="invalid-feedback">Debes ingresar una descripción.</div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-group mb-3">
+                <label class="control-label">Precio por persona</label>
+                <input class="form-control" placeholder="$" required>
+                <div class="invalid-feedback">Ingresa el precio.</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-group mb-3">
+                <label class="control-label">Duración</label>
+                <select class="form-control" required>
+                  <option value="">Seleccionar...</option>
+                  <option>1 día</option>
+                  <option>2 días / 1 noche</option>
+                  <option>3 días / 2 noches</option>
+                </select>
+                <div class="invalid-feedback">Selecciona la duración.</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group mb-3">
+            <label class="control-label">Servicios incluidos</label>
+            <div id="packServiciosModal" class="mb-2">
+              <span class="badge badge-success me-1">Alojamiento <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
+              <span class="badge badge-success me-1">Guía turístico <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
+            </div>
+            <input class="form-control form-control-sm" id="packServicioInput" #packInput placeholder="+ Agregar servicio (Enter)" (keydown.enter)="addPackServicioModal(packInput)">
+          </div>
+          <div class="form-group">
+            <label class="control-label">Imagen del pack</label>
+            <div class="admin-upload-zone admin-upload-sm">
+              <i class="ri-image-add-line"></i><small>Subir imagen de portada</small>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-        <button class="btn btn-primary" data-bs-dismiss="modal"><i class="ri-save-line me-1"></i>Guardar pack</button>
-      </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" onclick="const f=this.closest('form');f.classList.add('was-validated');if(!f.checkValidity()){return;}bootstrap.Modal.getInstance(this.closest('.modal')).hide();"><i class="ri-save-line me-1"></i>Guardar pack</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>
