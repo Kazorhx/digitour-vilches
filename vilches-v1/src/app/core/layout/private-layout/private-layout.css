@@ -3,40 +3,44 @@
   display: block;
 }
 
-/* Base del wrapper */
+
 .private-content-wrapper {
   padding-top: 90px;
   min-height: 100vh;
   transition: margin-left 0.3s ease-in-out, transform 0.3s ease-in-out !important;
 }
 
-/* ESCRITORIO — sidebar-main = EXPANDIDO (260px) */
-:host-context(body.sidebar-main) .private-content-wrapper {
+
+/* ESCRITORIO EXPANDIDO — sidebar visible  */
+::ng-deep body:not(.sidebar-main) .private-content-wrapper {
   margin-left: 260px !important;
 }
 
-/* ESCRITORIO — sin clase = RETRAÍDO (73px) */
-:host-context(body:not(.sidebar-main)) .private-content-wrapper {
+/* ESCRITORIO RETRAÍDO — sidebar colapsado */
+::ng-deep body.sidebar-main .private-content-wrapper {
   margin-left: 73px !important;
 }
 
-/* MODO CELULAR */
 @media (max-width: 991px) {
 
+  /* Sidebar se esconde por defecto en móvil */
   ::ng-deep .iq-sidebar {
     transform: translateX(-260px) !important;
   }
 
-  :host-context(body.sidebar-main) ::ng-deep .iq-sidebar {
+  /* Sidebar entra con la hamburguesa */
+  ::ng-deep body.sidebar-main .iq-sidebar {
     transform: translateX(0) !important;
   }
 
+  /* Contenido ocupa todo el ancho en móvil por defecto */
   .private-content-wrapper {
     margin-left: 0 !important;
     transform: translateX(0) !important;
   }
 
-  :host-context(body.sidebar-main) .private-content-wrapper {
+  /* Al presionar hamburguesa: página se empuja*/
+  ::ng-deep body.sidebar-main .private-content-wrapper {
     margin-left: 0 !important;
     transform: translateX(260px) !important;
   }
