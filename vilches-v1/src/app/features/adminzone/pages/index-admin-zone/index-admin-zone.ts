@@ -112,10 +112,10 @@ export class IndexAdminZone implements AfterViewInit {
         if (response.success)
           {
             this.users.set(response.data);
-            this.Success_Message = 'Administradores Listados';
-            setTimeout(() => {
-              this.Success_Message = '';
-            }, 4000);
+            // this.Success_Message = 'Administradores Listados';
+            // setTimeout(() => {
+            //   this.Success_Message = '';
+            // }, 4000);
           }
           else
           {

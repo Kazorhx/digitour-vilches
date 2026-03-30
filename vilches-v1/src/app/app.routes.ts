@@ -38,7 +38,7 @@ export const routes: Routes = [
             // RUTAS PRIVADAS (ADMINISTRADORES)
             { path: 'dashboard', component: Dashboard },
             { path: 'adminzone/index', component: IndexAdminZone },
-            { path: 'adminzone/store', component: StoreAdminZone }
+            // { path: 'adminzone/store', component: StoreAdminZone }
         ]
     },
     {

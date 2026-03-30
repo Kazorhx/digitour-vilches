@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 export class Api {
   private http = inject(HttpClient);
 
-  private Endpoint_Base = 'http://192.168.1.11:8003/api/api.vilches.cl/';
+  private Endpoint_Base = 'http://192.168.1.12:8003/api/api.vilches.cl/';
 
   post<T>(path: string, body: any): Observable<T>
   {

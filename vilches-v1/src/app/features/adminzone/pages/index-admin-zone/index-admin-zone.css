@@ -59,6 +59,32 @@
     }
 }
 
+/* 1. Forzar que el contenedor ignore los límites del padre */
+/*.tabla-gigante-wrapper {
+    width: 100% !important;
+    padding: 0 20px !important;  Espacio mínimo a los lados para que no toque el borde físico 
+    margin: 0 !important;
+}*/
+
+/* 2. Hacer que la Card ocupe todo el ancho y crezca */
+/* .tabla-gigante-wrapper .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: -17px !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
+} */
+
+/* 3. Tabla realmente Full Width */
+/* .table-responsive {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+#datatable {
+    width: 100% !important;
+} */
+
 /* Asegura que la tabla use el 100% del ancho disponible */
 .table {
     width: 100% !important;

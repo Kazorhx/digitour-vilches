@@ -28,3 +28,20 @@
     font-size: 37px;
     margin-right: 10px;
 }
+
+/* .wrapper {
+    padding-top: 0 !important;
+} */
+
+/* 2. El contenedor de la tabla (iq-main-content) */
+/* Bajamos el padding-top de 73px a 15px para que la tabla suba al máximo */
+/*.iq-top-navbar + div, 
+.iq-main-content, 
+main {
+    margin-left: 260px !important;
+    width: calc(100% - 260px) !important;
+    padding: 15px 20px 20px 20px !important; (comentar) <--- AQUÍ está el cambio real
+    display: block !important;
+    position: relative;
+    top: 73px; (comentar) Esto lo posiciona justo debajo del navbar sin usar padding extra 
+}*/
