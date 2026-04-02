@@ -1,45 +1,5 @@
 /* admin-negocio.css */
-.content-page {
-  padding-top: 110px;
-  padding-left: 2.5rem;
-  padding-right: 2.5rem;
-  margin-left: 260px;
-  min-height: 100vh;
-  background-color: #f4f5fa;
 
-  /* Tipografía accesible para adultos mayores */
-  font-size: 1.05rem;
-  line-height: 1.65;
-}
-
-/* Headings escalados dentro del panel */
-.content-page h1 { font-size: 2rem; }
-.content-page h2 { font-size: 1.7rem; }
-.content-page h3 { font-size: 1.45rem; }
-.content-page h4 { font-size: 1.25rem; }
-.content-page h5 { font-size: 1.1rem; }
-.content-page h6 { font-size: 1rem; }
-
-/* Labels y textos secundarios más legibles */
-.content-page label,
-.content-page .control-label,
-.content-page .form-label {
-  font-size: 0.97rem;
-  font-weight: 500;
-}
-.content-page .text-muted,
-.content-page small {
-  font-size: 0.92rem;
-}
-.content-page .form-control,
-.content-page .form-select,
-.content-page textarea {
-  font-size: 1rem;
-  padding: 0.5rem 0.85rem;
-}
-.content-page .btn {
-  font-size: 0.97rem;
-}
 
 /* Cards de acceso rápido */
 .quick-card {

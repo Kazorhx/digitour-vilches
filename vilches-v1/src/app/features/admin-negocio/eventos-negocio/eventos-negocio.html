@@ -1,30 +1,27 @@
-<div class="content-page">
-  <div class="container-fluid pb-5" style="margin-top: -55px;">
+<div class="container pb-5" style="margin-top: 30px;">
     
-    <!-- Cabecera transparente armónica -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-       <div>
-         <h3 class="fw-bold text-dark"><i class="ri-calendar-event-line text-primary me-2"></i>Gestión de Eventos</h3>
-         <p class="text-secondary mb-0">Cabañas del Bosque Vilches · Administra tus actividades y registra turistas</p>
-       </div>
-       <div>
-         <button class="btn btn-primary px-4 py-2" data-bs-toggle="modal" data-bs-target="#modalEvento"><i class="ri-add-line me-1"></i>Crear evento nuevo</button>
-       </div>
-    </div>
-
-    <!-- Layout de dos columnas para no encimarlo -->
     <div class="row">
-      <!-- Columna Principal Tabla -->
-      <div class="col-lg-8">
-        <div class="card">
-          <div class="card-header d-flex justify-content-between">
-            <div class="header-title">
-              <h4 class="card-title">Próximos Eventos Activos</h4>
+        <!-- Cabecera transparente armónica -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3 class="fw-bold text-dark"><i class="ri-calendar-event-line text-primary me-2"></i> Gestión de Eventos</h3>
+                <p class="text-secondary mb-0">Cabañas del Bosque Vilches · Administra tus actividades y registra turistas</p>
             </div>
-          </div>
-          <div class="card-body">
-            <div id="table" class="table-responsive">
-              <table id="datatable" class="table table-striped table-bordered">
+        </div>
+        <div class="col-sm-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div class="header-title">
+                        <h4 class="card-title mb-0">Próximos Eventos Activos</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="table" class="table-responsive">
+                        <div class="d-flex justify-content-end mb-3 gap-2">
+                             <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalInscripcionRapida"><i class="ri-user-add-line me-1"></i>Inscripción Rápida</button>
+                             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEvento"><i class="ri-add-line me-1"></i>Crear evento nuevo</button>
+                        </div>
+                        <table id="datatable" class="table table-striped table-bordered">
                 <thead>
                   <tr>
                     <th>Evento</th>
@@ -32,6 +29,13 @@
                     <th>Estado</th>
                     <th>Inscritos</th>
                     <th>Acciones</th>
+                  </tr>
+                  <tr>
+                    <th>Evento</th>
+                    <th>Fecha y Hora</th>
+                    <th>Estado</th>
+                    <th>Inscritos</th>
+                    <th class="text-center">Acciones</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -58,43 +62,14 @@
                     </td>
                   </tr>
                 </tbody>
-                <tfoot>
-                  <tr>
-                    <th>Evento</th>
-                    <th>Fecha y Hora</th>
-                    <th>Estado</th>
-                    <th>Inscritos</th>
-                    <th>Acciones</th>
-                  </tr>
-                </tfoot>
               </table>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Columna Lateral Registro Rápido -->
-      <div class="col-lg-4">
-        <div class="card border border-light shadow-sm rounded-4 bg-white">
-          <div class="card-header border-0 pt-4 pb-2"><div class="header-title"><h5 class="card-title fw-bold"><i class="ri-user-add-line text-success me-2"></i>Inscripción Rápida</h5></div></div>
-          <div class="card-body pt-1">
-            <p class="text-muted small mb-3">Registra turistas manualmente si ya se encuentran en el lugar.</p>
-            <div class="form-group"><label class="control-label fw-semibold">Seleccionar Evento</label>
-              <select class="form-select border-0 bg-light"><option>Noche de Guitarras</option><option>Trekking Grupal</option><option>Fogón Familiar</option></select>
-            </div>
-            <div class="form-group"><label class="control-label fw-semibold">Código del turista</label>
-              <input class="form-control border-0 bg-light" placeholder="Ej: VLT-00123">
-            </div>
-            <div class="d-grid gap-2 mt-4">
-              <button class="btn btn-success fw-bold">Registrar Turista</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
   </div>
-</div>
+
 
 <!-- Modal: Crear/Editar Evento -->
 <div class="modal fade" id="modalEvento" tabindex="-1">
@@ -210,6 +185,30 @@
       <div class="modal-footer">
         <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
         <button class="btn btn-success" data-bs-dismiss="modal"><i class="ri-check-double-line me-1"></i>Finalizar registro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Inscripción Rápida -->
+<div class="modal fade" id="modalInscripcionRapida" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success">
+        <h5 class="modal-title text-white"><i class="ri-user-add-line me-2"></i>Inscripción Rápida</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <p class="text-muted small mb-3">Registra turistas manualmente si ya se encuentran en el lugar.</p>
+        <div class="form-group"><label class="control-label fw-semibold">Seleccionar Evento</label>
+          <select class="form-select bg-light"><option>Noche de Guitarras</option><option>Trekking Grupal</option><option>Fogón Familiar</option></select>
+        </div>
+        <div class="form-group mb-4"><label class="control-label fw-semibold">Código del turista</label>
+          <input class="form-control bg-light" placeholder="Ej: VLT-00123">
+        </div>
+        <div class="d-grid gap-2">
+          <button class="btn btn-success fw-bold" data-bs-dismiss="modal">Registrar Turista</button>
+        </div>
       </div>
     </div>
   </div>
