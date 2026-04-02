@@ -5,17 +5,18 @@
 
 /* Transiciones idénticas a la barra lateral para un movimiento sincronizado */
 ::ng-deep .content-page {
-  transition: all 0.3s ease-in-out !important;
+  transition: margin-left 0.3s ease-in-out !important;
 }
 
-/* MODO ESCRITORIO EXPANDIDO (Nativo) - Protege la zona izquierda de 260px que usa el sidebar */
-::ng-deep body:not(.sidebar-main) .content-page {
-  margin-left: 260px !important;
+/* En escritorio dejamos un margen fijo de 73px o 260px para que NO modifique su forma al desplegarse */
+/* Si el usuario despliega, el sidebar simplemente se pondrá por encima del contenido (Overlay) en vez de empujarlo */
+::ng-deep .content-page {
+  margin-left: 260px !important; /* Tamaño estático fijo para que no cambie formas */
 }
 
-/* MODO ESCRITORIO RETRAIDO - Libera todo el espacio central */
-::ng-deep body.sidebar-main .content-page {
-  margin-left: 73px !important;
+/* Hacer que el sidebar se eleve en modo overlay al abrirse */
+::ng-deep body:not(.sidebar-main) .iq-sidebar {
+  z-index: 1000 !important;
 }
 
 /* MODO CELULAR (Mobile Responsive) */
@@ -23,20 +24,17 @@
   /* La sidebar nativamente se esconde a la izquierda */
   ::ng-deep .iq-sidebar {
     transform: translateX(-260px) !important;
+    z-index: 9999 !important;
   }
   
-  ::ng-deep body:not(.sidebar-main) .content-page {
+  /* Mantenemos la página fija sin transformaciones para que no se arruine / deforme al abrir */
+  ::ng-deep body:not(.sidebar-main) .content-page,
+  ::ng-deep body.sidebar-main .content-page {
     margin-left: 0 !important;
     transform: translateX(0) !important;
   }
-  
-  /* Al presionar el menu en celular, NO se tapa la información, la página entera se empuja (efecto Offcanvas natural) */
-  ::ng-deep body.sidebar-main .content-page {
-    margin-left: 0 !important;
-    transform: translateX(260px) !important; /* Empuje limpio */
-  }
 
   ::ng-deep body.sidebar-main .iq-sidebar {
-    transform: translateX(0) !important; /* Sidebar entra al lienzo */
+    transform: translateX(0) !important; /* Sidebar entra al lienzo por arriba */
   }
 }

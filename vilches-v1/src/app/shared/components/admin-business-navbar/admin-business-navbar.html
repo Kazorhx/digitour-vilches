@@ -3,32 +3,36 @@
     <div id="sidebar-scrollbar">
         <nav class="iq-sidebar-menu">
             <ul id="iq-sidebar-toggle" class="iq-menu">
-                <!-- MENÚ DEL NEGOCIO (AGRUPADO) -->
-                <li routerLinkActive="active">
-                    <a href="#menu-negocio" data-bs-toggle="collapse" class="collapsed" aria-expanded="true">
-                        <i class="las la-store"></i><span>Mi Negocio</span><i
-                            class="ri-arrow-right-s-line iq-arrow-right"></i>
+                <!-- MENÚ DEL NEGOCIO (ESTILO PLANTILLA, SIN DINAMISMO/COLLAPSE) -->
+                <li routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                    <a routerLink="/admin-business/dashboard" class=" "> 
+                        <i class="las la-home"></i><span>Inicio (Dashboard)</span>
                     </a>
-                    <ul id="menu-negocio" class="iq-submenu collapse show" data-bs-parent="#iq-sidebar-toggle">
-                        <li routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-                            <a routerLink="/admin-business/dashboard"><i class="las la-home"></i>Inicio (Dashboard)</a>
-                        </li>
-                        <li routerLinkActive="active">
-                            <a routerLink="/admin-business/info"><i class="las la-info-circle"></i>Información General</a>
-                        </li>
-                        <li routerLinkActive="active">
-                            <a routerLink="/admin-business/multimedia"><i class="las la-image"></i>Contenido Multimedia</a>
-                        </li>
-                        <li routerLinkActive="active">
-                            <a routerLink="/admin-business/eventos"><i class="las la-calendar-check"></i>Eventos</a>
-                        </li>
-                        <li routerLinkActive="active">
-                            <a routerLink="/admin-business/promociones"><i class="las la-tags"></i>Promociones</a>
-                        </li>
-                        <li routerLinkActive="active">
-                            <a routerLink="/admin-business/packs"><i class="las la-suitcase"></i>Packs Turísticos</a>
-                        </li>
-                    </ul>
+                </li>
+                <li routerLinkActive="active">
+                    <a routerLink="/admin-business/info" class=" ">
+                        <i class="las la-info-circle"></i><span>Información General</span>
+                    </a>
+                </li>
+                <li routerLinkActive="active">
+                    <a routerLink="/admin-business/multimedia" class=" ">
+                        <i class="las la-image"></i><span>Contenido Multimedia</span>
+                    </a>
+                </li>
+                <li routerLinkActive="active">
+                    <a routerLink="/admin-business/eventos" class=" ">
+                        <i class="las la-calendar-check"></i><span>Eventos</span>
+                    </a>
+                </li>
+                <li routerLinkActive="active">
+                    <a routerLink="/admin-business/promociones" class=" ">
+                        <i class="las la-tags"></i><span>Promociones</span>
+                    </a>
+                </li>
+                <li routerLinkActive="active">
+                    <a routerLink="/admin-business/packs" class=" ">
+                        <i class="las la-suitcase"></i><span>Packs Turísticos</span>
+                    </a>
                 </li>
             </ul>
         </nav>
