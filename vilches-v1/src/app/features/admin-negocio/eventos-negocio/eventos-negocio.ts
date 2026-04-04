@@ -13,12 +13,15 @@ export class EventosNegocioComponent implements AfterViewInit {
   
   ngAfterViewInit(): void {
     setTimeout(() => {
-      this.initTable();
+      this.initTable('#datatable', 4);
+      this.initTable('#tablaAsistentes1', 3);
+      this.initTable('#tablaAsistentes2', 3);
     }, 200);
   }
 
-  initTable() {
-    new DataTable('#datatable', {
+  initTable(selector: string, noFilterColIndex: number) {
+    new DataTable(selector, {
+      orderCellsTop: true,
       paging: true,
       searching: true,
       ordering: true,
@@ -29,7 +32,7 @@ export class EventosNegocioComponent implements AfterViewInit {
       ],
       columnDefs: [
         {
-          targets: 4,
+          targets: noFilterColIndex,
           orderable: false
         }
       ],
@@ -57,7 +60,7 @@ export class EventosNegocioComponent implements AfterViewInit {
           let cell = secondRow.children[index];
 
           // evitar filtro en columna acciones
-          if (index === 4) {
+          if (index === noFilterColIndex) {
             cell.innerHTML = '';
             return;
           }
