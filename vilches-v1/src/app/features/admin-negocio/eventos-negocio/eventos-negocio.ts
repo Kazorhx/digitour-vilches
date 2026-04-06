@@ -47,42 +47,38 @@ export class EventosNegocioComponent implements AfterViewInit {
       },
       initComplete: function () {
         const api = this.api();
-
         api.columns().every(function (index) {
           let column = this;
-
-          // tomar la segunda fila del thead
           let header = api.table().header();
-          let secondRow = header.querySelectorAll('tr')[1];
-
+          let secondRow = header.querySelector('.filter-row');
           if (!secondRow) return;
-
+          
           let cell = secondRow.children[index];
-
-          // evitar filtro en columna acciones
-          if (index === noFilterColIndex) {
-            cell.innerHTML = '';
-            return;
+          let input = cell.querySelector('input');
+          if (input) {
+            input.addEventListener('click', (e) => e.stopPropagation());
+            input.addEventListener('mousedown', (e) => e.stopPropagation());
+            input.addEventListener('keyup', () => {
+              column.search(input.value).draw();
+            });
           }
-
-          let title = column.header().textContent?.trim();
-          let input = document.createElement('input');
-          input.placeholder = 'Filtrar ' + title;
-          input.className = 'form-control form-control-sm';
-
-          cell.innerHTML = '';
-          cell.appendChild(input);
-
-          input.addEventListener('click', (e) => e.stopPropagation());
-          input.addEventListener('mousedown', (e) => e.stopPropagation());
-
-          input.addEventListener('keyup', () => {
-            column.search(input.value).draw();
-          });
         });
+        
+        if (selector !== '#datatable') {
+          const tableEl = document.querySelector(selector);
+          if (tableEl) {
+            const parentCollapse = tableEl.closest('.collapse');
+            if (parentCollapse) {
+              parentCollapse.addEventListener('shown.bs.collapse', () => {
+                api.columns.adjust();
+              });
+            }
+          }
+        }
       }
     });
   }
+
   addCodigoModal(): void {
     const container = document.getElementById('codigosListaModal');
     if (container) {
