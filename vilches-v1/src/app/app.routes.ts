@@ -38,11 +38,11 @@ export const routes: Routes = [
         ]
     },
     {
-        path: 'admin-business',
+        path: 'admin-negocio',
         component: AdminBusinessLayout,
         children: [
             // RUTAS PRIVADAS (MI NEGOCIO)
-            { path: 'dashboard', component: AdminNegocio },
+            { path: 'panel-control', component: AdminNegocio },
             { path: 'info', component: InfoNegocioComponent },
             { path: 'multimedia', component: MultimediaNegocioComponent },
             { path: 'eventos', component: EventosNegocioComponent },
