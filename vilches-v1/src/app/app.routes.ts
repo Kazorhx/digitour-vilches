@@ -28,16 +28,12 @@ export const routes: Routes = [
         ]
     },
     {
-        path: 'auth',
-        component: Auth
-    },
-    {
-        path: 'privatelayout',
+        path: 'admin-zona',
         component: PrivateLayout,
         children: [
             // RUTAS PRIVADAS (ADMINISTRADORES)
-            { path: 'dashboard', component: Dashboard },
-            { path: 'adminzone/index', component: IndexAdminZone },
+            { path: 'home', component: Dashboard },
+            { path: 'index', component: IndexAdminZone },
             // { path: 'adminzone/store', component: StoreAdminZone }
         ]
     },

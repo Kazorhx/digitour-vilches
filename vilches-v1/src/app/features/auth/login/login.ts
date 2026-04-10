@@ -22,6 +22,8 @@ export class Login {
   
   change_modal = false;
   login_admin = false;
+  login_phone = false;
+  registry_phone = false;
   
   response_code!: number;
   
@@ -38,7 +40,7 @@ export class Login {
     
     this.Auth_Login.login(body).subscribe({
       next: (login_response: any) => {
-        if (login_response.success)
+        if (login_response.success && login_response.data.role === 1)
         {
           this.error_login = '';
 
@@ -59,7 +61,7 @@ export class Login {
           while (backdrops.length > 0) {
             backdrops[0].remove();
           }
-          this.Router_Process_Login.navigate(['/privatelayout/dashboard']);
+          this.Router_Process_Login.navigate(['admin-zona/home']);
           // console.log(login_response.data);
         }
         else
@@ -93,6 +95,30 @@ export class Login {
     if (this.change_modal === true)
     {
       this.change_modal = false;
+    }
+  }
+  
+  ChangeToLoginPhone(): void
+  {
+    if (this.login_phone === false)
+    {
+      this.login_phone = true;
+    }
+    else
+    {
+      this.login_phone = false;
+    }
+  }
+  
+  ChangeToRegistryPhone(): void
+  {
+    if (this.registry_phone === false)
+    {
+      this.registry_phone = true;
+    }
+    else
+    {
+      this.registry_phone = false;
     }
   }
 }

@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { Api } from '../../../core/services/api';
 import { Observable } from 'rxjs';
-import { AdminBusinessResponseBase, ResponseAdminBusiness } from '../responses/responseadminbusiness';
+import { ResponsesBase } from '../../../core/responses/responses-base';
+import {ResponseAdminBusiness } from '../responses/responseadminbusiness';
 import { RequestAdminZone } from '../requests/requestadminzone';
 
 @Injectable({
@@ -13,29 +14,29 @@ export class AdminZoneService {
 
   private Base_Path = 'users';
   
-  getUsers(): Observable<AdminBusinessResponseBase<ResponseAdminBusiness[]>>
+  getUsers(): Observable<ResponsesBase<ResponseAdminBusiness[]>>
   {
-    return this.api.get<AdminBusinessResponseBase<ResponseAdminBusiness[]>>(this.Base_Path);
+    return this.api.get<ResponsesBase<ResponseAdminBusiness[]>>(this.Base_Path);
   }
 
-  getUsersById(id: number): Observable<AdminBusinessResponseBase<ResponseAdminBusiness>>
+  getUsersById(id: number): Observable<ResponsesBase<ResponseAdminBusiness>>
   {
-    return this.api.get<AdminBusinessResponseBase<ResponseAdminBusiness>>(`${this.Base_Path}/${id}`);
+    return this.api.get<ResponsesBase<ResponseAdminBusiness>>(`${this.Base_Path}/${id}`);
   }
 
   createUser(user: RequestAdminZone)
   {
-    return this.api.post<AdminBusinessResponseBase<ResponseAdminBusiness>>(this.Base_Path, user);
+    return this.api.post<ResponsesBase<ResponseAdminBusiness>>(this.Base_Path, user);
   }
   
   updateUser(id: number, user: Partial<RequestAdminZone>)
   {
-    return this.api.put<AdminBusinessResponseBase<ResponseAdminBusiness>>(`${this.Base_Path}/${id}`, user);
+    return this.api.put<ResponsesBase<ResponseAdminBusiness>>(`${this.Base_Path}/${id}`, user);
   }
   
-  deleteUser(id: number): Observable<AdminBusinessResponseBase<null>>
+  deleteUser(id: number): Observable<ResponsesBase<null>>
   {
-    return this.api.delete<AdminBusinessResponseBase<null>>(`${this.Base_Path}/${id}`);
+    return this.api.delete<ResponsesBase<null>>(`${this.Base_Path}/${id}`);
   }
 
 }
