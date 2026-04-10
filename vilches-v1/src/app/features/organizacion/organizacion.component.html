@@ -48,15 +48,17 @@
         </div>
 
         <!-- Botón "Regístrate aquí" -->
-        <div class="position-absolute" style="bottom: 1.5rem; right: 1.5rem;">
-          <button class="btn fw-semibold px-4 py-2 border-0 shadow-lg" style="background-color: rgba(140,185,152,0.85);
-                         backdrop-filter: blur(6px);
-                         color: #ffffff;
-                         border-radius: 50px;
-                         font-size: 0.85rem;
-                         letter-spacing: 0.3px;
-                         transition: all 0.3s ease;" (click)="abrirRegistro()">
-            <i class="ri-user-add-line me-1"></i> Regístrate aquí
+        <div class="position-absolute" style="top: 1.5rem; right: 1.5rem; z-index: 10;">
+          <button class="btn fw-bold px-4 py-2 border-0 shadow-lg" style="background-color: #FFEA00;
+                         color: #000000;
+                         border-radius: 8px;
+                         font-size: 1.2rem;
+                         letter-spacing: 0.5px;
+                         text-transform: uppercase;
+                         transition: transform 0.2s ease, box-shadow 0.2s ease;" (click)="abrirRegistro()"
+                         onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 20px rgba(255, 234, 0, 0.4)'"
+                         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 10px rgba(0,0,0,0.2)'">
+            <i class="ri-user-add-line me-2"></i> Regístrate ¡AQUÍ!
           </button>
         </div>
 
