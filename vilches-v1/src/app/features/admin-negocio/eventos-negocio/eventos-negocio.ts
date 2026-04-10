@@ -14,15 +14,13 @@ export class EventosNegocioComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     setTimeout(() => {
       this.initTable('#datatable', 4);
-      this.initTable('#tablaAsistentes1', 3);
-      this.initTable('#tablaAsistentes2', 3);
+      this.initTable('#tablaAsistentes1', 4);
+      this.initTable('#tablaAsistentes2', 4);
     }, 200);
   }
 
   initTable(selector: string, noFilterColIndex: number) {
     new DataTable(selector, {
-      orderCellsTop: true,
-      paging: true,
       searching: true,
       ordering: true,
       pageLength: 5,

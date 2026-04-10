@@ -4,13 +4,13 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Auth } from '../../../core/services/auth';
 
 @Component({
-  selector: 'app-admin-business-navbar',
+  selector: 'app-admin-negocio-navbar',
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
-  templateUrl: './admin-business-navbar.html',
-  styleUrl: './admin-business-navbar.css',
+  templateUrl: './admin-negocio-navbar.html',
+  styleUrl: './admin-negocio-navbar.css',
 })
-export class AdminBusinessNavbar implements OnInit {
+export class AdminNegocioNavbar implements OnInit {
   
   private authService = inject(Auth);
 

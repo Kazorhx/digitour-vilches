@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { MainLayout } from './core/layout/main-layout/main-layout';
 import { PrivateLayout } from './core/layout/private-layout/private-layout';
-import { AdminBusinessLayout } from './core/layout/admin-business-layout/admin-business-layout';
+import { AdminNegocioLayout } from './core/layout/admin-negocio-layout/admin-negocio-layout';
 import { Auth } from './shared/components/auth/auth';
 import { OrganizacionComponent } from './features/organizacion/organizacion.component'; // Importación de Juan
 import { Negocio } from './features/negocio/negocio';
@@ -39,7 +39,7 @@ export const routes: Routes = [
     },
     {
         path: 'admin-negocio',
-        component: AdminBusinessLayout,
+        component: AdminNegocioLayout,
         children: [
             // RUTAS PRIVADAS (MI NEGOCIO)
             { path: 'panel-control', component: AdminNegocio },
