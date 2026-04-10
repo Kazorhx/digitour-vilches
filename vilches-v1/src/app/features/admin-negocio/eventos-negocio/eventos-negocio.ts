@@ -21,6 +21,8 @@ export class EventosNegocioComponent implements AfterViewInit {
 
   initTable(selector: string, noFilterColIndex: number) {
     new DataTable(selector, {
+      orderCellsTop: true,
+      paging: true,
       searching: true,
       ordering: true,
       pageLength: 5,
