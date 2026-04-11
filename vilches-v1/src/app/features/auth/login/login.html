@@ -41,14 +41,25 @@
                                 {
                                     <div class="modal-animated">
 
-                                        <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToLoginPhone()"> Iniciar sesión con mi teléfono </a>
                                         <div class="form-group">
                                             <label class="form-label" for="exampleInputText1">Correo</label>
-                                            <input type="email" formControlName="email" class="form-control" id="exampleInputText1" placeholder="Ingrese su correo... ej: correo@email.com" required="">
+                                            <input type="email" formControlName="email" class="form-control" [class.is-invalid]="Form_Login.get('email')?.invalid && Form_Login.get('email')?.touched" id="exampleInputText1" placeholder="Ingrese su correo... ej: correo@email.com" required="">
+                                            <div class="invalid-feedback">
+                                                @if (Form_Login.get('email')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar el Correo!
+                                                }
+                                            </div>
                                         </div>
                                         <div class="form-group">
                                             <label class="form-label" for="exampleInputText1">Contraseña</label>
-                                            <input type="password" formControlName="password" class="form-control" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                                            <input type="password" formControlName="password" class="form-control" [class.is-invalid]="Form_Login.get('password')?.invalid && Form_Login.get('password')?.touched" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                                            <div class="invalid-feedback">
+                                                @if (Form_Login.get('password')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar la Contraseña!
+                                                }
+                                            </div>
                                         </div>
                                         
                                         <div class="d-inline-block w-100">
@@ -61,6 +72,7 @@
                                             </div>
                                         </div>
                                         <br><br>
+                                        <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToLoginPhone()"> Iniciar sesión con mi teléfono </a>
                                         <p id="error-login" class="text-danger"> {{ '' }} </p>
                                         <div class="sign-info">
                                             <span class="dark-color d-inline-block line-height-2">¿No tienes una cuenta? <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToRegistry()"> REGÍSTRATE AQUÍ! </a></span>
@@ -71,14 +83,25 @@
                                 {
                                     <div class="modal-animated">
 
-                                        <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToLoginPhone()"> Iniciar sesión con mi correo </a>
                                         <div class="form-group">
                                             <label class="form-label" for="exampleInputText1">Número de teléfono</label>
-                                            <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el número... ej: +56987654321" required="">
+                                            <input type="text" formControlName="phone" class="form-control" [class.is-invalid]="Form_Login.get('phone')?.invalid && Form_Login.get('phone')?.touched" id="exampleInputText1" placeholder="Ingrese el número... ej: +56987654321" required="">
+                                            <div class="invalid-feedback">
+                                                @if (Form_Login.get('phone')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar el Teléfono!
+                                                }
+                                            </div>
                                         </div>
                                         <div class="form-group">
                                             <label class="form-label" for="exampleInputText1">Contraseña</label>
-                                            <input type="password" formControlName="password" class="form-control" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                                            <input type="password" formControlName="password" class="form-control" [class.is-invalid]="Form_Login.get('password')?.invalid && Form_Login.get('password')?.touched" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                                            <div class="invalid-feedback">
+                                                @if (Form_Login.get('password')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar la Contraseña!
+                                                }
+                                            </div>
                                         </div>
                                         
                                         <div class="d-inline-block w-100">
@@ -91,6 +114,7 @@
                                             </div>
                                         </div>
                                         <br><br>
+                                        <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToLoginPhone()"> Iniciar sesión con mi correo </a>
                                         <p id="error-login" class="text-danger"> {{ '' }} </p>
                                         <div class="sign-info">
                                             <span class="dark-color d-inline-block line-height-2">¿No tienes una cuenta? <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToRegistry()"> REGÍSTRATE AQUÍ! </a></span>
@@ -104,17 +128,34 @@
                                 {
                                     <div class="modal-animated">
                                         <div class="form-group">
-                                            <label class="form-label" for="exampleInputText1">Nickname</label>
-                                            <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el Usuario... ej: Nombre Apellido" required="">
+                                            <label class="form-label" for="exampleInputText1">Nombre Usuario</label>
+                                            <input type="text" formControlName="nickname" class="form-control" [class.is-invalid]="Form_Login.get('nickname')?.invalid && Form_Login.get('nickname')?.touched" id="exampleInputText1" placeholder="Ingrese el Usuario... ej: Nombre Apellido" required="">
+                                            <div class="invalid-feedback">
+                                                @if (Form_Login.get('nickname')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar el Nombre de Usuario!
+                                                }
+                                            </div>
                                         </div>
                                         <div class="form-group">
                                             <label class="form-label" for="exampleInputText1">Correo</label>
-                                            <input type="email" formControlName="email" class="form-control" id="exampleInputText1" placeholder="Ingrese su correo... ej: correo@email.com" required="">
-                                            <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToRegistryPhone()"> Registrarme con mi teléfono </a>
+                                            <input type="email" formControlName="email" class="form-control" [class.is-invalid]="Form_Login.get('email')?.invalid && Form_Login.get('email')?.touched" id="exampleInputText1" placeholder="Ingrese su correo... ej: correo@email.com" required="">
+                                            <div class="invalid-feedback">
+                                                @if (Form_Login.get('email')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar el Correo!
+                                                }
+                                            </div>
                                         </div>
                                         <div class="form-group">
                                             <label class="form-label" for="exampleInputText1">Contraseña</label>
-                                            <input type="password" formControlName="password" class="form-control" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                                            <input type="password" formControlName="password" class="form-control" [class.is-invalid]="Form_Login.get('password')?.invalid && Form_Login.get('password')?.touched" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                                            <div class="invalid-feedback">
+                                                @if (Form_Login.get('password')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar la Contraseña!
+                                                }
+                                            </div>
                                         </div>
                                         <div class="d-inline-block w-100">
                                             <div class="form-check d-inline-block mt-2 pt-1">
@@ -126,6 +167,7 @@
                                             </div>
                                         </div>
                                         <br><br>
+                                        <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToRegistryPhone()"> Registrarme con mi teléfono </a>
                                         <p id="error-login" class="text-danger"> {{ '' }} </p>
                                         <div class="sign-info">
                                             <span class="dark-color d-inline-block line-height-2"><a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToLogin()"> Ya tengo una Cuenta! </a></span>
@@ -136,17 +178,34 @@
                                 {
                                     <div class="modal-animated">
                                         <div class="form-group">
-                                            <label class="form-label" for="exampleInputText1">Nickname</label>
-                                            <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el Usuario... ej: Nombre Apellido" required="">
+                                            <label class="form-label" for="exampleInputText1">Nombre Usuario</label>
+                                            <input type="text" formControlName="nickname" class="form-control" [class.is-invalid]="Form_Login.get('nickname')?.invalid && Form_Login.get('nickname')?.touched" id="exampleInputText1" placeholder="Ingrese el Usuario... ej: Nombre Apellido" required="">
+                                            <div class="invalid-feedback">
+                                                @if (Form_Login.get('nickname')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar el Nombre de Usuario!
+                                                }
+                                            </div>
                                         </div>
                                         <div class="form-group">
                                             <label class="form-label" for="exampleInputText1">Número de teléfono</label>
-                                            <input type="text" class="form-control" id="exampleInputText1" placeholder="Ingrese el número... ej: +56987654321" required="">
-                                            <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToRegistryPhone()"> Registrarme con mi correo </a>
+                                            <input type="text" formControlName="phone" class="form-control" [class.is-invalid]="Form_Login.get('phone')?.invalid && Form_Login.get('phone')?.touched" id="exampleInputText1" placeholder="Ingrese el número... ej: +56987654321" required="">
+                                            <div class="invalid-feedback">
+                                                @if (Form_Login.get('phone')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar el Teléfono!
+                                                }
+                                            </div>
                                         </div>
                                         <div class="form-group">
                                             <label class="form-label" for="exampleInputText1">Contraseña</label>
-                                            <input type="password" formControlName="password" class="form-control" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                                            <input type="password" formControlName="password" class="form-control" [class.is-invalid]="Form_Login.get('password')?.invalid && Form_Login.get('password')?.touched" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                                            <div class="invalid-feedback">
+                                                @if (Form_Login.get('password')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar la Contraseña!
+                                                }
+                                            </div>
                                         </div>
                                         <div class="d-inline-block w-100">
                                             <div class="form-check d-inline-block mt-2 pt-1">
@@ -158,6 +217,7 @@
                                             </div>
                                         </div>
                                         <br><br>
+                                        <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToRegistryPhone()"> Registrarme con mi correo </a>
                                         <p id="error-login" class="text-danger"> {{ '' }} </p>
                                         <div class="sign-info">
                                             <span class="dark-color d-inline-block line-height-2"><a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToLogin()"> Ya tengo una Cuenta! </a></span>
@@ -172,11 +232,29 @@
 
                                 <div class="form-group">
                                     <label class="form-label" for="exampleInputText1">Correo</label>
-                                    <input type="email" formControlName="email" class="form-control" id="exampleInputText1" placeholder="Ingrese su correo... ej: correo@email.com" required="">
+                                    <input type="email" formControlName="email" class="form-control" [class.is-invalid]="Form_Login.get('email')?.invalid && Form_Login.get('email')?.touched" id="exampleInputText1" placeholder="Ingrese su correo... ej: correo@email.com" required="">
+                                    <div class="invalid-feedback">
+                                        @if (Form_Login.get('email')?.errors?.['required'])
+                                        {
+                                            Debes ingresar el Correo!
+                                        }
+                                    </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label" for="exampleInputText1">Contraseña</label>
-                                    <input type="password" formControlName="password" class="form-control" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                                    <input type="password" formControlName="password" class="form-control" [class.is-invalid]="Form_Login.get('password')?.invalid && Form_Login.get('password')?.touched" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
+                                    <div class="invalid-feedback">
+                                                @if (Form_Login.get('password')?.errors?.['required'])
+                                                {
+                                                    Debes ingresar la Contraseña!
+                                                }
+                                            </div>
+                                    <div class="invalid-feedback">
+                                        @if (Form_Login.get('password')?.errors?.['required'])
+                                        {
+                                            Debes ingresar la Contraseña!
+                                        }
+                                    </div>
                                 </div>
                                 
                                 <div class="d-inline-block w-100">
@@ -197,17 +275,7 @@
                         }
                     </form>
                 </div>
-
-                <!-- <br>
-
-                <p><a href="" class="text-success">¿No tienes una cuenta? REGÍSTRATE AQUÍ!</a></p>
-                <p><a href="" class="text-success">Soy Trabajador</a></p> -->
             </div>
-            <!-- <div class="modal-footer">
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                </div>
-            </div> -->
         </div>
     </div>
     </div>

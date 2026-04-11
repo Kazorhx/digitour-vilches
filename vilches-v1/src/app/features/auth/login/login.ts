@@ -31,6 +31,8 @@ export class Login {
 
   Form_Login = this.Form_Builder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
+    nickname: ['', [Validators.required]],
+    phone: ['', [Validators.required]],
     password: ['', [Validators.required]]
   });
 
@@ -62,6 +64,30 @@ export class Login {
             backdrops[0].remove();
           }
           this.Router_Process_Login.navigate(['admin-zona/home']);
+          // console.log(login_response.data);
+        }
+        else if (login_response.success && login_response.data.role === 2)
+        {
+          this.error_login = '';
+
+          // Name Administrador Logueado
+          localStorage.setItem('user', JSON.stringify(login_response.data));
+          
+          // console.log(login_response);
+
+          const modalElement = document.getElementById('exampleModalScrollable');
+          if (modalElement) {
+            const modalInstance = bootstrap.Modal.getInstance(modalElement)
+            || new bootstrap.Modal(modalElement);
+            modalInstance.hide();
+          }
+
+          document.body.classList.remove('modal-open');
+          const backdrops = document.getElementsByClassName('modal-backdrop');
+          while (backdrops.length > 0) {
+            backdrops[0].remove();
+          }
+          this.Router_Process_Login.navigate(['admin-negocio/panel-control']);
           // console.log(login_response.data);
         }
         else

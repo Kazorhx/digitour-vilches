@@ -1,12 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
+import { Logger } from './logger';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Api {
   private http = inject(HttpClient);
+  private readonly logger = inject(Logger);
 
   private Endpoint_Base = 'http://192.168.1.12:8003/api/api.vilches.cl/';
 
@@ -19,11 +21,6 @@ export class Api {
   {
     return this.http.get<T>(`${this.Endpoint_Base}${path}`);
   }
-  
-  poost<T>(path: string, body: any): Observable<T>
-  {
-    return this.http.post<T>(`${this.Endpoint_Base}${path}`, body);
-  }
 
   put<T>(path: string, body: any): Observable<T>
   {
@@ -33,5 +30,14 @@ export class Api {
   delete<T>(path: string): Observable<T>
   {
     return this.http.delete<T>(`${this.Endpoint_Base}${path}`);
+  }
+
+  private formatErrors = (err: any, path: string) => {
+    this.logger.error(`Falló la petición HTTP a ${path}`, err);
+
+    // Extraemos el mensaje dependiendo de cómo lo envíe el backend
+    const apiMessage = err?.error?.error_description || err?.error?.message || err?.error?.msg;
+
+    return throwError(() => new Error(apiMessage || 'Error de conexión con el servidor'));
   }
 }
