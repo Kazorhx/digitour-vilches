@@ -122,7 +122,8 @@
                 <span class="badge bg-success px-3 py-2 bg-opacity-90 shadow-sm"
                   style="font-size: 0.95rem; border-radius: 8px;">{{panorama.categoria}}</span>
               </div>
-              <button class="btn btn-outline-success w-100 rounded-pill fw-bold border-2 py-2">Ver Detalles</button>
+              <button class="btn btn-outline-success w-100 rounded-pill fw-bold border-2 py-2"
+                      [routerLink]="['/organizacion/evento', panorama.id]">Ver Detalles</button>
             </div>
           </div>
         </div>

@@ -1,0 +1,204 @@
+<div style="background-color: #ffffff; min-height: 100vh; color: #333333;" class="pb-5">
+
+  <!-- ── LOADING ──────────────────────────────────────────── -->
+  <div *ngIf="cargando" class="container py-5 text-center">
+    <div class="de-skeleton mx-auto mb-3" style="height: 400px; border-radius: 1.5rem;"></div>
+    <div class="de-skeleton mx-auto mb-2" style="height: 24px; max-width: 320px;"></div>
+    <div class="de-skeleton mx-auto" style="height: 16px; max-width: 200px;"></div>
+  </div>
+
+  <!-- ── CONTENIDO PRINCIPAL ───────────────────────────────── -->
+  <div *ngIf="!cargando && evento">
+
+    <!-- ── 1. HERO ──────────────────────────────────────────── -->
+    <div class="de-hero">
+      <img [src]="evento.imagen_portada" [alt]="evento.nombre">
+      <div class="de-hero-overlay">
+        <!-- Volver atrás -->
+        <a routerLink="/organizacion" class="btn btn-sm btn-outline-light mb-3 align-self-start"
+           style="backdrop-filter: blur(4px); border-radius: 8px;">
+          <i class="ri-arrow-left-line me-1"></i> Volver
+        </a>
+        <!-- Badge categoría -->
+        <span class="badge bg-success mb-2" style="font-size: 0.8rem; width: fit-content;">
+          <i class="ri-calendar-event-line me-1"></i>{{ evento.categoria }}
+        </span>
+        <!-- Nombre del evento -->
+        <h1 class="fw-black text-white mb-0"
+            style="font-size: clamp(1.8rem, 5vw, 3rem); text-shadow: 0 3px 12px rgba(0,0,0,0.5);">
+          {{ evento.nombre }}
+        </h1>
+      </div>
+    </div>
+
+    <!-- ── 2. CUERPO PRINCIPAL ──────────────────────────────── -->
+    <div class="container-fluid py-4" style="padding-left: 2rem; padding-right: 2rem;">
+      <div class="row g-4">
+
+        <!-- ── Col Izquierda: Info ────────────────────────── -->
+        <div class="col-lg-8">
+
+          <!-- Metadatos -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-md-4">
+              <div class="de-meta-item">
+                <i class="ri-calendar-line"></i>
+                <span><strong>Fecha:</strong> {{ evento.fecha }}</span>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="de-meta-item">
+                <i class="ri-time-line"></i>
+                <span><strong>Hora:</strong> {{ evento.hora }}</span>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="de-meta-item">
+                <i class="ri-map-pin-line"></i>
+                <span>{{ evento.ubicacion }}</span>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="de-meta-item">
+                <i class="ri-group-line"></i>
+                <span><strong>Cupo:</strong> {{ evento.cupo_disponible }} disponibles de {{ evento.cupo_total }}</span>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="de-meta-item">
+                <i class="ri-star-line"></i>
+                <span><strong>Puntos DigiTour:</strong> +{{ evento.puntos }} pts</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra de ocupación -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between mb-1">
+              <small class="text-muted">Ocupación del evento</small>
+              <small class="fw-semibold text-success">{{ porcentajeCupo }}%</small>
+            </div>
+            <div class="de-cupo-bar">
+              <div class="de-cupo-fill" [style.width]="porcentajeCupo + '%'"></div>
+            </div>
+          </div>
+
+          <!-- Descripción -->
+          <h5 class="fw-bold text-dark mb-2"><i class="ri-article-line text-success me-2"></i>Descripción</h5>
+          <p class="text-secondary mb-4" style="line-height: 1.75; font-size: 1rem;">
+            {{ evento.descripcion }}
+          </p>
+
+          <!-- Lo que incluye -->
+          <h5 class="fw-bold text-dark mb-3"><i class="ri-check-double-line text-success me-2"></i>¿Qué incluye?</h5>
+          <ul class="de-incluye list-unstyled mb-4">
+            <li *ngFor="let item of evento.incluye">
+              <i class="ri-checkbox-circle-fill"></i>
+              {{ item }}
+            </li>
+          </ul>
+
+          <!-- Palabras clave -->
+          <h5 class="fw-bold text-dark mb-2"><i class="ri-price-tag-3-line text-success me-2"></i>Palabras clave</h5>
+          <div class="mb-5">
+            <span class="de-tag" *ngFor="let tag of evento.tags"># {{ tag }}</span>
+          </div>
+
+          <!-- ── 3. REDES SOCIALES DEL ORGANIZADOR ───────────── -->
+          <div class="de-org-card mb-4">
+            <h5 class="fw-bold text-dark mb-3">
+              <i class="ri-share-line text-success me-2"></i>Conéctate con el organizador
+            </h5>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <img [src]="evento.organizador.avatar" [alt]="evento.organizador.nombre" class="de-org-avatar">
+              <div>
+                <div class="fw-bold text-dark">{{ evento.organizador.nombre }}</div>
+                <div class="text-secondary" style="font-size: 0.88rem;">{{ evento.organizador.descripcion }}</div>
+              </div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <a *ngIf="evento.organizador.instagram" [href]="evento.organizador.instagram"
+                 target="_blank" class="btn btn-sm de-btn-ig px-3" style="border-radius: 8px;">
+                <i class="ri-instagram-line me-1"></i>Instagram
+              </a>
+              <a *ngIf="evento.organizador.facebook" [href]="evento.organizador.facebook"
+                 target="_blank" class="btn btn-sm de-btn-fb px-3" style="border-radius: 8px;">
+                <i class="ri-facebook-fill me-1"></i>Facebook
+              </a>
+              <a *ngIf="evento.organizador.whatsapp" [href]="evento.organizador.whatsapp"
+                 target="_blank" class="btn btn-sm de-btn-wa px-3" style="border-radius: 8px;">
+                <i class="ri-whatsapp-line me-1"></i>WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- ── 4. COLABORADORES ─────────────────────────────── -->
+          <h5 class="fw-bold text-dark mb-3">
+            <i class="ri-team-line text-success me-2"></i>Organizadores y colaboradores
+          </h5>
+          <div class="d-flex flex-wrap gap-3 mb-2">
+            <div *ngFor="let colab of evento.colaboradores"
+                 class="text-center" style="min-width: 90px;">
+              <img [src]="colab.avatar" [alt]="colab.nombre" class="de-colab-avatar mb-1">
+              <div class="fw-semibold" style="font-size: 0.82rem;">{{ colab.nombre }}</div>
+              <div class="text-muted" style="font-size: 0.75rem;">{{ colab.rol }}</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── Col Derecha: Panel de acción ──────────────────── -->
+        <div class="col-lg-4">
+          <div class="de-panel">
+            <div class="text-center mb-3">
+              <span class="badge bg-success px-3 py-2" style="font-size: 0.9rem; border-radius: 8px;">
+                <i class="ri-star-fill me-1"></i>+{{ evento.puntos }} puntos DigiTour
+              </span>
+            </div>
+
+            <hr class="my-3">
+            <div class="de-meta-item mb-2"><i class="ri-calendar-line"></i>{{ evento.fecha }}</div>
+            <div class="de-meta-item mb-2"><i class="ri-time-line"></i>{{ evento.hora }}</div>
+            <div class="de-meta-item mb-3"><i class="ri-group-line"></i>{{ evento.cupo_disponible }} cupos disponibles</div>
+            <hr class="my-3">
+
+            <!-- Si está logueado -->
+            <div *ngIf="isLoggedIn">
+              <button class="btn btn-success w-100 fw-bold py-2" style="border-radius: 8px; font-size: 1rem;">
+                <i class="ri-checkbox-circle-line me-2"></i>Inscribirse al evento
+              </button>
+            </div>
+
+            <!-- Si NO está logueado -->
+            <div *ngIf="!isLoggedIn">
+              <button class="btn btn-outline-success w-100 fw-bold py-2" style="border-radius: 8px; font-size: 1rem;">
+                <i class="ri-login-circle-line me-2"></i>Iniciar sesión
+              </button>
+              <p class="de-login-hint mt-2">
+                Debes tener una cuenta para inscribirte.<br>
+                <a routerLink="/organizacion" class="text-primary fw-semibold" style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE GRATIS</a>
+                o inicia sesión para continuar.
+              </p>
+            </div>
+
+            <!-- Tags bajo el botón -->
+            <div class="mt-3 text-center">
+              <span class="de-tag" *ngFor="let tag of evento.tags"># {{ tag }}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ERROR / NO ENCONTRADO ────────────────────────────── -->
+  <div *ngIf="!cargando && !evento" class="container py-5 text-center">
+    <i class="ri-error-warning-line text-muted" style="font-size: 4rem;"></i>
+    <h4 class="text-muted mt-3">No se encontró el evento</h4>
+    <a routerLink="/organizacion" class="btn btn-outline-success mt-3" style="border-radius: 8px;">
+      <i class="ri-arrow-left-line me-1"></i>Volver a Organización
+    </a>
+  </div>
+
+</div>

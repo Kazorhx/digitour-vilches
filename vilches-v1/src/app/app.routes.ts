@@ -4,6 +4,8 @@ import { PrivateLayout } from './core/layout/private-layout/private-layout';
 import { AdminNegocioLayout } from './core/layout/admin-negocio-layout/admin-negocio-layout';
 import { Auth } from './shared/components/auth/auth';
 import { OrganizacionComponent } from './features/organizacion/organizacion.component'; // Importación de Juan
+import { DetalleEventoComponent } from './features/organizacion/components/detalle-evento/detalle-evento';
+import { DetallePackComponent } from './features/organizacion/components/detalle-pack/detalle-pack';
 import { Negocio } from './features/negocio/negocio';
 import { Dashboard } from './features/dashboard/dashboard';
 import { IndexAdminZone } from './features/adminzone/pages/index-admin-zone/index-admin-zone';
@@ -23,6 +25,8 @@ export const routes: Routes = [
         children: [
             // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
             { path: 'organizacion', component: OrganizacionComponent },
+            { path: 'organizacion/evento/:id', component: DetalleEventoComponent },
+            { path: 'organizacion/pack/:id', component: DetallePackComponent },
             { path: 'negocio', component: Negocio },
             { path: 'perfil', component: Perfil }
         ]

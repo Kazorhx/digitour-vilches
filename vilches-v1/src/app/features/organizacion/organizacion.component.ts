@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { OrganizacionService } from './organizacion.service';
 import { BannerComponent } from './components/banner/banner';
 
 @Component({
   selector: 'app-organizacion',
   standalone: true,
-  imports: [CommonModule, BannerComponent],
+  imports: [CommonModule, RouterLink, BannerComponent],
   templateUrl: './organizacion.component.html',
   styleUrls: ['./organizacion.component.css']
 })
