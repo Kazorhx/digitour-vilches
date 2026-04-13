@@ -1,0 +1,291 @@
+<div style="background-color: #ffffff; min-height: 100vh; color: #333333;" class="pb-5">
+
+  <!-- ── LOADING SKELETON ────────────────────────────────────── -->
+  <div *ngIf="cargando" class="container py-5 text-center">
+    <div class="dp-skeleton mx-auto mb-3" style="height: 420px; border-radius: 1.5rem;"></div>
+    <div class="dp-skeleton mx-auto mb-2" style="height: 26px; max-width: 340px;"></div>
+    <div class="dp-skeleton mx-auto" style="height: 16px; max-width: 200px;"></div>
+  </div>
+
+  <!-- ── CONTENIDO PRINCIPAL ─────────────────────────────────── -->
+  <div *ngIf="!cargando && pack">
+
+    <!-- ── 1. HERO ──────────────────────────────────────────── -->
+    <div class="dp-hero">
+      <img [src]="pack.imagen_portada" [alt]="pack.nombre">
+      <div class="dp-hero-overlay">
+        <!-- Volver -->
+        <a routerLink="/organizacion" class="btn btn-sm btn-outline-light mb-3 align-self-start"
+           style="backdrop-filter: blur(4px); border-radius: 8px;">
+          <i class="ri-arrow-left-line me-1"></i>Volver
+        </a>
+        <!-- Badge categoría -->
+        <span class="badge bg-success mb-2" style="font-size: 0.8rem; width: fit-content;">
+          <i class="ri-suitcase-line me-1"></i>{{ pack.categoria }}
+        </span>
+        <!-- Título -->
+        <h1 class="fw-black text-white mb-0"
+            style="font-size: clamp(1.8rem, 5vw, 3rem); text-shadow: 0 3px 12px rgba(0,0,0,0.5);">
+          {{ pack.nombre }}
+        </h1>
+      </div>
+    </div>
+
+    <!-- ── 2. CUERPO ───────────────────────────────────────── -->
+    <div class="container-fluid py-4" style="padding-left: 2rem; padding-right: 2rem;">
+      <div class="row g-4">
+
+        <!-- ── Columna Izquierda ──────────────────────────── -->
+        <div class="col-lg-8">
+
+          <!-- Metadatos en fila -->
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-md-4">
+              <div class="dp-meta-item">
+                <i class="ri-time-line"></i>
+                <span><strong>Duración:</strong> {{ pack.duracion }}</span>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="dp-meta-item">
+                <i class="ri-wallet-3-line"></i>
+                <span><strong>Precio:</strong> {{ precioFormateado }} / persona</span>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="dp-meta-item">
+                <i class="ri-star-line"></i>
+                <span><strong>Categoría:</strong> {{ pack.categoria }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TABS DE CONTENIDO ─────────────────────────── -->
+          <div class="dp-tab-nav mb-0">
+            <button class="dp-tab-btn" [class.active]="tabActiva === 'descripcion'"
+                    (click)="seleccionarTab('descripcion')">
+              <i class="ri-article-line me-1"></i>Descripción
+            </button>
+            <button class="dp-tab-btn" [class.active]="tabActiva === 'incluye'"
+                    (click)="seleccionarTab('incluye')">
+              <i class="ri-check-double-line me-1"></i>¿Qué incluye?
+            </button>
+            <button class="dp-tab-btn" [class.active]="tabActiva === 'organizador'"
+                    (click)="seleccionarTab('organizador')">
+              <i class="ri-store-2-line me-1"></i>Organizador
+            </button>
+          </div>
+
+          <!-- TAB: Descripción -->
+          <div *ngIf="tabActiva === 'descripcion'" class="pt-4 pb-2">
+            <p class="text-secondary" style="line-height: 1.8; font-size: 1rem;">
+              {{ pack.descripcion }}
+            </p>
+            <!-- Tags -->
+            <div class="mt-4">
+              <h6 class="fw-bold text-dark mb-2">
+                <i class="ri-price-tag-3-line text-success me-2"></i>Palabras clave
+              </h6>
+              <span class="dp-tag" *ngFor="let tag of pack.tags"># {{ tag }}</span>
+            </div>
+          </div>
+
+          <!-- TAB: Incluye -->
+          <div *ngIf="tabActiva === 'incluye'" class="pt-4 pb-2">
+            <ul class="dp-incluye list-unstyled">
+              <li *ngFor="let item of pack.incluye">
+                <i class="ri-checkbox-circle-fill"></i>
+                {{ item }}
+              </li>
+            </ul>
+          </div>
+
+          <!-- TAB: Organizador -->
+          <div *ngIf="tabActiva === 'organizador'" class="pt-4 pb-2">
+            <div class="dp-org-card">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <!-- Avatar organizador con fallback -->
+                <img [src]="pack.organizador.avatar"
+                     [alt]="pack.organizador.nombre"
+                     class="dp-org-avatar"
+                     (error)="onAvatarError($event)">
+                <div class="dp-org-avatar-fallback" style="display:none">
+                  <i class="ri-store-2-line"></i>
+                </div>
+                <div>
+                  <div class="fw-bold text-dark fs-6">{{ pack.organizador.nombre }}</div>
+                  <div class="text-secondary" style="font-size: 0.88rem;">{{ pack.organizador.descripcion }}</div>
+                </div>
+              </div>
+              <!-- Redes sociales -->
+              <div class="d-flex gap-2 flex-wrap">
+                <a *ngIf="pack.organizador.instagram" [href]="pack.organizador.instagram"
+                   target="_blank" class="btn btn-sm dp-btn-ig px-3" style="border-radius: 8px;">
+                  <i class="ri-instagram-line me-1"></i>Instagram
+                </a>
+                <a *ngIf="pack.organizador.facebook" [href]="pack.organizador.facebook"
+                   target="_blank" class="btn btn-sm dp-btn-fb px-3" style="border-radius: 8px;">
+                  <i class="ri-facebook-fill me-1"></i>Facebook
+                </a>
+                <a *ngIf="pack.organizador.whatsapp" [href]="pack.organizador.whatsapp"
+                   target="_blank" class="btn btn-sm dp-btn-wa px-3" style="border-radius: 8px;">
+                  <i class="ri-whatsapp-line me-1"></i>WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Equipo / Colaboradores ────────────────────── -->
+          <div class="mt-5 mb-3">
+            <h5 class="fw-bold text-dark mb-3">
+              <i class="ri-team-line text-success me-2"></i>Organizadores y colaboradores
+            </h5>
+            <div class="d-flex flex-wrap gap-4">
+              <div *ngFor="let colab of pack.colaboradores" class="text-center" style="min-width: 80px;">
+                <!-- Avatar con fallback -->
+                <div class="d-flex justify-content-center mb-2">
+                  <img [src]="colab.avatar" [alt]="colab.nombre"
+                       class="dp-colab-avatar"
+                       (error)="onAvatarError($event)">
+                  <div class="dp-avatar-fallback" style="display:none">
+                    <i class="ri-user-3-line"></i>
+                  </div>
+                </div>
+                <div class="fw-semibold" style="font-size: 0.82rem;">{{ colab.nombre }}</div>
+                <div class="text-muted" style="font-size: 0.75rem;">{{ colab.rol }}</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── Columna Derecha: Panel de acción ──────────── -->
+        <div class="col-lg-4">
+          <div class="dp-panel">
+
+            <!-- Precio + puntos -->
+            <div class="text-center mb-2">
+              <div class="dp-precio">{{ precioFormateado }}</div>
+              <small class="text-muted">por persona</small>
+            </div>
+            <div class="text-center mb-3">
+              <span class="badge bg-success px-3 py-2" style="font-size: 0.85rem; border-radius: 8px;">
+                <i class="ri-star-fill me-1"></i>+100 puntos DigiTour
+              </span>
+            </div>
+
+            <hr class="my-3">
+            <div class="dp-meta-item mb-2"><i class="ri-time-line"></i>{{ pack.duracion }}</div>
+            <div class="dp-meta-item mb-3"><i class="ri-suitcase-line"></i>{{ pack.categoria }}</div>
+            <hr class="my-3">
+
+            <!-- Si está logueado: formulario / confirmación -->
+            <div *ngIf="isLoggedIn">
+
+              <!-- Confirmación enviada -->
+              <div *ngIf="solicitudEnviada" class="dp-confirm-box">
+                <i class="ri-checkbox-circle-fill text-success" style="font-size: 2.5rem;"></i>
+                <h6 class="fw-bold text-success mt-2 mb-1">¡Solicitud enviada!</h6>
+                <p class="text-secondary small mb-3">
+                  Tu solicitud fue enviada. El organizador se contactará pronto.
+                </p>
+                <button class="btn btn-outline-success btn-sm rounded-pill" (click)="resetSolicitud()">
+                  Cerrar
+                </button>
+              </div>
+
+              <!-- Formulario de solicitud -->
+              <div *ngIf="!solicitudEnviada">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
+                    Nombre completo <span class="text-danger">*</span>
+                  </label>
+                  <input type="text" class="form-control" placeholder="Tu nombre"
+                         [(ngModel)]="form.nombre"
+                         [class.is-invalid]="solicitudError && !form.nombre.trim()"
+                         style="border-radius: 0.5rem; font-size: 0.9rem;">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
+                    Correo electrónico
+                  </label>
+                  <input type="email" class="form-control" placeholder="tu@correo.cl"
+                         [(ngModel)]="form.email"
+                         style="border-radius: 0.5rem; font-size: 0.9rem;">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
+                    Teléfono <span class="text-danger">*</span>
+                  </label>
+                  <input type="tel" class="form-control" placeholder="+56 9 XXXX XXXX"
+                         [(ngModel)]="form.telefono"
+                         [class.is-invalid]="solicitudError && !form.telefono.trim()"
+                         style="border-radius: 0.5rem; font-size: 0.9rem;">
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-7">
+                    <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
+                      Fecha deseada
+                    </label>
+                    <input type="date" class="form-control"
+                           [(ngModel)]="form.fecha"
+                           style="border-radius: 0.5rem; font-size: 0.9rem;">
+                  </div>
+                  <div class="col-5">
+                    <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
+                      N° personas
+                    </label>
+                    <input type="number" class="form-control" min="1" max="20"
+                           [(ngModel)]="form.personas"
+                           style="border-radius: 0.5rem; font-size: 0.9rem;">
+                  </div>
+                </div>
+                <div *ngIf="solicitudError" class="alert alert-danger py-2 mb-3" style="font-size: 0.85rem; border-radius: 0.5rem;">
+                  <i class="ri-error-warning-line me-1"></i>Nombre y teléfono son obligatorios.
+                </div>
+                <button class="btn btn-success w-100 fw-bold py-2 rounded-pill" (click)="enviarSolicitud()"
+                        style="font-size: 1rem;">
+                  <i class="ri-suitcase-line me-2"></i>Solicitar este pack
+                </button>
+              </div>
+
+            </div>
+
+            <!-- Si NO está logueado -->
+            <div *ngIf="!isLoggedIn">
+              <button class="btn btn-outline-success w-100 fw-bold py-2 rounded-pill"
+                      data-bs-toggle="modal" data-bs-target="#exampleModalScrollable"
+                      style="font-size: 1rem;">
+                <i class="ri-login-circle-line me-2"></i>Iniciar sesión
+              </button>
+              <p class="dp-login-hint mt-2">
+                Debes tener una cuenta para reservar este pack.<br>
+                <a routerLink="/organizacion" class="text-success fw-semibold"
+                   style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE GRATIS</a>
+                o inicia sesión para continuar.
+              </p>
+            </div>
+
+            <!-- Tags bajo el botón -->
+            <div class="mt-3 text-center">
+              <span class="dp-tag" *ngFor="let tag of pack.tags"># {{ tag }}</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── ERROR / NO ENCONTRADO ──────────────────────────────── -->
+  <div *ngIf="!cargando && !pack" class="container py-5 text-center">
+    <i class="ri-error-warning-line text-muted" style="font-size: 4rem;"></i>
+    <h4 class="text-muted mt-3">No se encontró el pack turístico</h4>
+    <a routerLink="/organizacion" class="btn btn-outline-success mt-3 rounded-pill px-4">
+      <i class="ri-arrow-left-line me-1"></i>Volver a Organización
+    </a>
+  </div>
+
+</div>

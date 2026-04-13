@@ -4,8 +4,8 @@ import { PrivateLayout } from './core/layout/private-layout/private-layout';
 import { AdminNegocioLayout } from './core/layout/admin-negocio-layout/admin-negocio-layout';
 import { Auth } from './shared/components/auth/auth';
 import { OrganizacionComponent } from './features/organizacion/organizacion.component'; // Importación de Juan
-import { DetalleEventoComponent } from './features/organizacion/components/detalle-evento/detalle-evento';
-import { DetallePackComponent } from './features/organizacion/components/detalle-pack/detalle-pack';
+import { DetalleEventoComponent } from './features/detalle-evento/detalle-evento';
+import { DetallePackComponent } from './features/detalle-pack/detalle-pack';
 import { Negocio } from './features/negocio/negocio';
 import { Dashboard } from './features/dashboard/dashboard';
 import { IndexAdminZone } from './features/adminzone/pages/index-admin-zone/index-admin-zone';

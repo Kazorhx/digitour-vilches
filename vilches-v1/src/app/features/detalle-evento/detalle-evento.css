@@ -1,0 +1,259 @@
+/* ── Detalle Evento — Estilos ──────────────────────────────── */
+
+/* ── HERO ──────────────────────────────────────────────────── */
+.de-hero {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 0 0 1.5rem 1.5rem;
+}
+
+.de-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.de-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(4,20,10,0.7) 0%, rgba(10,40,20,0.45) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+}
+
+/* ── TABS DE CONTENIDO ─────────────────────────────────────── */
+.de-tab-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #e9ecef;
+  margin-bottom: 1.5rem;
+}
+
+.de-tab-btn {
+  background: none;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #6c757d;
+  cursor: pointer;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s ease;
+}
+
+.de-tab-btn:hover {
+  color: #198754;
+}
+
+.de-tab-btn.active {
+  color: #198754;
+  font-weight: 700;
+  border-bottom-color: #198754;
+}
+
+/* ── PANEL LATERAL ─────────────────────────────────────────── */
+.de-panel {
+  background: #ffffff;
+  border: 1px solid rgba(25,135,84,0.15);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  position: sticky;
+  top: 1.5rem;
+}
+
+/* ── BARRA DE CUPO ─────────────────────────────────────────── */
+.de-cupo-bar {
+  height: 8px;
+  border-radius: 4px;
+  background: #e9ecef;
+  overflow: hidden;
+}
+
+.de-cupo-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #198754, #20c997);
+  transition: width 0.6s ease;
+}
+
+/* ── METADATOS ─────────────────────────────────────────────── */
+.de-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.de-meta-item i {
+  color: #198754;
+  font-size: 1.15rem;
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ── TAGS ──────────────────────────────────────────────────── */
+.de-tag {
+  display: inline-block;
+  background: #e7f1ff;
+  color: #0d6efd;
+  border-radius: 6px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin: 0.2rem 0.2rem 0.2rem 0;
+  transition: background 0.2s;
+}
+
+.de-tag:hover {
+  background: #d0e4ff;
+}
+
+/* ── LISTA INCLUYE ─────────────────────────────────────────── */
+.de-incluye li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.de-incluye li i {
+  color: #198754;
+  font-size: 1.1rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ── CARD ORGANIZADOR ──────────────────────────────────────── */
+.de-org-card {
+  background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%);
+  border: 1px solid rgba(25,135,84,0.15);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+/* ── AVATARES ──────────────────────────────────────────────── */
+.de-org-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #198754;
+}
+
+.de-colab-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #198754;
+}
+
+/* Fallback de avatar (sin foto) */
+.de-avatar-fallback {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  border: 2px solid #198754;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #198754;
+  flex-shrink: 0;
+}
+
+.de-org-avatar-fallback {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  border: 3px solid #198754;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #198754;
+  flex-shrink: 0;
+}
+
+/* Grupo encimado de avatares (SocialV iq-media-group) */
+.de-media-group {
+  display: flex;
+  align-items: center;
+}
+
+.de-media-group .de-colab-avatar,
+.de-media-group .de-avatar-fallback {
+  margin-left: -10px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px rgba(25,135,84,0.25);
+  transition: transform 0.2s;
+}
+
+.de-media-group .de-colab-avatar:first-child,
+.de-media-group .de-avatar-fallback:first-child {
+  margin-left: 0;
+}
+
+.de-media-group .de-colab-avatar:hover,
+.de-media-group .de-avatar-fallback:hover {
+  transform: scale(1.1);
+  z-index: 2;
+}
+
+/* ── BOTONES REDES SOCIALES ────────────────────────────────── */
+.de-btn-ig  { background: #e1306c; color: #fff; border: none; }
+.de-btn-fb  { background: #1877f2; color: #fff; border: none; }
+.de-btn-wa  { background: #25d366; color: #fff; border: none; }
+.de-btn-ig:hover, .de-btn-fb:hover, .de-btn-wa:hover {
+  filter: brightness(1.1);
+  color: #fff;
+}
+
+/* ── AVISO NO LOGUEADO ─────────────────────────────────────── */
+.de-login-hint {
+  font-size: 0.8rem;
+  color: #6c757d;
+  text-align: center;
+  margin-top: 0.6rem;
+  line-height: 1.4;
+}
+
+/* ── LOADING SKELETON ──────────────────────────────────────── */
+.de-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: de-shimmer 1.4s infinite;
+  border-radius: 6px;
+}
+
+@keyframes de-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── CONFIRMACIÓN DE INSCRIPCIÓN ───────────────────────────── */
+.de-confirm-box {
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  border: 1px solid #198754;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+  animation: de-fadein 0.4s ease;
+}
+
+@keyframes de-fadein {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
