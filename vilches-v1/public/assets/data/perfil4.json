@@ -2,15 +2,21 @@
   "id": 4,
   "comentario": "Usuario con 3 eventos",
   "nickName": "Maria_Cultura",
+  "correo": "maria.cultura90@hotmail.com",
   "telefono": "+56 9 3333 2222",
   "comuna": "Santiago",
-  "codigo": "A-R-T-7",
+  "codigo": "ART7",
   "qrImagen": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Rickrolling_QR_code.png",
   "anioNacimiento": "1990",
   "genero": "Femenino",
   "puntos": "3,000",
   "movimientosPuntos": [
-    { "fecha": "19/03/2026", "negocio": "Museo Bellas Artes", "movimiento": "Participación evento", "puntos": "+ 200" }
+    {
+      "fecha": "19/03/2026",
+      "negocio": "Museo Bellas Artes",
+      "movimiento": "Participación evento",
+      "puntos": "+ 200"
+    }
   ],
   "eventos": [
     {

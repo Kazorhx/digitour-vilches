@@ -2,11 +2,12 @@ import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
+import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 
 @Component({
   selector: 'app-negocio',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, Breadcrumbs],
   templateUrl: './negocio.html',
   styleUrl: './negocio.css',
 })
@@ -23,10 +24,10 @@ export class Negocio implements OnInit {
   galeria: any[] = [];
   mapaSeguro!: SafeResourceUrl;
   direccion: string = '';
-  
+
   private sanitizer = inject(DomSanitizer);
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   ngOnInit() {
     this.http.get<any>('assets/data/negocio.json').subscribe(res => {
@@ -37,9 +38,9 @@ export class Negocio implements OnInit {
       this.servicios = res.servicios || [];
       this.eventos = res.eventos || [];
       this.galeria = res.galeria || [];
-      this.infoGeneral = { 
-        titulo: res.titulo_seccion, 
-        descripcion: res.descripcion_seccion 
+      this.infoGeneral = {
+        titulo: res.titulo_seccion,
+        descripcion: res.descripcion_seccion
       };
       this.infoServicios = {
         titulo: res.titulo_servicios,

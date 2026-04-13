@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
+declare var $: any;
 
 @Component({
   selector: 'app-perfil',
@@ -11,8 +12,8 @@ import { Router } from '@angular/router';
   styleUrl: './perfil.css',
 })
 export class Perfil implements OnInit {
-  // Inicializamos las variables para evitar errores de undefined en el template
   nickName: string = '';
+  correo: string = '';
   telefono: string = '';
   comuna: string = '';
   codigo: string = '';
@@ -23,15 +24,20 @@ export class Perfil implements OnInit {
   puntos: string = '';
   movimientosPuntos: any[] = [];
   eventos: any[] = [];
+  comunasDisponibles: string[] = [];
+
 
   private http = inject(HttpClient);
 
-  constructor(private router: Router) {}
+  constructor(private router: Router) { }
 
   ngOnInit() {
-    this.http.get<any>('assets/data/perfil.json').subscribe(res => {
+    this.comunasDisponibles = ['Santiago', 'Valparaíso', 'Providencia', 'Curicó', 'Talca', 'Concepción', 'La Florida', 'Ñuñoa'];
+
+    this.http.get<any>('assets/data/perfil3.json').subscribe(res => {
       this.nickName = res.nickName;
-      this.telefono = res.telefono;
+      this.correo = res.correo || '';
+      this.telefono = res.telefono || '';
       this.comuna = res.comuna || '';
       this.codigo = res.codigo || '';
       this.anioNacimiento = res.anioNacimiento || '';
@@ -43,29 +49,63 @@ export class Perfil implements OnInit {
       if (this.codigo) {
         this.codigoArray = this.codigo.split('');
       }
-      
-      // Asignación de arreglos con fallback a vacío para evitar errores de iteración
+
       this.movimientosPuntos = res.movimientosPuntos || [];
       this.eventos = res.eventos || [];
-      
+
       console.log('Datos de perfil cargados:', res);
+
+      setTimeout(() => {
+        if ($('#puntosTable').length) {
+          if ($.fn.DataTable.isDataTable('#puntosTable')) {
+            $('#puntosTable').DataTable().destroy();
+          }
+          $('#puntosTable').DataTable({
+            "paging": true,
+            "lengthChange": true,
+            "lengthMenu": [10, 25, 50, 100],
+            "searching": true,
+            "ordering": true,
+            "info": true,
+            "autoWidth": false,
+            "language": {
+              "url": "https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json"
+            }
+          });
+        }
+      }, 0);
     });
   }
 
-  irAFormulario() {
-    // Cambia '/registro-turista' por la ruta real de tu formulario en app-routing.module.ts
-    this.router.navigate(['/registro-turista']);
-  }
-
   descargarQR() {
-    const link = document.createElement('a');
-    link.href = this.qrImagenUrl;
-    link.download = `QR_Codigo_${this.codigo}.png`;
-    link.click();
+    if (!this.qrImagenUrl) return;
+
+    fetch(this.qrImagenUrl)
+      .then(response => response.blob())
+      .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `QR_Codigo_${this.codigo}.png`;
+
+        document.body.appendChild(link);
+        link.click();
+
+        document.body.removeChild(link);
+        window.URL.revokeObjectURL(url);
+      })
+      .catch(error => {
+        console.error('Error al intentar descargar el QR:', error);
+      });
   }
 
-  // Estructura similar para métodos adicionales si los necesitas
-  accionPerfil() {
-    console.log("Ejecutando acción de usuario...");
+  copiarCodigo() {
+    if (this.codigo) {
+      navigator.clipboard.writeText(this.codigo).then(() => {
+        console.log('Código copiado: ' + this.codigo);
+      }).catch(err => {
+        console.error('Error al copiar el código:', err);
+      });
+    }
   }
 }

@@ -17,18 +17,23 @@ import { PromocionesNegocioComponent } from './features/admin-negocio/promocione
 import { PacksNegocioComponent } from './features/admin-negocio/packs-negocio/packs-negocio';
 import { AdminNegocio } from './features/admin-negocio/admin-negocio';
 import { Perfil } from './features/perfil/perfil';
+import { Aterrizaje } from './features/aterrizaje/aterrizaje';
+import { Landing } from './features/landing/landing';
 
 export const routes: Routes = [
     {
         path: '',
         component: MainLayout,
+        data: { breadcrumb: 'Home' },
         children: [
             // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
-            { path: 'organizacion', component: OrganizacionComponent },
-            { path: 'organizacion/evento/:id', component: DetalleEventoComponent },
-            { path: 'organizacion/pack/:id', component: DetallePackComponent },
-            { path: 'negocio', component: Negocio },
-            { path: 'perfil', component: Perfil }
+            { path: 'organizacion', component: OrganizacionComponent, data: { breadcrumb: 'Organización' } },
+            { path: 'organizacion/evento/:id', component: DetalleEventoComponent, data: { breadcrumb: 'Evento' } },
+            { path: 'organizacion/pack/:id', component: DetallePackComponent, data: { breadcrumb: 'Pack' } },
+            { path: 'negocio', component: Negocio, data: { breadcrumb: 'Negocios' } },
+            { path: 'perfil', component: Perfil, data: { breadcrumb: 'Perfil' } },
+            { path: 'aterrizaje', component: Aterrizaje },
+            { path: 'aterrizaje-digitour', component: Landing }
         ]
     },
     {
@@ -36,8 +41,8 @@ export const routes: Routes = [
         component: PrivateLayout,
         children: [
             // RUTAS PRIVADAS (ADMINISTRADORES)
-            { path: 'home', component: Dashboard },
-            { path: 'index', component: IndexAdminZone },
+            { path: 'home', component: Dashboard, data: { breadcrumb: 'Inicio' } },
+            { path: 'index', component: IndexAdminZone, data: { breadcrumb: 'Admin Index' } },
             // { path: 'adminzone/store', component: StoreAdminZone }
         ]
     },
@@ -46,12 +51,12 @@ export const routes: Routes = [
         component: AdminNegocioLayout,
         children: [
             // RUTAS PRIVADAS (MI NEGOCIO)
-            { path: 'panel-control', component: AdminNegocio },
-            { path: 'info', component: InfoNegocioComponent },
-            { path: 'multimedia', component: MultimediaNegocioComponent },
-            { path: 'eventos', component: EventosNegocioComponent },
-            { path: 'promociones', component: PromocionesNegocioComponent },
-            { path: 'packs', component: PacksNegocioComponent }
+            { path: 'panel-control', component: AdminNegocio, data: { breadcrumb: 'Panel de Control' } },
+            { path: 'info', component: InfoNegocioComponent, data: { breadcrumb: 'Información' } },
+            { path: 'multimedia', component: MultimediaNegocioComponent, data: { breadcrumb: 'Multimedia' } },
+            { path: 'eventos', component: EventosNegocioComponent, data: { breadcrumb: 'Eventos' } },
+            { path: 'promociones', component: PromocionesNegocioComponent, data: { breadcrumb: 'Promociones' } },
+            { path: 'packs', component: PacksNegocioComponent, data: { breadcrumb: 'Packs' } }
         ]
     },
 ];

@@ -1,0 +1,18 @@
+<nav aria-label="breadcrumb">
+   <ol class="breadcrumb bg-soft-primary">
+      @for (breadcrumb of breadcrumbService.breadcrumbs; track breadcrumb.url; let first = $first; let last = $last) {
+         @if (last) {
+            <li class="breadcrumb-item active" aria-current="page">{{ breadcrumb.label }}</li>
+         } @else {
+            <li class="breadcrumb-item">
+               <a [routerLink]="[breadcrumb.url]">
+                  @if (first) {
+                     <i class="ri-home-4-line me-1"></i>
+                  }
+                  {{ breadcrumb.label }}
+               </a>
+            </li>
+         }
+      }
+   </ol>
+</nav>

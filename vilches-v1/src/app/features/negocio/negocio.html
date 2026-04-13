@@ -1,24 +1,24 @@
 <div style="background-color: #ffffff; min-height: 100vh; color: #333333;" class="w-100 pb-5">
 
+    <app-breadcrumbs></app-breadcrumbs>
     @if (bannerUrl) {
-<div class="iq-mb-3 position-relative">
-    <div class="card border-0 mb-4 bg-transparent shadow-lg" 
-         style="border-radius: 1.5rem; overflow: hidden; margin-top: 1rem; margin-inline: 1rem;">
-      
-      <img [src]="bannerUrl" class="card-img-top w-100" [alt]="nombreNegocio" 
-           style="object-fit:cover; height:480px;">
+    <div class="iq-mb-3 position-relative">
+        <div class="card border-0 mb-4 bg-transparent shadow-lg"
+            style="border-radius: 1.5rem; overflow: hidden; margin-top: 1rem; margin-inline: 1rem;">
 
-      <div class="card-body d-flex flex-column justify-content-center position-absolute w-100 h-100"
-           style="top: 0; left: 0; background: linear-gradient(135deg, rgba(6,26,15,0.6) 0%, rgba(10,40,20,0.4) 100%);">
+            <img [src]="bannerUrl" class="card-img-top w-100" [alt]="nombreNegocio"
+                style="object-fit:cover; height:480px;">
 
-        <div class="text-center mt-3">
-          <p class="text-uppercase fw-semibold mb-1"
-             style="color: #a8f0c0; letter-spacing: 6px; font-size: 0.85rem; text-shadow: 0 1px 4px rgba(0,0,0,0.5);">
-            ✦ &nbsp; BIENVENIDO A &nbsp; ✦
-          </p>
+            <div class="card-body d-flex flex-column justify-content-center position-absolute w-100 h-100"
+                style="top: 0; left: 0; background: linear-gradient(135deg, rgba(6,26,15,0.6) 0%, rgba(10,40,20,0.4) 100%);">
 
-          <h1 class="fw-black mt-0 mb-1"
-              style="font-family: 'Arial Black', Impact, sans-serif;
+                <div class="text-center mt-3">
+                    <p class="text-uppercase fw-semibold mb-1"
+                        style="color: #a8f0c0; letter-spacing: 6px; font-size: 0.85rem; text-shadow: 0 1px 4px rgba(0,0,0,0.5);">
+                        ✦ &nbsp; BIENVENIDO A &nbsp; ✦
+                    </p>
+
+                    <h1 class="fw-black mt-0 mb-1" style="font-family: 'Arial Black', Impact, sans-serif;
                      font-size: clamp(3rem, 10vw, 8rem);
                      -webkit-text-stroke: 2px #8cf0a8;
                      color: transparent;
@@ -26,137 +26,154 @@
                      line-height: 0.9;
                      text-transform: uppercase;
                      text-shadow: 0 6px 30px rgba(140,249,168,0.2);">
-            {{ nombreNegocio }}
-          </h1>
+                        {{ nombreNegocio }}
+                    </h1>
 
-          <h2 class="fw-bold mb-3"
-              style="font-size: clamp(1.1rem, 3vw, 2rem);
+                    <h2 class="fw-bold mb-3" style="font-size: clamp(1.1rem, 3vw, 2rem);
                      color: #ffffff;
                      letter-spacing: 1px;
                      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
                      font-style: italic;">
-            Ven y descubre <span style="color:#8cf0a8;">experiencias únicas</span>
-          </h2>
-        </div>
+                        Ven y descubre <span style="color:#8cf0a8;">experiencias únicas</span>
+                    </h2>
+                </div>
 
-        <div class="position-absolute" style="bottom: 1.5rem; right: 1.5rem;">
-          <button class="btn fw-semibold px-4 py-2 border-0 shadow-lg"
-                  style="background-color: rgba(140,185,152,0.85);
-                         backdrop-filter: blur(6px);
-                         -webkit-backdrop-filter: blur(6px);
-                         color: #ffffff;
-                         border-radius: 50px;
-                         font-size: 0.85rem;
-                         letter-spacing: 0.3px;
-                         transition: all 0.3s ease;"
-                  (click)="abrirRegistro()">
-            <i class="ri-user-add-line me-1"></i> Registro para turista
-          </button>
-        </div>
+                <div class="position-absolute" style="top: 1.5rem; right: 1.5rem; z-index: 10;">
+                    <button class="btn fw-bold px-4 py-2 border-0 shadow-lg" style="background-color: #FFEA00;
+                         color: #000000;
+                         border-radius: 8px;
+                         font-size: 1.2rem;
+                         letter-spacing: 0.5px;
+                         text-transform: uppercase;
+                         transition: transform 0.2s ease, box-shadow 0.2s ease;" (click)="abrirRegistro()"
+                        onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 20px rgba(255, 234, 0, 0.4)'"
+                        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 10px rgba(0,0,0,0.2)'">
+                        <i class="ri-user-add-line me-2"></i> Regístrate ¡AQUÍ!
+                    </button>
+                </div>
 
-      </div>
+            </div>
+        </div>
     </div>
-</div>
-}
+    }
 
     <div class="container-fluid py-4 px-3 px-lg-5">
-        
+
         <h3 class="mt-4 mb-4 fw-bold text-dark"><i class="ri-star-fill text-warning me-2"></i>Canjes Disponibles</h3>
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mb-5">
             @for (item of canjes; track $index) {
-                <div class="col">
-                    <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden" style="border-bottom: 3px solid #198754 !important;">
-                        <div class="position-relative">
-                           <img [src]="item.imagen" class="card-img-top" style="height: 220px; object-fit: cover;">
-                           <div class="position-absolute top-0 end-0 p-3">
-                               <span class="badge bg-success px-2 py-1 bg-opacity-90 shadow-sm">Puntos: {{ item.puntos }}</span>
-                           </div>
-                        </div>
-                        <div class="card-body d-flex flex-column p-3">
-                            <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ item.titulo }}</h5>
-                            <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ item.descripcion | slice:0:100 }}...</p>
-                            <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm">Ver Detalles</button>
+            <div class="col">
+                <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden"
+                    style="border-bottom: 3px solid #198754 !important;">
+                    <div class="position-relative">
+                        <img [src]="item.imagen" class="card-img-top" style="height: 220px; object-fit: cover;">
+                        <div class="position-absolute top-0 end-0 p-3">
+                            <span class="badge bg-success px-2 py-1 bg-opacity-90 shadow-sm">Puntos: {{ item.puntos
+                                }}</span>
                         </div>
                     </div>
+                    <div class="card-body d-flex flex-column p-3">
+                        <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ item.titulo }}</h5>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ item.descripcion |
+                            slice:0:100 }}...</p>
+                        <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm">Ver
+                            Detalles</button>
+                    </div>
                 </div>
+            </div>
             }
         </div>
 
-        <div class="text-center my-5 px-3 py-5 rounded-4 shadow-sm" 
-             style="background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%); border: 1px solid rgba(25, 135, 84, 0.15);"> 
-            <h2 class="fw-bold text-dark mb-4" style="font-size: clamp(1.5rem, 4vw, 2.2rem);">{{ infoGeneral.titulo }}</h2>
-            <p class="lead mx-auto text-secondary mb-0" style="max-width: 800px; font-size: clamp(1.1rem, 2.5vw, 1.4rem); line-height: 1.6;">
-              {{ infoGeneral.descripcion }}
+        <div class="text-center my-5 px-3 py-5 rounded-4 shadow-sm"
+            style="background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%); border: 1px solid rgba(25, 135, 84, 0.15);">
+            <h2 class="fw-bold text-dark mb-4" style="font-size: clamp(1.5rem, 4vw, 2.2rem);">{{ infoGeneral.titulo }}
+            </h2>
+            <p class="lead mx-auto text-secondary mb-0"
+                style="max-width: 800px; font-size: clamp(1.1rem, 2.5vw, 1.4rem); line-height: 1.6;">
+                {{ infoGeneral.descripcion }}
             </p>
         </div>
 
         @if (eventos.length > 0) {
-        <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-calendar-event-line text-success me-2"></i>Próximos Eventos</h3>
+        <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-calendar-event-line text-success me-2"></i>Próximos Eventos
+        </h3>
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mb-5">
             @for (ev of eventos; track $index) {
-                <div class="col">
-                    <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden" style="border-bottom: 3px solid #198754 !important;">
-                        <img [src]="ev.imagen" class="card-img-top" style="height: 220px; object-fit: cover;">
-                        <div class="card-body d-flex flex-column p-3">
-                            <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ ev.titulo }}</h5>
-                            <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ ev.descripcion | slice:0:100 }}...</p>
-                            <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm">Ver Evento</button>
-                        </div>
+            <div class="col">
+                <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden"
+                    style="border-bottom: 3px solid #198754 !important;">
+                    <img [src]="ev.imagen" class="card-img-top" style="height: 220px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column p-3">
+                        <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ ev.titulo }}</h5>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ ev.descripcion |
+                            slice:0:100 }}...</p>
+                        <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm">Ver
+                            Evento</button>
                     </div>
                 </div>
+            </div>
             }
         </div>
         }
 
-        <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-customer-service-2-line text-success me-2"></i>Nuestros Servicios</h3>
+        <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-customer-service-2-line text-success me-2"></i>Nuestros
+            Servicios</h3>
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mb-5">
             @for (servicio of servicios; track $index) {
-                <div class="col">
-                    <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden" style="border-bottom: 3px solid #198754 !important;">
-                        <img [src]="servicio.imagen" class="card-img-top" style="height: 200px; object-fit: cover;">
-                        <div class="card-body p-3">
-                            <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ servicio.titulo }}</h5>
-                            <p class="card-text text-secondary mb-0" style="font-size: 0.9rem;">{{ servicio.descripcion | slice:0:100 }}...</p>
-                        </div>
+            <div class="col">
+                <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden"
+                    style="border-bottom: 3px solid #198754 !important;">
+                    <img [src]="servicio.imagen" class="card-img-top" style="height: 200px; object-fit: cover;">
+                    <div class="card-body p-3">
+                        <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ servicio.titulo }}</h5>
+                        <p class="card-text text-secondary mb-0" style="font-size: 0.9rem;">{{ servicio.descripcion |
+                            slice:0:100 }}...</p>
                     </div>
                 </div>
+            </div>
             }
         </div>
 
         @if (galeria.length > 0) {
-        <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-gallery-line text-success me-2"></i>Galería de imágenes</h3>
-        <div id="negocioCarousel" class="carousel slide shadow-sm mb-5" data-bs-ride="carousel" 
-             style="border-radius: 1.5rem; overflow: hidden;">
-            <div class="carousel-inner"> 
+        <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-gallery-line text-success me-2"></i>Galería de imágenes
+        </h3>
+        <div id="negocioCarousel" class="carousel slide shadow-sm mb-5" data-bs-ride="carousel"
+            style="border-radius: 1.5rem; overflow: hidden;">
+            <div class="carousel-inner">
                 @for (foto of galeria; track $index) {
                 <div class="carousel-item" [class.active]="$first">
-                    <img [src]="foto.url_imagen" class="d-block w-100" style="object-fit:cover; height: clamp(300px, 60vh, 500px);">
+                    <img [src]="foto.url_imagen" class="d-block w-100"
+                        style="object-fit:cover; height: clamp(300px, 60vh, 500px);">
                     @if (foto.titulo) {
-                        <div class="carousel-caption d-none d-md-block p-4 rounded-4 shadow-sm" 
-                             style="background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(25, 135, 84, 0.3); text-align: left; bottom: 2rem; left: 5%; max-width: 40%;">
-                            <h4 class="text-dark fw-bold mb-0">{{ foto.titulo }}</h4>
-                        </div>
+                    <div class="carousel-caption d-none d-md-block p-4 rounded-4 shadow-sm"
+                        style="background: rgba(255, 255, 255, 0.85); border: 1px solid rgba(25, 135, 84, 0.3); text-align: left; bottom: 2rem; left: 5%; max-width: 40%;">
+                        <h4 class="text-dark fw-bold mb-0">{{ foto.titulo }}</h4>
+                    </div>
                     }
                 </div>
                 }
             </div>
             <button class="carousel-control-prev" type="button" data-bs-target="#negocioCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon p-3 rounded-circle" style="background-color: rgba(25, 135, 84, 0.6);"></span>
+                <span class="carousel-control-prev-icon p-3 rounded-circle"
+                    style="background-color: rgba(25, 135, 84, 0.6);"></span>
             </button>
             <button class="carousel-control-next" type="button" data-bs-target="#negocioCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon p-3 rounded-circle" style="background-color: rgba(25, 135, 84, 0.6);"></span>
+                <span class="carousel-control-next-icon p-3 rounded-circle"
+                    style="background-color: rgba(25, 135, 84, 0.6);"></span>
             </button>
         </div>
         }
 
         <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-map-pin-line text-success me-2"></i>Cómo llegar</h3>
-        <div class="p-2 p-md-4 rounded-4 shadow-sm mb-5" style="background-color: #f1f5f9; border: 1px solid #e2e8f0; max-width: 1000px; margin: 0 auto;"> 
-            <div class="card shadow-sm border-0 rounded-4 overflow-hidden"> 
+        <div class="p-2 p-md-4 rounded-4 shadow-sm mb-5"
+            style="background-color: #f1f5f9; border: 1px solid #e2e8f0; max-width: 1000px; margin: 0 auto;">
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
                 <div class="ratio ratio-16x9">
                     <iframe [src]="mapaSeguro" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
                 </div>
             </div>
-            <p class="text-center text-secondary mb-0 mt-3 fw-semibold small"><i class="ri-direction-line me-1"></i>{{ direccion }}</p>
+            <p class="text-center text-secondary mb-0 mt-3 fw-semibold small"><i class="ri-direction-line me-1"></i>{{
+                direccion }}</p>
         </div>
 
     </div>

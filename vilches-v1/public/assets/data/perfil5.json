@@ -2,19 +2,128 @@
   "id": 5,
   "comentario": "Turista con perfil básico (Incompleto)",
   "nickName": "Vajero_Austral",
-  "telefono": "+56 9 9887 7665",
+  "correo": "austral.viajes@gmail.com",
+  "telefono": "",
   "puntos": "850",
-  "codigo": "T-R-5-Y",
+  "codigo": "TR5Y",
   "qrImagenUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Rickrolling_QR_code.png",
   "comuna": "",
   "anioNacimiento": "",
   "genero": "",
   "movimientosPuntos": [
     {
+      "fecha": "31/03/2026",
+      "negocio": "Supermercado Central",
+      "movimiento": "Compra Semanal",
+      "puntos": "+ 85"
+    },
+    {
+      "fecha": "30/03/2026",
+      "negocio": "Cine Planet",
+      "movimiento": "Canje de Entradas",
+      "puntos": "- 450"
+    },
+    {
+      "fecha": "29/03/2026",
+      "negocio": "Farmacia Vida",
+      "movimiento": "Medicamentos",
+      "puntos": "+ 30"
+    },
+    {
+      "fecha": "28/03/2026",
+      "negocio": "Pet Shop Huellas",
+      "movimiento": "Alimento Mascota",
+      "puntos": "+ 55"
+    },
+    {
+      "fecha": "27/03/2026",
+      "negocio": "Tienda de Ropa Estilo",
+      "movimiento": "Compra de Camisa",
+      "puntos": "+ 110"
+    },
+    {
+      "fecha": "26/03/2026",
+      "negocio": "Gimnasio Iron",
+      "movimiento": "Pago Membresía",
+      "puntos": "+ 200"
+    },
+    {
+      "fecha": "25/03/2026",
+      "negocio": "Librería Papel y Lápiz",
+      "movimiento": "Canje de Agenda",
+      "puntos": "- 150"
+    },
+    {
+      "fecha": "24/03/2026",
+      "negocio": "Gasolinera Express",
+      "movimiento": "Carga de Combustible",
+      "puntos": "+ 90"
+    },
+    {
+      "fecha": "23/03/2026",
+      "negocio": "Pizzería Nápoles",
+      "movimiento": "Cena Amigos",
+      "puntos": "+ 75"
+    },
+    {
+      "fecha": "22/03/2026",
+      "negocio": "Electrónica Tech",
+      "movimiento": "Compra Audífonos",
+      "puntos": "+ 320"
+    },
+    {
+      "fecha": "21/03/2026",
+      "negocio": "Panadería El Trigo",
+      "movimiento": "Compra de Pan",
+      "puntos": "+ 15"
+    },
+    {
+      "fecha": "20/03/2026",
+      "negocio": "Heladería Glacial",
+      "movimiento": "Canje de Helado",
+      "puntos": "- 80"
+    },
+    {
+      "fecha": "19/03/2026",
+      "negocio": "Tienda Deportiva",
+      "movimiento": "Zapatillas Running",
+      "puntos": "+ 450"
+    },
+    {
       "fecha": "18/03/2026",
       "negocio": "Cafetería El Faro",
       "movimiento": "Compra de Desayuno",
       "puntos": "+ 45"
+    },
+    {
+      "fecha": "17/03/2026",
+      "negocio": "Barbería Classic",
+      "movimiento": "Corte de Cabello",
+      "puntos": "+ 40"
+    },
+    {
+      "fecha": "16/03/2026",
+      "negocio": "Vinos del Valle",
+      "movimiento": "Compra de Botella",
+      "puntos": "+ 130"
+    },
+    {
+      "fecha": "15/03/2026",
+      "negocio": "Ferretería El Martillo",
+      "movimiento": "Herramientas",
+      "puntos": "+ 65"
+    },
+    {
+      "fecha": "14/03/2026",
+      "negocio": "Spa Relajación",
+      "movimiento": "Masaje Descontracturante",
+      "puntos": "- 600"
+    },
+    {
+      "fecha": "13/03/2026",
+      "negocio": "Florería Pétalos",
+      "movimiento": "Ramo de Flores",
+      "puntos": "+ 35"
     },
     {
       "fecha": "12/03/2026",
@@ -23,10 +132,94 @@
       "puntos": "- 200"
     },
     {
+      "fecha": "11/03/2026",
+      "negocio": "Bazar Chino",
+      "movimiento": "Artículos Varios",
+      "puntos": "+ 25"
+    },
+    {
+      "fecha": "10/03/2026",
+      "negocio": "Hamburguesas King",
+      "movimiento": "Combo Almuerzo",
+      "puntos": "+ 50"
+    },
+    {
+      "fecha": "09/03/2026",
+      "negocio": "Zapatería El Paso",
+      "movimiento": "Canje de Sandalias",
+      "puntos": "- 350"
+    },
+    {
+      "fecha": "08/03/2026",
+      "negocio": "Clínica Dental",
+      "movimiento": "Limpieza Dental",
+      "puntos": "+ 180"
+    },
+    {
+      "fecha": "07/03/2026",
+      "negocio": "Tienda Infantil",
+      "movimiento": "Juguete Regalo",
+      "puntos": "+ 95"
+    },
+    {
+      "fecha": "06/03/2026",
+      "negocio": "Sushi Roll",
+      "movimiento": "Pedido a Domicilio",
+      "puntos": "+ 110"
+    },
+    {
       "fecha": "05/03/2026",
       "negocio": "Restaurante La Costa",
       "movimiento": "Cena Familiar",
       "puntos": "+ 120"
+    },
+    {
+      "fecha": "04/03/2026",
+      "negocio": "Lavandería Clean",
+      "movimiento": "Servicio de Lavado",
+      "puntos": "+ 20"
+    },
+    {
+      "fecha": "03/03/2026",
+      "negocio": "Perfumería Esencia",
+      "movimiento": "Canje de Fragancia",
+      "puntos": "- 800"
+    },
+    {
+      "fecha": "02/03/2026",
+      "negocio": "Óptica Visión",
+      "movimiento": "Compra de Lentes",
+      "puntos": "+ 250"
+    },
+    {
+      "fecha": "01/03/2026",
+      "negocio": "Mercado Local",
+      "movimiento": "Frutas y Verduras",
+      "puntos": "+ 40"
+    },
+    {
+      "fecha": "28/02/2026",
+      "negocio": "Peluquería Canina",
+      "movimiento": "Baño Mascota",
+      "puntos": "+ 60"
+    },
+    {
+      "fecha": "27/02/2026",
+      "negocio": "Centro de Estética",
+      "movimiento": "Manicura",
+      "puntos": "+ 30"
+    },
+    {
+      "fecha": "26/02/2026",
+      "negocio": "Joyería Oro Puro",
+      "movimiento": "Compra de Reloj",
+      "puntos": "+ 1200"
+    },
+    {
+      "fecha": "25/02/2026",
+      "negocio": "Aventura Tours",
+      "movimiento": "Canje de Excursión",
+      "puntos": "- 1500"
     }
   ],
   "eventos": []
