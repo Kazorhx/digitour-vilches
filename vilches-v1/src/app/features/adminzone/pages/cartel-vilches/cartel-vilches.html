@@ -1,0 +1,92 @@
+<!-- <p>cartel-vilches works!</p> -->
+
+
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12 col-lg-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between bg-primary">
+                    <div class="header-title">
+                        <h4 class="card-title text-white">Cartel de Información de Vilches</h4>
+                    </div>
+                    <button class="btn btn-outline-secondary mb-1" (click)="edit()">
+                        <i class="las la-edit me-0"></i>
+                        <!-- Editar -->
+                    </button>
+                </div>
+                <div class="card-body">
+                    <form>
+                        @if (modo_edit === false)
+                        {
+                            <div class="form-group">
+                                <label class="form-label" for="exampleFormControlSelect1">Región</label>
+                                <select class="form-select" id="exampleFormControlSelect1" disabled="">
+                                    <option disabled="">Seleccione la Región</option>
+                                    <option>Región Metropolitana</option>
+                                    <option>Región del Bío Bío</option>
+                                    <option selected="">Región del Maule</option>
+                                    <option>Región de los Lagos</option>
+                                    <option>Región de la Araucanía</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputDisabled1">Título</label>
+                                <input type="text" class="form-control" id="exampleInputDisabled1" disabled="" value="VILCHES">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputcolor">Color de Título</label>
+                                <input type="color" class="form-control" id="exampleInputcolor" disabled="" value="#50b5ff">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputPlaceholder">Eslogan</label>
+                                <input type="text" class="form-control" id="exampleInputPlaceholder" disabled="" placeholder="Ingrese un eslogan..." value="Donde la naturaleza te Enamora">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputPlaceholder">Lugares</label>
+                                <input type="text" class="form-control" id="exampleInputPlaceholder" disabled="" value="Bosques, Cascadas, Aventura, Cultura" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
+                            </div>
+                            <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancel()" disabled="">Cancelar</button>
+                            <button type="submit" class="btn btn-primary mb-1" disabled="">
+                                <i class="ri-save-line me-1"></i>Enviar
+                            </button>
+                        }
+                        @else
+                        {
+                            <div class="form-group">
+                                <label class="form-label" for="exampleFormControlSelect1">Región</label>
+                                <select class="form-select" id="exampleFormControlSelect1">
+                                    <option selected="">Seleccione la Región</option>
+                                    <option>Región Metropolitana</option>
+                                    <option>Región del Bío Bío</option>
+                                    <option>Región del Maule</option>
+                                    <option>Región de los Lagos</option>
+                                    <option>Región de la Araucanía</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputDisabled1">Título</label>
+                                <input type="text" class="form-control" id="exampleInputDisabled1" disabled="" value="VILCHES">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputcolor">Color de Título</label>
+                                <input type="color" class="form-control" id="exampleInputcolor" value="#50b5ff">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputPlaceholder">Eslogan</label>
+                                <input type="text" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese un eslogan..." value="Donde la naturaleza te Enamora">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputPlaceholder">Lugares</label>
+                                <input type="text" class="form-control" id="exampleInputPlaceholder" value="Bosques, Cascadas, Aventura, Cultura" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
+                            </div>
+                            <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancel()">Cancelar</button>
+                            <button type="submit" class="btn btn-primary mb-1">
+                                <i class="ri-save-line me-1"></i>Enviar
+                            </button>
+                        }
+                </form>
+            </div>
+        </div>
+    </div>
+    </div>
+</div>
