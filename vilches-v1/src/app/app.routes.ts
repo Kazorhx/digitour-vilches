@@ -28,6 +28,7 @@ export const routes: Routes = [
         data: { breadcrumb: 'Home' },
         children: [
             // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
+            { path: '', redirectTo: 'organizacion', pathMatch: 'full' },
             { path: 'organizacion', component: OrganizacionComponent, data: { breadcrumb: 'Organización' } },
             { path: 'organizacion/evento/:id', component: DetalleEventoComponent, data: { breadcrumb: 'Evento' } },
             { path: 'organizacion/pack/:id', component: DetallePackComponent, data: { breadcrumb: 'Pack' } },
@@ -42,6 +43,7 @@ export const routes: Routes = [
         component: PrivateLayout,
         children: [
             // RUTAS PRIVADAS (ADMINISTRADORES)
+            { path: '', redirectTo: 'home', pathMatch: 'full' },
             { path: 'home', component: Dashboard, data: { breadcrumb: 'Inicio' } },
             { path: 'index', component: IndexAdminZone, data: { breadcrumb: 'Admin Index' } },
             // { path: 'adminzone/store', component: StoreAdminZone }
@@ -53,6 +55,7 @@ export const routes: Routes = [
         component: AdminNegocioLayout,
         children: [
             // RUTAS PRIVADAS (MI NEGOCIO)
+            { path: '', redirectTo: 'panel-control', pathMatch: 'full' },
             { path: 'panel-control', component: AdminNegocio, data: { breadcrumb: 'Panel de Control' } },
             { path: 'info', component: InfoNegocioComponent, data: { breadcrumb: 'Información' } },
             { path: 'multimedia', component: MultimediaNegocioComponent, data: { breadcrumb: 'Multimedia' } },
