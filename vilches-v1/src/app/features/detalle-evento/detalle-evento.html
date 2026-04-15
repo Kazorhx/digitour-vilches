@@ -10,12 +10,14 @@
   <!-- ── CONTENIDO PRINCIPAL ─────────────────────────────────── -->
   <div *ngIf="!cargando && evento">
 
+    <app-breadcrumbs></app-breadcrumbs>
+
     <!-- ── 1. HERO ──────────────────────────────────────────── -->
     <div class="de-hero">
       <img [src]="evento.imagen_portada" [alt]="evento.nombre">
       <div class="de-hero-overlay">
         <!-- Volver -->
-        <a routerLink="/organizacion" class="btn btn-sm btn-outline-light mb-3 align-self-start"
+        <a [routerLink]="volverUrl" class="btn btn-sm btn-outline-light mb-3 align-self-start"
           style="backdrop-filter: blur(4px); border-radius: 8px;">
           <i class="ri-arrow-left-line me-1"></i>Volver
         </a>
@@ -82,7 +84,7 @@
 
           <!-- TAB: Descripción + Incluye -->
           <div *ngIf="tabActiva === 'descripcion'" class="pt-4 pb-2">
-            <p class="text-secondary" style="line-height: 1.9; font-size: 1.15rem;">
+            <p class="text-secondary" style="line-height: 1.9; font-size: 1.25rem;">
               {{ evento.descripcion }}
             </p>
             <!-- Incluye integrado -->
@@ -178,14 +180,14 @@
             <!-- Si NO está logueado -->
             <div *ngIf="!isLoggedIn">
               <button class="btn btn-success w-100 fw-bold py-2 rounded-pill" data-bs-toggle="modal"
-                data-bs-target="#exampleModalScrollable" style="font-size: 1rem;">
-                <i class="ri-checkbox-circle-line me-2"></i>¡INSCRÍBETE PARA ASISTIR!
+                data-bs-target="#exampleModalScrollable" style="font-size: 1.1rem;">
+                <i class="ri-checkbox-circle-line me-2"></i>INSCRIBIRSE
               </button>
               <p class="de-login-hint mt-2">
                 ¿Ya tienes cuenta? Inicia sesión.<br>
                 ¿Eres nuevo?
-                <a routerLink="/organizacion" class="text-success fw-bold"
-                  style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE AQUÍ</a>
+                <a data-bs-toggle="modal" data-bs-target="#exampleModalScrollable" class="text-success fw-bold"
+                  style="text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer;">REGÍSTRATE AQUÍ</a>
               </p>
             </div>
 
@@ -246,8 +248,8 @@
             </button>
             <p class="de-login-hint mt-2">
               Debes tener una cuenta para inscribirte.<br>
-              <a routerLink="/organizacion" class="text-success fw-semibold"
-                style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE GRATIS</a>
+                <a data-bs-toggle="modal" data-bs-target="#exampleModalScrollable" class="text-success fw-semibold"
+                style="text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer;">REGÍSTRATE GRATIS</a>
               o inicia sesión para continuar.
             </p>
           </div>

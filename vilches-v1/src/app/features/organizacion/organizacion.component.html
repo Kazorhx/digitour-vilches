@@ -1,5 +1,6 @@
 <div style="background-color: #ffffff; min-height: 100vh; color: #333333;" class="w-100 pb-5">
 
+  <app-breadcrumbs></app-breadcrumbs>
 
   <!--  BANNER PRINCIPAL  -->
 
@@ -55,7 +56,7 @@
                          font-size: 1.2rem;
                          letter-spacing: 0.5px;
                          text-transform: uppercase;
-                         transition: transform 0.2s ease, box-shadow 0.2s ease;" (click)="abrirRegistro()"
+                         transition: transform 0.2s ease, box-shadow 0.2s ease;" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable"
                          onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 20px rgba(255, 234, 0, 0.4)'"
                          onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 10px rgba(0,0,0,0.2)'">
             <i class="ri-user-add-line me-2"></i> Regístrate ¡AQUÍ!
@@ -123,7 +124,7 @@
                   style="font-size: 0.95rem; border-radius: 8px;">{{panorama.categoria}}</span>
               </div>
               <button class="btn btn-outline-success w-100 rounded-pill fw-bold border-2 py-2"
-                      [routerLink]="['/organizacion/evento', panorama.id]">Ver Detalles</button>
+                      [routerLink]="['/organizacion/evento', panorama.id]" [state]="{ source: 'organizacion' }">Ver Detalles</button>
             </div>
           </div>
         </div>

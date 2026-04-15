@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { OrganizacionService } from './organizacion.service';
 import { BannerComponent } from './components/banner/banner';
+import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 
 @Component({
   selector: 'app-organizacion',
   standalone: true,
-  imports: [CommonModule, RouterLink, BannerComponent],
+  imports: [CommonModule, RouterLink, BannerComponent, Breadcrumbs],
   templateUrl: './organizacion.component.html',
   styleUrls: ['./organizacion.component.css']
 })

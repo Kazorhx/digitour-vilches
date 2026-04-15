@@ -4,11 +4,12 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Pack } from '../../core/models/pack.model';
 import { DetalleTuristaService } from '../organizacion/detalle-turista.service';
+import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 
 @Component({
   selector: 'app-detalle-pack',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, Breadcrumbs],
   templateUrl: './detalle-pack.html',
   styleUrls: ['./detalle-pack.css'],
 })
@@ -17,6 +18,8 @@ export class DetallePackComponent implements OnInit {
   pack: Pack | null = null;
   cargando = true;
   tabActiva: 'descripcion' | 'incluye' | 'organizador' = 'descripcion';
+
+  volverUrl: string = '/organizacion';
 
   // Formulario de solicitud
   form = { nombre: '', email: '', telefono: '', fecha: '', personas: 1 };
@@ -32,6 +35,10 @@ export class DetallePackComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    if (history.state && history.state.source === 'negocio') {
+      this.volverUrl = '/negocio';
+    }
+
     const id = this.route.snapshot.paramMap.get('id');
     this.service.getPack(Number(id)).subscribe({
       next: (data) => {

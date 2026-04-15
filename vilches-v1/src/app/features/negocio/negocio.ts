@@ -2,12 +2,13 @@ import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 
 @Component({
   selector: 'app-negocio',
   standalone: true,
-  imports: [CommonModule, Breadcrumbs],
+  imports: [CommonModule, Breadcrumbs, RouterLink],
   templateUrl: './negocio.html',
   styleUrl: './negocio.css',
 })

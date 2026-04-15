@@ -76,7 +76,8 @@
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ item.titulo }}</h5>
                         <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ item.descripcion |
                             slice:0:100 }}...</p>
-                        <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm">Ver
+                        <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
+                            [routerLink]="['/organizacion/pack', item?.id || 1]" [state]="{ source: 'negocio' }">Ver
                             Detalles</button>
                     </div>
                 </div>
@@ -107,7 +108,8 @@
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ ev.titulo }}</h5>
                         <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ ev.descripcion |
                             slice:0:100 }}...</p>
-                        <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm">Ver
+                        <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
+                            [routerLink]="['/organizacion/evento', ev?.id || 1]" [state]="{ source: 'negocio' }">Ver
                             Evento</button>
                     </div>
                 </div>

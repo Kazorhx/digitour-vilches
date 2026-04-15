@@ -1,5 +1,5 @@
-<nav aria-label="breadcrumb">
-   <ol class="breadcrumb bg-soft-primary">
+<nav aria-label="breadcrumb" class="m-0 p-0">
+   <ol class="breadcrumb bg-soft-primary m-0" style="border-radius: 0; margin-top: 0 !important;">
       @for (breadcrumb of breadcrumbService.breadcrumbs; track breadcrumb.url; let first = $first; let last = $last) {
          @if (last) {
             <li class="breadcrumb-item active" aria-current="page">{{ breadcrumb.label }}</li>

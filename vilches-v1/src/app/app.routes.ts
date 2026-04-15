@@ -28,7 +28,6 @@ export const routes: Routes = [
         data: { breadcrumb: 'Home' },
         children: [
             // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
-            { path: '', redirectTo: 'organizacion', pathMatch: 'full' },
             { path: 'organizacion', component: OrganizacionComponent, data: { breadcrumb: 'Organización' } },
             { path: 'organizacion/evento/:id', component: DetalleEventoComponent, data: { breadcrumb: 'Evento' } },
             { path: 'organizacion/pack/:id', component: DetallePackComponent, data: { breadcrumb: 'Pack' } },

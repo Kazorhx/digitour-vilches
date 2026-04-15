@@ -33,6 +33,14 @@ export class BreadcrumbService {
 
       const label = child.snapshot.data['breadcrumb'];
       if (label) {
+        if (routeURL.includes('evento') || routeURL.includes('pack')) {
+          const state = window?.history?.state;
+          if (state && state.source === 'negocio') {
+            breadcrumbs.push({ label: 'Negocios', url: '/negocio' });
+          } else {
+            breadcrumbs.push({ label: 'Organización', url: '/organizacion' });
+          }
+        }
         breadcrumbs.push({ label: label, url: url });
       }
       return this.createBreadcrumbs(child, url, breadcrumbs);

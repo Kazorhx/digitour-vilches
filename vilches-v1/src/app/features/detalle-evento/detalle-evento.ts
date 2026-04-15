@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Evento } from '../../core/models/evento.model';
 import { DetalleTuristaService } from '../organizacion/detalle-turista.service';
+import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 
 @Component({
   selector: 'app-detalle-evento',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, Breadcrumbs],
   templateUrl: './detalle-evento.html',
   styleUrls: ['./detalle-evento.css'],
 })
@@ -17,6 +18,8 @@ export class DetalleEventoComponent implements OnInit {
   evento: Evento | null = null;
   cargando = true;
   tabActiva: 'descripcion' | 'incluye' | 'organizador' = 'descripcion';
+
+  volverUrl: string = '/organizacion';
 
   // Formulario de inscripción
   form = { nombre: '', telefono: '', codigo: '' };
@@ -32,6 +35,10 @@ export class DetalleEventoComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    if (history.state && history.state.source === 'negocio') {
+      this.volverUrl = '/negocio';
+    }
+    
     const id = this.route.snapshot.paramMap.get('id');
     this.service.getEvento(Number(id)).subscribe({
       next: (data) => {
