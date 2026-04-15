@@ -60,28 +60,13 @@
             </div>
             <div class="col-sm-6 col-md-4">
               <div class="de-meta-item">
-                <i class="ri-group-line"></i>
-                <span><strong>Cupo:</strong> {{ evento.cupo_disponible }} disponibles de {{ evento.cupo_total }}</span>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4">
-              <div class="de-meta-item">
                 <i class="ri-star-line"></i>
                 <span><strong>Puntos:</strong> +{{ evento.puntos }} pts DigiTour</span>
               </div>
             </div>
           </div>
 
-          <!-- Barra de ocupación -->
-          <div class="mb-4">
-            <div class="d-flex justify-content-between mb-1">
-              <small class="text-muted">Ocupación del evento</small>
-              <small class="fw-semibold text-success">{{ porcentajeCupo }}%</small>
-            </div>
-            <div class="de-cupo-bar">
-              <div class="de-cupo-fill" [style.width]="porcentajeCupo + '%'"></div>
-            </div>
-          </div>
+
 
           <!-- ── TABS DE CONTENIDO ─────────────────────────── -->
           <div class="de-tab-nav mb-0">
@@ -105,12 +90,6 @@
               {{ evento.descripcion }}
             </p>
             <!-- Tags -->
-            <div class="mt-4">
-              <h6 class="fw-bold text-dark mb-2">
-                <i class="ri-price-tag-3-line text-success me-2"></i>Palabras clave
-              </h6>
-              <span class="de-tag" *ngFor="let tag of evento.tags"># {{ tag }}</span>
-            </div>
           </div>
 
           <!-- TAB: Incluye -->
@@ -186,20 +165,10 @@
         <div class="col-lg-4">
           <div class="de-panel">
 
-            <!-- Puntos DigiTour -->
-            <div class="text-center mb-3">
-              <span class="badge bg-success px-3 py-2" style="font-size: 0.9rem; border-radius: 8px;">
-                <i class="ri-star-fill me-1"></i>+{{ evento.puntos }} puntos DigiTour
-              </span>
-            </div>
-
             <hr class="my-3">
             <div class="de-meta-item mb-2"><i class="ri-calendar-line"></i>{{ evento.fecha }}</div>
             <div class="de-meta-item mb-2"><i class="ri-time-line"></i>{{ evento.hora }}</div>
-            <div class="de-meta-item mb-2"><i class="ri-map-pin-line"></i>{{ evento.ubicacion }}</div>
-            <div class="de-meta-item mb-3">
-              <i class="ri-group-line"></i>{{ evento.cupo_disponible }} cupos disponibles
-            </div>
+            <div class="de-meta-item mb-3"><i class="ri-map-pin-line"></i>{{ evento.ubicacion }}</div>
             <hr class="my-3">
 
             <!-- Si está logueado: formulario / confirmación -->
@@ -271,10 +240,7 @@
               </p>
             </div>
 
-            <!-- Tags bajo el botón -->
-            <div class="mt-3 text-center">
-              <span class="de-tag" *ngFor="let tag of evento.tags"># {{ tag }}</span>
-            </div>
+
 
           </div>
         </div>

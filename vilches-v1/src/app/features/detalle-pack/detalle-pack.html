@@ -81,13 +81,6 @@
             <p class="text-secondary" style="line-height: 1.8; font-size: 1rem;">
               {{ pack.descripcion }}
             </p>
-            <!-- Tags -->
-            <div class="mt-4">
-              <h6 class="fw-bold text-dark mb-2">
-                <i class="ri-price-tag-3-line text-success me-2"></i>Palabras clave
-              </h6>
-              <span class="dp-tag" *ngFor="let tag of pack.tags"># {{ tag }}</span>
-            </div>
           </div>
 
           <!-- TAB: Incluye -->
@@ -163,15 +156,10 @@
         <div class="col-lg-4">
           <div class="dp-panel">
 
-            <!-- Precio + puntos -->
+            <!-- Precio -->
             <div class="text-center mb-2">
               <div class="dp-precio">{{ precioFormateado }}</div>
               <small class="text-muted">por persona</small>
-            </div>
-            <div class="text-center mb-3">
-              <span class="badge bg-success px-3 py-2" style="font-size: 0.85rem; border-radius: 8px;">
-                <i class="ri-star-fill me-1"></i>+100 puntos DigiTour
-              </span>
             </div>
 
             <hr class="my-3">
@@ -266,10 +254,7 @@
               </p>
             </div>
 
-            <!-- Tags bajo el botón -->
-            <div class="mt-3 text-center">
-              <span class="dp-tag" *ngFor="let tag of pack.tags"># {{ tag }}</span>
-            </div>
+
 
           </div>
         </div>

@@ -91,13 +91,13 @@
     <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-landscape-line text-success me-2"></i>Panoramas</h3>
 
     <!-- Pestañas de Categorías -->
-    <ul class="nav nav-tabs justify-content-center mb-5" role="tablist" style="border-bottom: 2px solid #e9ecef;">
+    <ul class="nav nav-tabs justify-content-center mb-5" role="tablist" style="border-bottom: 2px solid #e9ecef; gap: 3.5rem;">
       <li class="nav-item" *ngFor="let cat of categorias">
         <button class="nav-link bg-transparent fs-5"
           [ngClass]="categoriaSeleccionada === cat ? 'active fw-bold' : 'text-secondary hover-success'"
           (click)="seleccionarCategoria(cat)" role="tab"
           [attr.aria-selected]="categoriaSeleccionada === cat ? 'true' : 'false'"
-          style="border: none; border-bottom: 4px solid transparent; transition: all 0.3s ease; padding: 1rem 2rem; border-radius: 0;"
+          style="border: none; border-bottom: 4px solid transparent; transition: all 0.3s ease; padding: 0.9rem 5rem; border-radius: 0;"
           [style.border-bottom-color]="categoriaSeleccionada === cat ? '#198754' : 'transparent'"
           [style.color]="categoriaSeleccionada === cat ? '#198754' : ''">
           {{ cat }}
