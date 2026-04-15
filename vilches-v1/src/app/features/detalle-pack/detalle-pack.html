@@ -66,31 +66,29 @@
                     (click)="seleccionarTab('descripcion')">
               <i class="ri-article-line me-1"></i>Descripción
             </button>
-            <button class="dp-tab-btn" [class.active]="tabActiva === 'incluye'"
-                    (click)="seleccionarTab('incluye')">
-              <i class="ri-check-double-line me-1"></i>¿Qué incluye?
-            </button>
             <button class="dp-tab-btn" [class.active]="tabActiva === 'organizador'"
                     (click)="seleccionarTab('organizador')">
               <i class="ri-store-2-line me-1"></i>Organizador
             </button>
           </div>
 
-          <!-- TAB: Descripción -->
+          <!-- TAB: Descripción + Incluye -->
           <div *ngIf="tabActiva === 'descripcion'" class="pt-4 pb-2">
-            <p class="text-secondary" style="line-height: 1.8; font-size: 1rem;">
+            <p class="text-secondary" style="line-height: 1.9; font-size: 1.15rem;">
               {{ pack.descripcion }}
             </p>
-          </div>
-
-          <!-- TAB: Incluye -->
-          <div *ngIf="tabActiva === 'incluye'" class="pt-4 pb-2">
-            <ul class="dp-incluye list-unstyled">
-              <li *ngFor="let item of pack.incluye">
-                <i class="ri-checkbox-circle-fill"></i>
-                {{ item }}
-              </li>
-            </ul>
+            <!-- Incluye integrado -->
+            <div class="mt-4">
+              <h6 class="fw-bold text-dark mb-3">
+                <i class="ri-checkbox-circle-line text-success me-2"></i>Este pack incluye
+              </h6>
+              <ul class="dp-incluye list-unstyled">
+                <li *ngFor="let item of pack.incluye">
+                  <i class="ri-checkbox-circle-fill"></i>
+                  {{ item }}
+                </li>
+              </ul>
+            </div>
           </div>
 
           <!-- TAB: Organizador -->
@@ -167,8 +165,31 @@
             <div class="dp-meta-item mb-3"><i class="ri-suitcase-line"></i>{{ pack.categoria }}</div>
             <hr class="my-3">
 
-            <!-- Si está logueado: formulario / confirmación -->
+            <!-- Si está logueado: botón de acción (sin backend aún) -->
             <div *ngIf="isLoggedIn">
+              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill"
+                      style="font-size: 1rem;" disabled>
+                <i class="ri-suitcase-line me-2"></i>RESERVAR PACK
+              </button>
+              <p class="dp-login-hint mt-2 text-muted">
+                <i class="ri-information-line me-1"></i>Las reservas estarán disponibles pronto.
+              </p>
+            </div>
+
+            <!-- Si NO está logueado -->
+            <div *ngIf="!isLoggedIn">
+              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill"
+                      data-bs-toggle="modal" data-bs-target="#exampleModalScrollable"
+                      style="font-size: 1rem;">
+                <i class="ri-suitcase-line me-2"></i>¡RESERVA AHORA TU PACK!
+              </button>
+              <p class="dp-login-hint mt-2">
+                ¿Ya tienes cuenta? Inicia sesión.<br>
+                ¿Eres nuevo?
+                <a routerLink="/organizacion" class="text-success fw-bold"
+                   style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE AQUÍ</a>
+              </p>
+            </div>
 
               <!-- Confirmación enviada -->
               <div *ngIf="solicitudEnviada" class="dp-confirm-box">
