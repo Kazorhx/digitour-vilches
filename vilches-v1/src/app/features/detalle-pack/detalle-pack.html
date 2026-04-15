@@ -16,7 +16,7 @@
       <div class="dp-hero-overlay">
         <!-- Volver -->
         <a routerLink="/organizacion" class="btn btn-sm btn-outline-light mb-3 align-self-start"
-           style="backdrop-filter: blur(4px); border-radius: 8px;">
+          style="backdrop-filter: blur(4px); border-radius: 8px;">
           <i class="ri-arrow-left-line me-1"></i>Volver
         </a>
         <!-- Badge categoría -->
@@ -25,7 +25,7 @@
         </span>
         <!-- Título -->
         <h1 class="fw-black text-white mb-0"
-            style="font-size: clamp(1.8rem, 5vw, 3rem); text-shadow: 0 3px 12px rgba(0,0,0,0.5);">
+          style="font-size: clamp(1.8rem, 5vw, 3rem); text-shadow: 0 3px 12px rgba(0,0,0,0.5);">
           {{ pack.nombre }}
         </h1>
       </div>
@@ -63,11 +63,11 @@
           <!-- ── TABS DE CONTENIDO ─────────────────────────── -->
           <div class="dp-tab-nav mb-0">
             <button class="dp-tab-btn" [class.active]="tabActiva === 'descripcion'"
-                    (click)="seleccionarTab('descripcion')">
+              (click)="seleccionarTab('descripcion')">
               <i class="ri-article-line me-1"></i>Descripción
             </button>
             <button class="dp-tab-btn" [class.active]="tabActiva === 'organizador'"
-                    (click)="seleccionarTab('organizador')">
+              (click)="seleccionarTab('organizador')">
               <i class="ri-store-2-line me-1"></i>Organizador
             </button>
           </div>
@@ -96,10 +96,8 @@
             <div class="dp-org-card">
               <div class="d-flex align-items-center gap-3 mb-3">
                 <!-- Avatar organizador con fallback -->
-                <img [src]="pack.organizador.avatar"
-                     [alt]="pack.organizador.nombre"
-                     class="dp-org-avatar"
-                     (error)="onAvatarError($event)">
+                <img [src]="pack.organizador.avatar" [alt]="pack.organizador.nombre" class="dp-org-avatar"
+                  (error)="onAvatarError($event)">
                 <div class="dp-org-avatar-fallback" style="display:none">
                   <i class="ri-store-2-line"></i>
                 </div>
@@ -110,16 +108,16 @@
               </div>
               <!-- Redes sociales -->
               <div class="d-flex gap-2 flex-wrap">
-                <a *ngIf="pack.organizador.instagram" [href]="pack.organizador.instagram"
-                   target="_blank" class="btn btn-sm dp-btn-ig px-3" style="border-radius: 8px;">
+                <a *ngIf="pack.organizador.instagram" [href]="pack.organizador.instagram" target="_blank"
+                  class="btn btn-sm dp-btn-ig px-3" style="border-radius: 8px;">
                   <i class="ri-instagram-line me-1"></i>Instagram
                 </a>
-                <a *ngIf="pack.organizador.facebook" [href]="pack.organizador.facebook"
-                   target="_blank" class="btn btn-sm dp-btn-fb px-3" style="border-radius: 8px;">
+                <a *ngIf="pack.organizador.facebook" [href]="pack.organizador.facebook" target="_blank"
+                  class="btn btn-sm dp-btn-fb px-3" style="border-radius: 8px;">
                   <i class="ri-facebook-fill me-1"></i>Facebook
                 </a>
-                <a *ngIf="pack.organizador.whatsapp" [href]="pack.organizador.whatsapp"
-                   target="_blank" class="btn btn-sm dp-btn-wa px-3" style="border-radius: 8px;">
+                <a *ngIf="pack.organizador.whatsapp" [href]="pack.organizador.whatsapp" target="_blank"
+                  class="btn btn-sm dp-btn-wa px-3" style="border-radius: 8px;">
                   <i class="ri-whatsapp-line me-1"></i>WhatsApp
                 </a>
               </div>
@@ -135,9 +133,8 @@
               <div *ngFor="let colab of pack.colaboradores" class="text-center" style="min-width: 80px;">
                 <!-- Avatar con fallback -->
                 <div class="d-flex justify-content-center mb-2">
-                  <img [src]="colab.avatar" [alt]="colab.nombre"
-                       class="dp-colab-avatar"
-                       (error)="onAvatarError($event)">
+                  <img [src]="colab.avatar" [alt]="colab.nombre" class="dp-colab-avatar"
+                    (error)="onAvatarError($event)">
                   <div class="dp-avatar-fallback" style="display:none">
                     <i class="ri-user-3-line"></i>
                   </div>
@@ -167,8 +164,7 @@
 
             <!-- Si está logueado: botón de acción (sin backend aún) -->
             <div *ngIf="isLoggedIn">
-              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill"
-                      style="font-size: 1rem;" disabled>
+              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill" style="font-size: 1rem;" disabled>
                 <i class="ri-suitcase-line me-2"></i>RESERVAR PACK
               </button>
               <p class="dp-login-hint mt-2 text-muted">
@@ -178,112 +174,106 @@
 
             <!-- Si NO está logueado -->
             <div *ngIf="!isLoggedIn">
-              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill"
-                      data-bs-toggle="modal" data-bs-target="#exampleModalScrollable"
-                      style="font-size: 1rem;">
+              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill" data-bs-toggle="modal"
+                data-bs-target="#exampleModalScrollable" style="font-size: 1rem;">
                 <i class="ri-suitcase-line me-2"></i>¡RESERVA AHORA TU PACK!
               </button>
               <p class="dp-login-hint mt-2">
                 ¿Ya tienes cuenta? Inicia sesión.<br>
                 ¿Eres nuevo?
                 <a routerLink="/organizacion" class="text-success fw-bold"
-                   style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE AQUÍ</a>
+                  style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE AQUÍ</a>
               </p>
             </div>
 
-              <!-- Confirmación enviada -->
-              <div *ngIf="solicitudEnviada" class="dp-confirm-box">
-                <i class="ri-checkbox-circle-fill text-success" style="font-size: 2.5rem;"></i>
-                <h6 class="fw-bold text-success mt-2 mb-1">¡Solicitud enviada!</h6>
-                <p class="text-secondary small mb-3">
-                  Tu solicitud fue enviada. El organizador se contactará pronto.
-                </p>
-                <button class="btn btn-outline-success btn-sm rounded-pill" (click)="resetSolicitud()">
-                  Cerrar
-                </button>
-              </div>
-
-              <!-- Formulario de solicitud -->
-              <div *ngIf="!solicitudEnviada">
-                <div class="mb-3">
-                  <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
-                    Nombre completo <span class="text-danger">*</span>
-                  </label>
-                  <input type="text" class="form-control" placeholder="Tu nombre"
-                         [(ngModel)]="form.nombre"
-                         [class.is-invalid]="solicitudError && !form.nombre.trim()"
-                         style="border-radius: 0.5rem; font-size: 0.9rem;">
-                </div>
-                <div class="mb-3">
-                  <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
-                    Correo electrónico
-                  </label>
-                  <input type="email" class="form-control" placeholder="tu@correo.cl"
-                         [(ngModel)]="form.email"
-                         style="border-radius: 0.5rem; font-size: 0.9rem;">
-                </div>
-                <div class="mb-3">
-                  <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
-                    Teléfono <span class="text-danger">*</span>
-                  </label>
-                  <input type="tel" class="form-control" placeholder="+56 9 XXXX XXXX"
-                         [(ngModel)]="form.telefono"
-                         [class.is-invalid]="solicitudError && !form.telefono.trim()"
-                         style="border-radius: 0.5rem; font-size: 0.9rem;">
-                </div>
-                <div class="row g-2 mb-3">
-                  <div class="col-7">
-                    <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
-                      Fecha deseada
-                    </label>
-                    <input type="date" class="form-control"
-                           [(ngModel)]="form.fecha"
-                           style="border-radius: 0.5rem; font-size: 0.9rem;">
-                  </div>
-                  <div class="col-5">
-                    <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
-                      N° personas
-                    </label>
-                    <input type="number" class="form-control" min="1" max="20"
-                           [(ngModel)]="form.personas"
-                           style="border-radius: 0.5rem; font-size: 0.9rem;">
-                  </div>
-                </div>
-                <div *ngIf="solicitudError" class="alert alert-danger py-2 mb-3" style="font-size: 0.85rem; border-radius: 0.5rem;">
-                  <i class="ri-error-warning-line me-1"></i>Nombre y teléfono son obligatorios.
-                </div>
-                <button class="btn btn-success w-100 fw-bold py-2 rounded-pill" (click)="enviarSolicitud()"
-                        style="font-size: 1rem;">
-                  <i class="ri-suitcase-line me-2"></i>Solicitar este pack
-                </button>
-              </div>
-
-            </div>
-
-            <!-- Si NO está logueado -->
-            <div *ngIf="!isLoggedIn">
-              <button class="btn btn-outline-success w-100 fw-bold py-2 rounded-pill"
-                      data-bs-toggle="modal" data-bs-target="#exampleModalScrollable"
-                      style="font-size: 1rem;">
-                <i class="ri-login-circle-line me-2"></i>Iniciar sesión
+            <!-- Confirmación enviada -->
+            <div *ngIf="solicitudEnviada" class="dp-confirm-box">
+              <i class="ri-checkbox-circle-fill text-success" style="font-size: 2.5rem;"></i>
+              <h6 class="fw-bold text-success mt-2 mb-1">¡Solicitud enviada!</h6>
+              <p class="text-secondary small mb-3">
+                Tu solicitud fue enviada. El organizador se contactará pronto.
+              </p>
+              <button class="btn btn-outline-success btn-sm rounded-pill" (click)="resetSolicitud()">
+                Cerrar
               </button>
-              <p class="dp-login-hint mt-2">
-                Debes tener una cuenta para reservar este pack.<br>
-                <a routerLink="/organizacion" class="text-success fw-semibold"
-                   style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE GRATIS</a>
-                o inicia sesión para continuar.
-              </p>
             </div>
 
-
+            <!-- Formulario de solicitud -->
+            <div *ngIf="!solicitudEnviada">
+              <div class="mb-3">
+                <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
+                  Nombre completo <span class="text-danger">*</span>
+                </label>
+                <input type="text" class="form-control" placeholder="Tu nombre" [(ngModel)]="form.nombre"
+                  [class.is-invalid]="solicitudError && !form.nombre.trim()"
+                  style="border-radius: 0.5rem; font-size: 0.9rem;">
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
+                  Correo electrónico
+                </label>
+                <input type="email" class="form-control" placeholder="tu@correo.cl" [(ngModel)]="form.email"
+                  style="border-radius: 0.5rem; font-size: 0.9rem;">
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
+                  Teléfono <span class="text-danger">*</span>
+                </label>
+                <input type="tel" class="form-control" placeholder="+56 9 XXXX XXXX" [(ngModel)]="form.telefono"
+                  [class.is-invalid]="solicitudError && !form.telefono.trim()"
+                  style="border-radius: 0.5rem; font-size: 0.9rem;">
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-7">
+                  <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
+                    Fecha deseada
+                  </label>
+                  <input type="date" class="form-control" [(ngModel)]="form.fecha"
+                    style="border-radius: 0.5rem; font-size: 0.9rem;">
+                </div>
+                <div class="col-5">
+                  <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
+                    N° personas
+                  </label>
+                  <input type="number" class="form-control" min="1" max="20" [(ngModel)]="form.personas"
+                    style="border-radius: 0.5rem; font-size: 0.9rem;">
+                </div>
+              </div>
+              <div *ngIf="solicitudError" class="alert alert-danger py-2 mb-3"
+                style="font-size: 0.85rem; border-radius: 0.5rem;">
+                <i class="ri-error-warning-line me-1"></i>Nombre y teléfono son obligatorios.
+              </div>
+              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill" (click)="enviarSolicitud()"
+                style="font-size: 1rem;">
+                <i class="ri-suitcase-line me-2"></i>Solicitar este pack
+              </button>
+            </div>
 
           </div>
+
+          <!-- Si NO está logueado -->
+          <div *ngIf="!isLoggedIn">
+            <button class="btn btn-outline-success w-100 fw-bold py-2 rounded-pill" data-bs-toggle="modal"
+              data-bs-target="#exampleModalScrollable" style="font-size: 1rem;">
+              <i class="ri-login-circle-line me-2"></i>Iniciar sesión
+            </button>
+            <p class="dp-login-hint mt-2">
+              Debes tener una cuenta para reservar este pack.<br>
+              <a routerLink="/organizacion" class="text-success fw-semibold"
+                style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE GRATIS</a>
+              o inicia sesión para continuar.
+            </p>
+          </div>
+
+
+
         </div>
-
       </div>
-    </div>
 
+    </div>
   </div>
+
+
 
   <!-- ── ERROR / NO ENCONTRADO ──────────────────────────────── -->
   <div *ngIf="!cargando && !pack" class="container py-5 text-center">
