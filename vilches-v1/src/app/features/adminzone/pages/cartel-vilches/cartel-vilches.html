@@ -9,13 +9,13 @@
                     <div class="header-title">
                         <h4 class="card-title text-white">Cartel de Información de Vilches</h4>
                     </div>
-                    <button class="btn btn-outline-secondary mb-1" (click)="edit()">
-                        <i class="las la-edit me-0"></i>
-                        <!-- Editar -->
+                    <button class="btn btn-outline-light mb-1" (click)="LoadForm()">
+                        <!-- <i class="las la-edit me-0"></i> -->
+                        Editar
                     </button>
                 </div>
                 <div class="card-body">
-                    <form>
+                    <form (ngSubmit)="edit()">
                         @if (modo_edit === false)
                         {
                             <div class="form-group">
@@ -30,10 +30,6 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="exampleInputDisabled1">Título</label>
-                                <input type="text" class="form-control" id="exampleInputDisabled1" disabled="" value="VILCHES">
-                            </div>
-                            <div class="form-group">
                                 <label class="form-label" for="exampleInputcolor">Color de Título</label>
                                 <input type="color" class="form-control" id="exampleInputcolor" disabled="" value="#50b5ff">
                             </div>
@@ -42,7 +38,7 @@
                                 <input type="text" class="form-control" id="exampleInputPlaceholder" disabled="" placeholder="Ingrese un eslogan..." value="Donde la naturaleza te Enamora">
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="exampleInputPlaceholder">Lugares</label>
+                                <label class="form-label" for="exampleInputPlaceholder">Atractivos</label>
                                 <input type="text" class="form-control" id="exampleInputPlaceholder" disabled="" value="Bosques, Cascadas, Aventura, Cultura" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
                             </div>
                             <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancel()" disabled="">Cancelar</button>
@@ -62,10 +58,6 @@
                                     <option>Región de los Lagos</option>
                                     <option>Región de la Araucanía</option>
                                 </select>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="exampleInputDisabled1">Título</label>
-                                <input type="text" class="form-control" id="exampleInputDisabled1" disabled="" value="VILCHES">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputcolor">Color de Título</label>

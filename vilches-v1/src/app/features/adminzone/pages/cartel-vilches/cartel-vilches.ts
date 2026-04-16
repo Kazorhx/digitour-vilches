@@ -10,9 +10,14 @@ export class CartelVilches {
 
   modo_edit = false;
   
-  edit(): void
+  LoadForm(): void
   {
     this.modo_edit = true;
+  }
+
+  edit(): void
+  {
+    this.modo_edit = false;
   }
   
   EditCancel()

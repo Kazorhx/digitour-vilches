@@ -34,7 +34,7 @@
                 <div class="sign-in-from">
                     <form [formGroup]="Form_Admin" (ngSubmit)="modo_edit ? edit() : create()" class="mt-4">
                         <div class="modal-animated">
-                            <div class="form-group">
+                            <!-- <div class="form-group">
                                 <label class="form-label" for="exampleInputText1">Nombre</label>
                                 <input type="text" formControlName="name" class="form-control" [class.is-invalid]="Form_Admin.get('name')?.invalid && Form_Admin.get('name')?.touched" id="exampleInputText1" placeholder="Ingrese el nombre... ej: Nombre Apellido" required>
                                 <div class="invalid-feedback">
@@ -53,7 +53,7 @@
                                         Debes ingresar el Teléfono!
                                     }
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputEmail3">Email</label>
                                 <input type="email" formControlName="email" class="form-control" [class.is-invalid]="Form_Admin.get('email')?.invalid && Form_Admin.get('email')?.touched" id="exampleInputEmail3" placeholder="Ingrese el correo o email... ej: administrador@email.com" required>

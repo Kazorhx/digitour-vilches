@@ -4,19 +4,27 @@ export interface AuthLoginRequest
     password: string;
 }
 
-export interface AuthResponse
+export interface AuthUser
 {
-    id: number;
     name: string;
-    email: string;
     role_id: number;
 }
 
-export interface APIResponseBase
+export interface AuthResponse
+{
+    // id: number;
+    // name: string;
+    // email: string;
+    // role_id: number;
+    user_type: string;
+    user: AuthUser;
+}
+
+export interface APIAuthResponseBase
 {
     success: boolean;
-    code: number;
-    status: string;
     message: string;
+    // status: string;
+    code: number;
     data: AuthResponse | null;
 }

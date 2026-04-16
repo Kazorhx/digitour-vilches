@@ -1,9 +1,12 @@
 import { Injectable, inject } from '@angular/core';
 import { Api } from '../../../core/services/api';
 import { Observable } from 'rxjs';
+import { AdminZone } from '../models/adminzone';
 import { ResponsesBase } from '../../../core/responses/responses-base';
-import {ResponseAdminBusiness } from '../responses/responseadminbusiness';
+import { ResponseAdminBusiness } from '../responses/responseadminbusiness';
 import { RequestAdminZone } from '../requests/requestadminzone';
+import { map } from 'rxjs/operators';
+import { AdminZoneMappers } from '../mappers/admin-zone-mappers';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +19,14 @@ export class AdminZoneService {
   
   getUsers(): Observable<ResponsesBase<ResponseAdminBusiness[]>>
   {
-    return this.api.get<ResponsesBase<ResponseAdminBusiness[]>>(this.Base_Path);
+    return this.api.get<ResponsesBase<AdminZone[]>>(this.Base_Path)
+    .pipe(
+      map(get_users => ({
+        ...get_users, data: get_users.data.map(mapper_get_users => 
+          AdminZoneMappers.ToResponse(mapper_get_users))
+        })
+      )
+    );
   }
 
   getUsersById(id: number): Observable<ResponsesBase<ResponseAdminBusiness>>

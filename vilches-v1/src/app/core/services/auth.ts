@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Api } from './api';
 import { Observable } from 'rxjs';
-import { APIResponseBase, AuthLoginRequest } from '../models/auth.model';
+import { APIAuthResponseBase, AuthLoginRequest } from '../models/auth.model';
 
 @Injectable({
   providedIn: 'root',
@@ -23,8 +23,8 @@ export class Auth {
   }
   // Para el nombre del administrador logueado....
 
-  login(data: AuthLoginRequest): Observable<APIResponseBase>
+  login(data: AuthLoginRequest): Observable<APIAuthResponseBase>
   {
-    return this.api.post<APIResponseBase>('users/authenticated', data);
+    return this.api.post<APIAuthResponseBase>('/login-admin', data); // URI FALSA: users/authenticated
   }
 }

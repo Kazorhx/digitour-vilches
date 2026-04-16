@@ -52,9 +52,9 @@ export class StoreAdminZone {
   {
     
     this.Form_Admin = this.Form_Builder.group({
-      name: ['', Validators.required],
-      phone: ['', Validators.required],
-      email: ['', Validators.required],
+      // name: ['', Validators.required],
+      // phone: ['', Validators.required],
+      email: ['', Validators.required, Validators.email],
       password: ['', Validators.required],
     });
   }
@@ -79,9 +79,9 @@ export class StoreAdminZone {
     const formValue = this.Form_Admin.value;
 
     const request: RequestAdminZone = {
-      name: formValue.name,
-      role_id: 2,
-      phone: formValue.phone,
+      // name: formValue.name,
+      // role_id: 2,
+      // phone: formValue.phone,
       email: formValue.email,
       password: formValue.password
     };
@@ -118,9 +118,9 @@ export class StoreAdminZone {
     const formValue = this.Form_Admin.value;
 
     const request: Partial<RequestAdminZone> = {
-      name: formValue.name,
-      role_id: 2,
-      phone: formValue.phone,
+      // name: formValue.name,
+      // role_id: 2,
+      // phone: formValue.phone,
       email: formValue.email,
       password: formValue.password
     };
