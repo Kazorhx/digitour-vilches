@@ -1,5 +1,7 @@
 import { AdminZone } from "../models/adminzone";
+import { CartelVilches } from "../models/cartel-vilches.model";
 import { ResponseAdminBusiness } from "../responses/responseadminbusiness";
+import { ResponsesCartelVilches } from "../responses/responseadminbusiness";
 
 export class AdminZoneMappers
 {
@@ -10,6 +12,16 @@ export class AdminZoneMappers
             name: model_admin_zone.name,
             phone: model_admin_zone.phone,
             email: model_admin_zone.email,
+        };
+    }
+    
+    static ToResponseCartelVilches(model_cartel_vilches: CartelVilches): ResponsesCartelVilches
+    {
+        return {
+            region_id: model_cartel_vilches.region_id,
+            color_titulo: model_cartel_vilches.color_titulo,
+            eslogan: model_cartel_vilches.eslogan,
+            atractivos: model_cartel_vilches.atractivos,
         };
     }
 }

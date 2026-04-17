@@ -87,8 +87,8 @@
                                 {
                                     <tr>
                                         <td> {{ user.id }} </td>
-                                        <td> {{ user.name }} </td>
-                                        <td> {{ user.phone }} </td>
+                                        <td> {{ user.name || '-' }} </td>
+                                        <td> {{ user.phone || '-' }} </td>
                                         <td> {{ user.email }} </td>
                                         <td>
                                             <div class="d-flex justify-content-center gap-2">
@@ -128,8 +128,8 @@
         </div>
         <div class="modal-body">
             <!-- User -->
-                <p><strong>Nombre:</strong> {{ user()?.name }} </p>
-                <p><strong>Teléfono:</strong> {{ user()?.phone }} </p>
+                <p><strong>Nombre:</strong> {{ user()?.name || '-' }} </p>
+                <p><strong>Teléfono:</strong> {{ user()?.phone || '-' }} </p>
                 <p><strong>Email:</strong> {{ user()?.email }} </p>
         </div>
         <div class="modal-footer">

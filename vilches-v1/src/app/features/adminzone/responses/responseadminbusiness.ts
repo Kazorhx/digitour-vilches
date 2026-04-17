@@ -6,6 +6,14 @@ export interface ResponseAdminBusiness
     email: string;
 }
 
+export interface ResponsesCartelVilches
+{
+    region_id: number;
+    color_titulo: string;
+    eslogan: string;
+    atractivos: string;
+}
+
 // export interface AdminBusinessResponseBase<T>
 // {
 //     success: boolean;
