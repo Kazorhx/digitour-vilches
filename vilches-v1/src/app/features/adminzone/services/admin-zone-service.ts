@@ -34,7 +34,7 @@ export class AdminZoneService {
     return this.api.get<ResponsesBase<ResponseAdminBusiness>>(`${this.Base_Path}/${id}`);
   }
 
-  createUser(user: RequestAdminZone)
+  createUser(user: RequestAdminZone) // ENDPOINT PROD: https://digitour.cl/vilches/registro-admin-negocio
   {
     return this.api.post<ResponsesBase<ResponseAdminBusiness>>(this.Base_Path, user);
   }

@@ -12,6 +12,13 @@ export interface ResponsesCartelVilches
     color_titulo: string;
     eslogan: string;
     atractivos: string;
+    region: ResponsesRegiones;
+}
+
+export interface ResponsesRegiones
+{
+    id: number;
+    nombre: string;
 }
 
 // export interface AdminBusinessResponseBase<T>

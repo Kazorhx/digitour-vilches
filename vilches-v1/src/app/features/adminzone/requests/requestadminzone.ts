@@ -6,3 +6,11 @@ export interface RequestAdminZone
     email: string;
     password: string;
 }
+
+export interface RequestsCartelVilches
+{
+    region_id: number;
+    color_titulo: string;
+    eslogan: string;
+    atractivos: string;
+}

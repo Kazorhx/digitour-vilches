@@ -4,42 +4,83 @@
 <div class="container">
     <div class="row">
         <div class="col-sm-12 col-lg-6">
+            <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+                        <path
+                        d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                </symbol>
+                <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+                        <path
+                        d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+                </symbol>
+            </svg>
+            @if (Success_Message)
+            {
+                <div class="alert alert-success d-flex align-items-center" role="alert">
+                    <svg class="bi flex-shrink-0 me-2" width="24" height="24">
+                        <use xlink:href="#check-circle-fill" />
+                    </svg>
+                    <div>
+                        {{ Success_Message }}
+                    </div>
+                </div>
+            }
+            @if (Error_Message)
+            {
+                <div class="alert alert-success d-flex align-items-center" role="alert">
+                    <svg class="bi flex-shrink-0 me-2" width="24" height="24">
+                        <use xlink:href="#check-circle-fill" />
+                    </svg>
+                    <div>
+                        {{ Error_Message }}
+                    </div>
+                </div>
+            }
             <div class="card">
                 <div class="card-header d-flex justify-content-between bg-primary">
                     <div class="header-title">
                         <h4 class="card-title text-white">Cartel de Información de Vilches</h4>
                     </div>
-                    <button class="btn btn-outline-light mb-1" (click)="LoadForm()">
-                        <!-- <i class="las la-edit me-0"></i> -->
-                        Editar
-                    </button>
+                    @if (modo_edit === false)
+                    {
+                        <button class="btn btn-outline-light mb-1" (click)="LoadForm()">
+                            <!-- <i class="las la-edit me-0"></i> -->
+                            Editar
+                        </button>
+                    }
+                    @else
+                    {
+                        <button class="btn btn-outline-light mb-1" (click)="LoadForm()" disabled>
+                            <!-- <i class="las la-edit me-0"></i> -->
+                            Editar
+                        </button>
+                    }
                 </div>
                 <div class="card-body">
-                    <form (ngSubmit)="edit()">
+                    <form [formGroup]="Form_Group_Cartel_Vilches" (ngSubmit)="Edit()">
                         @if (modo_edit === false)
                         {
                             <div class="form-group">
                                 <label class="form-label" for="exampleFormControlSelect1">Región</label>
-                                <select class="form-select" id="exampleFormControlSelect1" disabled="">
-                                    <option disabled="">Seleccione la Región</option>
-                                    <option>Región Metropolitana</option>
-                                    <option>Región del Bío Bío</option>
-                                    <option selected="">Región del Maule</option>
-                                    <option>Región de los Lagos</option>
-                                    <option>Región de la Araucanía</option>
+                                <select class="form-select" formControlName="region_id" id="exampleFormControlSelect1">
+                                    <option value="" disabled selected>Seleccione la Región</option>
+                                    @for (region of regiones(); track $index)
+                                    {
+                                        <option [value]="region.id">{{ region.nombre }}</option>
+                                    }
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputcolor">Color de Título</label>
-                                <input type="color" class="form-control" id="exampleInputcolor" disabled="" value="#50b5ff">
+                                <input type="color" formControlName="color_titulo" class="form-control" id="exampleInputcolor" value="#50b5ff">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputPlaceholder">Eslogan</label>
-                                <input type="text" class="form-control" id="exampleInputPlaceholder" disabled="" placeholder="Ingrese un eslogan..." value="Donde la naturaleza te Enamora">
+                                <input type="text" formControlName="eslogan" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese un eslogan...">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputPlaceholder">Atractivos</label>
-                                <input type="text" class="form-control" id="exampleInputPlaceholder" disabled="" value="Bosques, Cascadas, Aventura, Cultura" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
+                                <input type="text" formControlName="atractivos" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
                             </div>
                             <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancel()" disabled="">Cancelar</button>
                             <button type="submit" class="btn btn-primary mb-1" disabled="">
@@ -50,26 +91,25 @@
                         {
                             <div class="form-group">
                                 <label class="form-label" for="exampleFormControlSelect1">Región</label>
-                                <select class="form-select" id="exampleFormControlSelect1">
-                                    <option selected="">Seleccione la Región</option>
-                                    <option>Región Metropolitana</option>
-                                    <option>Región del Bío Bío</option>
-                                    <option>Región del Maule</option>
-                                    <option>Región de los Lagos</option>
-                                    <option>Región de la Araucanía</option>
+                                <select formControlName="region_id" class="form-select" id="exampleFormControlSelect1">
+                                    <option value="" disabled selected>Seleccione la Región</option>
+                                    @for (region of regiones(); track $index)
+                                    {
+                                        <option [value]="region.id">{{ region.nombre }}</option>
+                                    }
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputcolor">Color de Título</label>
-                                <input type="color" class="form-control" id="exampleInputcolor" value="#50b5ff">
+                                <input type="color" formControlName="color_titulo" class="form-control" id="exampleInputcolor" value="#50b5ff">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputPlaceholder">Eslogan</label>
-                                <input type="text" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese un eslogan..." value="Donde la naturaleza te Enamora">
+                                <input type="text" formControlName="eslogan" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese un eslogan...">
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="exampleInputPlaceholder">Lugares</label>
-                                <input type="text" class="form-control" id="exampleInputPlaceholder" value="Bosques, Cascadas, Aventura, Cultura" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
+                                <label class="form-label" for="exampleInputPlaceholder">Atractivos</label>
+                                <input type="text" formControlName="atractivos" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
                             </div>
                             <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancel()">Cancelar</button>
                             <button type="submit" class="btn btn-primary mb-1">

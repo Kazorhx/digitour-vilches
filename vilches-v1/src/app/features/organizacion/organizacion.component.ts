@@ -1,9 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { OrganizacionService } from './organizacion.service';
 import { BannerComponent } from './components/banner/banner';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
+import { CartelVilchesService } from '../adminzone/services/cartel-vilches-service';
+import { ResponsesCartelVilches } from '../adminzone/responses/responseadminbusiness';
+import { Inject, inject } from '@angular/core';
 
 @Component({
   selector: 'app-organizacion',
@@ -23,8 +26,26 @@ export class OrganizacionComponent implements OnInit {
 
   constructor(private organizacionService: OrganizacionService) { }
 
+  private Cartel_Vilches_Service = inject(CartelVilchesService);
+
+  public cartel_vilches = signal<ResponsesCartelVilches|null>(null);
+
   ngOnInit(): void {
     this.cargarDatosAsincronos();
+    this.loadCartelVilches();
+  }
+
+  loadCartelVilches(): void
+  {
+    this.Cartel_Vilches_Service.getCartelVilches().subscribe({
+      next: (get_cartel_vilches) => {
+        this.cartel_vilches.set(get_cartel_vilches.data);
+        console.log(get_cartel_vilches);
+      },
+      error: (error_get_cartel_vilches) => {
+        console.log(error_get_cartel_vilches);
+      }
+    });
   }
 
   cargarDatosAsincronos() {

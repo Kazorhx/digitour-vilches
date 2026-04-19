@@ -18,7 +18,7 @@
         <div class="text-center mt-3">
           <p class="text-uppercase fw-semibold mb-1"
             style="color: #a8f0c0; letter-spacing: 6px; font-size: 0.85rem; text-shadow: 0 1px 4px rgba(0,0,0,0.5);">
-            ✦ &nbsp; Región del Maule, Chile &nbsp; ✦
+            ✦ &nbsp; Región del Maule, Chile &nbsp; ✦ <!-- {{ cartel_vilches()?.region?.nombre }} -->
           </p>
 
           <!-- VILCHES: el nombre  -->
@@ -28,7 +28,7 @@
                      color: transparent;
                      letter-spacing: 4px;
                      line-height: 0.85;
-                     text-shadow: 0 6px 30px rgba(140,249,168,0.2);">
+                     text-shadow: 0 6px 30px rgba(140,249,168,0.2);"> <!-- [style.-webkit-text-stroke]="'3px' + cartel_vilches()?.color_titulo || '#8cf0a8'" -->
             VILCHES
           </h1>
 
@@ -38,13 +38,13 @@
                      letter-spacing: 1px;
                      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
                      font-style: italic;">
-            Donde la Naturaleza <span style="color:#ffffff;">te Enamora</span>
+            Donde la Naturaleza <span style="color:#ffffff;">te Enamora</span> <!-- {{ cartel_vilches()?.eslogan }} -->
           </h2>
 
           <!-- Descriptores -->
           <p class="text-white-50 fw-light mb-0"
             style="font-size: 0.95rem; letter-spacing: 2px; text-shadow: 0 1px 6px rgba(0,0,0,0.5);">
-            Bosques · Cascadas · Aventura · Cultura
+            Bosques · Cascadas · Aventura · Cultura <!-- {{ cartel_vilches()?.atractivos }} -->
           </p>
         </div>
 
