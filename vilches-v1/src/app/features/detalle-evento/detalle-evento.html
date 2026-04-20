@@ -167,23 +167,15 @@
             <div class="de-meta-item mb-3"><i class="ri-map-pin-line"></i>{{ evento.ubicacion }}</div>
             <hr class="my-3">
 
-            <!-- Si está logueado: botón de acción (sin backend aun) -->
-            <div *ngIf="isLoggedIn">
-              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill" style="font-size: 1rem;" disabled>
-                <i class="ri-checkbox-circle-line me-2"></i>INSCRIBIRSE AL EVENTO
-              </button>
-              <p class="de-login-hint mt-2 text-muted">
-                <i class="ri-information-line me-1"></i>La inscripción estará disponible pronto.
-              </p>
-            </div>
-
-            <!-- Si NO está logueado -->
+            <!-- Lógica de botones de inscripción -->
+            
+            <!-- Bloque para usuarios NO logueados -->
             <div *ngIf="!isLoggedIn">
-              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill" data-bs-toggle="modal"
-                data-bs-target="#exampleModalScrollable" style="font-size: 1.1rem;">
+              <button class="btn btn-success w-100 fw-bold py-3 rounded-pill shadow-sm" data-bs-toggle="modal"
+                data-bs-target="#exampleModalScrollable" style="font-size: 1.1rem; letter-spacing: 0.5px;">
                 <i class="ri-checkbox-circle-line me-2"></i>INSCRIBIRSE
               </button>
-              <p class="de-login-hint mt-2">
+              <p class="de-login-hint mt-3 text-center">
                 ¿Ya tienes cuenta? Inicia sesión.<br>
                 ¿Eres nuevo?
                 <a data-bs-toggle="modal" data-bs-target="#exampleModalScrollable" class="text-success fw-bold"
@@ -191,68 +183,22 @@
               </p>
             </div>
 
-            <!-- Confirmación enviada -->
-            <div *ngIf="inscripcionEnviada" class="de-confirm-box">
-              <i class="ri-checkbox-circle-fill text-success" style="font-size: 2.5rem;"></i>
-              <h6 class="fw-bold text-success mt-2 mb-1">¡Inscripción exitosa!</h6>
-              <p class="text-secondary small mb-3">
-                Te has inscrito correctamente. Recibirás confirmación pronto.
-              </p>
-              <button class="btn btn-outline-success btn-sm rounded-pill" (click)="resetInscripcion()">
-                Cerrar
-              </button>
+            <!-- Bloque para usuarios logueados -->
+            <div *ngIf="isLoggedIn">
+               <!-- Si aún no se inscribe -->
+               <button *ngIf="!inscripcionEnviada" class="btn btn-success w-100 fw-bold py-3 rounded-pill shadow-sm" style="font-size: 1.1rem; letter-spacing: 0.5px;" (click)="enviarInscripcion()">
+                 <i class="ri-checkbox-circle-line me-2"></i>INSCRIBIRSE
+               </button>
+
+               <!-- Si ya se inscribió -->
+               <button *ngIf="inscripcionEnviada" class="btn btn-secondary w-100 fw-bold py-3 rounded-pill shadow-sm" style="font-size: 1.1rem; letter-spacing: 0.5px;" disabled>
+                 <i class="ri-check-double-line me-2"></i>INSCRITO
+               </button>
+               
+               <p class="de-login-hint mt-3 text-center text-muted" *ngIf="inscripcionEnviada">
+                 <i class="ri-information-line me-1"></i>Ya estás inscrito a este evento.
+               </p>
             </div>
-
-            <!-- Formulario de inscripción -->
-            <div *ngIf="!inscripcionEnviada">
-              <div class="mb-3">
-                <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
-                  Nombre completo <span class="text-danger">*</span>
-                </label>
-                <input type="text" class="form-control" placeholder="Tu nombre" [(ngModel)]="form.nombre"
-                  [class.is-invalid]="inscripcionError && !form.nombre.trim()"
-                  style="border-radius: 0.5rem; font-size: 0.9rem;">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
-                  Teléfono <span class="text-danger">*</span>
-                </label>
-                <input type="tel" class="form-control" placeholder="+56 9 XXXX XXXX" [(ngModel)]="form.telefono"
-                  [class.is-invalid]="inscripcionError && !form.telefono.trim()"
-                  style="border-radius: 0.5rem; font-size: 0.9rem;">
-              </div>
-              <div class="mb-3">
-                <label class="form-label fw-semibold" style="color: #4a5568; font-size: 0.88rem;">
-                  Código VLT <span class="text-muted">(opcional)</span>
-                </label>
-                <input type="text" class="form-control" placeholder="VLT-XXXX" [(ngModel)]="form.codigo"
-                  style="border-radius: 0.5rem; font-size: 0.9rem;">
-              </div>
-              <div *ngIf="inscripcionError" class="alert alert-danger py-2 mb-3"
-                style="font-size: 0.85rem; border-radius: 0.5rem;">
-                <i class="ri-error-warning-line me-1"></i>Nombre y teléfono son obligatorios.
-              </div>
-              <button class="btn btn-success w-100 fw-bold py-2 rounded-pill" (click)="enviarInscripcion()"
-                style="font-size: 1rem;">
-                <i class="ri-checkbox-circle-line me-2"></i>Inscribirse al evento
-              </button>
-            </div>
-
-          </div>
-
-          <!-- Si NO está logueado -->
-          <div *ngIf="!isLoggedIn">
-            <button class="btn btn-outline-success w-100 fw-bold py-2 rounded-pill" data-bs-toggle="modal"
-              data-bs-target="#exampleModalScrollable" style="font-size: 1rem;">
-              <i class="ri-login-circle-line me-2"></i>Iniciar sesión
-            </button>
-            <p class="de-login-hint mt-2">
-              Debes tener una cuenta para inscribirte.<br>
-                <a data-bs-toggle="modal" data-bs-target="#exampleModalScrollable" class="text-success fw-semibold"
-                style="text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer;">REGÍSTRATE GRATIS</a>
-              o inicia sesión para continuar.
-            </p>
-          </div>
 
 
 

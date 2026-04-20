@@ -72,14 +72,8 @@ export class DetallePackComponent implements OnInit {
   }
 
   enviarSolicitud(): void {
-    if (!this.form.nombre.trim() || !this.form.telefono.trim()) {
-      this.solicitudError = true;
-      return;
-    }
-    this.solicitudError = false;
+    // Aquí iría la lógica del backend para guardar al usuario actual en la reserva del pack
     this.solicitudEnviada = true;
-    this.form = { nombre: '', email: '', telefono: '', fecha: '', personas: 1 };
-    // TODO (backend): this.service.solicitarPack(packId, this.form).subscribe(...)
   }
 
   resetSolicitud(): void {

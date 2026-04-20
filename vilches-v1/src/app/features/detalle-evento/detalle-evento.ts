@@ -73,14 +73,8 @@ export class DetalleEventoComponent implements OnInit {
   }
 
   enviarInscripcion(): void {
-    if (!this.form.nombre.trim() || !this.form.telefono.trim()) {
-      this.inscripcionError = true;
-      return;
-    }
-    this.inscripcionError = false;
+    // Aquí iría la lógica del backend para guardar al usuario en el evento
     this.inscripcionEnviada = true;
-    this.form = { nombre: '', telefono: '', codigo: '' };
-    // TODO (backend): this.service.inscribirse(eventoId, this.form).subscribe(...)
   }
 
   resetInscripcion(): void {
