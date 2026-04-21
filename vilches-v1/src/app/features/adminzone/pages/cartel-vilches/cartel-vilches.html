@@ -39,7 +39,7 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between bg-primary">
                     <div class="header-title">
-                        <h4 class="card-title text-white">Cartel de Información de Vilches</h4>
+                        <h4 class="card-title text-white">Cabecera de Información de Vilches</h4>
                     </div>
                     @if (modo_edit === false)
                     {
@@ -84,7 +84,7 @@
                             </div>
                             <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancel()" disabled="">Cancelar</button>
                             <button type="submit" class="btn btn-primary mb-1" disabled="">
-                                <i class="ri-save-line me-1"></i>Enviar
+                                <i class="ri-save-line me-1"></i>Guardar
                             </button>
                         }
                         @else
@@ -111,9 +111,9 @@
                                 <label class="form-label" for="exampleInputPlaceholder">Atractivos</label>
                                 <input type="text" formControlName="atractivos" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
                             </div>
-                            <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancel()">Cancelar</button>
-                            <button type="submit" class="btn btn-primary mb-1">
-                                <i class="ri-save-line me-1"></i>Enviar
+                            <button type="button" id="btn-cancel" class="btn btn-outline-secondary mb-1" (click)="EditCancel()">Cancelar</button>
+                            <button type="submit" id="btn-submit" class="btn btn-primary mb-1">
+                                <i class="ri-save-line me-1"></i>Guardar
                             </button>
                         }
                 </form>

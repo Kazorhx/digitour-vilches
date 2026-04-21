@@ -23,7 +23,8 @@ export class Login {
   change_modal = false;
   login_admin = false;
   login_phone = false;
-  registry_phone = false;
+  forgot_password: boolean = false;
+  // registry_phone = false;
   
   response_code!: number;
   
@@ -136,15 +137,27 @@ export class Login {
     }
   }
   
-  ChangeToRegistryPhone(): void
+  ChangeForgotPassword(): void
   {
-    if (this.registry_phone === false)
+    if (this.forgot_password === false)
     {
-      this.registry_phone = true;
+      this.forgot_password = true;
     }
     else
     {
-      this.registry_phone = false;
+      this.forgot_password = false;
     }
   }
+  
+  // ChangeToRegistryPhone(): void
+  // {
+  //   if (this.registry_phone === false)
+  //   {
+  //     this.registry_phone = true;
+  //   }
+  //   else
+  //   {
+  //     this.registry_phone = false;
+  //   }
+  // }
 }

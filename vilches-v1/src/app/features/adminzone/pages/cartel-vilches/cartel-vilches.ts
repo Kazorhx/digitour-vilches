@@ -16,7 +16,7 @@ export class CartelVilches {
   modo_edit = false;
 
   private Cartel_Vilches_Service = inject(CartelVilchesService);
-  private Router_Cartel_Vilches = inject(Router);
+  // private Router_Cartel_Vilches = inject(Router);
   private Form_Builder_Cartel_Vilches = inject(FormBuilder);
 
   public cartel_vilches = signal<ResponsesCartelVilches|null>(null);

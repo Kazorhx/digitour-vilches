@@ -11,6 +11,11 @@
     animation: slideCardContent 0.45s ease forwards;
 }
 
+.btn-outline-secondary, .btn-primary {
+    margin-left: 250px;
+    margin-right: -245px;
+}
+
 @keyframes slideCardContent{
     from{
         transform: translateX(-120px);
@@ -19,5 +24,12 @@
     to{
         transform: translateX(0);
         opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .btn-outline-secondary, .btn-primary {
+        margin-left: 150px;
+        margin-right: -145px;
     }
 }
