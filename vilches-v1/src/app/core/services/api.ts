@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { Logger } from './logger';
+import { environment } from '../../../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +11,7 @@ export class Api {
   private http = inject(HttpClient);
   private readonly logger = inject(Logger);
 
-  private Endpoint_Base = 'https://service.digitour.cl/obi/api/v1'; // ENDPOINT FALSO: http://192.168.1.12:8003/api/api.vilches.cl/
+  private Endpoint_Base = environment.URL_Base; // ENDPOINT FALSO: http://192.168.1.12:8003/api/api.vilches.cl/
 
   post<T>(path: string, body: any): Observable<T>
   {
