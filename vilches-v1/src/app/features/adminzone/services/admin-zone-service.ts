@@ -31,7 +31,13 @@ export class AdminZoneService {
 
   getUsersById(id: number): Observable<ResponsesBase<ResponseAdminBusiness>>
   {
-    return this.api.get<ResponsesBase<ResponseAdminBusiness>>(`${this.Base_Path}/${id}`);
+    return this.api.get<ResponsesBase<AdminZone>>(`${this.Base_Path}/${id}`)
+    .pipe(
+      map(get_admin_business => ({
+          ...get_admin_business, data: AdminZoneMappers.ToResponse(get_admin_business.data)
+        })
+      )
+    );
   }
 
   createUser(user: RequestAdminZone) // ENDPOINT PROD: https://digitour.cl/vilches/registro-admin-negocio

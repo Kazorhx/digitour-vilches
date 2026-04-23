@@ -11,6 +11,7 @@ import { Dashboard } from './features/dashboard/dashboard';
 import { IndexAdminZone } from './features/adminzone/pages/index-admin-zone/index-admin-zone';
 import { StoreAdminZone } from './features/adminzone/pages/store-admin-zone/store-admin-zone';
 import { CartelVilches } from './features/adminzone/pages/cartel-vilches/cartel-vilches';
+import { PerfilAdmin } from './shared/components/perfil-admin/perfil-admin';
 import { InfoNegocioComponent } from './features/admin-negocio/info-negocio/info-negocio';
 import { MultimediaNegocioComponent } from './features/admin-negocio/multimedia-negocio/multimedia-negocio';
 import { EventosNegocioComponent } from './features/admin-negocio/eventos-negocio/eventos-negocio';
@@ -48,6 +49,7 @@ export const routes: Routes = [
             { path: 'index', component: IndexAdminZone, data: { breadcrumb: 'Admin Index' } },
             // { path: 'adminzone/store', component: StoreAdminZone }
             { path: 'informacion-general', component: CartelVilches },
+            { path: 'perfil-admin', component: PerfilAdmin },
         ]
     },
     {
