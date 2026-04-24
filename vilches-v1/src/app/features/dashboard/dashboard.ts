@@ -146,21 +146,35 @@ export class Dashboard implements AfterViewInit {
 
 
       initComplete: function () {
-        this.api().columns().every(function () {
+        const api = this.api();
+
+        api.columns().every(function (index) {
           let column = this;
-          
-          let footer = column.footer();
 
-          if (!footer) return;
+          // tomar la segunda fila del thead
+          let header = api.table().header();
+          let secondRow = header.querySelectorAll('tr')[1];
 
-          let title = footer.textContent;
+          if (!secondRow) return;
 
+          let cell = secondRow.children[index];
+
+          // evitar filtro en columna acciones
+          if (index === 4) {
+            cell.innerHTML = '';
+            return;
+          }
+
+          let title = column.header().textContent?.trim();
           let input = document.createElement('input');
-          input.placeholder = title;
-          input.style.width = '100%';
-          input.classList.add('form-control', 'form-control-sm');
+          input.placeholder = 'Filtrar ' + title;
+          input.className = 'form-control form-control-sm';
 
-          column.footer().replaceChildren(input);
+          cell.innerHTML = '';
+          cell.appendChild(input);
+
+          input.addEventListener('click', (e) => e.stopPropagation());
+          input.addEventListener('mousedown', (e) => e.stopPropagation());
 
           input.addEventListener('keyup', () => {
             column.search(input.value).draw();
@@ -201,21 +215,35 @@ export class Dashboard implements AfterViewInit {
 
 
       initComplete: function () {
-        this.api().columns().every(function () {
+        const api = this.api();
+
+        api.columns().every(function (index) {
           let column = this;
-          
-          let footer = column.footer();
 
-          if (!footer) return;
+          // tomar la segunda fila del thead
+          let header = api.table().header();
+          let secondRow = header.querySelectorAll('tr')[1];
 
-          let title = footer.textContent;
+          if (!secondRow) return;
 
+          let cell = secondRow.children[index];
+
+          // evitar filtro en columna acciones
+          if (index === 4) {
+            cell.innerHTML = '';
+            return;
+          }
+
+          let title = column.header().textContent?.trim();
           let input = document.createElement('input');
-          input.placeholder = title;
-          input.style.width = '100%';
-          input.classList.add('form-control', 'form-control-sm');
+          input.placeholder = 'Filtrar ' + title;
+          input.className = 'form-control form-control-sm';
 
-          column.footer().replaceChildren(input);
+          cell.innerHTML = '';
+          cell.appendChild(input);
+
+          input.addEventListener('click', (e) => e.stopPropagation());
+          input.addEventListener('mousedown', (e) => e.stopPropagation());
 
           input.addEventListener('keyup', () => {
             column.search(input.value).draw();

@@ -17,6 +17,7 @@ export interface AuthResponse
     // email: string;
     // role_id: number;
     user_type: string;
+    token: string;
     user: AuthUser;
 }
 

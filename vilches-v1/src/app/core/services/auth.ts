@@ -23,6 +23,18 @@ export class Auth {
   }
   // Para el nombre del administrador logueado....
 
+  getToken(): string | null
+  {
+    return localStorage.getItem('token');
+  }
+
+  sessionToken(auth_response: APIAuthResponseBase)
+  {
+    const data_token = auth_response.data;
+
+    localStorage.setItem('token', data_token!.token);
+  }
+
   login(data: AuthLoginRequest): Observable<APIAuthResponseBase>
   {
     return this.api.post<APIAuthResponseBase>('/login-admin', data); // URI FALSA: users/authenticated

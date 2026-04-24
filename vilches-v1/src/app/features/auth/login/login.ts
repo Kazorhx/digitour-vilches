@@ -47,10 +47,12 @@ export class Login {
         {
           this.error_login = '';
 
+          this.Auth_Login.sessionToken(login_response);
+
           // Name Administrador Logueado
           localStorage.setItem('user', JSON.stringify(login_response.data.user));
           
-          // console.log(login_response);
+          console.log(login_response);
 
           const modalElement = document.getElementById('exampleModalScrollable');
           if (modalElement) {
