@@ -4,6 +4,7 @@ export interface AuthLoginRequest
     password: string;
 }
 
+// LOGIN USER ADMIN....
 export interface AuthUser
 {
     name: string;
@@ -28,4 +29,28 @@ export interface APIAuthResponseBase
     // status: string;
     code: number;
     data: AuthResponse | null;
+}
+
+// LOGIN TURISTA....
+export interface AuthTourist
+{
+    nickname: string;
+    phone: string;
+    email: string;
+}
+
+export interface AuthTouristResponse
+{
+    user_type: string;
+    token: string;
+    user: AuthTourist;
+}
+
+export interface APIAuthTouristResponseBase
+{
+    success: boolean;
+    message: string;
+    // status: string;
+    code: number;
+    data: AuthTouristResponse | null;
 }

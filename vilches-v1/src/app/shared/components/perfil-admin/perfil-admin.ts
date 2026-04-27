@@ -3,7 +3,7 @@ import { AdminZoneService } from '../../../features/adminzone/services/admin-zon
 import { Auth } from '../../../core/services/auth';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { ResponseAdminBusiness } from '../../../features/adminzone/responses/responseadminbusiness';
+import { ResponseAdminBusiness, ResponseRows } from '../../../features/adminzone/responses/responseadminbusiness';
 
 @Component({
   selector: 'app-perfil-admin',
@@ -21,7 +21,7 @@ export class PerfilAdmin {
   
   public user: any;
 
-  public user_login = signal<ResponseAdminBusiness | null>(null);
+  public user_login = signal<ResponseRows | null>(null);
 
   Form_Group_Perfil_Admin!: FormGroup;
 

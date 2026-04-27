@@ -68,22 +68,20 @@
                         <table id="datatable" class="table table-striped table-bordered">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Nombre</th>
-                                    <th>Teléfono</th>
-                                    <th>Correo</th>
-                                    <th class="text-center">Acciones</th>
+                                    @for (column of users_columns(); track $index)
+                                    {
+                                        <th>{{ column.label }}</th>
+                                    }
                                 </tr>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Nombre</th>
-                                    <th>Teléfono</th>
-                                    <th>Correo</th>
-                                    <th class="text-center">Acciones</th>
+                                    @for (column of users_columns(); track $index)
+                                    {
+                                        <th>{{ column.label }}</th>
+                                    }
                                 </tr>
                             </thead>
                             <tbody>
-                                @for (user of users(); track user.id)
+                                @for (user of users_rows(); track user.id)
                                 {
                                     <tr>
                                         <td> {{ user.id }} </td>
@@ -130,7 +128,7 @@
             <!-- User -->
                 <p><strong>Nombre:</strong> {{ user()?.name || '-' }} </p>
                 <p><strong>Teléfono:</strong> {{ user()?.phone || '-' }} </p>
-                <p><strong>Email:</strong> {{ user()?.email }} </p>
+                <p><strong>Email:</strong> {{ user()?.email || '-' }} </p>
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK!</button>

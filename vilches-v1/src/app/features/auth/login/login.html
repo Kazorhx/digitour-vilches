@@ -32,7 +32,7 @@
             </div>
             <div class="modal-body">
                 <div class="sign-in-from">
-                    <form [formGroup]="Form_Login" (ngSubmit)="ProcessLogin()" class="mt-4">
+                    <form [formGroup]="Form_Login" (ngSubmit)="login_admin ? ProcessLoginAdmin() : ProcessLoginTourists()" class="mt-4">
                         @if (login_admin === false)
                         {
                             @if (change_modal === false)

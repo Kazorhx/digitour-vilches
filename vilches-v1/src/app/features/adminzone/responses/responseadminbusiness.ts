@@ -1,5 +1,17 @@
 export interface ResponseAdminBusiness
 {
+    columns: ResponseColumns[];
+    rows: ResponseRows[];
+}
+
+export interface ResponseColumns
+{
+    key: string;
+    label: string;
+}
+
+export interface ResponseRows
+{
     id: number;
     name: string;
     phone: string;

@@ -30,9 +30,18 @@
                         <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Servicios</button>
                         <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Eventos</button> 
                     </li>-->
-                    <li>
-                        <button type="button" class="btn btn-success mb-1" style="margin-left: 25px;" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">Iniciar Sesión</button>
-                    </li>
+                    @if (tourist())
+                    {
+                        <li>
+                            {{ tourist()?.nickname }}
+                        </li>
+                    }
+                    @else
+                    {
+                        <li>
+                            <button type="button" class="btn btn-success mb-1" style="margin-left: 25px;" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">Iniciar Sesión</button>
+                        </li>
+                    }
                 </ul>               
             </div>
         </nav>

@@ -1,7 +1,7 @@
-import { AdminZone } from "../models/adminzone";
+import { AdminZone, Rows } from "../models/adminzone";
 import { CartelVilches, Regiones } from "../models/cartel-vilches.model";
 import { RequestsCartelVilches } from "../requests/requestadminzone";
-import { ResponseAdminBusiness } from "../responses/responseadminbusiness";
+import { ResponseAdminBusiness, ResponseRows } from "../responses/responseadminbusiness";
 import { ResponsesCartelVilches } from "../responses/responseadminbusiness";
 import { ResponsesRegiones } from "../responses/responseadminbusiness";
 
@@ -10,10 +10,18 @@ export class AdminZoneMappers
     static ToResponse(model_admin_zone: AdminZone): ResponseAdminBusiness
     {
         return {
-            id: model_admin_zone.id,
-            name: model_admin_zone.name,
-            phone: model_admin_zone.phone,
-            email: model_admin_zone.email,
+            columns: model_admin_zone.columns,
+            rows: model_admin_zone.rows,
+        };
+    }
+
+    static FromResponseToModel(model_admin_zone_rows: Rows): ResponseRows
+    {
+        return {
+            id: model_admin_zone_rows.id,
+            name: model_admin_zone_rows.name,
+            phone: model_admin_zone_rows.phone,
+            email: model_admin_zone_rows.email,
         };
     }
     
@@ -36,6 +44,7 @@ export class AdminZoneMappers
         };
     }
 
+    // SOLICITUDES....
     static ToRequestCartelVilches(model_cartel_vilches: Partial<CartelVilches>): Partial<RequestsCartelVilches>
     {
         return {

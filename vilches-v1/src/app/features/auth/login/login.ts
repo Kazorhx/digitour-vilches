@@ -37,11 +37,11 @@ export class Login {
     password: ['', [Validators.required]]
   });
 
-  ProcessLogin(): void
+  ProcessLoginAdmin(): void
   {
     const body = this.Form_Login.getRawValue();
     
-    this.Auth_Login.login(body).subscribe({
+    this.Auth_Login.loginAdmin(body).subscribe({
       next: (login_response: any) => {
         if (login_response.success && login_response.data.user.role_id === 1)
         {
@@ -98,6 +98,51 @@ export class Login {
           this.response_code = login_response.code;
           this.error_login = login_response.message;
           console.log(login_response.data);
+        }
+      },
+      error: (err_login) => {
+        this.error_login = 'Error Interno del Servidor';
+        console.log(err_login);
+      }
+    });
+  }
+
+  ProcessLoginTourists(): void
+  {
+    const body = this.Form_Login.getRawValue();
+    
+    this.Auth_Login.loginTourists(body).subscribe({
+      next: (login_response: any) => {
+        if (login_response.success && login_response.data.user_type === 'tourist')
+        {
+          this.error_login = '';
+
+          this.Auth_Login.sessionTokenTourist(login_response);
+
+          this.Auth_Login.setTourist(login_response.data.user);
+          
+          console.log(login_response);
+
+          const modalElement = document.getElementById('exampleModalScrollable');
+          if (modalElement) {
+            const modalInstance = bootstrap.Modal.getInstance(modalElement)
+            || new bootstrap.Modal(modalElement);
+            modalInstance.hide();
+          }
+
+          document.body.classList.remove('modal-open');
+          const backdrops = document.getElementsByClassName('modal-backdrop');
+          while (backdrops.length > 0) {
+            backdrops[0].remove();
+          }
+          // this.Router_Process_Login.navigate(['organizacion']);
+          // console.log(login_response.data);
+        }
+        else
+        {
+          this.response_code = login_response.code;
+          this.error_login = login_response.message;
+          console.log(login_response);
         }
       },
       error: (err_login) => {

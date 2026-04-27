@@ -1,7 +1,7 @@
 import { Component, signal, AfterViewInit } from '@angular/core';
 import { AdminZoneService } from '../../services/admin-zone-service';
 import { AdminZoneBridgeService } from '../../services/admin-zone-bridge-service';
-import { ResponseAdminBusiness } from '../../responses/responseadminbusiness';
+import { ResponseAdminBusiness, ResponseColumns, ResponseRows } from '../../responses/responseadminbusiness';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { Inject, inject } from '@angular/core';
@@ -15,16 +15,18 @@ import { effect } from '@angular/core';
   templateUrl: './index-admin-zone.html',
   styleUrl: './index-admin-zone.css',
 })
-export class IndexAdminZone implements AfterViewInit {
+export class IndexAdminZone{
 
   private Route_To_Form = inject(Router);
   private Admin_Zone_Service = inject(AdminZoneService);
   private Bridge_Index = inject(AdminZoneBridgeService);
+  private dataTable: any;
 
-  public users = signal<ResponseAdminBusiness[]>([]);
+  public users_columns = signal<ResponseColumns[]>([]);
+  public users_rows = signal<ResponseRows[]>([]);
   public isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
-  public user = signal<ResponseAdminBusiness | null>(null); // SEÑAL PARA EL GET BY ID....
+  public user = signal<ResponseRows | null>(null); // SEÑAL PARA EL GET BY ID....
   public userToDelete = signal<number | null>(null);
 
   modo_edit = false;
@@ -68,7 +70,7 @@ export class IndexAdminZone implements AfterViewInit {
     
   }
 
-  LoadEditionEvent(user: ResponseAdminBusiness): void
+  LoadEditionEvent(user: ResponseRows): void
   {
     this.modo_edit = true;
     
@@ -111,12 +113,17 @@ export class IndexAdminZone implements AfterViewInit {
       next: (response) => {
         if (response.success)
           {
-            this.users.set(response.data);
-            console.log(response);
+            this.users_rows.set(response.data.rows);
+            this.users_columns.set(response.data.columns);
+            console.log(this.users_rows());
+            // console.log(this.users_columns());
             // this.Success_Message = 'Administradores Listados';
             // setTimeout(() => {
             //   this.Success_Message = '';
             // }, 4000);
+            setTimeout(() => {
+              this.initTable();
+            }, 0);
           }
           else
           {
@@ -163,14 +170,20 @@ export class IndexAdminZone implements AfterViewInit {
     });
   }
   
-  ngAfterViewInit(): void {
-    setTimeout(() => {
-      this.initTable();
-    }, 200); // evita errores de render
-  }
+  // ngAfterViewInit(): void {
+  //   setTimeout(() => {
+  //     this.initTable();
+  //   }, 200); // evita errores de render
+  // }
 
   initTable() {
-    new DataTable('#datatable', {
+
+    if (this.dataTable)
+    {
+      this.dataTable.destroy();
+    }
+    
+    this.dataTable = new DataTable('#datatable', {
       paging: true,
       searching: true,
       ordering: true,
