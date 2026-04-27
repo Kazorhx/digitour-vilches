@@ -180,7 +180,7 @@ const MOCK_PACKS: Pack[] = [
       nombre: 'Cabañas del Bosque Vilches',
       avatar: 'assets/images/page-img/cabins.png',
       descripcion: 'Emprendimiento local comprometido con el turismo sustentable del Maule.',
-      instagram: 'https://instagram.com', whatsapp: 'https://wa.me/56912345678',
+      instagram: 'https://instagram.com',
     },
     colaboradores: [
       { nombre: 'Ana Morales', rol: 'Anfitriona', avatar: 'assets/images/avatars/03.png' },

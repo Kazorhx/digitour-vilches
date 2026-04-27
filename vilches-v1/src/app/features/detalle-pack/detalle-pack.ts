@@ -51,6 +51,17 @@ export class DetallePackComponent implements OnInit {
     });
   }
 
+  get whatsappLinkReserva(): string | null {
+    if (!this.pack?.organizador?.whatsapp) return null;
+    
+    const baseWa = this.pack.organizador.whatsapp.trim();
+    const mensaje = `Hola, estoy interesado en el pack "${this.pack.nombre}". ¿Podrían brindarme más información para solicitarlo?`;
+    const mensajeCodificado = encodeURIComponent(mensaje);
+    
+    const conector = baseWa.includes('?') ? '&' : '?';
+    return `${baseWa}${conector}text=${mensajeCodificado}`;
+  }
+
   get precioFormateado(): string {
     if (!this.pack) return '';
     return new Intl.NumberFormat('es-CL', {

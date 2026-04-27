@@ -166,36 +166,26 @@
 
             <!-- Lógica de botones de reserva -->
             
-            <!-- Bloque para usuarios NO logueados -->
-            <div *ngIf="!isLoggedIn">
-              <button class="btn btn-success w-100 fw-bold py-3 rounded-pill shadow-sm" data-bs-toggle="modal"
-                data-bs-target="#exampleModalScrollable" style="font-size: 1.1rem; letter-spacing: 0.5px;">
-                <i class="ri-suitcase-line me-2"></i>RESERVAR PACK
-              </button>
-              <p class="dp-login-hint mt-3 text-center">
-                ¿Ya tienes cuenta? Inicia sesión.<br>
-                ¿Eres nuevo?
-                <a data-bs-toggle="modal" data-bs-target="#exampleModalScrollable" class="text-success fw-bold"
-                  style="text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer;">REGÍSTRATE AQUÍ</a>
+            <div *ngIf="pack.organizador.whatsapp; else noWhatsapp">
+              <a [href]="whatsappLinkReserva" target="_blank"
+                class="btn btn-success w-100 fw-bold py-3 rounded-pill shadow-sm"
+                style="font-size: 1.1rem; letter-spacing: 0.5px; display: flex; justify-content: center; align-items: center; text-decoration: none;">
+                <i class="ri-whatsapp-line me-2" style="font-size: 1.4rem;"></i>SOLICITAR POR WHATSAPP
+              </a>
+              <p class="dp-login-hint mt-3 text-center text-muted" style="font-size: 0.9rem;">
+                <i class="ri-information-line me-1"></i>Contacta directamente al organizador para gestionar tu reserva y obtener más información.
               </p>
             </div>
 
-            <!-- Bloque para usuarios logueados -->
-            <div *ngIf="isLoggedIn">
-               <!-- Si aún no se reserva -->
-               <button *ngIf="!solicitudEnviada" class="btn btn-success w-100 fw-bold py-3 rounded-pill shadow-sm" style="font-size: 1.1rem; letter-spacing: 0.5px;" (click)="enviarSolicitud()">
-                 <i class="ri-suitcase-line me-2"></i>RESERVAR PACK
-               </button>
-
-               <!-- Si ya se reservó -->
-               <button *ngIf="solicitudEnviada" class="btn btn-secondary w-100 fw-bold py-3 rounded-pill shadow-sm" style="font-size: 1.1rem; letter-spacing: 0.5px;" disabled>
-                 <i class="ri-check-double-line me-2"></i>RESERVADO
-               </button>
-               
-               <p class="dp-login-hint mt-3 text-center text-muted" *ngIf="solicitudEnviada">
-                 <i class="ri-information-line me-1"></i>Ya has reservado este pack.
-               </p>
-            </div>
+            <ng-template #noWhatsapp>
+              <div class="p-4 rounded-4 text-center mt-2 shadow-sm" style="background-color: #f8f9fa; border: 1px dashed #dee2e6;">
+                <i class="ri-store-2-line text-secondary mb-2" style="font-size: 2.5rem;"></i>
+                <h6 class="fw-bold text-dark mt-2 mb-2">Contacto Presencial</h6>
+                <p class="text-muted mb-0" style="font-size: 0.9rem; line-height: 1.5;">
+                  Para más información y solicitar este pack, por favor diríjase al local del organizador (<strong>{{ pack.organizador.nombre }}</strong>) o contáctelos a través de sus redes sociales.
+                </p>
+              </div>
+            </ng-template>
 
 
 
