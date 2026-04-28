@@ -27,7 +27,7 @@ export class PerfilAdmin {
 
   ngOnInit(): void
   {
-    this.user = this.authService.getUser();
+    this.user = this.authService.loadUser();
     
     this.Form_Group_Perfil_Admin = this.Form_Builder_Admin_Zone.group({
       name: ['', Validators.required],

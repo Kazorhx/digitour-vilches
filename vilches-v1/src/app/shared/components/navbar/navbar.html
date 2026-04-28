@@ -22,18 +22,42 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav  ms-auto navbar-list" style="padding-top: 5px;">
-                    <!--<li>
-                        <a routerLink="/" class="  d-flex align-items-center">
-                            <i class="ri-home-line"></i>
-                        </a>
-                         <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Alojamiento</button>
-                        <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Servicios</button>
-                        <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Eventos</button> 
-                    </li>-->
                     @if (tourist())
                     {
-                        <li>
-                            {{ tourist()?.nickname }}
+                        <li class="nav-item dropdown">
+                            <a href="#" class="   d-flex align-items-center dropdown-toggle" id="drop-down-arrow" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-user-circle nav-user-icon" alt="user"></i>
+                                <div class="caption">
+                                    <h6 class="mb-0 line-height">{{ tourist()?.nickname }}</h6><!-- Administrador -->
+                                </div>
+                            </a>
+                            <div class="sub-drop dropdown-menu caption-menu" aria-labelledby="drop-down-arrow">
+                                <div class="card shadow-none m-0">
+                                    <div class="card-header  bg-primary">
+                                        <div class="header-title">
+                                            <h5 class="mb-0 text-white">Hola {{ tourist()?.nickname }}</h5> <!-- Admin -->
+                                            <span class="text-white font-size-12">Bienvenido!</span>
+                                        </div>
+                                    </div>
+                                    <a routerLink="/" class="iq-sub-card iq-bg-primary-hover">
+                                        <div class="d-flex align-items-center">
+                                            <div class="rounded card-icon bg-soft-primary">
+                                                <i class="ri-file-user-line"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h6 class="mb-0 ">Mi Perfil</h6>
+                                                <p class="mb-0 font-size-12">Ver detalles de mi cuenta.</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <div class="card-body p-0 ">
+                                        <div class="d-inline-block w-100 text-center p-3">
+                                            <a class="btn btn-primary iq-sign-btn" routerLink="/" role="button">Sign
+                                                out<i class="ri-login-box-line ms-2"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </li>
                     }
                     @else
@@ -42,6 +66,14 @@
                             <button type="button" class="btn btn-success mb-1" style="margin-left: 25px;" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">Iniciar Sesión</button>
                         </li>
                     }
+                    <!--<li>
+                        <a routerLink="/" class="  d-flex align-items-center">
+                            <i class="ri-home-line"></i>
+                        </a>
+                         <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Alojamiento</button>
+                        <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Servicios</button>
+                        <button type="button" class="btn btn-outline-success mb-1" style="margin-left: 25px;">Eventos</button> 
+                    </li>-->
                 </ul>               
             </div>
         </nav>

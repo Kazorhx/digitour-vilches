@@ -8,15 +8,11 @@ import { Auth } from '../../../core/services/auth';
   templateUrl: './private-navbar.html',
   styleUrl: './private-navbar.css',
 })
-export class PrivateNavbar implements OnInit {
+export class PrivateNavbar {
   
   private authService = inject(Auth);
 
-  public user: any;
-
-  ngOnInit() {
-    this.user = this.authService.getUser();
-  }
+  user = this.authService.getUser();
 
   // líneas de arriba para el Administrador logueado
   

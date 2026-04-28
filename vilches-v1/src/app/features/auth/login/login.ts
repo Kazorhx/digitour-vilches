@@ -50,7 +50,7 @@ export class Login {
           this.Auth_Login.sessionToken(login_response);
 
           // Name Administrador Logueado
-          localStorage.setItem('user', JSON.stringify(login_response.data.user));
+          this.Auth_Login.setUser(login_response.data.user);
           
           console.log(login_response);
 
@@ -73,8 +73,9 @@ export class Login {
         {
           this.error_login = '';
 
+          this.Auth_Login.sessionToken(login_response);
           // Name Administrador Logueado
-          localStorage.setItem('user', JSON.stringify(login_response.data));
+          this.Auth_Login.setUser(login_response.data.user);
           
           // console.log(login_response);
 

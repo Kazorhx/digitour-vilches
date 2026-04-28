@@ -12,19 +12,37 @@ export class Auth {
   private api = inject(Api);
 
   // Para el nombre del administrador logueado....
+  private user = signal<any>(this.loadUser());
   private tourist = signal<any>(this.loadTourist());
 
+  loadUser()
+  {
+    const user = localStorage.getItem('user');
+    return user ? JSON.parse(user) : null;
+  }
+  
+  getUser()
+  {
+    return this.user;
+  }
+  
+  setUser(user: any)
+  {
+    localStorage.setItem('user', JSON.stringify(user));
+    this.user.set(user);
+  }
+
+  clearUser() {
+    localStorage.removeItem('user');
+    this.user.set(null);
+  }
+  
+  // Para el nombre del turista logueado....
   loadTourist()
   {
     const tourist = localStorage.getItem('tourist');
     return tourist ? JSON.parse(tourist) : null;
   }
-
-  getUser() {
-    const user = localStorage.getItem('user');
-    return user ? JSON.parse(user) : null;
-  }
-  // Para el nombre del turista logueado....
 
   getTourist() 
   {

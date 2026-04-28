@@ -16,6 +16,7 @@ export class AdminZoneService {
   private api = inject(Api);
 
   private Base_Path = '/users';
+  private Create_Path = '/business-admin/register-link';
   
   getUsers(): Observable<ResponsesBase<ResponseAdminBusiness>>
   {
@@ -39,9 +40,9 @@ export class AdminZoneService {
     );
   }
 
-  createUser(user: RequestAdminZone) // ENDPOINT PROD: https://digitour.cl/vilches/registro-admin-negocio
+  createUser(user: RequestAdminZone)
   {
-    return this.api.post<ResponsesBase<ResponseAdminBusiness>>(this.Base_Path, user);
+    return this.api.post<ResponsesBase<ResponseAdminBusiness>>(this.Create_Path, user);
   }
   
   updateUser(id: number, user: Partial<RequestAdminZone>)

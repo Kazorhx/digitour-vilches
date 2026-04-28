@@ -10,14 +10,10 @@ import { Auth } from '../../../core/services/auth';
   templateUrl: './admin-negocio-navbar.html',
   styleUrl: './admin-negocio-navbar.css',
 })
-export class AdminNegocioNavbar implements OnInit {
+export class AdminNegocioNavbar {
   
   private authService = inject(Auth);
 
-  public user: any;
-
-  ngOnInit() {
-    this.user = this.authService.getUser();
-  }
+  user = this.authService.getUser();
 
 }
