@@ -1,7 +1,7 @@
 import { Component, signal, AfterViewInit } from '@angular/core';
 import { AdminZoneService } from '../../services/admin-zone-service';
 import { AdminZoneBridgeService } from '../../services/admin-zone-bridge-service';
-import { ResponseAdminBusiness, ResponseColumns, ResponseRows } from '../../responses/responseadminbusiness';
+import { Columns, Rows } from '../../models/adminzone';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { Inject, inject } from '@angular/core';
@@ -22,11 +22,11 @@ export class IndexAdminZone{
   private Bridge_Index = inject(AdminZoneBridgeService);
   private dataTable: any;
 
-  public users_columns = signal<ResponseColumns[]>([]);
-  public users_rows = signal<ResponseRows[]>([]);
+  public users_columns = signal<Columns[]>([]);
+  public users_rows = signal<Rows[]>([]);
   public isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
-  public user = signal<ResponseRows | null>(null); // SEÑAL PARA EL GET BY ID....
+  public user = signal<Rows | null>(null); // SEÑAL PARA EL GET BY ID....
   public userToDelete = signal<number | null>(null);
 
   modo_edit = false;
@@ -62,15 +62,25 @@ export class IndexAdminZone{
         this.Bridge_Index.ResetSuccess();
       }
     });
+
+    effect(() => {
+      const users_rows = this.users_rows();
+
+      if (users_rows.length > 0)
+      {
+        setTimeout(() => {
+          this.initTable();
+        }, 0);
+      }
+    });
   }
 
   ngOnInit(): void
   {
     this.loadUsers();
-    
   }
 
-  LoadEditionEvent(user: ResponseRows): void
+  LoadEditionEvent(user: Rows): void
   {
     this.modo_edit = true;
     
@@ -121,9 +131,6 @@ export class IndexAdminZone{
             // setTimeout(() => {
             //   this.Success_Message = '';
             // }, 4000);
-            setTimeout(() => {
-              this.initTable();
-            }, 0);
           }
           else
           {

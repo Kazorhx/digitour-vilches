@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CartelVilchesService } from '../../services/cartel-vilches-service';
-import { ResponsesCartelVilches, ResponsesRegiones } from '../../responses/responseadminbusiness';
+import { CartelVilchesModel, Regiones } from '../../models/cartel-vilches.model';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -19,8 +19,8 @@ export class CartelVilches {
   // private Router_Cartel_Vilches = inject(Router);
   private Form_Builder_Cartel_Vilches = inject(FormBuilder);
 
-  public cartel_vilches = signal<ResponsesCartelVilches|null>(null);
-  public regiones = signal<ResponsesRegiones[]>([]);
+  public cartel_vilches = signal<CartelVilchesModel|null>(null);
+  public regiones = signal<Regiones[]>([]);
 
   Form_Group_Cartel_Vilches!: FormGroup;
   

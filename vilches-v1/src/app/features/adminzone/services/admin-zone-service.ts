@@ -18,23 +18,23 @@ export class AdminZoneService {
   private Base_Path = '/users';
   private Create_Path = '/business-admin/register-link';
   
-  getUsers(): Observable<ResponsesBase<ResponseAdminBusiness>>
+  getUsers(): Observable<ResponsesBase<AdminZone>>
   {
-    return this.api.get<ResponsesBase<AdminZone>>(this.Base_Path)
+    return this.api.get<ResponsesBase<ResponseAdminBusiness>>(this.Base_Path)
     .pipe(
       map(get_users => ({
-        ...get_users, data: AdminZoneMappers.ToResponse(get_users.data)
+        ...get_users, data: AdminZoneMappers.FromResponseToModel(get_users.data)
         })
       )
     );
   }
 
-  getUsersById(id: number): Observable<ResponsesBase<ResponseRows>>
+  getUsersById(id: number): Observable<ResponsesBase<Rows>>
   {
-    return this.api.get<ResponsesBase<Rows>>(`${this.Base_Path}/${id}`)
+    return this.api.get<ResponsesBase<ResponseRows>>(`${this.Base_Path}/${id}`)
     .pipe(
       map(get_admin_business => ({
-          ...get_admin_business, data: AdminZoneMappers.FromResponseToModel(get_admin_business.data)
+          ...get_admin_business, data: AdminZoneMappers.FromResponseToModelDetails(get_admin_business.data)
         })
       )
     );

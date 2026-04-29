@@ -5,7 +5,7 @@ import { OrganizacionService } from './organizacion.service';
 import { BannerComponent } from './components/banner/banner';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 import { CartelVilchesService } from '../adminzone/services/cartel-vilches-service';
-import { ResponsesCartelVilches } from '../adminzone/responses/responseadminbusiness';
+import { CartelVilchesModel } from '../adminzone/models/cartel-vilches.model';
 import { Inject, inject } from '@angular/core';
 
 @Component({
@@ -28,7 +28,7 @@ export class OrganizacionComponent implements OnInit {
 
   private Cartel_Vilches_Service = inject(CartelVilchesService);
 
-  public cartel_vilches = signal<ResponsesCartelVilches|null>(null);
+  public cartel_vilches = signal<CartelVilchesModel|null>(null);
 
   ngOnInit(): void {
     this.cargarDatosAsincronos();
