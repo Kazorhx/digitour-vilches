@@ -12,60 +12,36 @@
     </div>
 
     <!-- CARDS DE PACKS -->
-    <div class="col-md-4">
-      <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
-        <div class="card-body p-4">
-          <div class="d-flex justify-content-between mb-2">
-            <span class="badge" style="background:#f3e8ff;color:#7c3aed">Pack Premium</span>
-            <div class="d-flex gap-1">
-              <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPack"><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button>
+    @for (pack of listaPacks(); track pack.id) {
+      <div class="col-md-4">
+        <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="badge" style="background:#f3e8ff;color:#7c3aed">Pack</span>
+              <div class="d-flex gap-1">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPack"><i class="ri-edit-line"></i></button>
+                <button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button>
+              </div>
             </div>
-          </div>
-          <h5 class="fw-bold mt-2 mb-1">Pack Aventura Vilches</h5>
-          <p class="text-muted mb-3" style="font-size:.82rem">2 noches cabaña + trekking guiado + fogón</p>
-          
-          <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
-            <h2 class="text-primary fw-bold mb-0">$89.900</h2>
-            <small class="text-muted">por persona</small>
-          </div>
-          
-          <div class="d-flex flex-wrap gap-1 mb-0 justify-content-center">
-            <span class="badge badge-primary">2 Noches</span>
-            <span class="badge badge-success">Trekking</span>
-            <span class="badge badge-info">Fogón</span>
-            <span class="badge badge-warning">Desayuno</span>
+            <h5 class="fw-bold mt-2 mb-1">{{ pack.titulo }}</h5>
+            <p class="text-muted mb-3" style="font-size:.82rem">{{ pack.encabezado }}</p>
+            
+            <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
+              <h2 class="text-primary fw-bold mb-0">Consultar</h2>
+              <small class="text-muted">por persona</small>
+            </div>
+            
+            <div class="d-flex flex-wrap gap-1 mb-0 justify-content-center">
+              <span class="badge badge-primary">{{ pack.texto1 }}</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
-        <div class="card-body p-4">
-          <div class="d-flex justify-content-between mb-2">
-            <span class="badge badge-info">Pack Estándar</span>
-            <div class="d-flex gap-1">
-              <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPack"><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button>
-            </div>
-          </div>
-          <h5 class="fw-bold mt-2 mb-1">Escapada Fin de Semana</h5>
-          <p class="text-muted mb-3" style="font-size:.82rem">1 noche cabaña + paseo en bicicleta + picnic</p>
-          
-          <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
-            <h2 class="text-info fw-bold mb-0">$54.500</h2>
-            <small class="text-muted">por persona</small>
-          </div>
-          
-          <div class="d-flex flex-wrap gap-1 mb-0 justify-content-center">
-            <span class="badge badge-primary">1 Noche</span>
-            <span class="badge badge-warning">Bicicleta</span>
-            <span class="badge badge-success">Picnic</span>
-          </div>
-        </div>
+    } @empty {
+      <div class="col-12 text-center py-5">
+        <p class="text-muted">No hay packs disponibles. Crea el primero haciendo clic en "Crear pack".</p>
       </div>
-    </div>
+    }
   </div>
 </div>
 
