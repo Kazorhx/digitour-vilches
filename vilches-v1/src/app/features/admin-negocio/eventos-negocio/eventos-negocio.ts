@@ -1,6 +1,9 @@
-import { Component, AfterViewInit } from '@angular/core';
+import { Component, AfterViewInit, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import DataTable from 'datatables.net-bs5';
+
+import { EventosService } from './services/eventos.service';
+import { EventoModel } from './models/eventos.model';
 
 @Component({
   selector: 'app-eventos-negocio',
@@ -9,8 +12,28 @@ import DataTable from 'datatables.net-bs5';
   templateUrl: './eventos-negocio.html',
   styleUrl: './eventos-negocio.css'
 })
-export class EventosNegocioComponent implements AfterViewInit {
+export class EventosNegocioComponent implements OnInit, AfterViewInit {
   
+  private eventosService = inject(EventosService);
+  public listaEventos = signal<EventoModel[]>([]);
+  private idNegocio: number = 1; // ID de ejemplo, debe ser reemplazado por la lógica de sesión real
+
+  ngOnInit(): void {
+    this.cargarEventos();
+  }
+
+  cargarEventos(): void {
+    this.eventosService.getEventos(this.idNegocio).subscribe({
+      next: (response: any) => {
+        this.listaEventos.set(response.data);
+        console.log('Eventos cargados:', response.data);
+      },
+      error: (err: any) => {
+        console.error('Error al cargar eventos', err);
+      }
+    });
+  }
+
   ngAfterViewInit(): void {
     setTimeout(() => {
       this.initTable('#datatable', 4);
@@ -45,9 +68,9 @@ export class EventosNegocioComponent implements AfterViewInit {
           previous: "Anterior"
         }
       },
-      initComplete: function () {
+      initComplete: function (this: any) {
         const api = this.api();
-        api.columns().every(function (index) {
+        api.columns().every(function (this: any, index: number) {
           let column = this;
           let header = api.table().header();
           let secondRow = header.querySelector('.filter-row');
@@ -56,8 +79,8 @@ export class EventosNegocioComponent implements AfterViewInit {
           let cell = secondRow.children[index];
           let input = cell.querySelector('input');
           if (input) {
-            input.addEventListener('click', (e) => e.stopPropagation());
-            input.addEventListener('mousedown', (e) => e.stopPropagation());
+            input.addEventListener('click', (e: Event) => e.stopPropagation());
+            input.addEventListener('mousedown', (e: Event) => e.stopPropagation());
             input.addEventListener('keyup', () => {
               column.search(input.value).draw();
             });
