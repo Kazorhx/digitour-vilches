@@ -12,83 +12,34 @@
     </div>
 
     <!-- CARDS PROMOCIONES -->
-    <div class="col-md-4">
-      <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
-        <div class="card-body p-4">
-          <div class="d-flex justify-content-between mb-2">
-            <span class="badge badge-success">Activa</span>
-            <div class="d-flex gap-1">
-              <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPromocion"><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button>
+    @for (promo of listaPromociones(); track promo.id) {
+      <div class="col-md-4">
+        <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="badge badge-success">Promoción</span>
+              <div class="d-flex gap-1">
+                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPromocion"><i class="ri-edit-line"></i></button>
+                <button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button>
+              </div>
             </div>
-          </div>
-          <h5 class="fw-bold mt-2 mb-1">2x1 Noche de Cabañas</h5>
-          <p class="text-muted mb-3" style="font-size:.82rem">Válido lunes a jueves · Hasta el 30 Abr</p>
-          <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
-            <h2 class="text-primary fw-bold mb-0">50% OFF</h2>
-            <small class="text-muted">en 2da noche</small>
-          </div>
-          <div class="d-flex align-items-center justify-content-between mb-1">
-            <small class="text-muted">Usos disponibles</small><small class="text-muted">32 / 50</small>
-          </div>
-          <div class="iq-progress-bar">
-            <span class="bg-primary iq-progress progress-1" style="width:65%" data-value="65"></span>
+            <h5 class="fw-bold mt-2 mb-1">{{ promo.titulo }}</h5>
+            <p class="text-muted mb-3" style="font-size:.82rem">{{ promo.encabezado }}</p>
+            <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
+              <h2 class="text-primary fw-bold mb-0">{{ promo.texto1 }}</h2>
+              <small class="text-muted">{{ promo.texto2 }}</small>
+            </div>
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <small class="text-muted">{{ promo.texto3 }}</small>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
-        <div class="card-body p-4">
-          <div class="d-flex justify-content-between mb-2">
-            <span class="badge badge-success">Activa</span>
-            <div class="d-flex gap-1">
-              <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPromocion"><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button>
-            </div>
-          </div>
-          <h5 class="fw-bold mt-2 mb-1">Desayuno incluido</h5>
-          <p class="text-muted mb-3" style="font-size:.82rem">Con estadía de 2+ noches · Indefinido</p>
-          <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
-            <h2 class="text-primary fw-bold mb-0">GRATIS</h2>
-            <small class="text-muted">desayuno familiar</small>
-          </div>
-          <div class="d-flex align-items-center justify-content-between mb-1">
-            <small class="text-muted">Usos disponibles</small><small class="text-muted">15 / 50</small>
-          </div>
-          <div class="iq-progress-bar">
-            <span class="bg-info iq-progress progress-1" style="width:30%" data-value="30"></span>
-          </div>
-        </div>
+    } @empty {
+      <div class="col-12 text-center py-5">
+        <p class="text-muted">No hay promociones disponibles. Crea la primera haciendo clic en "Crear promoción".</p>
       </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
-        <div class="card-body p-4">
-          <div class="d-flex justify-content-between mb-2">
-            <span class="badge badge-warning">Por vencer</span>
-            <div class="d-flex gap-1">
-              <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPromocion"><i class="ri-edit-line"></i></button>
-              <button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button>
-            </div>
-          </div>
-          <h5 class="fw-bold mt-2 mb-1">Semana de Otoño</h5>
-          <p class="text-muted mb-3" style="font-size:.82rem">Válido solo en abril · Hasta el 30 Abr</p>
-          <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
-            <h2 class="text-warning fw-bold mb-0">20% OFF</h2>
-            <small class="text-muted">en estadía completa</small>
-          </div>
-          <div class="d-flex align-items-center justify-content-between mb-1">
-            <small class="text-muted">Usos disponibles</small><small class="text-muted">8 / 30</small>
-          </div>
-          <div class="iq-progress-bar">
-            <span class="bg-warning iq-progress progress-1" style="width:27%" data-value="27"></span>
-          </div>
-        </div>
-      </div>
-    </div>
+    }
 
   </div>
 </div>
