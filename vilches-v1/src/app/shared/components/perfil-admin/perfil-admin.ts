@@ -3,7 +3,7 @@ import { AdminZoneService } from '../../../features/adminzone/services/admin-zon
 import { Auth } from '../../../core/services/auth';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { Rows } from '../../../features/adminzone/models/adminzone';
+import { AdminAutenticated } from '../../../core/models/auth.model';
 
 @Component({
   selector: 'app-perfil-admin',
@@ -21,13 +21,13 @@ export class PerfilAdmin {
   
   public user: any;
 
-  public user_login = signal<Rows | null>(null);
+  public user_login = signal<AdminAutenticated | null>(null);
 
   Form_Group_Perfil_Admin!: FormGroup;
 
   ngOnInit(): void
   {
-    this.user = this.authService.loadUser();
+    // this.user = this.authService.loadUser();
     
     this.Form_Group_Perfil_Admin = this.Form_Builder_Admin_Zone.group({
       name: ['', Validators.required],
@@ -35,14 +35,14 @@ export class PerfilAdmin {
       email: ['', Validators.required, Validators.email],
     });
 
-    this.Admin_Zone_Service.getUsersById(this.user.id).subscribe({
+    this.authService.getUserAutenticated().subscribe({
       next: (get_user_login) => {
         this.user_login.set(get_user_login.data);
         
         this.Form_Group_Perfil_Admin.patchValue({
-          name: this.user_login()?.name,
-          phone: this.user_login()?.phone,
-          email: this.user_login()?.email,
+          name: this.user_login()?.user.name,
+          phone: this.user_login()?.user.phone,
+          email: this.user_login()?.user.email,
         });
       },
       error: (error_get_user_login) => {

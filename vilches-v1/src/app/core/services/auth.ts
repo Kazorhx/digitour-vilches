@@ -3,6 +3,11 @@ import { Api } from './api';
 import { Observable } from 'rxjs';
 import { APIAuthResponseBase, AuthLoginRequest, APIAuthTouristResponseBase } from '../models/auth.model';
 import { Signal, signal } from '@angular/core';
+import { ResponsesBase } from '../responses/responses-base';
+import { ResponseAdminAutenticated } from '../responses/auth-responses';
+import { AuthMappers } from '../mappers/auth-mappers';
+import { map } from 'rxjs/operators';
+import { AdminAutenticated } from '../models/auth.model';
 
 @Injectable({
   providedIn: 'root',
@@ -10,6 +15,8 @@ import { Signal, signal } from '@angular/core';
 export class Auth {
   
   private api = inject(Api);
+
+  private Base_Autenticated = '/me';
 
   // Para el nombre del administrador logueado....
   private user = signal<any>(this.loadUser());
@@ -77,6 +84,18 @@ export class Auth {
     const data_token_tourist = auth_response.data;
 
     localStorage.setItem('token', data_token_tourist!.token);
+  }
+
+  // OBTENER USUARIO ADMINISTRADOR AUTENTICADO....
+  getUserAutenticated(): Observable<ResponsesBase<AdminAutenticated>>
+  {
+    return this.api.get<ResponsesBase<ResponseAdminAutenticated>>(`${this.Base_Autenticated}/user`)
+    .pipe(
+      map(get_admin_autenticated => ({
+          ...get_admin_autenticated, data: AuthMappers.FromResponseToModelAuthAdmin(get_admin_autenticated.data)
+        })
+      )
+    );
   }
 
   loginAdmin(data: AuthLoginRequest): Observable<APIAuthResponseBase>

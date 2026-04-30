@@ -54,3 +54,17 @@ export interface APIAuthTouristResponseBase
     code: number;
     data: AuthTouristResponse | null;
 }
+
+// ADMINISTRADOR AUTENTICADO....
+export interface AdminAutenticated
+{
+    user_type: string;
+    user: UserDataAutenticated;
+}
+
+export interface UserDataAutenticated
+{
+    name: string;
+    email: string;
+    phone: string;
+}
