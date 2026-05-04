@@ -22,6 +22,9 @@ import { Perfil } from './features/perfil/perfil';
 import { Aterrizaje } from './features/aterrizaje/aterrizaje';
 import { Landing } from './features/landing/landing';
 import { authguardGuard } from './core/guards/authguard-guard';
+import { Socios } from './features/socios/socios';
+import { CambioContrasena } from './features/cambio-contrasena/cambio-contrasena';
+import { CambioContrasenaAdminNegocio } from './features/admin-negocio/cambio-contrasena-admin-negocio/cambio-contrasena-admin-negocio';
 
 export const routes: Routes = [
     {
@@ -35,9 +38,11 @@ export const routes: Routes = [
             { path: 'organizacion/evento/:id', component: DetalleEventoComponent, data: { breadcrumb: 'Evento' } },
             { path: 'organizacion/pack/:id', component: DetallePackComponent, data: { breadcrumb: 'Pack' } },
             { path: 'negocio', component: Negocio, data: { breadcrumb: 'Negocios' } },
+            { path: 'socios', component: Socios, data: { breadcrumb: 'Socios' } },
             { path: 'perfil', component: Perfil, data: { breadcrumb: 'Perfil' } },
             { path: 'aterrizaje', component: Aterrizaje },
-            { path: 'aterrizaje-digitour', component: Landing }
+            { path: 'aterrizaje-digitour', component: Landing },
+            { path: 'vilches/cambio-contrasena-turista', component: CambioContrasena },
         ]
     },
     {
@@ -66,7 +71,8 @@ export const routes: Routes = [
             { path: 'multimedia', component: MultimediaNegocioComponent, data: { breadcrumb: 'Multimedia' } },
             { path: 'eventos', component: EventosNegocioComponent, data: { breadcrumb: 'Eventos' } },
             { path: 'promociones', component: PromocionesNegocioComponent, data: { breadcrumb: 'Promociones' } },
-            { path: 'packs', component: PacksNegocioComponent, data: { breadcrumb: 'Packs' } }
+            { path: 'packs', component: PacksNegocioComponent, data: { breadcrumb: 'Packs' } },
+            { path: 'vilches/cambio-contrasena-admin', component: CambioContrasenaAdminNegocio },
         ]
     },
 ];

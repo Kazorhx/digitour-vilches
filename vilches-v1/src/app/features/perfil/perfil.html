@@ -3,6 +3,10 @@
   <div class="container-fluid py-4 px-3 px-lg-5">
 
     <div class="row">
+      @if (errorMessage()) {
+      <div class="alert alert-danger">{{ errorMessage() }}</div>
+      }
+
       <div class="col-12">
         <h3 class="mt-4 mt-lg-5 mb-4 fw-bold text-dark">
           <i class="ri-user-3-line text-success me-2"></i>Datos personales
@@ -12,149 +16,148 @@
       <div class="col-lg-7 mb-4 mb-lg-0">
         <div class="p-4 rounded-4 border h-100 shadow-sm"
           style="background-color: #fcfcfc; border-color: #efefef !important;">
-          <div class="row g-3">
 
-            <div [ngClass]="(comuna && anioNacimiento && genero) ? 'col-md-4' : 'col-md-6'">
+          @if (isLoading()) {
+          <div class="text-center p-5">
+            <div class="spinner-border text-success" role="status"></div>
+            <p>Cargando perfil...</p>
+          </div>
+          } @else {
+          <div class="row g-3">
+            <div [ngClass]="(user()?.commune && user()?.birth_year && user()?.gender) ? 'col-md-4' : 'col-md-6'">
               <div class="d-flex align-items-center"
-                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px; transition: all 0.3s ease;">
+                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
                 <i class="ri-at-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
                   <p
-                    style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #888; font-weight: 700; margin-bottom: 2px;">
+                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Nombre de usuario</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{ nickName }}</p>
+                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                    perfilModel()?.user?.nickname || 'No registrado'
+                    }}</p>
                 </div>
               </div>
             </div>
 
-            @if (correo || (comuna && anioNacimiento && genero)) {
-            <div [ngClass]="(comuna && anioNacimiento && genero) ? 'col-md-4' : 'col-md-6'">
+            <div [ngClass]="(user()?.commune && user()?.birth_year && user()?.gender) ? 'col-md-4' : 'col-md-6'">
               <div class="d-flex align-items-center"
-                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px; transition: all 0.3s ease;">
+                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
                 <i class="ri-mail-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
                   <p
-                    style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #888; font-weight: 700; margin-bottom: 2px;">
+                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Correo</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{ correo || 'No
-                    registrado' }}</p>
+                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                    perfilModel()?.user?.email ||
+                    'No registrado' }}</p>
                 </div>
               </div>
             </div>
-            }
 
-            @if (telefono || (comuna && anioNacimiento && genero)) {
-            <div [ngClass]="(comuna && anioNacimiento && genero) ? 'col-md-4' : 'col-md-6'">
+            <div [ngClass]="(user()?.commune && user()?.birth_year && user()?.gender) ? 'col-md-4' : 'col-md-6'">
               <div class="d-flex align-items-center"
-                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px; transition: all 0.3s ease;">
+                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
                 <i class="ri-phone-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
                   <p
-                    style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #888; font-weight: 700; margin-bottom: 2px;">
+                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Teléfono</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{ telefono || 'No
-                    registrado' }}</p>
+                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                    perfilModel()?.user?.phone ||
+                    'No registrado' }}</p>
                 </div>
               </div>
             </div>
-            }
 
-            @if (comuna && anioNacimiento && genero) {
-            <div class="col-md-4">
+            @if (perfilModel()?.user?.commune && perfilModel()?.user?.birth_year && perfilModel()?.user?.gender) {
+            <div class="col-md-6">
               <div class="d-flex align-items-center"
                 style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
                 <i class="ri-map-pin-2-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
                   <p
-                    style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #888; font-weight: 700; margin-bottom: 2px;">
+                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Comuna</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{ comuna }}</p>
+                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                    perfilModel()?.user?.commune
+                    }}</p>
                 </div>
               </div>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-6">
               <div class="d-flex align-items-center"
                 style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
                 <i class="ri-genderless-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
                   <p
-                    style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #888; font-weight: 700; margin-bottom: 2px;">
+                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Género</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{ genero }}</p>
+                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                    perfilModel()?.user?.gender }}
+                  </p>
                 </div>
               </div>
             </div>
-            <div class="col-md-4">
+
+            <div class="col-md-6">
               <div class="d-flex align-items-center"
                 style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
                 <i class="ri-calendar-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
                   <p
-                    style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #888; font-weight: 700; margin-bottom: 2px;">
+                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Año Nacimiento</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{ anioNacimiento }}
-                  </p>
+                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                    perfilModel()?.user?.birth_year }}</p>
                 </div>
-              </div>
-            </div>
-            <div class="col-12 mt-2">
-              <div class="alert alert-left p-3 rounded-4 bg-light border-0 border-start border-4 shadow-sm" role="alert"
-                style="border-color: #00B4D8 !important;">
-
-                <p class="mb-2 text-secondary" style="font-size: 1.4rem; line-height: 1.2;">
-                  Si deseas cambiar tu información, puedes hacerlo aquí.
-                </p>
-
-                <button class="btn btn-sm rounded-pill px-4 fw-bold text-white shadow-sm"
-                  style="background-color: #00B4D8; font-size: 1rem;" data-bs-toggle="modal"
-                  data-bs-target="#editModal">
-                  <i class="ri-edit-2-line me-1"></i>Editar información
-                </button>
-              </div>
-            </div>
-            } @else {
-            <div class="col-12 mt-2">
-              <div class="alert alert-left p-3 rounded-4 bg-light border-0 border-start border-4 shadow-sm" role="alert"
-                style="border-color: #00B4D8 !important;">
-
-                <p class="mb-2 text-secondary" style="font-size: 1.4rem; line-height: 1.2;">
-                  ¡Queremos conocerte mejor! Completa tu perfil para desbloquear
-                  <span style="color: #00B4D8; font-weight: bold;">beneficios</span>.
-                </p>
-
-                <button class="btn btn-sm rounded-pill px-4 fw-bold text-white shadow-sm"
-                  style="background-color: #00B4D8; font-size: 1rem;" data-bs-toggle="modal"
-                  data-bs-target="#editModal">
-                  <i class="ri-edit-2-line me-1"></i>Completar ahora
-                </button>
               </div>
             </div>
             }
 
-            <div class="col-12 mt-3 text-center">
-              <span class="text-secondary" style="font-size: 0.95rem;">
-                ¿Olvidaste tu contraseña? recupérala <a href="#"
-                  style="color: #00B4D8; text-decoration: none; font-weight: bold;">aquí</a>
-              </span>
+            <div class="col-12 mt-2">
+              <div class="alert alert-left p-3 rounded-4 bg-light border-0 border-start border-4 shadow-sm"
+                style="border-color: #00B4D8 !important;">
+                <p class="mb-2 text-secondary" style="font-size: 1.4rem; line-height: 1.2;">
+                  @if (perfilModel()?.user?.commune) {
+                  Si deseas cambiar tu información, puedes hacerlo aquí.
+                  } @else {
+                  ¡Queremos conocerte mejor! Completa tu perfil para desbloquear <span
+                    style="color: #00B4D8; font-weight: bold;">beneficios</span>.
+                  }
+                </p>
+                <button class="btn btn-sm rounded-pill px-4 fw-bold text-white shadow-sm"
+                  style="background-color: #00B4D8; font-size: 1rem;" data-bs-toggle="modal"
+                  data-bs-target="#editModal">
+                  <i class="ri-edit-2-line me-1"></i> {{ perfilModel()?.user?.commune ? 'Editar información' :
+                  'Completar
+                  ahora' }}
+                </button>
+              </div>
             </div>
           </div>
+          <div class="col-12 mt-3 text-center">
+            <span class="text-secondary" style="font-size: 0.95rem;">
+              ¿Quieres cambiar tu contraseña? Has click
+              <a href="#" style="color: #00B4D8; text-decoration: none; font-weight: bold;" data-bs-toggle="modal"
+                data-bs-target="#changeModal">aquí</a>
+            </span>
+          </div>
+          }
         </div>
       </div>
 
       <div class="col-lg-5">
         <div class="card border-0 rounded-4 shadow-sm h-100"
-          style="border: 1px solid #eee !important; border-left: 6px solid #00B4D8 !important; background-color: #ffffff;">
+          style="border-left: 6px solid #00B4D8 !important; background-color: #ffffff;">
           <div class="card-body p-4 d-flex flex-column justify-content-between">
-
             <div class="d-flex justify-content-between align-items-start">
               <div>
-                <p class="text-secondary mb-0 fw-bold"
-                  style="font-size: 1rem; letter-spacing: 0.8px; text-transform: uppercase; opacity: 0.8;">
-                  Puntos Acumulados
-                </p>
+                <p class="text-secondary mb-4 fw-bold"
+                  style="font-size: 1rem; text-transform: uppercase; opacity: 0.8;">Puntos Acumulados</p>
                 <h2 class="fw-bold mb-0" style="color: #2d2d2d; font-size: 2.2rem;">
-                  {{ puntos }} <span style="font-size: 1rem; color: #00B4D8; vertical-align: middle;">PTS</span>
+                  {{ perfilModel()?.user?.points || 0 }} <span
+                    style="font-size: 1rem; color: #00B4D8; vertical-align: middle;">PTS</span>
                 </h2>
               </div>
               <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
@@ -165,31 +168,24 @@
 
             <div class="mt-4 pt-4 border-top" style="border-color: #f1f1f1 !important;">
               <div class="row align-items-center">
-                <div class="col-12 col-sm-6 mb-3 mb-sm-0">
+                <div class="col-12 col-sm-6 mb-2 mb-sm-0">
                   <p class="text-secondary mb-2 fw-bold"
-                    style="font-size: 1rem; letter-spacing: 0.8px; text-transform: uppercase; opacity: 0.8;">Código
-                    Turista</p>
-
+                    style="font-size: 1rem; text-transform: uppercase; opacity: 0.8;">Código Turista</p>
                   <div class="d-flex align-items-center gap-1" style="font-family: monospace;">
-                    @for (char of codigoArray; track $index) {
-                    <div
-                      style="height: 45px; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: bold; color: #215347;">
-                      {{ char }}</div>
-                    }
+                    <div style="height: 45px; font-size: 1.6rem; font-weight: bold; color: #215347;">{{
+                      perfilModel()?.user?.code }}
+                    </div>
                     <i class="ri-file-copy-2-fill" style="font-size: 1.6rem; margin-left: 15px; cursor: pointer;"
                       (click)="copiarCodigo()"></i>
                   </div>
                 </div>
-
                 <div class="col-12 col-sm-6 d-flex flex-column gap-2">
-                  <button
-                    class="btn btn-outline-dark rounded-pill py-2 fw-bold d-flex align-items-center justify-content-center w-100"
-                    data-bs-toggle="modal" data-bs-target="#qrModal" style="font-size: 0.9rem;">
+                  <button class="btn btn-outline-dark rounded-pill py-2 fw-bold w-100" data-bs-toggle="modal"
+                    data-bs-target="#qrModal">
                     <i class="ri-qr-code-line me-2"></i> Ver QR
                   </button>
-                  <button
-                    class="btn rounded-pill py-2 fw-bold text-white d-flex align-items-center justify-content-center w-100 shadow-sm"
-                    (click)="descargarQR()" style="background-color: #00B4D8; font-size: 0.9rem;">
+                  <button class="btn rounded-pill py-2 fw-bold text-white w-100 shadow-sm" (click)="descargarQR()"
+                    style="background-color: #00B4D8;">
                     <i class="ri-download-line me-2"></i> Descarga
                   </button>
                 </div>
@@ -202,44 +198,37 @@
 
     <div class="row mt-5">
       <div class="col-12">
-        <h3 class="mb-4 fw-bold text-dark">
-          <i class="ri-edit-box-line text-success me-2"></i>Historial de movimientos
+        <h3 class="mb-4 fw-bold text-dark"><i class="ri-edit-box-line text-success me-2"></i>Historial de movimientos
         </h3>
-        @if (movimientosPuntos.length > 0) {
-        <div class="card-body">
-          <div class="table-responsive">
-            <table id="puntosTable" class="table table-striped table-bordered align-middle w-100">
-              <thead class="table-light">
-                <tr>
-                  <th>Fecha</th>
-                  <th>Negocio</th>
-                  <th>Movimiento</th>
-                  <th class="text-end">Puntos</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (mov of movimientosPuntos; track $index) {
-                <tr>
-                  <td class="text-secondary">{{ mov.fecha }}</td>
-                  <td class="fw-semibold">{{ mov.negocio }}</td>
-                  <td>{{ mov.movimiento }}</td>
-                  <td [ngClass]="mov.puntos.includes('-') ? 'text-danger' : 'text-success'" class="fw-bold text-end">
-                    {{ mov.puntos }}
-                  </td>
-                </tr>
-                }
-              </tbody>
-            </table>
-          </div>
+        @if (movimientosPuntos().length > 0) {
+        <div class="table-responsive">
+          <table id="puntosTable" class="table table-striped table-bordered align-middle w-100">
+            <thead class="table-light">
+              <tr>
+                <th>Fecha</th>
+                <th>Negocio</th>
+                <th>Movimiento</th>
+                <th class="text-end">Puntos</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (mov of movimientosPuntos(); track $index) {
+              <tr>
+                <td>{{ mov.fecha }}</td>
+                <td>{{ mov.negocio }}</td>
+                <td>{{ mov.movimiento }}</td>
+                <td [ngClass]="mov.puntos.includes('-') ? 'text-danger' : 'text-success'" class="fw-bold text-end">{{
+                  mov.puntos }}</td>
+              </tr>
+              }
+            </tbody>
+          </table>
         </div>
         } @else {
         <div class="text-center py-5 bg-light rounded-4 border border-dashed border-2"
           style="border-color: #8CB79B !important;">
           <i class="ri-medal-line display-4 mb-3 d-block" style="color: #00B4D8;"></i>
-          <p class="text-secondary px-4" style="font-size: 1.5rem;">
-            ¡Tu aventura está comenzando! <br> Gana <span style="color: #00B4D8; font-weight: bold;">puntos</span>
-            visitando locales.
-          </p>
+          <p class="text-secondary px-4" style="font-size: 1.5rem;">¡Tu aventura está comenzando!</p>
         </div>
         }
       </div>
@@ -250,9 +239,9 @@
         <h3 class="mb-4 fw-bold text-dark">
           <i class="ri-calendar-event-line text-success me-2"></i>Eventos inscritos
         </h3>
-        @if (eventos.length > 0) {
+        @if (eventos().length > 0) {
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mb-4">
-          @for (ev of eventos; track $index) {
+          @for (ev of eventos(); track $index) {
           <div class="col">
             <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden"
               style="border-bottom: 3px solid #198754 !important;">
@@ -282,15 +271,12 @@
   </div>
 
   <div class="modal fade" id="qrModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm p-3">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
       <div class="modal-content border-0 rounded-4 shadow-lg text-center">
-        <div class="modal-header border-0 pb-0">
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body p-4 pt-0">
+        <div class="modal-body p-4">
           <h5 class="fw-bold mb-3">Tu Código QR</h5>
-          <img [src]="qrImagenUrl" class="img-fluid rounded-3 mb-3 shadow-sm border" alt="QR">
-          <h4 class="fw-bold mb-0" style="color: #00B4D8; letter-spacing: 2px;">{{ codigo }}</h4>
+          <img [src]="qrImagenUrl" class="img-fluid rounded-3 mb-3 border" alt="QR">
+          <h4 class="fw-bold mb-0" style="color: #00B4D8; letter-spacing: 2px;">{{ perfilModel()?.user?.code }}</h4>
         </div>
       </div>
     </div>
@@ -301,51 +287,59 @@
       <div class="modal-content border-0 rounded-4 shadow-lg">
         <div class="modal-header border-0 text-white p-4" style="background-color: #00B4D8;">
           <h5 class="modal-title fw-bold"><i class="ri-edit-2-line me-2"></i>Editar Información</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4">
-          <form>
+          <form [formGroup]="formPerfil" (ngSubmit)="guardarCambios()">
+
             <div class="mb-3">
               <label class="form-label fw-semibold">Nombre de usuario</label>
-              <input type="text" class="form-control rounded-3" [value]="nickName" placeholder="Tu nickname">
+              <input type="text" class="form-control rounded-3" formControlName="nickname" placeholder="Tu nickname">
             </div>
+
             <div class="mb-3">
               <label class="form-label fw-semibold">Correo</label>
-              <input type="email" class="form-control rounded-3" [value]="correo" placeholder="correo@ejemplo.com">
+              <input type="email" class="form-control rounded-3" formControlName="email"
+                placeholder="correo@ejemplo.com">
             </div>
+
             <div class="mb-3">
               <label class="form-label fw-semibold">Teléfono</label>
-              <input type="tel" class="form-control rounded-3" [value]="telefono" placeholder="+56 9 0000 0000">
+              <input type="tel" class="form-control rounded-3" formControlName="phone" placeholder="+56 9 0000 0000">
             </div>
+
             <div class="mb-3">
               <label class="form-label fw-semibold">Año de Nacimiento</label>
-              <input type="number" class="form-control rounded-3" [value]="anioNacimiento" placeholder="Ej: 1995">
+              <input type="number" class="form-control rounded-3" formControlName="birth_year" placeholder="Ej: 1995">
             </div>
+
             <div class="mb-3">
               <label class="form-label fw-semibold">Comuna</label>
-              <select class="form-select rounded-3">
-                <option value="" [selected]="!comuna">Selecciona tu comuna</option>
-                @for (c of comunasDisponibles; track $index) {
-                <option [value]="c" [selected]="comuna === c">{{ c }}</option>
+              <select class="form-select rounded-3" formControlName="commune">
+                <option value="">Selecciona tu comuna</option>
+                @for (c of comunasDisponibles; track c) {
+                <option [value]="c">{{ c }}</option>
                 }
               </select>
             </div>
+
             <div class="mb-4">
               <label class="form-label fw-semibold">Género</label>
               <div class="d-flex gap-3 mt-1">
                 <div class="form-check">
-                  <input class="form-check-input" type="radio" name="gen2" id="m2" [checked]="genero === 'Masculino'">
+                  <input class="form-check-input" type="radio" value="Masculino" id="m2" formControlName="gender">
                   <label class="form-check-label" for="m2">Masculino</label>
                 </div>
                 <div class="form-check">
-                  <input class="form-check-input" type="radio" name="gen2" id="f2" [checked]="genero === 'Femenino'">
+                  <input class="form-check-input" type="radio" value="Femenino" id="f2" formControlName="gender">
                   <label class="form-check-label" for="f2">Femenino</label>
                 </div>
               </div>
             </div>
-            <button type="button" class="btn w-100 py-3 rounded-pill fw-bold text-white shadow-sm"
-              style="background-color: #00B4D8;" data-bs-dismiss="modal">
-              Guardar Cambios
+
+            <button type="submit" class="btn w-100 py-3 rounded-pill fw-bold text-white shadow-sm"
+              style="background-color: #00B4D8;" [disabled]="formPerfil.invalid || isLoading()">
+              {{ isLoading() ? 'Guardando...' : 'Guardar Cambios' }}
             </button>
           </form>
         </div>
@@ -353,4 +347,29 @@
     </div>
   </div>
 
+  <div class="modal fade" id="changeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered p-3">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-0 text-white p-4" style="background-color: #00B4D8;">
+          <h5 class="modal-title fw-bold">
+            <i class="ri-lock-password-line me-2"></i>Cambiar Contraseña
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 text-center">
+          <p class="text-secondary mb-4" style="font-size: 1.1rem;">
+            Para cambiar su contraseña, le enviaremos un correo electrónico con un pequeño formulario que deberá
+            completar.
+          </p>
+          <form>
+            <button type="button" class="btn w-100 py-1 rounded-pill fw-bold text-white shadow-sm"
+              style="background-color: #00B4D8; font-size: 1.2rem;" (click)="enviarCorreoRecuperacion()"
+              data-bs-dismiss="modal">
+              Enviar mail
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

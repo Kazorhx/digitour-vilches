@@ -1,111 +1,185 @@
+import { Component, OnInit, signal, inject, effect } from '@angular/core';
+import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Component, OnInit, inject } from '@angular/core';
-import { Router } from '@angular/router';
-declare var $: any;
+import { ActivatedRoute, Router } from '@angular/router';
+import { PerfilService } from './services/perfil-services';
+import { PerfilModel } from './models/perfil.model';
+import { User } from './models/perfil.model';
+import { Auth } from '../../core/services/auth';
+import { finalize } from 'rxjs';
+import DataTable from 'datatables.net-bs5';
 
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })
 export class Perfil implements OnInit {
-  nickName: string = '';
-  correo: string = '';
-  telefono: string = '';
-  comuna: string = '';
-  codigo: string = '';
-  codigoArray: string[] = [];
-  qrImagenUrl: string = '';
-  anioNacimiento: string = '';
-  genero: string = '';
-  puntos: string = '';
-  movimientosPuntos: any[] = [];
-  eventos: any[] = [];
-  comunasDisponibles: string[] = [];
+
+  private fb = inject(FormBuilder);
+  private authService = inject(Auth);
+  private router = inject(Router);
+  private perfilService = inject(PerfilService);
+  private route = inject(ActivatedRoute);
+
+  private dataTable: any;
 
 
-  private http = inject(HttpClient);
+  public user = signal<User | null>(null);
+  public movimientosPuntos = signal<any[]>([]);
+  public eventos = signal<any[]>([]);
+  public perfilModel = signal<PerfilModel | null>(null);
 
-  constructor(private router: Router) { }
+  public isLoading = signal<boolean>(true);
+  public errorMessage = signal<string | null>(null);
+  public successMessage = signal<string | null>(null);
 
-  ngOnInit() {
-    this.comunasDisponibles = ['Santiago', 'Valparaíso', 'Providencia', 'Curicó', 'Talca', 'Concepción', 'La Florida', 'Ñuñoa'];
 
-    this.http.get<any>('assets/data/perfil3.json').subscribe(res => {
-      this.nickName = res.nickName;
-      this.correo = res.correo || '';
-      this.telefono = res.telefono || '';
-      this.comuna = res.comuna || '';
-      this.codigo = res.codigo || '';
-      this.anioNacimiento = res.anioNacimiento || '';
-      this.genero = res.genero || '';
-      this.puntos = res.puntos || '0';
-      this.codigo = res.codigo;
-      this.qrImagenUrl = res.qrImagen || 'assets/img/qr-default.png';
+  public qrImagenUrl = 'assets/images/qr-default.png';
+  public formPerfil!: FormGroup;
+  public comunasDisponibles = ['Santiago', 'Valparaíso', 'Concepción', 'La Serena'];
 
-      if (this.codigo) {
-        this.codigoArray = this.codigo.split('');
+  constructor() {
+
+    this.formPerfil = this.fb.group({
+      nickname: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      phone: [''],
+      birth_year: [''],
+      commune: [''],
+      gender: ['']
+    });
+
+    // EFECTO: Cuando el usuario cargue, rellenamos el formulario automáticamente
+    effect(() => {
+      const data = this.user();
+      if (data) {
+        this.formPerfil.patchValue({
+          nickname: data.nickname,
+          email: data.email,
+          phone: data.phone,
+          birth_year: data.birth_year,
+          commune: data.commune,
+          gender: data.gender
+        });
       }
+    });
 
-      this.movimientosPuntos = res.movimientosPuntos || [];
-      this.eventos = res.eventos || [];
-
-      console.log('Datos de perfil cargados:', res);
-
-      setTimeout(() => {
-        if ($('#puntosTable').length) {
-          if ($.fn.DataTable.isDataTable('#puntosTable')) {
-            $('#puntosTable').DataTable().destroy();
-          }
-          $('#puntosTable').DataTable({
-            "paging": true,
-            "lengthChange": true,
-            "lengthMenu": [10, 25, 50, 100],
-            "searching": true,
-            "ordering": true,
-            "info": true,
-            "autoWidth": false,
-            "language": {
-              "url": "https://cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json"
-            }
-          });
-        }
-      }, 0);
+    effect(() => {
+      const movimientos = this.movimientosPuntos();
+      if (movimientos.length >= 0) {
+        setTimeout(() => {
+          this.initTable();
+        }, 0);
+      }
     });
   }
 
-  descargarQR() {
-    if (!this.qrImagenUrl) return;
+  ngOnInit(): void {
+    this.loadUserProfile();
+  }
+
+  loadUserProfile(): void {
+    this.isLoading.set(true);
+    this.errorMessage.set(null);
+
+    this.perfilService.getPerfil()
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe({
+        next: (response) => {
+          if (response.success) {
+            this.perfilModel.set(response.data);
+          } else {
+            this.errorMessage.set(response.message);
+          }
+        },
+        error: (err) => {
+          console.error('Error cargando perfil:', err);
+          this.errorMessage.set('Error crítico al conectar con el servidor.');
+        }
+      });
+  }
+
+  copiarCodigo(): void {
+    const code = this.perfilModel()?.user?.code;
+    if (code) {
+      navigator.clipboard.writeText(code).then(() => {
+        this.successMessage.set('¡Código copiado al portapapeles!');
+        setTimeout(() => this.successMessage.set(null), 3000);
+      });
+    }
+  }
+
+  descargarQR(): void {
+    const code = this.perfilModel()?.user?.code;
+    if (!this.qrImagenUrl || !code) return;
 
     fetch(this.qrImagenUrl)
-      .then(response => response.blob())
+      .then(res => res.blob())
       .then(blob => {
         const url = window.URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `QR_Codigo_${this.codigo}.png`;
-
-        document.body.appendChild(link);
+        link.download = `QR_Usuario_${code}.png`;
         link.click();
-
-        document.body.removeChild(link);
         window.URL.revokeObjectURL(url);
-      })
-      .catch(error => {
-        console.error('Error al intentar descargar el QR:', error);
       });
   }
 
-  copiarCodigo() {
-    if (this.codigo) {
-      navigator.clipboard.writeText(this.codigo).then(() => {
-        console.log('Código copiado: ' + this.codigo);
-      }).catch(err => {
-        console.error('Error al copiar el código:', err);
+  guardarCambios(): void {
+    if (this.formPerfil.invalid) return;
+
+    this.isLoading.set(true);
+
+    // Llamamos al servicio de actualización (debes tener este método en tu PerfilService)
+    this.perfilService.updatePerfil(this.formPerfil.value)
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe({
+        next: (res) => {
+          if (res.success) {
+            // Actualizamos la señal local para que el HTML se refresque solo
+            this.perfilModel.set({ ...this.perfilModel(), ...this.formPerfil.value });
+
+            // Cerrar el modal (opcional, usando data-bs-dismiss en el botón o via JS)
+            alert('Información actualizada correctamente');
+          }
+        },
+        error: (err) => {
+          this.errorMessage.set('No se pudo actualizar la información.');
+        }
       });
+  }
+
+  enviarCorreoRecuperacion(): void {
+    const email = this.perfilModel()?.user?.email;
+    if (email) {
+      this.successMessage.set(`Correo de recuperación enviado a ${email}`);
+      setTimeout(() => this.successMessage.set(null), 4000);
     }
+  }
+
+  initTable(): void {
+    if (this.dataTable) {
+      this.dataTable.destroy();
+    }
+
+    this.dataTable = new DataTable('#puntosTable', {
+      paging: true,
+      searching: true,
+      ordering: true,
+      pageLength: 5,
+      lengthMenu: [[5, 10, 25, -1], [5, 10, 25, "Todos"]],
+      language: {
+        search: "Buscar:",
+        lengthMenu: "Mostrar _MENU_ registros",
+        info: "Mostrando _START_ a _END_ de _TOTAL_ movimientos",
+        paginate: {
+          next: "Siguiente",
+          previous: "Anterior"
+        }
+      }
+    });
   }
 }

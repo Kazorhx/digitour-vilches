@@ -1,0 +1,302 @@
+[
+    {
+        "nombre": "Elena Retamal",
+        "descripcion": "Acogedor hostal en el corazón del centro histórico.",
+        "categoria": "Hostales",
+        "imagenPerfil": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1518780664697-55e3ad937233?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56911111111",
+        "instagram": "https://instagram.com/hostal_elena",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Juan Pablo Soto",
+        "descripcion": "Refugio de alta montaña con vista al glaciar.",
+        "categoria": "Refugios",
+        "imagenPerfil": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56922222222",
+        "instagram": "#",
+        "facebook": "https://facebook.com/refugiosoto"
+    },
+    {
+        "nombre": "Mónica Las Heras",
+        "descripcion": "Cabañas equipadas frente al lago.",
+        "categoria": "Cabañas",
+        "imagenPerfil": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1475855581690-804d4628733c?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56933333333",
+        "instagram": "https://instagram.com/cabanasmonica",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Andrés Vicuña",
+        "descripcion": "Tu punto de partida para conocer toda la región.",
+        "categoria": "Centros de turismo",
+        "imagenPerfil": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56944444444",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Sofía Valenzuela",
+        "descripcion": "Tours personalizados por senderos escondidos.",
+        "categoria": "Operadores turísticos",
+        "imagenPerfil": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56955555555",
+        "instagram": "https://instagram.com/sofia_tours",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Roberto Jara",
+        "descripcion": "Guía certificado en escalada y rappel.",
+        "categoria": "Guías",
+        "imagenPerfil": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56966666666",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Lucía Méndez",
+        "descripcion": "Sabores caseros y cocina de autor local.",
+        "categoria": "Servicios de alimentación",
+        "imagenPerfil": "https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56977777777",
+        "instagram": "https://instagram.com/el_sabor_de_lucia",
+        "facebook": "https://facebook.com/luciafood"
+    },
+    {
+        "nombre": "Pedro Montt",
+        "descripcion": "Hostal juvenil con el mejor ambiente.",
+        "categoria": "Hostales",
+        "imagenPerfil": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1520277739336-7bf67edfa768?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56988888888",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Carla Fuenzalida",
+        "descripcion": "Refugio sustentable en el bosque nativo.",
+        "categoria": "Refugios",
+        "imagenPerfil": "https://images.unsplash.com/photo-1567532939604-b6b5b0db2a04?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1510312305653-8ed496efbe75?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56999999999",
+        "instagram": "https://instagram.com/carla_refugio",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Diego Portales",
+        "descripcion": "Cabañas rústicas con tinajas calientes.",
+        "categoria": "Cabañas",
+        "imagenPerfil": "https://images.unsplash.com/photo-1521119956141-10512e82c030?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1587061949409-02df41d5e562?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56910101010",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Valentina Paz",
+        "descripcion": "Centro de información y tours regionales.",
+        "categoria": "Centros de turismo",
+        "imagenPerfil": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56912121212",
+        "instagram": "https://instagram.com/valen_turismo",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Jorge Rivas",
+        "descripcion": "Especialistas en kayak y deportes náuticos.",
+        "categoria": "Operadores turísticos",
+        "imagenPerfil": "https://images.unsplash.com/photo-1492562080023-ab3dbdf9bbbd?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56913131313",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Camila Ossa",
+        "descripcion": "Guía de observación de aves y fauna.",
+        "categoria": "Guías",
+        "imagenPerfil": "https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56914141414",
+        "instagram": "https://instagram.com/camila_wildlife",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Ricardo Lagos",
+        "descripcion": "Parrilladas y comida típica chilena.",
+        "categoria": "Servicios de alimentación",
+        "imagenPerfil": "https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56915151515",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Isabel Allende",
+        "descripcion": "Hostal boutique para una estancia relajante.",
+        "categoria": "Hostales",
+        "imagenPerfil": "https://images.unsplash.com/photo-1552058544-f2b08422138a?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56916161616",
+        "instagram": "https://instagram.com/isabel_hostal",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Patricio Aylwin",
+        "descripcion": "Refugio base para expediciones.",
+        "categoria": "Refugios",
+        "imagenPerfil": "https://images.unsplash.com/photo-1499996860823-5214fcc65f8f?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56917171717",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Daniela Vega",
+        "descripcion": "Cabañas familiares con piscina.",
+        "categoria": "Cabañas",
+        "imagenPerfil": "https://images.unsplash.com/photo-1594744803329-e58b31de21b4?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1470058869958-2a77a67c123f?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56918181818",
+        "instagram": "#",
+        "facebook": "https://facebook.com/cabanasvega"
+    },
+    {
+        "nombre": "Gabriela Mistral",
+        "descripcion": "Centro cultural y turístico comunal.",
+        "categoria": "Centros de turismo",
+        "imagenPerfil": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1531572753322-ad063cecc140?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56919191919",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Felipe Camiroaga",
+        "descripcion": "Agencia de viajes y traslados.",
+        "categoria": "Operadores turísticos",
+        "imagenPerfil": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56920202020",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Raquel Argandoña",
+        "descripcion": "Guía histórica por monumentos.",
+        "categoria": "Guías",
+        "imagenPerfil": "https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1503174971373-b1f69850bded?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56921212121",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Francisco Saavedra",
+        "descripcion": "Cenas temáticas bajo las estrellas.",
+        "categoria": "Servicios de alimentación",
+        "imagenPerfil": "https://images.unsplash.com/photo-1504257432389-52343af06ae3?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1550966844-491ca2ad7d2b?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56923232323",
+        "instagram": "https://instagram.com/pancho_cocina",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Loreto Aravena",
+        "descripcion": "Hostal con desayuno y wifi rápido.",
+        "categoria": "Hostales",
+        "imagenPerfil": "https://images.unsplash.com/photo-1598550874175-4d0fe4a2c90d?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1521783988139-89397d761dce?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56924242424",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Benjamín Vicuña",
+        "descripcion": "Refugio rústico para amantes del silencio.",
+        "categoria": "Refugios",
+        "imagenPerfil": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56925252525",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Paz Bascuñán",
+        "descripcion": "Cabañas de madera nativa.",
+        "categoria": "Cabañas",
+        "imagenPerfil": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1470770903676-69b98201ea1c?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56926262626",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Alexis Sánchez",
+        "descripcion": "Complejo deportivo y turístico.",
+        "categoria": "Centros de turismo",
+        "imagenPerfil": "https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1433086966358-54859d0ed716?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56927272727",
+        "instagram": "https://instagram.com/alexis_turismo",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Arturo Vidal",
+        "descripcion": "Aventura extrema en 4x4.",
+        "categoria": "Operadores turísticos",
+        "imagenPerfil": "https://images.unsplash.com/photo-1503443207922-dff7d543fd0e?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1469060661490-298f299bc41f?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56928282828",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Christiane Endler",
+        "descripcion": "Guía de trekking certificada.",
+        "categoria": "Guías",
+        "imagenPerfil": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56929292929",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Fernando González",
+        "descripcion": "Comida saludable para excursionistas.",
+        "categoria": "Servicios de alimentación",
+        "imagenPerfil": "https://images.unsplash.com/photo-1492562080023-ab3dbdf9bbbd?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1493770348161-369560ae357d?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56930303030",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Tonka Tomicic",
+        "descripcion": "Hostal elegante con vista a la bahía.",
+        "categoria": "Hostales",
+        "imagenPerfil": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56931313131",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Mario Kreutzberger",
+        "descripcion": "Cabañas con accesibilidad universal.",
+        "categoria": "Cabañas",
+        "imagenPerfil": "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=150&h=150&auto=format&fit=crop",
+        "imagenFondo": "https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?q=80&w=1000&auto=format&fit=crop",
+        "whatsapp": "+56932323232",
+        "instagram": "#",
+        "facebook": "#"
+    }
+]

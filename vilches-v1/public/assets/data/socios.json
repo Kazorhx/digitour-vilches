@@ -1,0 +1,92 @@
+[
+    {
+        "nombre": "Carlos Aceituno",
+        "descripcion": "Alojando jente desde el 2003",
+        "categoria": "Cabañas",
+        "imagenPerfil": "../assets/images/page-img/gi-1.jpg",
+        "imagenFondo": "../assets/images/page-img/profile-bg1.jpg",
+        "whatsapp": "#",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Jose Pinto",
+        "descripcion": "Guía turístico especializado en la zona de Vilches",
+        "categoria": "Guías",
+        "imagenPerfil": "../assets/images/page-img/gi-1.jpg",
+        "imagenFondo": "../assets/images/page-img/profile-bg1.jpg",
+        "whatsapp": "#",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Restaurant La Montaña",
+        "descripcion": "Gastronomía típica de la zona",
+        "categoria": "Servicios de alimentación",
+        "imagenPerfil": "../assets/images/page-img/gi-1.jpg",
+        "imagenFondo": "../assets/images/page-img/profile-bg1.jpg",
+        "whatsapp": "#",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Restaurant La Montaña",
+        "descripcion": "Gastronomía típica de la zona",
+        "categoria": "Servicios de alimentación",
+        "imagenPerfil": "../assets/images/page-img/gi-1.jpg",
+        "imagenFondo": "../assets/images/page-img/profile-bg1.jpg",
+        "whatsapp": "#",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Restaurant La Montaña",
+        "descripcion": "Gastronomía típica de la zona",
+        "categoria": "Servicios de alimentación",
+        "imagenPerfil": "../assets/images/page-img/gi-1.jpg",
+        "imagenFondo": "../assets/images/page-img/profile-bg1.jpg",
+        "whatsapp": "#",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Aventura Outdoors",
+        "descripcion": "Excursiones y deportes de aventura",
+        "categoria": "Operadores turísticos",
+        "imagenPerfil": "../assets/images/page-img/gi-1.jpg",
+        "imagenFondo": "../assets/images/page-img/profile-bg1.jpg",
+        "whatsapp": "#",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Artesanías Maule",
+        "descripcion": "Productos artesanales locales",
+        "categoria": "Centros de turismo",
+        "imagenPerfil": "../assets/images/page-img/gi-1.jpg",
+        "imagenFondo": "../assets/images/page-img/profile-bg1.jpg",
+        "whatsapp": "#",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Camping Río Lircay",
+        "descripcion": "Camping a orilla del río",
+        "categoria": "Refugios",
+        "imagenPerfil": "../assets/images/page-img/gi-1.jpg",
+        "imagenFondo": "../assets/images/page-img/profile-bg1.jpg",
+        "whatsapp": "#",
+        "instagram": "#",
+        "facebook": "#"
+    },
+    {
+        "nombre": "Senderos Vilches",
+        "descripcion": "Guías turísticos especializados",
+        "categoria": "Guías",
+        "imagenPerfil": "../assets/images/page-img/gi-1.jpg",
+        "imagenFondo": "../assets/images/page-img/profile-bg1.jpg",
+        "whatsapp": "#",
+        "instagram": "#",
+        "facebook": "#"
+    }
+]

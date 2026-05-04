@@ -1,0 +1,30 @@
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12 col-lg-7">
+            <div class="card" style="margin-top: 30px;">
+                <div class="card-header d-flex justify-content-between bg-primary">
+                    <div class="header-title">
+                        <h4 class="card-title text-white">Actualizar contraseña</h4>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>Estimado turista, escribe tu nueva contraseña para cambiarla</p>
+
+                    <form [formGroup]="Form_Group_Cambio" (ngSubmit)="cambiarContrasena()">
+                        <div class="form-group">
+                            <label class="form-label" for="pwd">Contraseña:</label>
+                            <input type="password" class="form-control" id="pwd" formControlName="contraseña"
+                                placeholder="Ingrese nueva contraseña">
+                        </div>
+
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">
+                                Actualizar contraseña
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
