@@ -4,9 +4,9 @@ import { RouterLink } from '@angular/router';
 import { OrganizacionService } from './organizacion.service';
 import { BannerComponent } from './components/banner/banner';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
-import { CartelVilchesService } from '../adminzone/services/cartel-vilches-service';
-import { CartelVilchesModel } from '../adminzone/models/cartel-vilches.model';
-import { Inject, inject } from '@angular/core';
+import { OrganizacionApiService } from './services/organizacion-api.service';
+import { OrganizacionDisplayModel } from './models/organizacion.model';
+import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-organizacion',
@@ -26,9 +26,9 @@ export class OrganizacionComponent implements OnInit {
 
   constructor(private organizacionService: OrganizacionService) { }
 
-  private Cartel_Vilches_Service = inject(CartelVilchesService);
+  private orgApiService = inject(OrganizacionApiService);
 
-  public cartel_vilches = signal<CartelVilchesModel|null>(null);
+  public cartel_vilches = signal<OrganizacionDisplayModel | null>(null);
 
   ngOnInit(): void {
     this.cargarDatosAsincronos();
@@ -37,13 +37,13 @@ export class OrganizacionComponent implements OnInit {
 
   loadCartelVilches(): void
   {
-    this.Cartel_Vilches_Service.getCartelVilches().subscribe({
-      next: (get_cartel_vilches) => {
-        this.cartel_vilches.set(get_cartel_vilches.data);
-        console.log(get_cartel_vilches);
+    this.orgApiService.getDisplay().subscribe({
+      next: (response) => {
+        this.cartel_vilches.set(response.data);
+        console.log('Display organización cargado:', response.data);
       },
-      error: (error_get_cartel_vilches) => {
-        console.log(error_get_cartel_vilches);
+      error: (err) => {
+        console.error('Error al cargar display:', err);
       }
     });
   }
