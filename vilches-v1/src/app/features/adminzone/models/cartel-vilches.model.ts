@@ -1,14 +1,11 @@
 export interface CartelVilchesModel
 {
-    region_id: number;
-    color_titulo: string;
-    eslogan: string;
-    atractivos: string;
-    region: Regiones;
+    display_config: DisplayConfig;
 }
 
-export interface Regiones
+export interface DisplayConfig
 {
-    id: number;
-    nombre: string;
+    name_color: string;
+    slogan: string;
+    main_activities: string;
 }

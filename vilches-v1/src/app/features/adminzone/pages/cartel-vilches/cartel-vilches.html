@@ -60,27 +60,17 @@
                     <form [formGroup]="Form_Group_Cartel_Vilches" (ngSubmit)="Edit()">
                         @if (modo_edit === false)
                         {
-                            <!-- <div class="form-group">
-                                <label class="form-label" for="exampleFormControlSelect1">Región</label>
-                                <select class="form-select" formControlName="region_id" id="exampleFormControlSelect1">
-                                    <option value="" disabled selected>Seleccione la Región</option>
-                                    @for (region of regiones(); track $index)
-                                    {
-                                        <option [value]="region.id">{{ region.nombre }}</option>
-                                    }
-                                </select>
-                            </div> -->
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputcolor">Color de Título</label>
-                                <input type="color" formControlName="color_titulo" class="form-control" id="exampleInputcolor" value="#50b5ff">
+                                <input type="color" formControlName="name_color" class="form-control" id="exampleInputcolor" value="#50b5ff">
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="exampleInputPlaceholder">Eslogan</label>
-                                <input type="text" formControlName="eslogan" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese un eslogan...">
+                                <label class="form-label" for="exampleInputPlaceholder">Slogan</label>
+                                <input type="text" formControlName="slogan" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese un slogan...">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputPlaceholder">Atractivos</label>
-                                <input type="text" formControlName="atractivos" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
+                                <input type="text" formControlName="main_activities" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
                             </div>
                             <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancel()" disabled="">Cancelar</button>
                             <button type="submit" class="btn btn-primary mb-1" disabled="">
@@ -89,27 +79,17 @@
                         }
                         @else
                         {
-                            <!-- <div class="form-group">
-                                <label class="form-label" for="exampleFormControlSelect1">Región</label>
-                                <select formControlName="region_id" class="form-select" id="exampleFormControlSelect1">
-                                    <option value="" disabled selected>Seleccione la Región</option>
-                                    @for (region of regiones(); track $index)
-                                    {
-                                        <option [value]="region.id">{{ region.nombre }}</option>
-                                    }
-                                </select>
-                            </div> -->
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputcolor">Color de Título</label>
-                                <input type="color" formControlName="color_titulo" class="form-control" id="exampleInputcolor" value="#50b5ff">
+                                <input type="color" formControlName="name_color" class="form-control" id="exampleInputcolor" value="#50b5ff">
                             </div>
                             <div class="form-group">
-                                <label class="form-label" for="exampleInputPlaceholder">Eslogan</label>
-                                <input type="text" formControlName="eslogan" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese un eslogan...">
+                                <label class="form-label" for="exampleInputPlaceholder">Slogan</label>
+                                <input type="text" formControlName="slogan" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese un eslogan...">
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputPlaceholder">Atractivos</label>
-                                <input type="text" formControlName="atractivos" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
+                                <input type="text" formControlName="main_activities" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
                             </div>
                             <button type="button" id="btn-cancel" class="btn btn-outline-secondary mb-1" (click)="EditCancel()">Cancelar</button>
                             <button type="submit" id="btn-submit" class="btn btn-primary mb-1">

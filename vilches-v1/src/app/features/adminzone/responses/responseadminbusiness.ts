@@ -22,31 +22,24 @@ export interface ResponseRows
     updated_at: string;
 }
 
+// RESPONSES DISPLAY ORGANIZACIÓN CARTEL VICLHES....
 export interface ResponsesCartelVilches
 {
     id: number;
-    region_id: number;
-    color_titulo: string;
-    eslogan: string;
-    atractivos: string;
-    created_at: string;
-    updated_at: string;
+    name: string;
     region: ResponsesRegiones;
+    display_config: ResponsesDisplayConfig;
 }
 
 export interface ResponsesRegiones
 {
     id: number;
-    nombre: string;
-    created_at: string;
-    updated_at: string;
+    name: string;
 }
 
-// export interface AdminBusinessResponseBase<T>
-// {
-//     success: boolean;
-//     code: number;
-//     status: string;
-//     message: string;
-//     data: T;
-// }
+export interface ResponsesDisplayConfig
+{
+    name_color: string;
+    slogan: string;
+    main_activities: string;
+}

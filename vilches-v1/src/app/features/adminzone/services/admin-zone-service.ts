@@ -47,7 +47,7 @@ export class AdminZoneService {
   
   updateUser(id: number, user: Partial<RequestAdminZone>)
   {
-    return this.api.put<ResponsesBase<ResponseAdminBusiness>>(`${this.Base_Path}/${id}`, user);
+    return this.api.patch<ResponsesBase<ResponseAdminBusiness>>(`${this.Base_Path}/${id}`, user);
   }
   
   deleteUser(id: number): Observable<ResponsesBase<null>>

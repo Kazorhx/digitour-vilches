@@ -1,5 +1,5 @@
 import { AdminZone, Rows } from "../models/adminzone";
-import { CartelVilchesModel, Regiones } from "../models/cartel-vilches.model";
+import { CartelVilchesModel } from "../models/cartel-vilches.model";
 import { RequestsCartelVilches } from "../requests/requestadminzone";
 import { ResponseAdminBusiness, ResponseRows } from "../responses/responseadminbusiness";
 import { ResponsesCartelVilches } from "../responses/responseadminbusiness";
@@ -28,19 +28,7 @@ export class AdminZoneMappers
     static FromResponseToModelCartelVilches(response_cartel_vilches: ResponsesCartelVilches): CartelVilchesModel
     {
         return {
-            region_id: response_cartel_vilches.region_id,
-            color_titulo: response_cartel_vilches.color_titulo,
-            eslogan: response_cartel_vilches.eslogan,
-            atractivos: response_cartel_vilches.atractivos,
-            region: response_cartel_vilches.region
-        };
-    }
-
-    static FromResponseToModelRegiones(response_regiones: ResponsesRegiones): Regiones
-    {
-        return {
-            id: response_regiones.id,
-            nombre: response_regiones.nombre,
+            display_config: response_cartel_vilches.display_config,
         };
     }
 
@@ -48,10 +36,7 @@ export class AdminZoneMappers
     static FromModelToRequestCartelVilches(model_cartel_vilches: Partial<CartelVilchesModel>): Partial<RequestsCartelVilches>
     {
         return {
-            region_id: model_cartel_vilches.region_id,
-            color_titulo: model_cartel_vilches.color_titulo,
-            eslogan: model_cartel_vilches.eslogan,
-            atractivos: model_cartel_vilches.atractivos,
+            display_config: model_cartel_vilches.display_config,
         };
     }
 }

@@ -9,8 +9,12 @@ export interface RequestAdminZone
 
 export interface RequestsCartelVilches
 {
-    region_id: number;
-    color_titulo: string;
-    eslogan: string;
-    atractivos: string;
+    display_config: RequestsDisplayConfig;
+}
+
+export interface RequestsDisplayConfig
+{
+    name_color: string;
+    slogan: string;
+    main_activities: string;
 }
