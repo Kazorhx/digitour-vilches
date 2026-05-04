@@ -24,11 +24,11 @@
           <!-- VILCHES: el nombre  -->
           <h1 class="fw-black mt-0 mb-1" style="font-family: 'Arial Black', Impact, sans-serif;
                      font-size: clamp(4rem, 11vw, 10rem);
-                     -webkit-text-stroke: 3px #8cf0a8;
                      color: transparent;
                      letter-spacing: 4px;
                      line-height: 0.85;
-                     text-shadow: 0 6px 30px rgba(140,249,168,0.2);"> <!-- [style.-webkit-text-stroke]="'3px' + cartel_vilches()?.color_titulo || '#8cf0a8'" -->
+                     text-shadow: 0 6px 30px rgba(140,249,168,0.2);"
+            [style.-webkit-text-stroke]="'3px' + cartel_vilches()?.display_config?.name_color || '#8cf0a8'">
             VILCHES
           </h1>
 
@@ -38,13 +38,14 @@
                      letter-spacing: 1px;
                      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
                      font-style: italic;">
-            Donde la Naturaleza <span style="color:#ffffff;">te Enamora</span> <!-- {{ cartel_vilches()?.eslogan }} -->
+            <span style="color:#ffffff;">{{ cartel_vilches()?.display_config?.slogan }}</span>
           </h2>
 
           <!-- Descriptores -->
           <p class="text-white-50 fw-light mb-0"
             style="font-size: 0.95rem; letter-spacing: 2px; text-shadow: 0 1px 6px rgba(0,0,0,0.5);">
-            Bosques · Cascadas · Aventura · Cultura <!-- {{ cartel_vilches()?.atractivos }} -->
+            {{ cartel_vilches()?.display_config?.main_activities }}
+            <!-- {{Bosques · Cascadas · Aventura · Cultura }} -->
           </p>
         </div>
 
@@ -56,9 +57,10 @@
                          font-size: 1.2rem;
                          letter-spacing: 0.5px;
                          text-transform: uppercase;
-                         transition: transform 0.2s ease, box-shadow 0.2s ease;" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable"
-                         onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 20px rgba(255, 234, 0, 0.4)'"
-                         onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 10px rgba(0,0,0,0.2)'">
+                         transition: transform 0.2s ease, box-shadow 0.2s ease;" data-bs-toggle="modal"
+            data-bs-target="#exampleModalScrollable"
+            onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 8px 20px rgba(255, 234, 0, 0.4)'"
+            onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 10px rgba(0,0,0,0.2)'">
             <i class="ri-user-add-line me-2"></i> Regístrate ¡AQUÍ!
           </button>
         </div>
@@ -92,7 +94,8 @@
     <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-landscape-line text-success me-2"></i>Panoramas</h3>
 
     <!-- Pestañas de Categorías -->
-    <ul class="nav nav-tabs justify-content-center mb-5" role="tablist" style="border-bottom: 2px solid #e9ecef; gap: 3.5rem;">
+    <ul class="nav nav-tabs justify-content-center mb-5" role="tablist"
+      style="border-bottom: 2px solid #e9ecef; gap: 3.5rem;">
       <li class="nav-item" *ngFor="let cat of categorias">
         <button class="nav-link bg-transparent fs-5"
           [ngClass]="categoriaSeleccionada === cat ? 'active fw-bold' : 'text-secondary hover-success'"
@@ -124,7 +127,8 @@
                   style="font-size: 0.95rem; border-radius: 8px;">{{panorama.categoria}}</span>
               </div>
               <button class="btn btn-outline-success w-100 rounded-pill fw-bold border-2 py-2"
-                      [routerLink]="['/organizacion/evento', panorama.id]" [state]="{ source: 'organizacion' }">Ver Detalles</button>
+                [routerLink]="['/organizacion/evento', panorama.id]" [state]="{ source: 'organizacion' }">Ver
+                Detalles</button>
             </div>
           </div>
         </div>
