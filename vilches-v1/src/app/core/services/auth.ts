@@ -16,7 +16,8 @@ export class Auth {
   
   private api = inject(Api);
 
-  private Base_Autenticated = '/me';
+  private Base_Autenticated = '/me/user';
+  private Base_Logout = '/logout';
 
   // Para el nombre del administrador logueado....
   private user = signal<any>(this.loadUser());
@@ -41,6 +42,7 @@ export class Auth {
 
   clearUser() {
     localStorage.removeItem('user');
+    localStorage.removeItem('token');
     this.user.set(null);
   }
   
@@ -64,10 +66,11 @@ export class Auth {
 
   clearTourist() {
     localStorage.removeItem('tourist');
+    localStorage.removeItem('token');
     this.tourist.set(null);
   }
 
-  getToken(): string | null
+  getToken(): string | null // MÉTODO GET TOKEN PARA EL INTERCEPTOR Y GUARD....
   {
     return localStorage.getItem('token');
   }
@@ -89,7 +92,7 @@ export class Auth {
   // OBTENER USUARIO ADMINISTRADOR AUTENTICADO....
   getUserAutenticated(): Observable<ResponsesBase<AdminAutenticated>>
   {
-    return this.api.get<ResponsesBase<ResponseAdminAutenticated>>(`${this.Base_Autenticated}/user`)
+    return this.api.get<ResponsesBase<ResponseAdminAutenticated>>(`${this.Base_Autenticated}`)
     .pipe(
       map(get_admin_autenticated => ({
           ...get_admin_autenticated, data: AuthMappers.FromResponseToModelAuthAdmin(get_admin_autenticated.data)
@@ -106,5 +109,10 @@ export class Auth {
   loginTourists(data: AuthLoginRequest): Observable<APIAuthTouristResponseBase>
   {
     return this.api.post<APIAuthTouristResponseBase>('/login-tourist', data); // URI FALSA: users/authenticated
+  }
+
+  logout(data: string | null): Observable<ResponsesBase<null>>
+  {
+    return this.api.post<ResponsesBase<null>>(`${this.Base_Logout}`, data);
   }
 }

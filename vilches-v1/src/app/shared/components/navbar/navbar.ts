@@ -14,4 +14,19 @@ export class Navbar {
   private authService = inject(Auth);
   
   tourist = this.authService.getTourist();
+  
+  CerrarSesionTourist(): void
+  {
+    this.authService.logout(null).subscribe({
+      next: (get_logout) => {
+        if (get_logout.success)
+        {
+          console.log(get_logout);
+
+          this.authService.clearTourist();
+        }
+      },
+      error: (error_logout) => { console.log(error_logout); }
+    });
+  }
 }

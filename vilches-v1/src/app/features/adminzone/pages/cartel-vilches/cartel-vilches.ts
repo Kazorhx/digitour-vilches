@@ -19,7 +19,7 @@ export class CartelVilches {
   // private Router_Cartel_Vilches = inject(Router);
   private Form_Builder_Cartel_Vilches = inject(FormBuilder);
 
-  public cartel_vilches = signal<CartelVilchesModel|null>(null);
+  public cartel_vilches = signal<CartelVilchesModel | null>(null);
   public regiones = signal<Regiones[]>([]);
 
   Form_Group_Cartel_Vilches!: FormGroup;
@@ -30,7 +30,7 @@ export class CartelVilches {
   ngOnInit(): void
   {
     this.Form_Group_Cartel_Vilches = this.Form_Builder_Cartel_Vilches.group({
-      region_id: ['', Validators.required],
+      // region_id: ['', Validators.required],
       color_titulo: ['', Validators.required],
       eslogan: ['', Validators.required],
       atractivos: ['', Validators.required],
@@ -41,7 +41,7 @@ export class CartelVilches {
         this.cartel_vilches.set(get_cartel_vilches.data);
         
         this.Form_Group_Cartel_Vilches.patchValue({
-          region_id: this.cartel_vilches()?.region_id,
+          // region_id: this.cartel_vilches()?.region_id,
           color_titulo: this.cartel_vilches()?.color_titulo,
           eslogan: this.cartel_vilches()?.eslogan,
           atractivos: this.cartel_vilches()?.atractivos,
@@ -52,16 +52,16 @@ export class CartelVilches {
       }
     });
     
-    this.Cartel_Vilches_Service.getRegiones().subscribe({
-      next: (get_regiones) => {
-        this.regiones.set(get_regiones.data);
-      },
-      error: (erro_get_regiones) => {console.log(erro_get_regiones)}
-    });
+    // this.Cartel_Vilches_Service.getRegiones().subscribe({
+    //   next: (get_regiones) => {
+    //     this.regiones.set(get_regiones.data);
+    //   },
+    //   error: (erro_get_regiones) => {console.log(erro_get_regiones)}
+    // });
     
     if (this.modo_edit === false)
     {
-      this.Form_Group_Cartel_Vilches.get('region_id')?.disable();
+      // this.Form_Group_Cartel_Vilches.get('region_id')?.disable();
       this.Form_Group_Cartel_Vilches.get('color_titulo')?.disable();
       this.Form_Group_Cartel_Vilches.get('eslogan')?.disable();
       this.Form_Group_Cartel_Vilches.get('atractivos')?.disable();
@@ -72,7 +72,7 @@ export class CartelVilches {
   LoadForm(): void
   {
     this.modo_edit = true;
-    this.Form_Group_Cartel_Vilches.get('region_id')?.enable();
+    // this.Form_Group_Cartel_Vilches.get('region_id')?.enable();
     this.Form_Group_Cartel_Vilches.get('color_titulo')?.enable();
     this.Form_Group_Cartel_Vilches.get('eslogan')?.enable();
     this.Form_Group_Cartel_Vilches.get('atractivos')?.enable();
@@ -112,7 +112,7 @@ export class CartelVilches {
   {
     this.modo_edit = false;
 
-    this.Form_Group_Cartel_Vilches.get('region_id')?.disable();
+    // this.Form_Group_Cartel_Vilches.get('region_id')?.disable();
     this.Form_Group_Cartel_Vilches.get('color_titulo')?.disable();
     this.Form_Group_Cartel_Vilches.get('eslogan')?.disable();
     this.Form_Group_Cartel_Vilches.get('atractivos')?.disable();
