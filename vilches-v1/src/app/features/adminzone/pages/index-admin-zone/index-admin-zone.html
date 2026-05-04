@@ -84,10 +84,10 @@
                                 @for (user of users_rows(); track user.id)
                                 {
                                     <tr>
-                                        <td> {{ user.id }} </td>
-                                        <td> {{ user.name || '-' }} </td>
-                                        <td> {{ user.phone || '-' }} </td>
-                                        <td> {{ user.email }} </td>
+                                        <td class="text-center"> {{ user.id }} </td>
+                                        <td class="text-center"> {{ user.name || '-' }} </td>
+                                        <td class="text-center"> {{ user.phone || '-' }} </td>
+                                        <td class="text-center"> {{ user.email }} </td>
                                         <td>
                                             <div class="d-flex justify-content-center gap-2">
                                                 <button class="btn btn-outline-success mb-1" (click)="LoadEditionEvent(user)" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">

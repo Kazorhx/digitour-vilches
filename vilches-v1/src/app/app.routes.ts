@@ -21,6 +21,7 @@ import { AdminNegocio } from './features/admin-negocio/admin-negocio';
 import { Perfil } from './features/perfil/perfil';
 import { Aterrizaje } from './features/aterrizaje/aterrizaje';
 import { Landing } from './features/landing/landing';
+import { authguardGuard } from './core/guards/authguard-guard';
 
 export const routes: Routes = [
     {
@@ -42,6 +43,7 @@ export const routes: Routes = [
     {
         path: 'admin-zona',
         component: PrivateLayout,
+        canActivate: [authguardGuard],
         children: [
             // RUTAS PRIVADAS (ADMINISTRADORES)
             { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -55,6 +57,7 @@ export const routes: Routes = [
     {
         path: 'admin-negocio',
         component: AdminNegocioLayout,
+        canActivate: [authguardGuard],
         children: [
             // RUTAS PRIVADAS (MI NEGOCIO)
             { path: '', redirectTo: 'panel-control', pathMatch: 'full' },
