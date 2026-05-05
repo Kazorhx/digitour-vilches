@@ -12,7 +12,8 @@ import { ResponsePerfil } from "../responses/responseperfil";
 })
 export class PerfilService {
     private api = inject(Api);
-    private Base_Path = '/me/tourist';
+    private readonly Base_Path = '/me/tourist';
+    private readonly Path_update = '/tourist/profile';
 
     getPerfil(): Observable<ResponsesBase<PerfilModel>> {
         return this.api.get<ResponsesBase<ResponsePerfil>>(`${this.Base_Path}`)
@@ -24,11 +25,16 @@ export class PerfilService {
     }
 
     updatePerfil(perfil: PerfilModel): Observable<ResponsesBase<PerfilModel>> {
-        return this.api.put<ResponsesBase<ResponsePerfil>>(`${this.Base_Path}`, perfil)
+
+        const body = PerfilMappers.FromModelToRequest(perfil);
+
+        return this.api.patch<ResponsesBase<ResponsePerfil>>(`${this.Path_update}`, body)
             .pipe(
-                map(update_perfil => ({
-                    ...update_perfil, data: PerfilMappers.FromResponseToModelPerfil(update_perfil.data)
-                }))
+                map((update_perfil: ResponsesBase<ResponsePerfil>) => {
+                    return {
+                        ...update_perfil, data: PerfilMappers.FromResponseToModelPerfil(update_perfil.data)
+                    }
+                })
             );
     }
 }

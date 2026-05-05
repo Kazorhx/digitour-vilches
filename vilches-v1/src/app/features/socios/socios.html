@@ -12,9 +12,7 @@
       <li class="nav-item" *ngFor="let cat of categorias">
         <button class="nav-link bg-transparent fs-5 text-nowrap"
           [ngClass]="categoriaSeleccionada === cat ? 'active fw-bold' : 'text-secondary'"
-          (click)="seleccionarCategoria(cat)" 
-          role="tab"
-          [attr.aria-selected]="categoriaSeleccionada === cat"
+          (click)="seleccionarCategoria(cat)" role="tab" [attr.aria-selected]="categoriaSeleccionada === cat"
           style="border: none; border-bottom: 4px solid transparent; transition: all 0.3s ease; padding: 0.9rem 2rem; border-radius: 0;"
           [style.border-bottom-color]="categoriaSeleccionada === cat ? 'cyan' : 'transparent'"
           [style.color]="categoriaSeleccionada === cat ? 'cyan' : ''">
@@ -25,51 +23,33 @@
   </div>
 
   <div class="container-fluid py-4 px-3 px-lg-5">
-    
-    <div *ngIf="sociosPorCategoria(categoriaSeleccionada).length === 0 && listaSocios.length > 0" class="text-center py-5">
-      <p class="text-secondary fs-4">No hay socios registrados en la categoría <strong>{{ categoriaSeleccionada }}</strong>.</p>
+
+    <div *ngIf="sociosPorCategoria(categoriaSeleccionada).length === 0 && listaSocios.length > 0"
+      class="text-center py-5">
+      <p class="text-secondary fs-4">No hay socios registrados en la categoría <strong>{{ categoriaSeleccionada
+          }}</strong>.</p>
     </div>
 
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
       <div class="col" *ngFor="let socio of sociosPorCategoria(categoriaSeleccionada)">
-        
-        <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden" 
-             style="border-bottom: 3px solid cyan !important;">
+
+        <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden"
+          style="border-bottom: 3px solid cyan !important;">
 
           <div class="position-relative">
-            <img [src]="socio.imagenFondo" class="card-img-top" 
-                 style="height: 220px; object-fit: cover;" alt="background">
+            <img [src]="socio.imagenFondo" class="card-img-top" style="height: 220px; object-fit: cover;"
+              alt="background">
           </div>
 
           <div class="card-body d-flex flex-column p-3 pt-5 mt-2">
             <h4 class="card-title text-dark fw-bold mb-2 fs-4 text-center">{{ socio.nombre }}</h4>
-            
+
             <p class="card-text flex-grow-1 text-secondary text-center" style="font-size: 1rem;">
               {{ socio.descripcion | slice:0:100 }}...
             </p>
 
-            <div class="group-details pb-3 text-center">
-              <ul class="d-flex align-items-center justify-content-center list-inline m-0 p-0">
-                <li class="px-2" *ngIf="socio.whatsapp">
-                  <a [href]="'https://wa.me/' + socio.whatsapp" target="_blank">
-                    <i class="ri-whatsapp-fill" style="color: #25D366; font-size: 2.5rem;"></i>
-                  </a>
-                </li>
-                <li class="px-2" *ngIf="socio.instagram">
-                  <a [href]="socio.instagram" target="_blank">
-                    <i class="ri-instagram-fill" style="color: #e1306c; font-size: 2.5rem;"></i>
-                  </a>
-                </li>
-                <li class="px-2" *ngIf="socio.facebook">
-                  <a [href]="socio.facebook" target="_blank">
-                    <i class="ri-facebook-circle-fill" style="color: #1877F2; font-size: 2.5rem;"></i>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
             <button class="btn btn-outline-success w-100 mt-auto rounded-pill fw-bold border-2"
-                    [routerLink]="['/negocio', socio.nombre]">
+              [routerLink]="['/negocio', socio.nombre]">
               Conocer negocio
             </button>
           </div>

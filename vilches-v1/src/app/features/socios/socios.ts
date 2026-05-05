@@ -23,7 +23,8 @@ export class Socios implements OnInit {
     'Centros de turismo',
     'Operadores turísticos',
     'Guías',
-    'Servicios de alimentación'
+    'Servicios de alimentación',
+    'Viñedos'
   ];
 
   categoriaSeleccionada: string = this.categorias[0]

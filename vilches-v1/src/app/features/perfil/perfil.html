@@ -286,9 +286,12 @@
     <div class="modal-dialog modal-dialog-centered p-3">
       <div class="modal-content border-0 rounded-4 shadow-lg">
         <div class="modal-header border-0 text-white p-4" style="background-color: #00B4D8;">
-          <h5 class="modal-title fw-bold"><i class="ri-edit-2-line me-2"></i>Editar Información</h5>
+          <h5 class="modal-title fw-bold">
+            <i class="ri-edit-2-line me-2"></i>Editar Información
+          </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
+
         <div class="modal-body p-4">
           <form [formGroup]="formPerfil" (ngSubmit)="guardarCambios()">
 
@@ -307,16 +310,14 @@
               <label class="form-label fw-semibold">Teléfono</label>
               <input type="tel" class="form-control rounded-3" formControlName="phone" placeholder="+56 9 0000 0000">
             </div>
-
             <div class="mb-3">
               <label class="form-label fw-semibold">Año de Nacimiento</label>
               <input type="number" class="form-control rounded-3" formControlName="birth_year" placeholder="Ej: 1995">
             </div>
-
             <div class="mb-3">
               <label class="form-label fw-semibold">Comuna</label>
               <select class="form-select rounded-3" formControlName="commune">
-                <option value="">Selecciona tu comuna</option>
+                <option value="" disabled selected>Selecciona tu comuna</option>
                 @for (c of comunasDisponibles; track c) {
                 <option [value]="c">{{ c }}</option>
                 }
@@ -339,7 +340,13 @@
 
             <button type="submit" class="btn w-100 py-3 rounded-pill fw-bold text-white shadow-sm"
               style="background-color: #00B4D8;" [disabled]="formPerfil.invalid || isLoading()">
-              {{ isLoading() ? 'Guardando...' : 'Guardar Cambios' }}
+
+              @if (isLoading()) {
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Guardando...
+              } @else {
+              Guardar Cambios
+              }
             </button>
           </form>
         </div>
