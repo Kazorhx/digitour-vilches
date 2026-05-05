@@ -39,7 +39,7 @@ export class CartelVilches {
         this.cartel_vilches.set(get_cartel_vilches.data);
         
         this.Form_Group_Cartel_Vilches.patchValue({
-          name_color: this.cartel_vilches()?.display_config.name_color,
+          name_color: this.cartel_vilches()?.display_config.name_color, // #8cf0a8
           slogan: this.cartel_vilches()?.display_config.slogan,
           main_activities: this.cartel_vilches()?.display_config.main_activities,
         });
@@ -69,7 +69,17 @@ export class CartelVilches {
   
   Edit(): void
   {
-    this.Cartel_Vilches_Service.updateCartelVilches(this.Form_Group_Cartel_Vilches.value).subscribe({
+    const form_request = this.Form_Group_Cartel_Vilches.getRawValue(); // getRawValue() MEJOR PRÁCTICA QUE .value
+
+    this.Cartel_Vilches_Service.updateCartelVilches(
+      {
+        display_config: 
+        {
+          name_color: form_request.name_color,
+          slogan: form_request.slogan,
+          main_activities: form_request.main_activities
+        }
+      }).subscribe({
       next: (put_cartel_vilches) => {
         if (put_cartel_vilches.success === true)
         {
@@ -79,11 +89,11 @@ export class CartelVilches {
           
           console.log(put_cartel_vilches);
           
-          this.Success_Message = put_cartel_vilches.message;
+          // this.Success_Message = put_cartel_vilches.message;
           
-          setTimeout(() => {
-            this.Success_Message = '';
-          }, 4000);
+          // setTimeout(() => {
+          //   this.Success_Message = '';
+          // }, 4000);
 
           // this.Router_Cartel_Vilches.navigate(['admin-zona/informacion-general']);
 

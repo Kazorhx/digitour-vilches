@@ -45,9 +45,17 @@ export class AdminZoneService {
     return this.api.post<ResponsesBase<ResponseAdminBusiness>>(this.Create_Path, user);
   }
   
-  updateUser(id: number, user: Partial<RequestAdminZone>)
+  updateUser(id: number, user: Partial<Rows>): Observable<ResponsesBase<Rows>>
   {
-    return this.api.patch<ResponsesBase<ResponseAdminBusiness>>(`${this.Base_Path}/${id}`, user);
+    const request_perfil_admin = AdminZoneMappers.FromModelToRequestPerfilAdmin(user);
+
+    return this.api.patch<ResponsesBase<ResponseRows>>(`${this.Base_Path}/${id}`, request_perfil_admin)
+    .pipe(
+      map(response_peril_admin => ({
+          ...response_peril_admin, data: AdminZoneMappers.FromResponseToModelDetails(response_peril_admin.data)
+        })
+      )
+    );
   }
   
   deleteUser(id: number): Observable<ResponsesBase<null>>

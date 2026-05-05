@@ -64,6 +64,7 @@ export interface AdminAutenticated
 
 export interface UserDataAutenticated
 {
+    id: number;
     name: string;
     email: string;
     phone: string;

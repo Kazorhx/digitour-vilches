@@ -22,6 +22,7 @@ export class PerfilAdmin {
   public user: any;
 
   public user_login = signal<AdminAutenticated | null>(null);
+  public user_login_id = signal<number>(0);
 
   Form_Group_Perfil_Admin!: FormGroup;
 
@@ -38,6 +39,10 @@ export class PerfilAdmin {
     this.authService.getUserAutenticated().subscribe({
       next: (get_user_login) => {
         this.user_login.set(get_user_login.data);
+        this.user_login_id.set(get_user_login.data.user.id);
+
+        // console.log(this.user_login());
+        // console.log(this.user_login_id());
         
         this.Form_Group_Perfil_Admin.patchValue({
           name: this.user_login()?.user.name,
@@ -69,12 +74,13 @@ export class PerfilAdmin {
 
   Edit(): void
   {
-    this.Admin_Zone_Service.updateUser(this.user.id, this.Form_Group_Perfil_Admin.value).subscribe({
+    this.Admin_Zone_Service.updateUser(this.user_login_id(), this.Form_Group_Perfil_Admin.value).subscribe({
       next: (put_perfil_admin) => {
         if (put_perfil_admin.success === true)
         {
           this.modo_edit = false;
           console.log(put_perfil_admin);
+          console.log(this.user_login_id());
 
           this.ngOnInit();
         }

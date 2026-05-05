@@ -7,6 +7,13 @@ export interface RequestAdminZone
     password: string;
 }
 
+export interface RequestPerfilAdminZona
+{
+    name: string;
+    email: string;
+    phone: string;
+}
+
 export interface RequestsCartelVilches
 {
     display_config: RequestsDisplayConfig;
