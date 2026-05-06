@@ -1,4 +1,5 @@
 import { PerfilModel } from "../models/perfil.model";
+import { PerfilMovimientos } from "../models/perfil-movimientos";
 import { ResponsePerfil } from "../responses/responseperfil";
 import { RequestPerfil } from "../requests/requestperfil";
 
@@ -21,6 +22,13 @@ export class PerfilMappers {
             commune: model.user.commune,
             gender: model.user.gender,
             points: model.user.points
+        };
+    }
+
+    static FromResponseToMovimientos(data: any): PerfilMovimientos {
+        return {
+            columns: data.columns || [],
+            rows: data.rows || []
         };
     }
 }

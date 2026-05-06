@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PerfilService } from './services/perfil-services';
 import { PerfilModel } from './models/perfil.model';
+import { PerfilMovimientos } from './models/perfil-movimientos';
 import { User } from './models/perfil.model';
 import { Auth } from '../../core/services/auth';
 import { finalize } from 'rxjs';
@@ -28,7 +29,7 @@ export class Perfil implements OnInit {
 
 
   public user = signal<User | null>(null);
-  public movimientosPuntos = signal<any[]>([]);
+  public movimientosTabla = signal<PerfilMovimientos | null>(null);
   public eventos = signal<any[]>([]);
   public perfilModel = signal<PerfilModel | null>(null);
 
@@ -68,17 +69,18 @@ export class Perfil implements OnInit {
     });
 
     effect(() => {
-      const movimientos = this.movimientosPuntos();
-      if (movimientos.length >= 0) {
+      const movimientos = this.movimientosTabla();
+      if (movimientos && movimientos.rows.length > 0) {
         setTimeout(() => {
           this.initTable();
-        }, 0);
+        }, 50);
       }
     });
   }
 
   ngOnInit(): void {
     this.loadUserProfile();
+    this.loadMovimientos();
   }
 
   loadUserProfile(): void {
@@ -150,7 +152,7 @@ export class Perfil implements OnInit {
             this.perfilModel.set(update_perfil.data);
 
             this.successMessage.set('¡Información actualizada con éxito!');
-            setTimeout(() => { window.location.reload(); }, 10)
+            setTimeout(() => { window.location.reload(); }, 0)
           }
         },
         error: (err) => {
@@ -158,6 +160,19 @@ export class Perfil implements OnInit {
           this.errorMessage.set('No se pudo guardar la información. Intente nuevamente.');
         }
       });
+  }
+
+  loadMovimientos(): void {
+    this.perfilService.getMovements().subscribe({
+      next: (get_movimientos) => {
+        if (get_movimientos.success) {
+          this.movimientosTabla.set(get_movimientos.data);
+        }
+      },
+      error: (err) => {
+        console.error('Error cargando movimientos:', err);
+      }
+    });
   }
 
   enviarCorreoRecuperacion(): void {

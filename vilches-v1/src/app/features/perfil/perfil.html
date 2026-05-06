@@ -198,27 +198,37 @@
 
     <div class="row mt-5">
       <div class="col-12">
-        <h3 class="mb-4 fw-bold text-dark"><i class="ri-edit-box-line text-success me-2"></i>Historial de movimientos
+        <h3 class="mb-4 fw-bold text-dark">
+          <i class="ri-edit-box-line text-success me-2"></i>Historial de movimientos
         </h3>
-        @if (movimientosPuntos().length > 0) {
+
+        @if (movimientosTabla() && movimientosTabla()!.rows.length > 0) {
         <div class="table-responsive">
           <table id="puntosTable" class="table table-striped table-bordered align-middle w-100">
             <thead class="table-light">
               <tr>
-                <th>Fecha</th>
-                <th>Negocio</th>
-                <th>Movimiento</th>
-                <th class="text-end">Puntos</th>
+                @for (col of movimientosTabla()?.columns; track col.key) {
+                <th [class.text-end]="col.key === 'points'">{{ col.label }}</th>
+                }
               </tr>
             </thead>
             <tbody>
-              @for (mov of movimientosPuntos(); track $index) {
+              @for (row of movimientosTabla()?.rows; track $index) {
               <tr>
-                <td>{{ mov.fecha }}</td>
-                <td>{{ mov.negocio }}</td>
-                <td>{{ mov.movimiento }}</td>
-                <td [ngClass]="mov.puntos.includes('-') ? 'text-danger' : 'text-success'" class="fw-bold text-end">{{
-                  mov.puntos }}</td>
+                @for (col of movimientosTabla()?.columns; track col.key) {
+                <td [class.text-end]="col.key === 'points'">
+
+                  @if (col.key === 'points') {
+                  <span [ngClass]="row[col.key].toString().includes('-') ? 'text-danger' : 'text-success'"
+                    class="fw-bold">
+                    {{ row[col.key] }}
+                  </span>
+                  } @else {
+                  {{ row[col.key] }}
+                  }
+
+                </td>
+                }
               </tr>
               }
             </tbody>
