@@ -21,7 +21,25 @@ export class Auth {
 
   // Para el nombre del administrador logueado....
   private user = signal<any>(this.loadUser());
+  private user_type = signal<string | null>(null);
   private tourist = signal<any>(this.loadTourist());
+
+  loadUserType()
+  {
+    const user_type = localStorage.getItem('user_type');
+    return user_type ? JSON.parse(user_type) : null;
+  }
+
+  getUserType(): string | null
+  {
+    return this.user_type();
+  }
+
+  setUserType(user_type: string)
+  {
+    localStorage.setItem('user_type', JSON.stringify(user_type));
+    this.user_type.set(user_type);
+  }
 
   loadUser()
   {
@@ -43,6 +61,7 @@ export class Auth {
   clearUser() {
     localStorage.removeItem('user');
     localStorage.removeItem('token');
+    localStorage.removeItem('user_type');
     this.user.set(null);
   }
   

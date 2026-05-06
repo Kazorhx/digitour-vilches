@@ -22,6 +22,8 @@ import { Perfil } from './features/perfil/perfil';
 import { Aterrizaje } from './features/aterrizaje/aterrizaje';
 import { Landing } from './features/landing/landing';
 import { authguardGuard } from './core/guards/authguard-guard';
+import { roleGuard } from './core/guards/role-guard';
+import { noAuthGuardGuard } from './core/guards/no-auth-guard-guard';
 import { Socios } from './features/socios/socios';
 import { CambioContrasena } from './features/cambio-contrasena/cambio-contrasena';
 import { CambioContrasenaAdminNegocio } from './features/admin-negocio/cambio-contrasena-admin-negocio/cambio-contrasena-admin-negocio';
@@ -31,6 +33,7 @@ export const routes: Routes = [
         path: '',
         component: MainLayout,
         data: { breadcrumb: 'Home' },
+        canActivate: [noAuthGuardGuard],
         children: [
             // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
             { path: '', redirectTo: 'organizacion', pathMatch: 'full' },
@@ -48,7 +51,8 @@ export const routes: Routes = [
     {
         path: 'admin-zona',
         component: PrivateLayout,
-        canActivate: [authguardGuard],
+        data: { roles: ['zone_admin'] },
+        canActivate: [authguardGuard, roleGuard],
         children: [
             // RUTAS PRIVADAS (ADMINISTRADORES)
             { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -62,7 +66,8 @@ export const routes: Routes = [
     {
         path: 'admin-negocio',
         component: AdminNegocioLayout,
-        canActivate: [authguardGuard],
+        data: { roles: ['business_admin'] },
+        canActivate: [authguardGuard, roleGuard],
         children: [
             // RUTAS PRIVADAS (MI NEGOCIO)
             { path: '', redirectTo: 'panel-control', pathMatch: 'full' },

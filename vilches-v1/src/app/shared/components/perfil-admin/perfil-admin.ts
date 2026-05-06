@@ -79,8 +79,8 @@ export class PerfilAdmin {
         if (put_perfil_admin.success === true)
         {
           this.modo_edit = false;
-          console.log(put_perfil_admin);
-          console.log(this.user_login_id());
+          // console.log(put_perfil_admin);
+          // console.log(this.user_login_id());
 
           this.ngOnInit();
         }

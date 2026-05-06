@@ -42,15 +42,16 @@ export class Login {
     const body = this.Form_Login.getRawValue();
     
     this.Auth_Login.loginAdmin(body).subscribe({
-      next: (login_response: any) => {
-        if (login_response.success && login_response.data.user.role_id === 1)
+      next: (login_response) => {
+        if (login_response.success && login_response.data?.user.role_id === 1)
         {
           this.error_login = '';
 
           this.Auth_Login.sessionToken(login_response);
 
           // Name Administrador Logueado
-          this.Auth_Login.setUser(login_response.data.user);
+          this.Auth_Login.setUser(login_response.data?.user);
+          this.Auth_Login.setUserType(login_response.data?.user_type);
           
           console.log(login_response);
 
@@ -69,13 +70,14 @@ export class Login {
           this.Router_Process_Login.navigate(['admin-zona/home']);
           // console.log(login_response.data);
         }
-        else if (login_response.success && login_response.data.user.role_id === 2)
+        else if (login_response.success && login_response.data?.user.role_id === 2)
         {
           this.error_login = '';
 
           this.Auth_Login.sessionToken(login_response);
           // Name Administrador Logueado
-          this.Auth_Login.setUser(login_response.data.user);
+          this.Auth_Login.setUser(login_response.data?.user);
+          this.Auth_Login.setUserType(login_response.data?.user_type);
           
           // console.log(login_response);
 
@@ -113,14 +115,14 @@ export class Login {
     const body = this.Form_Login.getRawValue();
     
     this.Auth_Login.loginTourists(body).subscribe({
-      next: (login_response: any) => {
-        if (login_response.success && login_response.data.user_type === 'tourist')
+      next: (login_response) => {
+        if (login_response.success && login_response.data?.user_type === 'tourist')
         {
           this.error_login = '';
 
           this.Auth_Login.sessionTokenTourist(login_response);
 
-          this.Auth_Login.setTourist(login_response.data.user);
+          this.Auth_Login.setTourist(login_response.data?.user);
           
           console.log(login_response);
 
