@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Api } from './api';
 import { Observable } from 'rxjs';
-import { APIAuthResponseBase, APIAuthTouristResponseBase, AdminAutenticated } from '../models/auth.model';
+import { APIAuthResponseBase, APIAuthTouristResponseBase, AdminAutenticated, ForgotPassword } from '../models/auth.model';
 import { Signal, signal } from '@angular/core';
 import { ResponsesBase } from '../responses/responses-base';
 import { ResponseAdminAutenticated, RegisterTouristResponseBase } from '../responses/auth-responses';
@@ -19,6 +19,7 @@ export class Auth {
   private Base_Autenticated = '/me/user';
   private Base_Register = '/register-tourist';
   private Base_Logout = '/logout';
+  private Base_Forgot_Password = '/forgot-password';
 
   // Para el nombre del administrador logueado....
   private user = signal<any>(this.loadUser());
@@ -140,5 +141,19 @@ export class Auth {
   registerTourists(data: RequestRegisterTourist): Observable<RegisterTouristResponseBase>
   {
     return this.api.post<RegisterTouristResponseBase>(`${this.Base_Register}`, data);
+  }
+  
+  forgotPasswordUser(model_forgot_password_user: ForgotPassword): Observable<ResponsesBase<null>>
+  {
+    const request_forgot_password_user = AuthMappers.FromModelToRequestsForgotPassword(model_forgot_password_user);
+
+    return this.api.post<ResponsesBase<null>>(`/users${this.Base_Forgot_Password}`, request_forgot_password_user);
+  }
+
+  forgotPasswordTourist(model_forgot_password_tourist: ForgotPassword): Observable<ResponsesBase<null>>
+  {
+    const request_forgot_password_tourist = AuthMappers.FromModelToRequestsForgotPassword(model_forgot_password_tourist);
+
+    return this.api.post<ResponsesBase<null>>(`/tourists${this.Base_Forgot_Password}`, request_forgot_password_tourist);
   }
 }

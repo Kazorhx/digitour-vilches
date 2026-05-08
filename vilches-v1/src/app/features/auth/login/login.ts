@@ -23,12 +23,14 @@ export class Login {
   change_modal_register = false;
   login_admin = false;
   login_phone = false;
-  forgot_password: boolean = false;
+  forgot_password_tourist: boolean = false;
+  forgot_password_admin: boolean = false;
   // registry_phone = false;
   
   response_code!: number;
   
   error_login = '';
+  error_not_found = '';
 
   Form_Login = this.Form_Builder.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
@@ -39,11 +41,19 @@ export class Login {
   
   onSubmit(): void
   {
-    if (this.login_admin === true)
+    if (this.login_admin === true && this.forgot_password_admin === false)
     {
       this.ProcessLoginAdmin();
     }
-    else if (this.login_admin === false && this.change_modal_register === false)
+    else if (this.login_admin === true && this.forgot_password_admin === true)
+    {
+      this.forgotPasswordAdmin();
+    }
+    else if (this.login_admin === false && this.forgot_password_tourist === true)
+    {
+      this.forgotPasswordTourist();
+    }
+    else if (this.login_admin === false && this.change_modal_register === false && this.forgot_password_tourist === false)
     {
       this.ProcessLoginTourists();
     }
@@ -205,6 +215,54 @@ export class Login {
     });
   }
 
+  forgotPasswordAdmin(): void
+  {
+    this.Auth_Login.forgotPasswordUser(this.Form_Login.getRawValue()).subscribe({
+      next: (post_forgot_password) => {
+        if (post_forgot_password.success === true)
+        {
+          console.log(post_forgot_password);
+        }
+        else
+        {
+          console.log(post_forgot_password);
+          console.log(post_forgot_password.message);
+          
+          this.error_not_found = post_forgot_password.message;
+          
+          setTimeout(() => {
+            this.error_not_found = '';
+          }, 3000);
+          
+        }
+      },
+      error: (error_post_forgot_password) => { console.log(error_post_forgot_password); }
+    });
+  }
+
+  forgotPasswordTourist(): void
+  {
+    this.Auth_Login.forgotPasswordTourist(this.Form_Login.getRawValue()).subscribe({
+      next: (post_forgot_password) => {
+        if (post_forgot_password.success === true)
+        {
+          console.log(post_forgot_password);
+        }
+        else
+        {
+          console.log(post_forgot_password);
+
+          this.error_not_found = post_forgot_password.message;
+          
+          setTimeout(() => {
+            this.error_not_found = '';
+          }, 3000);
+        }
+      },
+      error: (error_post_forgot_password) => { console.log(error_post_forgot_password); }
+    });
+  }
+
   ChangeToAdmin(): void
   {
     this.login_admin = true;
@@ -237,15 +295,27 @@ export class Login {
     }
   }
   
-  ChangeForgotPassword(): void
+  ChangeForgotPasswordUser(): void
   {
-    if (this.forgot_password === false)
+    if (this.forgot_password_admin === false)
     {
-      this.forgot_password = true;
+      this.forgot_password_admin = true;
     }
     else
     {
-      this.forgot_password = false;
+      this.forgot_password_admin = false;
+    }
+  }
+
+  ChangeForgotPasswordTourist(): void
+  {
+    if (this.forgot_password_tourist === false)
+    {
+      this.forgot_password_tourist = true;
+    }
+    else
+    {
+      this.forgot_password_tourist = false;
     }
   }
 }

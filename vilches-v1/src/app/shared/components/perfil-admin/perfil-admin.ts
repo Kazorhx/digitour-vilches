@@ -35,7 +35,7 @@ export class PerfilAdmin {
     
     this.Form_Group_Perfil_Admin = this.Form_Builder_Admin_Zone.group({
       name: ['', Validators.required],
-      email: ['', Validators.email],
+      email: ['', [Validators.required, Validators.email]],
       phone: ['', Validators.required],
     });
 

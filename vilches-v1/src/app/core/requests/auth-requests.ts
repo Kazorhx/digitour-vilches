@@ -10,3 +10,8 @@ export interface RequestRegisterTourist
     password: string;
     email: string;
 }
+
+export interface RequestsForgotPassword
+{
+    email: string;
+}

@@ -57,3 +57,8 @@ export interface UserDataAutenticated
     email: string;
     phone: string;
 }
+
+export interface ForgotPassword
+{
+    email: string;
+}
