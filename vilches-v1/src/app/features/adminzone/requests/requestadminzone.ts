@@ -13,15 +13,3 @@ export interface RequestPerfilAdminZona
     email: string;
     phone: string;
 }
-
-export interface RequestsCartelVilches
-{
-    display_config: RequestsDisplayConfig;
-}
-
-export interface RequestsDisplayConfig
-{
-    name_color: string;
-    slogan: string;
-    main_activities: string;
-}

@@ -9,3 +9,9 @@ export interface DisplayConfig
     slogan: string;
     main_activities: string;
 }
+
+export interface Presentation
+{
+    title: string;
+    description: string;
+}

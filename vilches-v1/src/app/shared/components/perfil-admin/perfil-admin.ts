@@ -26,6 +26,9 @@ export class PerfilAdmin {
 
   Form_Group_Perfil_Admin!: FormGroup;
 
+  Success_Message = '';
+  Error_Message = '';
+
   ngOnInit(): void
   {
     // this.user = this.authService.loadUser();
@@ -82,11 +85,23 @@ export class PerfilAdmin {
           // console.log(put_perfil_admin);
           // console.log(this.user_login_id());
 
+          this.Success_Message = put_perfil_admin.message;
+          
+          setTimeout(() => {
+            this.Success_Message = '';
+          }, 3000);
+
           this.ngOnInit();
         }
         else
         {
           console.log(put_perfil_admin);
+
+          this.Error_Message = put_perfil_admin.message;
+          
+          setTimeout(() => {
+            this.Error_Message = '';
+          }, 3000);
         }
       },
       error: (error_put_perfil_admin) => { console.log(error_put_perfil_admin); }

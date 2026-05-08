@@ -1,13 +1,13 @@
 import { Injectable, inject } from '@angular/core';
 import { Api } from './api';
 import { Observable } from 'rxjs';
-import { APIAuthResponseBase, AuthLoginRequest, APIAuthTouristResponseBase } from '../models/auth.model';
+import { APIAuthResponseBase, APIAuthTouristResponseBase, AdminAutenticated } from '../models/auth.model';
 import { Signal, signal } from '@angular/core';
 import { ResponsesBase } from '../responses/responses-base';
-import { ResponseAdminAutenticated } from '../responses/auth-responses';
+import { ResponseAdminAutenticated, RegisterTouristResponseBase } from '../responses/auth-responses';
 import { AuthMappers } from '../mappers/auth-mappers';
+import { AuthLoginRequest, RequestRegisterTourist } from '../requests/auth-requests';
 import { map } from 'rxjs/operators';
-import { AdminAutenticated } from '../models/auth.model';
 
 @Injectable({
   providedIn: 'root',
@@ -17,6 +17,7 @@ export class Auth {
   private api = inject(Api);
 
   private Base_Autenticated = '/me/user';
+  private Base_Register = '/register-tourist';
   private Base_Logout = '/logout';
 
   // Para el nombre del administrador logueado....
@@ -86,6 +87,7 @@ export class Auth {
   clearTourist() {
     localStorage.removeItem('tourist');
     localStorage.removeItem('token');
+    localStorage.removeItem('user_type');
     this.tourist.set(null);
   }
 
@@ -133,5 +135,10 @@ export class Auth {
   logout(data: string | null): Observable<ResponsesBase<null>>
   {
     return this.api.post<ResponsesBase<null>>(`${this.Base_Logout}`, data);
+  }
+  
+  registerTourists(data: RequestRegisterTourist): Observable<RegisterTouristResponseBase>
+  {
+    return this.api.post<RegisterTouristResponseBase>(`${this.Base_Register}`, data);
   }
 }

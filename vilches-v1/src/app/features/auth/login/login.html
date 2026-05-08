@@ -10,7 +10,7 @@
             <div class="modal-header">
                 <!-- <h5 class="modal-title" id="exampleModalScrollableTitle"> -->
                     <h1 class="mb-0">
-                        @if (change_modal === false)
+                        @if (change_modal_register === false)
                         {
                             <div class="modal-animated">
                                 Iniciar Sesión
@@ -32,10 +32,10 @@
             </div>
             <div class="modal-body">
                 <div class="sign-in-from">
-                    <form [formGroup]="Form_Login" (ngSubmit)="login_admin ? ProcessLoginAdmin() : ProcessLoginTourists()" class="mt-4">
+                    <form [formGroup]="Form_Login" (ngSubmit)="onSubmit()" class="mt-4">
                         @if (login_admin === false)
                         {
-                            @if (change_modal === false)
+                            @if (change_modal_register === false)
                             {
                                 @if (login_phone === false)
                                 {

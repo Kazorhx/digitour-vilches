@@ -20,7 +20,7 @@ export class Login {
   private Auth_Login = inject(Auth); 
   private Form_Builder = inject(FormBuilder);
   
-  change_modal = false;
+  change_modal_register = false;
   login_admin = false;
   login_phone = false;
   forgot_password: boolean = false;
@@ -36,6 +36,22 @@ export class Login {
     phone: ['', [Validators.required]],
     password: ['', [Validators.required]]
   });
+  
+  onSubmit(): void
+  {
+    if (this.login_admin === true)
+    {
+      this.ProcessLoginAdmin();
+    }
+    else if (this.login_admin === false && this.change_modal_register === false)
+    {
+      this.ProcessLoginTourists();
+    }
+    else if (this.login_admin === false && this.change_modal_register === true)
+    {
+      this.ProcessRegisterTourists();
+    }
+  }
 
   ProcessLoginAdmin(): void
   {
@@ -123,6 +139,7 @@ export class Login {
           this.Auth_Login.sessionTokenTourist(login_response);
 
           this.Auth_Login.setTourist(login_response.data?.user);
+          this.Auth_Login.setUserType(login_response.data?.user_type);
           
           console.log(login_response);
 
@@ -138,8 +155,6 @@ export class Login {
           while (backdrops.length > 0) {
             backdrops[0].remove();
           }
-          // this.Router_Process_Login.navigate(['organizacion']);
-          // console.log(login_response.data);
         }
         else
         {
@@ -154,6 +169,41 @@ export class Login {
       }
     });
   }
+  
+  ProcessRegisterTourists(): void
+  {
+    this.Auth_Login.registerTourists(this.Form_Login.getRawValue()).subscribe({
+      next: (get_register_tourist) => {
+        if (get_register_tourist.success === true && get_register_tourist.data?.user_type === 'tourist')
+        {
+          this.Auth_Login.sessionTokenTourist(get_register_tourist);
+
+          this.Auth_Login.setTourist(get_register_tourist.data?.user);
+          this.Auth_Login.setUserType(get_register_tourist.data?.user_type);
+
+          const modalElement = document.getElementById('exampleModalScrollable');
+          if (modalElement) {
+            const modalInstance = bootstrap.Modal.getInstance(modalElement)
+            || new bootstrap.Modal(modalElement);
+            modalInstance.hide();
+          }
+
+          document.body.classList.remove('modal-open');
+          const backdrops = document.getElementsByClassName('modal-backdrop');
+          while (backdrops.length > 0) {
+            backdrops[0].remove();
+          }
+          
+          console.log(get_register_tourist);
+        }
+        else
+        {
+          console.log(get_register_tourist);
+        }
+      },
+      error: (error_register_tourist) => { console.log(error_register_tourist); }
+    });
+  }
 
   ChangeToAdmin(): void
   {
@@ -162,16 +212,16 @@ export class Login {
 
   ChangeToRegistry(): void
   {
-    this.change_modal = true;
+    this.change_modal_register = true;
   }
 
   ChangeToLogin(): void
   {
     this.login_admin = false;
     
-    if (this.change_modal === true)
+    if (this.change_modal_register === true)
     {
-      this.change_modal = false;
+      this.change_modal_register = false;
     }
   }
   
@@ -198,16 +248,4 @@ export class Login {
       this.forgot_password = false;
     }
   }
-  
-  // ChangeToRegistryPhone(): void
-  // {
-  //   if (this.registry_phone === false)
-  //   {
-  //     this.registry_phone = true;
-  //   }
-  //   else
-  //   {
-  //     this.registry_phone = false;
-  //   }
-  // }
 }
