@@ -436,56 +436,54 @@
         <div class="modal-body p-4 modal-animated">
           <div class="form-group mb-3">
             <label class="control-label">Nombre del evento</label>
-            <input class="form-control" placeholder="Ej: Noche de Guitarras" required>
+            <input class="form-control" placeholder="Ej: Noche de Guitarras" required #eventoTitulo>
             <div class="invalid-feedback">Debes ingresar el nombre del evento.</div>
           </div>
           <div class="row">
             <div class="col-6">
               <div class="form-group mb-3">
                 <label class="control-label">Fecha</label>
-                <input class="form-control" type="date" required>
+                <input class="form-control" type="date" required #eventoFecha>
                 <div class="invalid-feedback">Selecciona una fecha.</div>
               </div>
             </div>
             <div class="col-6">
               <div class="form-group mb-3">
                 <label class="control-label">Hora</label>
-                <input class="form-control" type="time" required>
+                <input class="form-control" type="time" required #eventoHora>
                 <div class="invalid-feedback">Ingresa la hora.</div>
               </div>
             </div>
           </div>
           <div class="form-group mb-3">
             <label class="control-label">Descripción</label>
-            <textarea class="form-control" rows="3" placeholder="Describe el evento para los turistas..." required></textarea>
+            <textarea class="form-control" rows="3" placeholder="Describe el evento para los turistas..." required #eventoDescripcion></textarea>
             <div class="invalid-feedback">Debes ingresar una descripción.</div>
           </div>
           <div class="row">
             <div class="col-6">
               <div class="form-group mb-3">
                 <label class="control-label">Cupo máximo</label>
-                <input class="form-control" type="number" placeholder="Ej: 30" required>
+                <input class="form-control" type="number" placeholder="Ej: 30" required #eventoCupo>
                 <div class="invalid-feedback">Ingresa el cupo máximo.</div>
               </div>
             </div>
             <div class="col-6">
               <div class="form-group mb-3">
                 <label class="control-label">Puntos a asignar</label>
-                <input class="form-control" type="number" placeholder="Ej: 50" required>
+                <input class="form-control" type="number" placeholder="Ej: 50" required #eventoPuntos>
                 <div class="invalid-feedback">Ingresa los puntos.</div>
               </div>
             </div>
           </div>
           <div class="form-group">
             <label class="control-label">Imagen del evento</label>
-            <div class="admin-upload-zone admin-upload-sm">
-              <i class="ri-image-add-line"></i><small>Subir imagen del evento</small>
-            </div>
+            <input class="form-control" type="file" accept="image/*" #eventoImagen>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-primary" onclick="const f=this.closest('form');f.classList.add('was-validated');if(!f.checkValidity()){return;}bootstrap.Modal.getInstance(this.closest('.modal')).hide();"><i class="ri-save-line me-1"></i>Guardar evento</button>
+          <button type="button" class="btn btn-primary" (click)="guardarEvento(eventoTitulo, eventoFecha, eventoHora, eventoDescripcion, eventoCupo, eventoPuntos, eventoImagen)"><i class="ri-save-line me-1"></i>Guardar evento</button>
         </div>
       </form>
     </div>

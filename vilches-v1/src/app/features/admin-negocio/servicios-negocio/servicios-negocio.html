@@ -1,0 +1,64 @@
+<div class="container pb-5" style="margin-top: 30px;">
+  <div class="row">
+    <!-- Cabecera -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h3 class="fw-bold text-dark"><i class="las la-concierge-bell text-primary me-2"></i>Servicios del Negocio</h3>
+        <p class="text-secondary mb-0">Gestiona los servicios que ofrece tu negocio a los visitantes</p>
+      </div>
+      <div>
+        <button class="btn btn-primary px-4 py-2" data-bs-toggle="modal" data-bs-target="#modalServicio"><i class="ri-add-line me-1"></i>Agregar servicio</button>
+      </div>
+    </div>
+
+    <!-- Mensaje vacío (se mostrará cuando no haya servicios) -->
+    <div class="col-12 text-center py-5">
+      <div class="p-5 rounded-4 shadow-sm" style="background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%); border: 1px solid rgba(25, 135, 84, 0.15);">
+        <i class="las la-concierge-bell" style="font-size: 4rem; color: #198754; opacity: 0.3;"></i>
+        <h4 class="fw-bold text-dark mt-3">Aún no tienes servicios registrados</h4>
+        <p class="text-muted mb-4" style="max-width: 500px; margin: 0 auto;">
+          Los servicios permiten a los turistas conocer exactamente qué ofreces. 
+          Agrega tus servicios para atraer más visitantes a tu negocio.
+        </p>
+        <button class="btn btn-primary px-4 py-2" data-bs-toggle="modal" data-bs-target="#modalServicio">
+          <i class="ri-add-line me-1"></i>Crear mi primer servicio
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal: Nuevo Servicio -->
+<div class="modal fade" id="modalServicio" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">
+        <h5 class="modal-title text-white"><i class="las la-concierge-bell me-2"></i>Nuevo Servicio</h5>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form class="needs-validation" novalidate>
+        <div class="modal-body p-4 modal-animated">
+          <div class="form-group mb-3">
+            <label class="control-label">Nombre del servicio</label>
+            <input class="form-control" placeholder="Ej: Guía de trekking" required>
+            <div class="invalid-feedback">Debes ingresar el nombre del servicio.</div>
+          </div>
+          <div class="form-group mb-3">
+            <label class="control-label">Descripción</label>
+            <textarea class="form-control" rows="3" placeholder="Describe brevemente el servicio..." required></textarea>
+            <div class="invalid-feedback">Debes ingresar una descripción.</div>
+          </div>
+          <div class="form-group mb-3">
+            <label class="control-label">Imagen del servicio</label>
+            <input class="form-control" type="file" accept="image/*">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-primary" onclick="const f=this.closest('form');f.classList.add('was-validated');if(!f.checkValidity()){return;}bootstrap.Modal.getInstance(this.closest('.modal')).hide();"><i class="ri-save-line me-1"></i>Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -32,8 +32,8 @@ export class PacksService {
     );
   }
 
-  createPack(businessId: number, formData: FormData): Observable<ResponsesBase<PackModel>> {
-    return this.api.post<ResponsesBase<ResponsePackDetail>>(`/businesses/${businessId}/packs`, formData).pipe(
+  createPack(businessId: number, body: any): Observable<ResponsesBase<PackModel>> {
+    return this.api.post<ResponsesBase<ResponsePackDetail>>(`/businesses/${businessId}/packs`, body).pipe(
       map(response => ({
         ...response,
         data: PacksMapper.FromResponseToModel(response.data)

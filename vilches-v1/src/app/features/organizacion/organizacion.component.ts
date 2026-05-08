@@ -1,12 +1,13 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 import { OrganizacionService } from './organizacion.service';
 import { BannerComponent } from './components/banner/banner';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 import { CartelVilchesService } from '../adminzone/services/cartel-vilches-service';
 import { CartelVilchesModel } from '../adminzone/models/cartel-vilches.model';
-import { Inject, inject } from '@angular/core';
+import { inject } from '@angular/core';
 
 @Component({
   selector: 'app-organizacion',
@@ -24,15 +25,32 @@ export class OrganizacionComponent implements OnInit {
   categorias: string[] = ['Todos', 'Alojamiento', 'Gastronomía', 'Actividades'];
   categoriaSeleccionada: string = 'Todos';
 
+  // ── Socios / Negocios locales ──
+  listaSocios: any[] = [];
+  categoriasSocios: string[] = [
+    'Todos',
+    'Hostales',
+    'Refugios',
+    'Cabañas',
+    'Centros de turismo',
+    'Operadores turísticos',
+    'Guías',
+    'Servicios de alimentación',
+    'Viñedos'
+  ];
+  categoriaSocioSeleccionada: string = 'Todos';
+
   constructor(private organizacionService: OrganizacionService) { }
 
   private Cartel_Vilches_Service = inject(CartelVilchesService);
+  private http = inject(HttpClient);
 
   public cartel_vilches = signal<CartelVilchesModel|null>(null);
 
   ngOnInit(): void {
     this.cargarDatosAsincronos();
     this.loadCartelVilches();
+    this.cargarSocios();
   }
 
   loadCartelVilches(): void
@@ -62,8 +80,25 @@ export class OrganizacionComponent implements OnInit {
     });
   }
 
+  cargarSocios(): void {
+    this.http.get<any[]>('assets/data/socios3.json').subscribe(res => {
+      this.listaSocios = res || [];
+    });
+  }
+
   seleccionarCategoria(cat: string) {
     this.categoriaSeleccionada = cat;
+  }
+
+  seleccionarCategoriaSocio(cat: string) {
+    this.categoriaSocioSeleccionada = cat;
+  }
+
+  sociosPorCategoria(): any[] {
+    if (this.categoriaSocioSeleccionada === 'Todos') {
+      return this.listaSocios;
+    }
+    return this.listaSocios.filter(s => s.categoria === this.categoriaSocioSeleccionada);
   }
 
   get panoramasFiltrados() {

@@ -44,4 +44,65 @@ export class PacksNegocioComponent implements OnInit {
     }
     input.value = '';
   }
+
+  guardarPack(
+    titulo: HTMLInputElement,
+    descripcion: HTMLTextAreaElement,
+    precio: HTMLInputElement,
+    duracion: HTMLSelectElement,
+    imagen: HTMLInputElement
+  ): void {
+    // Validar campos requeridos
+    const form = titulo.closest('form');
+    if (form) {
+      form.classList.add('was-validated');
+      if (!form.checkValidity()) return;
+    }
+
+    const slug = titulo.value.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+
+    const body = {
+      title: titulo.value.trim(),
+      header: descripcion.value.trim().substring(0, 80),
+      text_1: descripcion.value.trim(),
+      text_2: `Precio: ${precio.value}`,
+      text_3: `Duración: ${duracion.value}`,
+      slug: slug
+    };
+
+    const imagenFile = imagen.files && imagen.files[0] ? imagen.files[0] : null;
+
+    this.packsService.createPack(this.idNegocio, body).subscribe({
+      next: (response) => {
+        console.log('✅ Pack creado exitosamente:', response);
+
+        // Si hay imagen, subirla por separado
+        if (imagenFile && response.data?.id) {
+          this.packsService.updateImagenPack(this.idNegocio, response.data.id, imagenFile).subscribe({
+            next: () => console.log('✅ Imagen del pack subida'),
+            error: (err) => console.error('⚠️ Pack creado pero falló la imagen:', err)
+          });
+        }
+
+        this.cargarPacks();
+        // Cerrar modal
+        const modalEl = document.getElementById('modalPack');
+        if (modalEl) {
+          const modal = (window as any).bootstrap?.Modal?.getInstance(modalEl);
+          modal?.hide();
+        }
+        // Limpiar formulario
+        titulo.value = '';
+        descripcion.value = '';
+        precio.value = '';
+        duracion.value = '';
+        imagen.value = '';
+        form?.classList.remove('was-validated');
+      },
+      error: (err) => {
+        console.error('❌ Error al crear pack:', err);
+        alert('Error al crear el pack. Revisa la consola para más detalles.');
+      }
+    });
+  }
 }

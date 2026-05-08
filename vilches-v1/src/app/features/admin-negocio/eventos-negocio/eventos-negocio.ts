@@ -111,4 +111,71 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       container.appendChild(div);
     }
   }
+
+  guardarEvento(
+    titulo: HTMLInputElement,
+    fecha: HTMLInputElement,
+    hora: HTMLInputElement,
+    descripcion: HTMLTextAreaElement,
+    cupo: HTMLInputElement,
+    puntos: HTMLInputElement,
+    imagen: HTMLInputElement
+  ): void {
+    // Validar campos requeridos
+    const form = titulo.closest('form');
+    if (form) {
+      form.classList.add('was-validated');
+      if (!form.checkValidity()) return;
+    }
+
+    const slug = titulo.value.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    const eventDatetime = `${fecha.value}T${hora.value}:00`;
+
+    const body = {
+      title: titulo.value.trim(),
+      header: descripcion.value.trim().substring(0, 80),
+      text_1: descripcion.value.trim(),
+      text_2: `Cupo: ${cupo.value}`,
+      text_3: `Puntos: ${puntos.value}`,
+      slug: slug,
+      event_datetime: eventDatetime
+    };
+
+    const imagenFile = imagen.files && imagen.files[0] ? imagen.files[0] : null;
+
+    this.eventosService.createEvento(this.idNegocio, body).subscribe({
+      next: (response) => {
+        console.log('✅ Evento creado exitosamente:', response);
+
+        // Si hay imagen, subirla por separado
+        if (imagenFile && response.data?.id) {
+          this.eventosService.updateImagenEvento(this.idNegocio, response.data.id, imagenFile).subscribe({
+            next: () => console.log('✅ Imagen del evento subida'),
+            error: (err) => console.error('⚠️ Evento creado pero falló la imagen:', err)
+          });
+        }
+
+        this.cargarEventos();
+        // Cerrar modal
+        const modalEl = document.getElementById('modalEvento');
+        if (modalEl) {
+          const modal = (window as any).bootstrap?.Modal?.getInstance(modalEl);
+          modal?.hide();
+        }
+        // Limpiar formulario
+        titulo.value = '';
+        fecha.value = '';
+        hora.value = '';
+        descripcion.value = '';
+        cupo.value = '';
+        puntos.value = '';
+        imagen.value = '';
+        form?.classList.remove('was-validated');
+      },
+      error: (err) => {
+        console.error('❌ Error al crear evento:', err);
+        alert('Error al crear el evento. Revisa la consola para más detalles.');
+      }
+    });
+  }
 }

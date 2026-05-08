@@ -17,6 +17,7 @@ import { MultimediaNegocioComponent } from './features/admin-negocio/multimedia-
 import { EventosNegocioComponent } from './features/admin-negocio/eventos-negocio/eventos-negocio';
 import { PromocionesNegocioComponent } from './features/admin-negocio/promociones-negocio/promociones-negocio';
 import { PacksNegocioComponent } from './features/admin-negocio/packs-negocio/packs-negocio';
+import { ServiciosNegocioComponent } from './features/admin-negocio/servicios-negocio/servicios-negocio';
 import { AdminNegocio } from './features/admin-negocio/admin-negocio';
 import { Perfil } from './features/perfil/perfil';
 import { Aterrizaje } from './features/aterrizaje/aterrizaje';
@@ -77,6 +78,7 @@ export const routes: Routes = [
             { path: 'eventos', component: EventosNegocioComponent, data: { breadcrumb: 'Eventos' } },
             { path: 'promociones', component: PromocionesNegocioComponent, data: { breadcrumb: 'Promociones' } },
             { path: 'packs', component: PacksNegocioComponent, data: { breadcrumb: 'Packs' } },
+            { path: 'servicios', component: ServiciosNegocioComponent, data: { breadcrumb: 'Servicios' } },
             { path: 'vilches/cambio-contrasena-admin', component: CambioContrasenaAdminNegocio },
         ]
     },
