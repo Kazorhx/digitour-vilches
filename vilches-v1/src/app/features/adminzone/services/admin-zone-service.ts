@@ -2,11 +2,10 @@ import { Injectable, inject } from '@angular/core';
 import { Api } from '../../../core/services/api';
 import { Observable } from 'rxjs';
 import { AdminZone, Rows } from '../models/adminzone';
+import { AdminZoneMappers } from '../mappers/admin-zone-mappers';
 import { ResponsesBase } from '../../../core/responses/responses-base';
 import { ResponseAdminBusiness, ResponseRows } from '../responses/responseadminbusiness';
-import { RequestAdminZone } from '../requests/requestadminzone';
 import { map } from 'rxjs/operators';
-import { AdminZoneMappers } from '../mappers/admin-zone-mappers';
 
 @Injectable({
   providedIn: 'root',
@@ -40,9 +39,11 @@ export class AdminZoneService {
     );
   }
 
-  createUser(user: RequestAdminZone)
+  createUser(user_business: Rows): Observable<ResponsesBase<null>>
   {
-    return this.api.post<ResponsesBase<ResponseAdminBusiness>>(this.Create_Path, user);
+    const request_create_user_business = AdminZoneMappers.FromModelToRequestsCreateAdminBusiness(user_business);
+
+    return this.api.post<ResponsesBase<null>>(`${this.Create_Path}`, request_create_user_business);
   }
   
   updateUser(id: number, user: Partial<Rows>): Observable<ResponsesBase<Rows>>

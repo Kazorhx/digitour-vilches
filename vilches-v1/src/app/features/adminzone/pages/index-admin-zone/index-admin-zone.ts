@@ -57,7 +57,7 @@ export class IndexAdminZone{
 
         setTimeout(() => {
           this.Success_Message = '';
-        }, 4000);
+        }, 3000);
 
         this.Bridge_Index.ResetSuccess();
       }
@@ -125,7 +125,7 @@ export class IndexAdminZone{
           {
             this.users_rows.set(response.data.rows);
             this.users_columns.set(response.data.columns);
-            console.log(this.users_rows());
+            // console.log(this.users_rows());
             // console.log(this.users_columns());
             // this.Success_Message = 'Administradores Listados';
             // setTimeout(() => {

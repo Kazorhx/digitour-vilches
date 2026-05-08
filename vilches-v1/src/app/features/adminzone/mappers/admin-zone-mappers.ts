@@ -1,6 +1,6 @@
 import { AdminZone, Rows } from "../models/adminzone";
 import { ResponseAdminBusiness, ResponseRows } from "../responses/responseadminbusiness";
-import { RequestPerfilAdminZona } from "../requests/requestadminzone";
+import { RequestAdminZone, RequestPerfilAdminZona } from "../requests/requestadminzone";
 
 export class AdminZoneMappers
 {
@@ -19,6 +19,14 @@ export class AdminZoneMappers
             name: response_admin_zone_rows.name,
             phone: response_admin_zone_rows.phone,
             email: response_admin_zone_rows.email,
+        };
+    }
+
+    // MAPPER ENVIAR CORREO ENLACE AL ADMIN NEGOCIO....
+    static FromModelToRequestsCreateAdminBusiness(model_rows_admin: Rows): RequestAdminZone
+    {
+        return {
+            email: model_rows_admin.email
         };
     }
     

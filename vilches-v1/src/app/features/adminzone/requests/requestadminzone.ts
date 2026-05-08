@@ -4,7 +4,7 @@ export interface RequestAdminZone
     // role_id: number;
     // phone: string;
     email: string;
-    password: string;
+    // password: string;
 }
 
 export interface RequestPerfilAdminZona
