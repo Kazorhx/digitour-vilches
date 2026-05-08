@@ -54,7 +54,4 @@ export class Negocio implements OnInit {
       this.direccion = res.direccion;
     });
   }
-  abrirRegistro() {
-    console.log("Activando modal de registro para Turista...");
-  }
 }

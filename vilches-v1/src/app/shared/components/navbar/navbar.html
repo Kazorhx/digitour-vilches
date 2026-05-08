@@ -39,7 +39,7 @@
                                             <span class="text-white font-size-12">Bienvenido!</span>
                                         </div>
                                     </div>
-                                    <a routerLink="/" class="iq-sub-card iq-bg-primary-hover">
+                                    <a routerLink="perfil" class="iq-sub-card iq-bg-primary-hover">
                                         <div class="d-flex align-items-center">
                                             <div class="rounded card-icon bg-soft-primary">
                                                 <i class="ri-file-user-line"></i>
@@ -53,6 +53,80 @@
                                     <div class="card-body p-0 ">
                                         <div class="d-inline-block w-100 text-center p-3">
                                             <a class="btn btn-primary iq-sign-btn" routerLink="/" role="button" (click)="CerrarSesionTourist()">Cerrar sesión<i class="ri-login-box-line ms-2"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    }
+                    @else if (user() && user_type === 'zone_admin')
+                    {
+                        <li class="nav-item dropdown">
+                            <a href="#" class="   d-flex align-items-center dropdown-toggle" id="drop-down-arrow" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-user-circle nav-user-icon" alt="user"></i>
+                                <div class="caption">
+                                    <h6 class="mb-0 line-height">{{ user()?.name }}</h6><!-- Administrador -->
+                                </div>
+                            </a>
+                            <div class="sub-drop dropdown-menu caption-menu" aria-labelledby="drop-down-arrow">
+                                <div class="card shadow-none m-0">
+                                    <div class="card-header  bg-primary">
+                                        <div class="header-title">
+                                            <h5 class="mb-0 text-white">Hola {{ user()?.name }}</h5> <!-- Admin -->
+                                            <span class="text-white font-size-12">Bienvenido!</span>
+                                        </div>
+                                    </div>
+                                    <a routerLink="admin-zona" class="iq-sub-card iq-bg-primary-hover">
+                                        <div class="d-flex align-items-center">
+                                            <div class="rounded card-icon bg-soft-primary">
+                                                <i class="ri-file-user-line"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h6 class="mb-0 ">Mi panel de control</h6>
+                                                <p class="mb-0 font-size-12">Ver detalles de mi panel de control.</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <div class="card-body p-0 ">
+                                        <div class="d-inline-block w-100 text-center p-3">
+                                            <a class="btn btn-primary iq-sign-btn" routerLink="/" role="button" (click)="CerrarSesionUser()">Cerrar sesión<i class="ri-login-box-line ms-2"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    }
+                    @else if (user() && user_type === 'business_admin')
+                    {
+                        <li class="nav-item dropdown">
+                            <a href="#" class="   d-flex align-items-center dropdown-toggle" id="drop-down-arrow" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fa fa-user-circle nav-user-icon" alt="user"></i>
+                                <div class="caption">
+                                    <h6 class="mb-0 line-height">{{ user()?.name }}</h6><!-- Administrador -->
+                                </div>
+                            </a>
+                            <div class="sub-drop dropdown-menu caption-menu" aria-labelledby="drop-down-arrow">
+                                <div class="card shadow-none m-0">
+                                    <div class="card-header  bg-primary">
+                                        <div class="header-title">
+                                            <h5 class="mb-0 text-white">Hola {{ user()?.name }}</h5> <!-- Admin -->
+                                            <span class="text-white font-size-12">Bienvenido!</span>
+                                        </div>
+                                    </div>
+                                    <a routerLink="admin-negocio" class="iq-sub-card iq-bg-primary-hover">
+                                        <div class="d-flex align-items-center">
+                                            <div class="rounded card-icon bg-soft-primary">
+                                                <i class="ri-file-user-line"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h6 class="mb-0 ">Mi panel de control</h6>
+                                                <p class="mb-0 font-size-12">Ver detalles de mi panel de control.</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    <div class="card-body p-0 ">
+                                        <div class="d-inline-block w-100 text-center p-3">
+                                            <a class="btn btn-primary iq-sign-btn" routerLink="/" role="button" (click)="CerrarSesionUser()">Cerrar sesión<i class="ri-login-box-line ms-2"></i></a>
                                         </div>
                                     </div>
                                 </div>

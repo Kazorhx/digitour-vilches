@@ -32,8 +32,8 @@ export class PerfilAdmin {
     
     this.Form_Group_Perfil_Admin = this.Form_Builder_Admin_Zone.group({
       name: ['', Validators.required],
+      email: ['', Validators.email],
       phone: ['', Validators.required],
-      email: ['', Validators.required, Validators.email],
     });
 
     this.authService.getUserAutenticated().subscribe({
@@ -46,8 +46,8 @@ export class PerfilAdmin {
         
         this.Form_Group_Perfil_Admin.patchValue({
           name: this.user_login()?.user.name,
-          phone: this.user_login()?.user.phone,
           email: this.user_login()?.user.email,
+          phone: this.user_login()?.user.phone,
         });
       },
       error: (error_get_user_login) => {
@@ -58,8 +58,8 @@ export class PerfilAdmin {
     if (this.modo_edit === false)
     {
       this.Form_Group_Perfil_Admin.get('name')?.disable();
-      this.Form_Group_Perfil_Admin.get('phone')?.disable();
       this.Form_Group_Perfil_Admin.get('email')?.disable();
+      this.Form_Group_Perfil_Admin.get('phone')?.disable();
     }
   }
 
@@ -68,8 +68,8 @@ export class PerfilAdmin {
     this.modo_edit = true;
 
     this.Form_Group_Perfil_Admin.get('name')?.enable();
-    this.Form_Group_Perfil_Admin.get('phone')?.enable();
     this.Form_Group_Perfil_Admin.get('email')?.enable();
+    this.Form_Group_Perfil_Admin.get('phone')?.enable();
   }
 
   Edit(): void
@@ -98,8 +98,8 @@ export class PerfilAdmin {
     this.modo_edit = false;
 
     this.Form_Group_Perfil_Admin.get('name')?.disable();
-    this.Form_Group_Perfil_Admin.get('phone')?.disable();
     this.Form_Group_Perfil_Admin.get('email')?.disable();
+    this.Form_Group_Perfil_Admin.get('phone')?.disable();
 
     this.ngOnInit();
   }

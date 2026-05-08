@@ -42,8 +42,9 @@
                   REGÍSTRATE AHORA Y COMIENZA TU AVENTURA
                 </h1>
                 <button class="btn btn-primary btn-lg rounded-pill fw-bold shadow-lg text-white hero-btn"
-                  style="border: none; letter-spacing: 0.5px;" data-bs-toggle="modal" data-bs-target="#modalRegistro">
-                  Haz clic aquí
+                  style="border: none; letter-spacing: 0.5px;" data-bs-toggle="modal"
+                  data-bs-target="#exampleModalScrollable">
+                  Haz click aquí
                 </button>
               </div>
             </div>
@@ -62,7 +63,8 @@
                   REGÍSTRATE Y DESCUBRE LO MEJOR DE VILCHES
                 </h1>
                 <button class="btn btn-primary btn-lg rounded-pill fw-bold shadow-lg text-white hero-btn"
-                  style="border: none; letter-spacing: 0.5px;" data-bs-toggle="modal" data-bs-target="#modalRegistro">
+                  style="border: none; letter-spacing: 0.5px;" data-bs-toggle="modal"
+                  data-bs-target="#exampleModalScrollable">
                   Haz clic aquí
                 </button>
               </div>
@@ -84,7 +86,8 @@
                   REGÍSTRATE PARA OBTENER EXPERIECIAS UNICAS
                 </h1>
                 <button class="btn btn-primary btn-lg rounded-pill fw-bold shadow-lg text-white hero-btn"
-                  style="border: none; letter-spacing: 0.5px;" data-bs-toggle="modal" data-bs-target="#modalRegistro">
+                  style="border: none; letter-spacing: 0.5px;" data-bs-toggle="modal"
+                  data-bs-target="#exampleModalScrollable">
                   Haz clic aquí
                 </button>
               </div>
@@ -200,7 +203,7 @@
                     <div class="card-img-overlay d-flex flex-column justify-content-end p-4"
                       style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
                       <h4 class="card-title text-white fw-bold fs-2">{{ ev.titulo }}</h4>
-                      <p class="card-text text-light" style="font-size: 1.2rem;">{{ ev.descripcion | slice:0:100 }}
+                      <p class="card-text text-light" style="font-size: 1.2rem;">{{ ev.descripcion }}
                       </p>
                     </div>
                   </div>
@@ -231,36 +234,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal fade" id="modalRegistro" tabindex="-1" aria-labelledby="modalRegistroLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content" style="border-radius: 30px; border: none; overflow: hidden;">
-      <div class="modal-header border-0 pb-0" style="padding: 2rem 2rem 0 2rem;">
-        <h3 class="fw-bold mb-0">Únete a la comunidad</h3>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body p-4 p-sm-5">
-        <p class="text-muted mb-3" style="font-size: 1.2rem;">Regístrate para empezar a acumular <span
-            class="text-primary">puntos</span> y obtener <span class="text-primary">beneficios</span> exclusivos.</p>
-        <form novalidate="">
-          <div class="form-group mb-3 text-start">
-            <label class="form-label fw-bold mb-1" style="font-size: 1.2rem;">Usuario</label>
-            <input type="text" placeholder="Ingrese el Usuario..." class="form-control fs-6 ps-3 py-2"
-              style="border-radius: 12px; border: 1px solid #dee2e6;">
-          </div>
-          <div class="form-group mb-4 text-start">
-            <label class="form-label fw-bold mb-1" style="font-size: 1.2rem;">Número de teléfono</label>
-            <input type="text" placeholder="Ingrese el número..." class="form-control fs-6 ps-3 py-2"
-              style="border-radius: 12px; border: 1px solid #dee2e6;">
-          </div>
-          <button id="btn-registrarme" type="submit" class="btn btn-primary btn-lg mt-1 w-100 rounded-pill">
-            Registrarme Ahora
-          </button>
-        </form>
       </div>
     </div>
   </div>

@@ -23,9 +23,9 @@ export class Aterrizaje {
   ];
 
   eventos = [
-    { "titulo": "Disfruta de alimentos locales", "descripcion": "Disfruta de una gran variedad de alimentos locales, ricos y frescos. No te pierdas esta oportunidad.", "imagen": "https://images.unsplash.com/photo-1543007630-9710e4a00a20?q=80&w=800" },
-    { "titulo": "Conoce nuestros restoranes", "descripcion": "Visita los mejores restoranes de la zona y disfruta de sus deliciosos platos.", "imagen": "https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?q=80&w=800" },
-    { "titulo": "Conoce nuestra montaña nevada", "descripcion": "Explora senderos con vistas impresionantes, ideal para fotografía y conexión con la naturaleza.", "imagen": "https://images.unsplash.com/photo-1476108621677-3c620901b5e7?q=80&w=800" }
+    { "titulo": "Disfruta de nuestros eventos", "descripcion": "Disfruta de los diferentes eventos que tenemos para ti y acumula puntos mediante tú participación en ellos.", "imagen": "https://images.unsplash.com/photo-1543007630-9710e4a00a20?q=80&w=800" },
+    { "titulo": "Participa en nuestros eventos", "descripcion": "Se parte de nuestra comunidad y acumula puntos mediante tú participación en nuestros eventos.", "imagen": "https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?q=80&w=800" },
+    { "titulo": "Conoce los eventos que tenemos para ofrecer", "descripcion": "Los mejores eventos para disfrutar en familia.", "imagen": "https://images.unsplash.com/photo-1476108621677-3c620901b5e7?q=80&w=800" }
   ];
 
   canjes = [
@@ -33,8 +33,4 @@ export class Aterrizaje {
     { "titulo": "Disfruta de los canjes", "descripcion": "Disfruta de los beneficios canjenado alimentos unicos y delisiosos de la zona.", "imagen": "https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=400" },
     { "titulo": "Canjea tus productos", "descripcion": "Con los puntos acumulados puedes canjear productos de calidad.", "imagen": "https://images.unsplash.com/photo-1541529086526-db283c563270?q=80&w=400" }
   ];
-
-  abrirRegistro() {
-    console.log('Abriendo registro...');
-  }
 }
