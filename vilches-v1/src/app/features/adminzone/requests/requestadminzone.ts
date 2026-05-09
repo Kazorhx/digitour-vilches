@@ -4,7 +4,7 @@ export interface RequestAdminZone
     // role_id: number;
     // phone: string;
     email: string;
-    password: string;
+    // password: string;
 }
 
 export interface RequestPerfilAdminZona
@@ -12,16 +12,4 @@ export interface RequestPerfilAdminZona
     name: string;
     email: string;
     phone: string;
-}
-
-export interface RequestsCartelVilches
-{
-    display_config: RequestsDisplayConfig;
-}
-
-export interface RequestsDisplayConfig
-{
-    name_color: string;
-    slogan: string;
-    main_activities: string;
 }

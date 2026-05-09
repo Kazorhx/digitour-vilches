@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CartelVilchesService } from '../../services/cartel-vilches-service';
-import { CartelVilchesModel } from '../../models/cartel-vilches.model';
+import { CartelVilchesModel, Presentation } from '../../models/cartel-vilches.model';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -13,27 +13,40 @@ import { Router } from '@angular/router';
 })
 export class CartelVilches {
 
-  modo_edit = false;
+  modo_edit_cartel_vilches = false;
+  modo_edit_presentation = false;
 
   private Cartel_Vilches_Service = inject(CartelVilchesService);
   // private Router_Cartel_Vilches = inject(Router);
   private Form_Builder_Cartel_Vilches = inject(FormBuilder);
+  private Form_Builder_Presentation = inject(FormBuilder);
 
   public cartel_vilches = signal<CartelVilchesModel | null>(null);
+  public presentation = signal<Presentation | null>(null);
 
   Form_Group_Cartel_Vilches!: FormGroup;
+  Form_Group_Presentation!: FormGroup;
   
   Success_Message = '';
   Error_Message = '';
 
+  Success_Message_Presentacion = '';
+  Error_Message_Presentacion = '';
+
   ngOnInit(): void
+  {
+    this.LoadDisplay();
+    this.LoadPresentacion();
+  }
+  
+  LoadDisplay(): void
   {
     this.Form_Group_Cartel_Vilches = this.Form_Builder_Cartel_Vilches.group({
       name_color: ['', Validators.required],
       slogan: ['', Validators.required],
       main_activities: ['', Validators.required],
     });
-    
+
     this.Cartel_Vilches_Service.getCartelVilches().subscribe({
       next: (get_cartel_vilches) => {
         this.cartel_vilches.set(get_cartel_vilches.data);
@@ -48,23 +61,59 @@ export class CartelVilches {
         console.log(error_get_cartel_vilches);
       }
     });
-    
-    if (this.modo_edit === false)
+
+    if (this.modo_edit_cartel_vilches === false)
     {
       this.Form_Group_Cartel_Vilches.get('name_color')?.disable();
       this.Form_Group_Cartel_Vilches.get('slogan')?.disable();
       this.Form_Group_Cartel_Vilches.get('main_activities')?.disable();
     }
+  }
 
+  LoadPresentacion(): void
+  {
+    this.Form_Group_Presentation = this.Form_Builder_Presentation.group({
+      title: ['', Validators.required],
+      description: ['', Validators.required],
+    });
+
+    this.Cartel_Vilches_Service.getPresentation().subscribe({
+      next: (get_presentation) => {
+        this.presentation.set(get_presentation.data);
+        // console.log(get_presentation);
+
+        this.Form_Group_Presentation.patchValue({
+          title: this.presentation()?.title,
+          description: this.presentation()?.description,
+        });
+      },
+      error: (error_get_presentation) => {
+        console.log(error_get_presentation);
+      }
+    });
+
+    if (this.modo_edit_presentation === false)
+    {
+      this.Form_Group_Presentation.get('title')?.disable();
+      this.Form_Group_Presentation.get('description')?.disable();
+    }
   }
   
   LoadForm(): void
   {
-    this.modo_edit = true;
+    this.modo_edit_cartel_vilches = true;
 
     this.Form_Group_Cartel_Vilches.get('name_color')?.enable();
     this.Form_Group_Cartel_Vilches.get('slogan')?.enable();
     this.Form_Group_Cartel_Vilches.get('main_activities')?.enable();
+  }
+
+  LoadFormPresentacion(): void
+  {
+    this.modo_edit_presentation = true;
+
+    this.Form_Group_Presentation.get('title')?.enable();
+    this.Form_Group_Presentation.get('description')?.enable();
   }
   
   Edit(): void
@@ -83,41 +132,88 @@ export class CartelVilches {
       next: (put_cartel_vilches) => {
         if (put_cartel_vilches.success === true)
         {
-          this.modo_edit = false;
+          this.modo_edit_cartel_vilches = false;
 
           this.cartel_vilches.set(put_cartel_vilches.data);
           
           console.log(put_cartel_vilches);
           
-          // this.Success_Message = put_cartel_vilches.message;
+          this.Success_Message = put_cartel_vilches.message;
           
-          // setTimeout(() => {
-          //   this.Success_Message = '';
-          // }, 4000);
+          setTimeout(() => {
+            this.Success_Message = '';
+          }, 3000);
 
           // this.Router_Cartel_Vilches.navigate(['admin-zona/informacion-general']);
 
-          this.ngOnInit();
+          this.LoadDisplay();
         }
         else
         {
           console.log(put_cartel_vilches);
           
           this.Error_Message = put_cartel_vilches.message;
+
+          setTimeout(() => {
+            this.Error_Message = '';
+          }, 3000);
         }
       },
       error: (error_put_cartel_vilches) => { console.log(error_put_cartel_vilches); }
     });
   }
+
+  EditPresentacion(): void
+  {
+    this.Cartel_Vilches_Service.updatePresentation(this.Form_Group_Presentation.getRawValue()).subscribe({
+      next: (put_presentacion) => {
+        
+        if (put_presentacion.success === true)
+        {
+          this.modo_edit_presentation = false;
+          
+          this.presentation.set(put_presentacion.data);
+          console.log(put_presentacion);
+          this.Success_Message_Presentacion = put_presentacion.message;
+            
+          setTimeout(() => {
+            this.Success_Message_Presentacion = '';
+          }, 3000);
+
+          this.LoadPresentacion();
+        }
+        else
+        {
+          console.log(put_presentacion);
+          this.Error_Message_Presentacion = put_presentacion.message;
+            
+          setTimeout(() => {
+            this.Error_Message_Presentacion = '';
+          }, 3000);
+        }
+      },
+      error: (error_put_presentacion) => { console.log(error_put_presentacion); }
+    });
+  }
   
   EditCancel()
   {
-    this.modo_edit = false;
-
+    this.modo_edit_cartel_vilches = false;
+    
     this.Form_Group_Cartel_Vilches.get('name_color')?.disable();
     this.Form_Group_Cartel_Vilches.get('slogan')?.disable();
     this.Form_Group_Cartel_Vilches.get('main_activities')?.disable();
+    
+    this.LoadDisplay();
+  }
+  
+  EditCancelPresentacion()
+  {
+    this.modo_edit_presentation = false;
 
-    this.ngOnInit();
+    this.Form_Group_Presentation.get('title')?.disable();
+    this.Form_Group_Presentation.get('description')?.disable();
+
+    this.LoadPresentacion();
   }
 }

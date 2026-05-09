@@ -1,9 +1,3 @@
-export interface AuthLoginRequest
-{
-    email: string;
-    password: string;
-}
-
 // LOGIN USER ADMIN....
 export interface AuthUser
 {
@@ -11,12 +5,8 @@ export interface AuthUser
     role_id: number;
 }
 
-export interface AuthResponse
+export interface AuthAdminResponse
 {
-    // id: number;
-    // name: string;
-    // email: string;
-    // role_id: number;
     user_type: string;
     token: string;
     user: AuthUser;
@@ -26,9 +16,8 @@ export interface APIAuthResponseBase
 {
     success: boolean;
     message: string;
-    // status: string;
     code: number;
-    data: AuthResponse | null;
+    data: AuthAdminResponse | null;
 }
 
 // LOGIN TURISTA....
@@ -50,7 +39,6 @@ export interface APIAuthTouristResponseBase
 {
     success: boolean;
     message: string;
-    // status: string;
     code: number;
     data: AuthTouristResponse | null;
 }
@@ -68,4 +56,9 @@ export interface UserDataAutenticated
     name: string;
     email: string;
     phone: string;
+}
+
+export interface ForgotPassword
+{
+    email: string;
 }

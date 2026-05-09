@@ -1,3 +1,73 @@
+// LOGIN USER ADMIN....
+export interface ResponsesAuthUser
+{
+    name: string;
+    role_id: number;
+}
+
+export interface AuthAdminResponse
+{
+    user_type: string;
+    token: string;
+    user: ResponsesAuthUser;
+}
+
+export interface APIAuthAdminResponseBase
+{
+    success: boolean;
+    message: string;
+    code: number;
+    data: AuthAdminResponse | null;
+}
+
+// LOGIN TURISTA....
+export interface AuthTourist
+{
+    nickname: string;
+    phone: string;
+    email: string;
+}
+
+export interface AuthTouristResponse
+{
+    user_type: string;
+    token: string;
+    user: AuthTourist;
+}
+
+export interface APIAuthTouristResponseBase
+{
+    success: boolean;
+    message: string;
+    code: number;
+    data: AuthTouristResponse | null;
+}
+
+// REGISTRO TURISTA....
+export interface RegisterTouristResponseBase
+{
+    success: boolean;
+    message: string;
+    code: number;
+    data: ResponsesRegisterTourist | null;
+}
+
+export interface ResponsesRegisterTourist
+{
+    user_type: string;
+    token: string;
+    user: ResponsesRegisterTouristData;
+}
+
+export interface ResponsesRegisterTouristData
+{
+    id: number;
+    nickname: string;
+    phone: string;
+    email: string;
+    points: number;
+}
+
 // ADMINISTRADOR AUTENTICADO....
 export interface ResponseAdminAutenticated
 {

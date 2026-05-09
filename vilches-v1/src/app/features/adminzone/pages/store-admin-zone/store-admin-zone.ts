@@ -54,8 +54,8 @@ export class StoreAdminZone {
     this.Form_Admin = this.Form_Builder.group({
       // name: ['', Validators.required],
       // phone: ['', Validators.required],
-      email: ['', Validators.required, Validators.email],
-      password: ['', Validators.required],
+      email: ['', Validators.required],
+      // password: ['', Validators.required],
     });
   }
   
@@ -76,17 +76,17 @@ export class StoreAdminZone {
       return;
     }
 
-    const formValue = this.Form_Admin.value;
+    // const formValue = this.Form_Admin.value;
 
-    const request: RequestAdminZone = {
-      // name: formValue.name,
-      // role_id: 2,
-      // phone: formValue.phone,
-      email: formValue.email,
-      password: formValue.password
-    };
+    // const request: RequestAdminZone = {
+    //   // name: formValue.name,
+    //   // role_id: 2,
+    //   // phone: formValue.phone,
+    //   email: formValue.email,
+    //   // password: formValue.password
+    // };
 
-    this.Admin_Zone_Service_Store.createUser(request).subscribe({
+    this.Admin_Zone_Service_Store.createUser(this.Form_Admin.getRawValue()).subscribe({
       next: (response) => {
 
         if (response.success)
@@ -108,7 +108,7 @@ export class StoreAdminZone {
     });
   }
 
-  edit(): void
+  /*edit(): void
   {
     if (this.Form_Admin.invalid || this.currentUserId === null)
     {
@@ -153,5 +153,5 @@ export class StoreAdminZone {
           console.log(err);
         }
       });
-  }
+  }*/
 }

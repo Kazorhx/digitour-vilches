@@ -10,7 +10,7 @@
             <div class="modal-header">
                 <!-- <h5 class="modal-title" id="exampleModalScrollableTitle"> -->
                     <h1 class="mb-0">
-                        @if (change_modal === false)
+                        @if (change_modal_register === false)
                         {
                             <div class="modal-animated">
                                 Iniciar Sesión
@@ -32,14 +32,14 @@
             </div>
             <div class="modal-body">
                 <div class="sign-in-from">
-                    <form [formGroup]="Form_Login" (ngSubmit)="login_admin ? ProcessLoginAdmin() : ProcessLoginTourists()" class="mt-4">
+                    <form [formGroup]="Form_Login" (ngSubmit)="onSubmit()" class="mt-4">
                         @if (login_admin === false)
                         {
-                            @if (change_modal === false)
+                            @if (change_modal_register === false)
                             {
                                 @if (login_phone === false)
                                 {
-                                    @if (forgot_password === false)
+                                    @if (forgot_password_tourist === false)
                                     {
                                         <div class="modal-animated">
 
@@ -76,7 +76,7 @@
                                             <br><br>
                                             <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToLoginPhone()"> Iniciar sesión con mi teléfono </a>
                                             <p id="error-login" class="text-danger"> {{ '' }} </p>
-                                            <span class="dark-color d-inline-block line-height-2">¿Olvidaste tu contraseña?<a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeForgotPassword()"> Recupérala aquí</a></span>
+                                            <span class="dark-color d-inline-block line-height-2">¿Olvidaste tu contraseña?<a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeForgotPasswordTourist()"> Recupérala aquí</a></span>
                                             <div class="sign-info">
                                                 <span class="dark-color d-inline-block line-height-2">¿No tienes una cuenta? <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToRegistry()"> REGÍSTRATE AQUÍ! </a></span>
                                             </div>
@@ -101,8 +101,12 @@
                                                         </button>
                                                     </div>
                                                 </div>
+                                                @if (error_not_found)
+                                                {
+                                                    <p id="error-login" class="text-danger"> {{ error_not_found }} </p>
+                                                }
                                                 <p id="error-login" class="text-danger"> {{ '' }} </p>
-                                                <span class="dark-color d-inline-block line-height-2">¿Ya la recuperaste? <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeForgotPassword()">Volver a iniciar sesión</a></span>
+                                                <span class="dark-color d-inline-block line-height-2">¿Ya la recuperaste? <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeForgotPasswordTourist()">Volver a iniciar sesión</a></span>
                                                 <div class="sign-info">
                                                     <span class="dark-color d-inline-block line-height-2">¿No tienes una cuenta? <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToRegistry()"> REGÍSTRATE AQUÍ! </a></span>
                                                 </div>
@@ -205,7 +209,7 @@
                         }
                         @else
                         {
-                            @if (forgot_password === false)
+                            @if (forgot_password_admin === false)
                             {
                                 <div class="modal-animated">
 
@@ -241,7 +245,7 @@
                                     </div>
                                     <br><br>
                                     <p id="error-login" class="text-danger"> {{ error_login }} </p>
-                                    <span class="dark-color d-inline-block line-height-2">¿Olvidaste tu contraseña?<a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeForgotPassword()"> Recupérala aquí</a></span>
+                                    <span class="dark-color d-inline-block line-height-2">¿Olvidaste tu contraseña?<a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeForgotPasswordUser()"> Recupérala aquí</a></span>
                                     <div class="sign-info">
                                         <span class="dark-color d-inline-block line-height-2"></span>
                                     </div>
@@ -266,8 +270,12 @@
                                                 </button>
                                             </div>
                                         </div>
+                                        @if (error_not_found)
+                                        {
+                                            <p id="error-login" class="text-danger"> {{ error_not_found }} </p>
+                                        }
                                         <p id="error-login" class="text-danger"> {{ '' }} </p>
-                                        <span class="dark-color d-inline-block line-height-2">¿Ya la recuperaste? <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeForgotPassword()">Volver a iniciar sesión</a></span>
+                                        <span class="dark-color d-inline-block line-height-2">¿Ya la recuperaste? <a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeForgotPasswordUser()">Volver a iniciar sesión</a></span>
                                         <div class="sign-info">
                                             <span class="dark-color d-inline-block line-height-2"></span>
                                         </div>

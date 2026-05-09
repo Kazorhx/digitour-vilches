@@ -1,5 +1,6 @@
-import { AdminAutenticated } from "../models/auth.model";
+import { AdminAutenticated, ForgotPassword } from "../models/auth.model";
 import { ResponseAdminAutenticated } from "../responses/auth-responses";
+import { RequestsForgotPassword } from "../requests/auth-requests";
 
 export class AuthMappers
 {
@@ -9,5 +10,10 @@ export class AuthMappers
             user_type: get_auth_admin.user_type,
             user: get_auth_admin.user,
         };
+    }
+
+    static FromModelToRequestsForgotPassword(model_forgot_password: ForgotPassword): RequestsForgotPassword
+    {
+        return { email: model_forgot_password.email };
     }
 }

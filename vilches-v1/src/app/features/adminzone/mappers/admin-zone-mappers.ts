@@ -1,9 +1,6 @@
 import { AdminZone, Rows } from "../models/adminzone";
-import { CartelVilchesModel } from "../models/cartel-vilches.model";
-import { RequestsCartelVilches, RequestsDisplayConfig, RequestPerfilAdminZona } from "../requests/requestadminzone";
 import { ResponseAdminBusiness, ResponseRows } from "../responses/responseadminbusiness";
-import { ResponsesCartelVilches } from "../responses/responseadminbusiness";
-import { ResponsesRegiones } from "../responses/responseadminbusiness";
+import { RequestAdminZone, RequestPerfilAdminZona } from "../requests/requestadminzone";
 
 export class AdminZoneMappers
 {
@@ -24,6 +21,14 @@ export class AdminZoneMappers
             email: response_admin_zone_rows.email,
         };
     }
+
+    // MAPPER ENVIAR CORREO ENLACE AL ADMIN NEGOCIO....
+    static FromModelToRequestsCreateAdminBusiness(model_rows_admin: Rows): RequestAdminZone
+    {
+        return {
+            email: model_rows_admin.email
+        };
+    }
     
     static FromModelToRequestPerfilAdmin(model_rows_perfil_admin: Partial<Rows>): Partial<RequestPerfilAdminZona>
     {
@@ -31,23 +36,6 @@ export class AdminZoneMappers
             name: model_rows_perfil_admin.name,
             email: model_rows_perfil_admin.email,
             phone: model_rows_perfil_admin.phone,
-        };
-    }
-    
-    static FromResponseToModelCartelVilches(response_cartel_vilches: ResponsesCartelVilches): CartelVilchesModel
-    {
-        return {
-            display_config: response_cartel_vilches.display_config,
-        };
-    }
-
-    // SOLICITUDES....
-    static FromModelToRequestCartelVilches(model_cartel_vilches: Partial<CartelVilchesModel>): Partial<RequestsDisplayConfig>
-    {
-        return {
-            name_color: model_cartel_vilches.display_config?.name_color,
-            slogan: model_cartel_vilches.display_config?.slogan,
-            main_activities: model_cartel_vilches.display_config?.main_activities,
         };
     }
 }
