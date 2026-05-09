@@ -1,0 +1,35 @@
+.row.animate-change{
+    animation: slideCardContent 0.55s ease;
+}
+
+.row{
+    transform: translateX(-60px);
+    opacity: 0;
+}
+
+.row{
+    animation: slideCardContent 0.45s ease forwards;
+}
+
+.btn-outline-secondary, .btn-primary {
+    margin-left: 310px;
+    margin-right: -305px;
+}
+
+@keyframes slideCardContent{
+    from{
+        transform: translateX(-120px);
+        opacity: 0;
+    }
+    to{
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .btn-outline-secondary, .btn-primary {
+        margin-left: 210px;
+        margin-right: -205px;
+    }
+}

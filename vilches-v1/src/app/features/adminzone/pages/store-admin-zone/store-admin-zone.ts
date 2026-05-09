@@ -54,7 +54,7 @@ export class StoreAdminZone {
     this.Form_Admin = this.Form_Builder.group({
       // name: ['', Validators.required],
       // phone: ['', Validators.required],
-      email: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
       // password: ['', Validators.required],
     });
   }

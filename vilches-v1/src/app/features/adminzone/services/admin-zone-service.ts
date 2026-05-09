@@ -4,7 +4,8 @@ import { Observable } from 'rxjs';
 import { AdminZone, Rows } from '../models/adminzone';
 import { AdminZoneMappers } from '../mappers/admin-zone-mappers';
 import { ResponsesBase } from '../../../core/responses/responses-base';
-import { ResponseAdminBusiness, ResponseRows } from '../responses/responseadminbusiness';
+import { ResponseAdminBusiness, ResponseRows, ResponsesRegisterAdminBusiness } from '../responses/responseadminbusiness';
+import { RequestsRegisterAdminBusiness } from '../requests/requests-admin-business';
 import { map } from 'rxjs/operators';
 
 @Injectable({
@@ -15,7 +16,7 @@ export class AdminZoneService {
   private api = inject(Api);
 
   private Base_Path = '/users';
-  private Create_Path = '/business-admin/register-link';
+  private Create_Path = '/business-admin';
   
   getUsers(): Observable<ResponsesBase<AdminZone>>
   {
@@ -43,7 +44,12 @@ export class AdminZoneService {
   {
     const request_create_user_business = AdminZoneMappers.FromModelToRequestsCreateAdminBusiness(user_business);
 
-    return this.api.post<ResponsesBase<null>>(`${this.Create_Path}`, request_create_user_business);
+    return this.api.post<ResponsesBase<null>>(`${this.Create_Path}/register-link`, request_create_user_business);
+  }
+  
+  RegisterAdminBusiness(request_admin_business: RequestsRegisterAdminBusiness): Observable<ResponsesBase<ResponsesRegisterAdminBusiness>>
+  {
+    return this.api.post<ResponsesBase<ResponsesRegisterAdminBusiness>>(`${this.Create_Path}/register-complete`, request_admin_business);
   }
   
   updateUser(id: number, user: Partial<Rows>): Observable<ResponsesBase<Rows>>

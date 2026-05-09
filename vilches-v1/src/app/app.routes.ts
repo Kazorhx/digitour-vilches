@@ -12,6 +12,7 @@ import { IndexAdminZone } from './features/adminzone/pages/index-admin-zone/inde
 import { StoreAdminZone } from './features/adminzone/pages/store-admin-zone/store-admin-zone';
 import { CartelVilches } from './features/adminzone/pages/cartel-vilches/cartel-vilches';
 import { PerfilAdmin } from './shared/components/perfil-admin/perfil-admin';
+import { RegisterAdmin } from './features/adminzone/pages/register-admin/register-admin';
 import { InfoNegocioComponent } from './features/admin-negocio/info-negocio/info-negocio';
 import { MultimediaNegocioComponent } from './features/admin-negocio/multimedia-negocio/multimedia-negocio';
 import { EventosNegocioComponent } from './features/admin-negocio/eventos-negocio/eventos-negocio';
@@ -45,6 +46,7 @@ export const routes: Routes = [
             { path: 'aterrizaje', component: Aterrizaje },
             { path: 'aterrizaje-digitour', component: Landing },
             { path: 'vilches/cambio-contrasena-turista', component: CambioContrasena },
+            { path: 'vilches/registro-admin-negocio', component: RegisterAdmin },
         ]
     },
     {

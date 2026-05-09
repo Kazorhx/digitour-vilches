@@ -19,7 +19,7 @@ export class PerfilAdmin {
   private Form_Builder_Admin_Zone = inject(FormBuilder);
   private authService = inject(Auth);
   
-  public user: any;
+  // public user: any;
 
   public user_login = signal<AdminAutenticated | null>(null);
   public user_login_id = signal<number>(0);

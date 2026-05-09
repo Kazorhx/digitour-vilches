@@ -222,6 +222,19 @@ export class Login {
         if (post_forgot_password.success === true)
         {
           console.log(post_forgot_password);
+
+          const modalElement = document.getElementById('exampleModalScrollable');
+          if (modalElement) {
+            const modalInstance = bootstrap.Modal.getInstance(modalElement)
+            || new bootstrap.Modal(modalElement);
+            modalInstance.hide();
+          }
+
+          document.body.classList.remove('modal-open');
+          const backdrops = document.getElementsByClassName('modal-backdrop');
+          while (backdrops.length > 0) {
+            backdrops[0].remove();
+          }
         }
         else
         {
@@ -246,6 +259,19 @@ export class Login {
       next: (post_forgot_password) => {
         if (post_forgot_password.success === true)
         {
+          const modalElement = document.getElementById('exampleModalScrollable');
+          if (modalElement) {
+            const modalInstance = bootstrap.Modal.getInstance(modalElement)
+            || new bootstrap.Modal(modalElement);
+            modalInstance.hide();
+          }
+
+          document.body.classList.remove('modal-open');
+          const backdrops = document.getElementsByClassName('modal-backdrop');
+          while (backdrops.length > 0) {
+            backdrops[0].remove();
+          }
+          
           console.log(post_forgot_password);
         }
         else
