@@ -16,17 +16,27 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
   
   private eventosService = inject(EventosService);
   public listaEventos = signal<EventoModel[]>([]);
-  private idNegocio: number = 1; // ID de ejemplo, debe ser reemplazado por la lógica de sesión real
+  public eventoSeleccionado: EventoModel | null = null;
+  private idNegocio: number = 1;
+  private dataTableInstance: any = null;
 
   ngOnInit(): void {
     this.cargarEventos();
   }
 
   cargarEventos(): void {
+    if (this.dataTableInstance) {
+      this.dataTableInstance.destroy();
+      this.dataTableInstance = null;
+    }
     this.eventosService.getEventos(this.idNegocio).subscribe({
       next: (response: any) => {
+        console.log('📋 Response RAW del backend:', JSON.stringify(response, null, 2));
         this.listaEventos.set(response.data);
-        console.log('Eventos cargados:', response.data);
+        console.log('Eventos cargados (mapeados):', response.data);
+        setTimeout(() => {
+          this.dataTableInstance = this.initTable('#datatable', 4);
+        }, 300);
       },
       error: (err: any) => {
         console.error('Error al cargar eventos', err);
@@ -36,14 +46,13 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit(): void {
     setTimeout(() => {
-      this.initTable('#datatable', 4);
       this.initTable('#tablaAsistentes1', 4);
       this.initTable('#tablaAsistentes2', 4);
     }, 200);
   }
 
-  initTable(selector: string, noFilterColIndex: number) {
-    new DataTable(selector, {
+  initTable(selector: string, noFilterColIndex: number): any {
+    const dt = new DataTable(selector, {
       orderCellsTop: true,
       paging: true,
       searching: true,
@@ -100,6 +109,57 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
         }
       }
     });
+    return dt;
+  }
+
+  public eventoEditando: EventoModel | null = null;
+
+  abrirModalCrear(): void {
+    this.eventoEditando = null;
+    const form = document.getElementById('formEvento') as HTMLFormElement;
+    if (form) {
+      form.reset();
+      form.classList.remove('was-validated');
+    }
+    const modalTitle = document.getElementById('modalEventoTitle');
+    if (modalTitle) modalTitle.innerHTML = '<i class="ri-calendar-add-line me-2"></i>Crear Evento';
+    
+    const modalEl = document.getElementById('modalEvento');
+    if (modalEl) {
+      const modal = new (window as any).bootstrap.Modal(modalEl);
+      modal.show();
+    }
+  }
+
+  abrirModalEditar(evento: EventoModel): void {
+    this.eventoEditando = evento;
+    
+    const titulo = document.getElementById('eventoTituloInput') as HTMLInputElement;
+    const fecha = document.getElementById('eventoFechaInput') as HTMLInputElement;
+    const hora = document.getElementById('eventoHoraInput') as HTMLInputElement;
+    const descripcion = document.getElementById('eventoDescripcionInput') as HTMLTextAreaElement;
+    const cupo = document.getElementById('eventoCupoInput') as HTMLInputElement;
+    const puntos = document.getElementById('eventoPuntosInput') as HTMLInputElement;
+    
+    if (titulo) titulo.value = evento.titulo;
+    if (descripcion) descripcion.value = evento.texto1;
+    if (cupo && evento.texto2) cupo.value = evento.texto2.replace('Cupo: ', '');
+    if (puntos && evento.texto3) puntos.value = evento.texto3.replace('Puntos: ', '');
+    
+    if (fecha && evento.fechaHoraEvento) {
+      const d = evento.fechaHoraEvento;
+      fecha.value = `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`;
+      hora.value = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+    }
+
+    const modalTitle = document.getElementById('modalEventoTitle');
+    if (modalTitle) modalTitle.innerHTML = '<i class="ri-edit-line me-2"></i>Editar Evento';
+
+    const modalEl = document.getElementById('modalEvento');
+    if (modalEl) {
+      const modal = new (window as any).bootstrap.Modal(modalEl);
+      modal.show();
+    }
   }
 
   addCodigoModal(): void {
@@ -109,6 +169,15 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       div.className = 'input-group mb-2';
       div.innerHTML = `<input class="form-control" placeholder="Código turista Ej: VLT-00123"><button class="btn btn-outline-danger" onclick="this.parentElement.remove()"><i class="ri-delete-bin-line"></i></button>`;
       container.appendChild(div);
+    }
+  }
+
+  verDetalleEvento(evento: EventoModel): void {
+    this.eventoSeleccionado = evento;
+    const modalEl = document.getElementById('modalDetalleEvento');
+    if (modalEl) {
+      const modal = new (window as any).bootstrap.Modal(modalEl);
+      modal.show();
     }
   }
 
@@ -129,53 +198,95 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     }
 
     const slug = titulo.value.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-    const eventDatetime = `${fecha.value}T${hora.value}:00`;
+    const eventDatetime = `${fecha.value} ${hora.value}:00`;
 
-    const body = {
-      title: titulo.value.trim(),
-      header: descripcion.value.trim().substring(0, 80),
-      text_1: descripcion.value.trim(),
-      text_2: `Cupo: ${cupo.value}`,
-      text_3: `Puntos: ${puntos.value}`,
+    const requestPayload = {
+      titulo: titulo.value.trim(),
+      encabezado: descripcion.value.trim().substring(0, 80),
+      texto1: descripcion.value.trim(),
+      texto2: cupo.value ? `Cupo: ${cupo.value}` : undefined,
+      texto3: puntos.value ? `Puntos: ${puntos.value}` : undefined,
       slug: slug,
-      event_datetime: eventDatetime
+      fechaHoraEvento: new Date(`${fecha.value}T${hora.value}:00`)
     };
 
-    const imagenFile = imagen.files && imagen.files[0] ? imagen.files[0] : null;
+    if (this.eventoEditando) {
+      // MODO EDICIÓN
+      this.eventosService.updateEvento(this.idNegocio, this.eventoEditando.id, requestPayload).subscribe({
+        next: (response) => {
+          console.log('✅ Evento actualizado exitosamente:', response);
+          
+          // Si hay imagen nueva, actualizarla también
+          if (imagen.files && imagen.files[0]) {
+            this.eventosService.updateImagenEvento(this.idNegocio, this.eventoEditando!.id, imagen.files[0]).subscribe({
+              next: () => {
+                console.log('✅ Imagen actualizada exitosamente');
+                this.finalizarGuardado(titulo, fecha, hora, descripcion, cupo, puntos, imagen);
+              },
+              error: (err) => {
+                console.error('Error al actualizar imagen:', err);
+                this.finalizarGuardado(titulo, fecha, hora, descripcion, cupo, puntos, imagen);
+              }
+            });
+          } else {
+            this.finalizarGuardado(titulo, fecha, hora, descripcion, cupo, puntos, imagen);
+          }
+        },
+        error: (err) => console.error('Error al actualizar evento', err)
+      });
+    } else {
+      // MODO CREACIÓN
+      const formData = new FormData();
+      formData.append('title', requestPayload.titulo);
+      formData.append('header', requestPayload.encabezado);
+      formData.append('text_1', requestPayload.texto1);
+      if (requestPayload.texto2) formData.append('text_2', requestPayload.texto2);
+      if (requestPayload.texto3) formData.append('text_3', requestPayload.texto3);
+      formData.append('slug', requestPayload.slug);
+      formData.append('event_datetime', eventDatetime);
 
-    this.eventosService.createEvento(this.idNegocio, body).subscribe({
-      next: (response) => {
-        console.log('✅ Evento creado exitosamente:', response);
-
-        // Si hay imagen, subirla por separado
-        if (imagenFile && response.data?.id) {
-          this.eventosService.updateImagenEvento(this.idNegocio, response.data.id, imagenFile).subscribe({
-            next: () => console.log('✅ Imagen del evento subida'),
-            error: (err) => console.error('⚠️ Evento creado pero falló la imagen:', err)
-          });
-        }
-
-        this.cargarEventos();
-        // Cerrar modal
-        const modalEl = document.getElementById('modalEvento');
-        if (modalEl) {
-          const modal = (window as any).bootstrap?.Modal?.getInstance(modalEl);
-          modal?.hide();
-        }
-        // Limpiar formulario
-        titulo.value = '';
-        fecha.value = '';
-        hora.value = '';
-        descripcion.value = '';
-        cupo.value = '';
-        puntos.value = '';
-        imagen.value = '';
-        form?.classList.remove('was-validated');
-      },
-      error: (err) => {
-        console.error('❌ Error al crear evento:', err);
-        alert('Error al crear el evento. Revisa la consola para más detalles.');
+      if (imagen.files && imagen.files[0]) {
+        formData.append('main_image', imagen.files[0]);
       }
-    });
+
+      this.eventosService.createEvento(this.idNegocio, formData).subscribe({
+        next: (response) => {
+          console.log('✅ Evento creado exitosamente:', response);
+          this.finalizarGuardado(titulo, fecha, hora, descripcion, cupo, puntos, imagen);
+        },
+        error: (err) => console.error('Error al crear evento', err)
+      });
+    }
+  }
+
+  finalizarGuardado(titulo: any, fecha: any, hora: any, descripcion: any, cupo: any, puntos: any, imagen: any) {
+    this.cargarEventos();
+    const modalEl = document.getElementById('modalEvento');
+    if (modalEl) {
+      const modal = (window as any).bootstrap?.Modal?.getInstance(modalEl);
+      modal?.hide();
+    }
+    // Limpiar formulario
+    titulo.value = '';
+    fecha.value = '';
+    hora.value = '';
+    descripcion.value = '';
+    cupo.value = '';
+    puntos.value = '';
+    imagen.value = '';
+  }
+
+  eliminarEvento(id: number): void {
+    if (confirm('¿Estás seguro de que deseas eliminar este evento? Esta acción no se puede deshacer.')) {
+      this.eventosService.deleteEvento(this.idNegocio, id).subscribe({
+        next: () => {
+          console.log('✅ Evento eliminado');
+          this.cargarEventos();
+        },
+        error: (err) => {
+          console.error('Error al eliminar evento', err);
+        }
+      });
+    }
   }
 }

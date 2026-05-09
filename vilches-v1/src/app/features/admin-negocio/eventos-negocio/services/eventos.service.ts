@@ -32,8 +32,8 @@ export class EventosService {
     );
   }
 
-  createEvento(businessId: number, body: any): Observable<ResponsesBase<EventoModel>> {
-    return this.api.post<ResponsesBase<ResponseEventoDetail>>(`/businesses/${businessId}/events`, body).pipe(
+  createEvento(businessId: number, formData: FormData): Observable<ResponsesBase<EventoModel>> {
+    return this.api.post<ResponsesBase<ResponseEventoDetail>>(`/businesses/${businessId}/events`, formData).pipe(
       map(response => ({
         ...response,
         data: EventosMapper.FromResponseToModel(response.data)

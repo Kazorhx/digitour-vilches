@@ -46,11 +46,27 @@ export class OrganizacionComponent implements OnInit {
   private http = inject(HttpClient);
 
   public cartel_vilches = signal<CartelVilchesModel|null>(null);
+  public presentacion = signal<any>(null);
 
   ngOnInit(): void {
     this.cargarDatosAsincronos();
     this.loadCartelVilches();
+    this.loadPresentacion();
     this.cargarSocios();
+  }
+
+  loadPresentacion(): void {
+    this.organizacionService.getPresentation(1).subscribe({
+      next: (res) => {
+        // La API de OBI a veces devuelve en res.data, y a veces directo
+        const payload = res.data ? res.data : res;
+        this.presentacion.set(payload);
+        console.log('✅ Presentación de la Organización cargada:', payload);
+      },
+      error: (err) => {
+        console.error('❌ Error al cargar presentación de la Organización:', err);
+      }
+    });
   }
 
   loadCartelVilches(): void

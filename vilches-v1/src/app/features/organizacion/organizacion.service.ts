@@ -1,13 +1,19 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
+import { Api } from '../../core/services/api';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrganizacionService {
+  private api = inject(Api);
 
   constructor() { }
+
+  getPresentation(orgId: number): Observable<any> {
+    return this.api.get<any>(`/organizations/${orgId}/presentation`);
+  }
 
   // Simulación del Endpoint de Promociones
   getPromociones(): Observable<any[]> {

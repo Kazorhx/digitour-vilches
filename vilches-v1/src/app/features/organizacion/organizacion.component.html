@@ -28,7 +28,7 @@
                      letter-spacing: 4px;
                      line-height: 0.85;
                      text-shadow: 0 6px 30px rgba(140,249,168,0.2);"
-            [style.-webkit-text-stroke]="'3px' + cartel_vilches()?.display_config?.name_color || '#8cf0a8'">
+            [style.-webkit-text-stroke]="'3px ' + (cartel_vilches()?.display_config?.name_color || '#8cf0a8')">
             VILCHES
           </h1>
 
@@ -38,14 +38,13 @@
                      letter-spacing: 1px;
                      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
                      font-style: italic;">
-            <span style="color:#ffffff;">{{ cartel_vilches()?.display_config?.slogan }}</span>
+            <span style="color:#ffffff;">{{ cartel_vilches()?.display_config?.slogan || 'Donde la naturaleza te encuentra' }}</span>
           </h2>
 
           <!-- Descriptores -->
           <p class="text-white fw-bold mb-0"
             style="font-size: 1rem; letter-spacing: 2px; text-shadow: 0 2px 8px rgba(0,0,0,0.6); opacity: 0.85;">
-            {{ cartel_vilches()?.display_config?.main_activities }}
-            <!-- {{Bosques · Cascadas · Aventura · Cultura }} -->
+            {{ cartel_vilches()?.display_config?.main_activities || 'Bosques · Cascadas · Aventura · Cultura' }}
           </p>
         </div>
 
@@ -82,11 +81,12 @@
     <!-- ─── DESCRIPCIÓN ─── -->
     <div class="text-center my-5 px-3 py-5 rounded-4 shadow-sm"
       style="background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%); border: 1px solid rgba(25, 135, 84, 0.15);">
-      <h2 class="fw-bold text-dark mb-4" style="font-size: clamp(1.5rem, 4vw, 2.2rem);">Descubre Vilches</h2>
+      <h2 class="fw-bold text-dark mb-4" style="font-size: clamp(1.5rem, 4vw, 2.2rem);">
+        {{ presentacion()?.title || presentacion()?.header || presentacion()?.titulo || 'Descubre Vilches' }}
+      </h2>
       <p class="lead mx-auto text-secondary mb-0"
-        style="max-width: 800px; font-size: clamp(1.1rem, 2.5vw, 1.4rem); line-height: 1.6;">
-        Somos una comunidad enfocada en resaltar el valor turístico y fomentar el comercio local mediante una economía
-        de puntos colaborativa. Explora nuestros hermosos rincones y sé parte de la experiencia.
+        style="max-width: 800px; font-size: clamp(1.1rem, 2.5vw, 1.4rem); line-height: 1.6;"
+        [innerHTML]="presentacion()?.description || presentacion()?.text_1 || presentacion()?.descripcion || presentacion()?.content || 'Somos una comunidad enfocada en resaltar el valor turístico y fomentar el comercio local mediante una economía de puntos colaborativa. Explora nuestros hermosos rincones y sé parte de la experiencia.'">
       </p>
     </div>
 

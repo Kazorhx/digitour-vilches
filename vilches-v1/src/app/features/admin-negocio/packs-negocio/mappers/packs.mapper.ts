@@ -8,11 +8,11 @@ export class PacksMapper {
             id: response.id,
             titulo: response.title,
             encabezado: response.header,
-            texto1: response.text_1,
+            texto1: response.text_1 || '',
             texto2: response.text_2 || undefined,
             texto3: response.text_3 || undefined,
-            slug: response.slug,
-            imagenPrincipalUrl: response.main_image || undefined
+            slug: response.slug || '',
+            imagenPrincipalUrl: (response as any).main_image_url || response.main_image || undefined
         };
     }
 

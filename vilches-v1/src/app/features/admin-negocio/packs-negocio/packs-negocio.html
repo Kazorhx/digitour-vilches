@@ -6,9 +6,9 @@
          <h3 class="fw-bold text-dark"><i class="ri-suitcase-line text-primary me-2"></i>Packs Turísticos</h3>
          <p class="text-secondary mb-0">Cabañas del Bosque Vilches · Agrupa experiencias y ofrécelas de forma consolidada</p>
        </div>
-       <div>
-         <button class="btn btn-primary px-4 py-2" data-bs-toggle="modal" data-bs-target="#modalPack"><i class="ri-add-line me-1"></i>Crear pack</button>
-       </div>
+       <div class="d-flex justify-content-end mb-3 gap-2">
+      <button class="btn btn-primary" (click)="abrirModalCrear()"><i class="ri-add-line me-1"></i>Crear pack</button>
+    </div>
     </div>
 
     <!-- CARDS DE PACKS -->
@@ -19,20 +19,28 @@
             <div class="d-flex justify-content-between mb-2">
               <span class="badge" style="background:#f3e8ff;color:#7c3aed">Pack</span>
               <div class="d-flex gap-1">
-                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPack"><i class="ri-edit-line"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button>
+                <button class="btn btn-primary btn-sm" (click)="abrirModalEditar(pack)"><i class="ri-edit-line"></i></button>
+                <button class="btn btn-danger btn-sm" (click)="eliminarPack(pack.id)"><i class="ri-delete-bin-line"></i></button>
               </div>
+            </div>
+            
+            <div class="text-center mb-3" *ngIf="pack.imagenPrincipalUrl">
+              <img [src]="pack.imagenPrincipalUrl" alt="Imagen del pack" class="img-fluid rounded-4 shadow-sm" style="height: 180px; object-fit: cover; width: 100%;">
+            </div>
+            <div class="text-center mb-3 p-4 rounded-4" style="background: #f8f9fa;" *ngIf="!pack.imagenPrincipalUrl">
+              <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
             </div>
             <h5 class="fw-bold mt-2 mb-1">{{ pack.titulo }}</h5>
             <p class="text-muted mb-3" style="font-size:.82rem">{{ pack.encabezado }}</p>
             
             <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
-              <h2 class="text-primary fw-bold mb-0">Consultar</h2>
+              <h2 class="text-primary fw-bold mb-0">{{ pack.texto2 || 'Consultar' }}</h2>
               <small class="text-muted">por persona</small>
             </div>
             
             <div class="d-flex flex-wrap gap-1 mb-0 justify-content-center">
-              <span class="badge badge-primary">{{ pack.texto1 }}</span>
+              <span class="badge badge-primary"><i class="ri-time-line me-1"></i>{{ pack.texto3 || 'Duración variable' }}</span>
+              <span class="badge badge-info mt-2 w-100" style="white-space: normal; text-align: left;">{{ pack.texto1 }}</span>
             </div>
           </div>
         </div>
@@ -50,39 +58,34 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header bg-primary">
-        <h5 class="modal-title text-white"><i class="ri-suitcase-line me-2"></i>Crear Pack Turístico</h5>
+        <h5 class="modal-title text-white" id="modalPackTitle"><i class="ri-suitcase-line me-2"></i>Crear Pack Turístico</h5>
         <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
-      <form class="needs-validation" novalidate>
+      <form class="needs-validation" id="formPack" novalidate>
         <div class="modal-body p-4 modal-animated">
           <div class="form-group mb-3">
             <label class="control-label">Nombre del pack</label>
-            <input class="form-control" placeholder="Ej: Pack Aventura Vilches" required #packTitulo>
+            <input class="form-control" id="packTituloInput" placeholder="Ej: Pack Aventura Vilches" required #packTitulo>
             <div class="invalid-feedback">Debes ingresar el nombre del pack.</div>
           </div>
           <div class="form-group mb-3">
             <label class="control-label">Descripción</label>
-            <textarea class="form-control" rows="2" placeholder="¿Qué incluye este pack?" required #packDescripcion></textarea>
+            <textarea class="form-control" id="packDescripcionInput" rows="3" placeholder="¿Qué incluye este pack?" required #packDescripcion></textarea>
             <div class="invalid-feedback">Debes ingresar una descripción.</div>
           </div>
           <div class="row">
             <div class="col-6">
               <div class="form-group mb-3">
                 <label class="control-label">Precio por persona</label>
-                <input class="form-control" placeholder="$" required #packPrecio>
+                <input class="form-control" id="packPrecioInput" placeholder="$" required #packPrecio>
                 <div class="invalid-feedback">Ingresa el precio.</div>
               </div>
             </div>
             <div class="col-6">
               <div class="form-group mb-3">
                 <label class="control-label">Duración</label>
-                <select class="form-control" required #packDuracion>
-                  <option value="">Seleccionar...</option>
-                  <option>1 día</option>
-                  <option>2 días / 1 noche</option>
-                  <option>3 días / 2 noches</option>
-                </select>
-                <div class="invalid-feedback">Selecciona la duración.</div>
+                <input class="form-control" id="packDuracionInput" placeholder="Seleccionar..." required #packDuracion>
+                <div class="invalid-feedback">Indica la duración.</div>
               </div>
             </div>
           </div>
@@ -95,8 +98,8 @@
             <input class="form-control form-control-sm" id="packServicioInput" #packInput placeholder="+ Agregar servicio (Enter)" (keydown.enter)="addPackServicioModal(packInput)">
           </div>
           <div class="form-group">
-            <label class="control-label">Imagen del pack</label>
-            <input class="form-control" type="file" accept="image/*" #packImagen>
+            <label class="control-label">Imagen del pack (Opcional si es edición)</label>
+            <input class="form-control" id="packImagenInput" type="file" accept="image/*" #packImagen>
           </div>
         </div>
         <div class="modal-footer">
