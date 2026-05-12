@@ -4,6 +4,7 @@ import { Auth } from '../../../core/services/auth';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { AdminAutenticated } from '../../../core/models/auth.model';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-perfil-admin',
@@ -18,8 +19,10 @@ export class PerfilAdmin {
   private Admin_Zone_Service = inject(AdminZoneService);
   private Form_Builder_Admin_Zone = inject(FormBuilder);
   private authService = inject(Auth);
+  private Activated_Route = inject(ActivatedRoute);
   
   // public user: any;
+  public user = this.authService.loadUser();
 
   public user_login = signal<AdminAutenticated | null>(null);
   public user_login_id = signal<number>(0);
@@ -31,7 +34,6 @@ export class PerfilAdmin {
 
   ngOnInit(): void
   {
-    // this.user = this.authService.loadUser();
     
     this.Form_Group_Perfil_Admin = this.Form_Builder_Admin_Zone.group({
       name: ['', Validators.required],
@@ -39,24 +41,28 @@ export class PerfilAdmin {
       phone: ['', Validators.required],
     });
 
-    this.authService.getUserAutenticated().subscribe({
-      next: (get_user_login) => {
-        this.user_login.set(get_user_login.data);
-        this.user_login_id.set(get_user_login.data.user.id);
+    const get_user_login = this.Activated_Route.snapshot.data['userlogin'];
+    this.user_login.set(get_user_login.data);
 
-        // console.log(this.user_login());
-        // console.log(this.user_login_id());
-        
-        this.Form_Group_Perfil_Admin.patchValue({
-          name: this.user_login()?.user.name,
-          email: this.user_login()?.user.email,
-          phone: this.user_login()?.user.phone,
-        });
-      },
-      error: (error_get_user_login) => {
-        console.log(error_get_user_login);
-      }
+    this.Form_Group_Perfil_Admin.patchValue({
+      name: this.user_login()?.user.name,
+      email: this.user_login()?.user.email,
+      phone: this.user_login()?.user.phone,
     });
+
+    // this.authService.getUserAutenticated(this.user.id).subscribe({
+    //   next: (get_user_login) => {
+    //     this.user_login.set(get_user_login.data);
+    //     this.user_login_id.set(get_user_login.data.user.id);
+
+    //     // console.log(this.user_login());
+    //     // console.log(this.user_login_id());
+        
+    //   },
+    //   error: (error_get_user_login) => {
+    //     console.log(error_get_user_login);
+    //   }
+    // });
 
     if (this.modo_edit === false)
     {
@@ -77,12 +83,12 @@ export class PerfilAdmin {
 
   Edit(): void
   {
-    this.Admin_Zone_Service.updateUser(this.user_login_id(), this.Form_Group_Perfil_Admin.value).subscribe({
+    this.Admin_Zone_Service.updateUser(this.user.id, this.Form_Group_Perfil_Admin.value).subscribe({
       next: (put_perfil_admin) => {
         if (put_perfil_admin.success === true)
         {
           this.modo_edit = false;
-          // console.log(put_perfil_admin);
+          console.log(put_perfil_admin);
           // console.log(this.user_login_id());
 
           this.Success_Message = put_perfil_admin.message;
@@ -91,7 +97,17 @@ export class PerfilAdmin {
             this.Success_Message = '';
           }, 3000);
 
-          this.ngOnInit();
+          this.Form_Group_Perfil_Admin.patchValue({
+            name: put_perfil_admin.data.name,
+            email: put_perfil_admin.data.email,
+            phone: put_perfil_admin.data.phone,
+          });
+
+          this.Form_Group_Perfil_Admin.get('name')?.disable();
+          this.Form_Group_Perfil_Admin.get('email')?.disable();
+          this.Form_Group_Perfil_Admin.get('phone')?.disable();
+
+          // this.ngOnInit();
         }
         else
         {

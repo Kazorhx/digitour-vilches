@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { AdminZoneService } from '../../services/admin-zone-service';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-register-admin',
@@ -15,6 +15,7 @@ export class RegisterAdmin {
   private Register_Admin_Business_Service = inject(AdminZoneService);
   private Form_Builder_Register_Admin_Business = inject(FormBuilder);
   private readonly Register_Admin_Business_Activated_Route = inject(ActivatedRoute);
+  private Register_Admin_Router = inject(Router);
   
   Form_Group_Register_Admin_Business!: FormGroup;
 
@@ -48,6 +49,8 @@ export class RegisterAdmin {
         }, 3000);
 
         console.log(post_register_admin_business);
+
+        this.Register_Admin_Router.navigate(['']);
       },
       error: (error_post_register_admin_business) => { console.log(error_post_register_admin_business); }
     });

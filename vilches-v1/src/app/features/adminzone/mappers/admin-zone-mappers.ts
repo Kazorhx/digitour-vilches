@@ -1,5 +1,7 @@
 import { AdminZone, Rows } from "../models/adminzone";
+import { UserDataAutenticated } from "../../../core/models/auth.model";
 import { ResponseAdminBusiness, ResponseRows } from "../responses/responseadminbusiness";
+import { ResponseUserAutenticated } from "../../../core/responses/auth-responses";
 import { RequestAdminZone, RequestPerfilAdminZona } from "../requests/requestadminzone";
 
 export class AdminZoneMappers
@@ -22,6 +24,16 @@ export class AdminZoneMappers
         };
     }
 
+    static FromResponseToModelPerfilAdmin(response_admin_zone_rows: ResponseUserAutenticated): UserDataAutenticated
+    {
+        return {
+            id: response_admin_zone_rows.id,
+            name: response_admin_zone_rows.name,
+            phone: response_admin_zone_rows.phone,
+            email: response_admin_zone_rows.email,
+        };
+    }
+
     // MAPPER ENVIAR CORREO ENLACE AL ADMIN NEGOCIO....
     static FromModelToRequestsCreateAdminBusiness(model_rows_admin: Rows): RequestAdminZone
     {
@@ -30,12 +42,12 @@ export class AdminZoneMappers
         };
     }
     
-    static FromModelToRequestPerfilAdmin(model_rows_perfil_admin: Partial<Rows>): Partial<RequestPerfilAdminZona>
+    static FromModelToRequestPerfilAdmin(model_perfil_admin_autenticated: Partial<UserDataAutenticated>): Partial<RequestPerfilAdminZona>
     {
         return {
-            name: model_rows_perfil_admin.name,
-            email: model_rows_perfil_admin.email,
-            phone: model_rows_perfil_admin.phone,
+            name: model_perfil_admin_autenticated.name,
+            email: model_perfil_admin_autenticated.email,
+            phone: model_perfil_admin_autenticated.phone,
         };
     }
 }

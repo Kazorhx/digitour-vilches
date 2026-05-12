@@ -3,7 +3,7 @@ import { CartelVilchesService } from '../../services/cartel-vilches-service';
 import { CartelVilchesModel, Presentation } from '../../models/cartel-vilches.model';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-cartel-vilches',
@@ -20,6 +20,7 @@ export class CartelVilches {
   // private Router_Cartel_Vilches = inject(Router);
   private Form_Builder_Cartel_Vilches = inject(FormBuilder);
   private Form_Builder_Presentation = inject(FormBuilder);
+  private Activated_Route = inject(ActivatedRoute);
 
   public cartel_vilches = signal<CartelVilchesModel | null>(null);
   public presentation = signal<Presentation | null>(null);
@@ -42,25 +43,28 @@ export class CartelVilches {
   LoadDisplay(): void
   {
     this.Form_Group_Cartel_Vilches = this.Form_Builder_Cartel_Vilches.group({
-      name_color: ['', Validators.required],
-      slogan: ['', Validators.required],
-      main_activities: ['', Validators.required],
+      name_color: ['', [Validators.required]],
+      slogan: ['', [Validators.required]],
+      main_activities: ['', [Validators.required]],
     });
 
-    this.Cartel_Vilches_Service.getCartelVilches().subscribe({
-      next: (get_cartel_vilches) => {
-        this.cartel_vilches.set(get_cartel_vilches.data);
-        
-        this.Form_Group_Cartel_Vilches.patchValue({
-          name_color: this.cartel_vilches()?.display_config.name_color, // #8cf0a8
-          slogan: this.cartel_vilches()?.display_config.slogan,
-          main_activities: this.cartel_vilches()?.display_config.main_activities,
-        });
-      },
-      error: (error_get_cartel_vilches) => {
-        console.log(error_get_cartel_vilches);
-      }
+    const get_cartel_vilches = this.Activated_Route.snapshot.data['display'];
+
+    this.cartel_vilches.set(get_cartel_vilches.data);
+    
+    this.Form_Group_Cartel_Vilches.patchValue({
+      name_color: this.cartel_vilches()?.display_config.name_color, // #8cf0a8
+      slogan: this.cartel_vilches()?.display_config.slogan,
+      main_activities: this.cartel_vilches()?.display_config.main_activities,
     });
+
+    // this.Cartel_Vilches_Service.getCartelVilches().subscribe({
+    //   next: (get_cartel_vilches) => {
+    //   },
+    //   error: (error_get_cartel_vilches) => {
+    //     console.log(error_get_cartel_vilches);
+    //   }
+    // });
 
     if (this.modo_edit_cartel_vilches === false)
     {
@@ -77,20 +81,23 @@ export class CartelVilches {
       description: ['', Validators.required],
     });
 
-    this.Cartel_Vilches_Service.getPresentation().subscribe({
-      next: (get_presentation) => {
-        this.presentation.set(get_presentation.data);
-        // console.log(get_presentation);
-
-        this.Form_Group_Presentation.patchValue({
-          title: this.presentation()?.title,
-          description: this.presentation()?.description,
-        });
-      },
-      error: (error_get_presentation) => {
-        console.log(error_get_presentation);
-      }
+    const get_presentation = this.Activated_Route.snapshot.data['presentacion'];
+    this.presentation.set(get_presentation.data);
+    
+    this.Form_Group_Presentation.patchValue({
+      title: this.presentation()?.title,
+      description: this.presentation()?.description,
     });
+    
+    // this.Cartel_Vilches_Service.getPresentation().subscribe({
+    //   next: (get_presentation) => {
+    //     // console.log(get_presentation);
+
+    //   },
+    //   error: (error_get_presentation) => {
+    //     console.log(error_get_presentation);
+    //   }
+    // });
 
     if (this.modo_edit_presentation === false)
     {
@@ -136,6 +143,12 @@ export class CartelVilches {
 
           this.cartel_vilches.set(put_cartel_vilches.data);
           
+          this.Form_Group_Cartel_Vilches.patchValue({
+            name_color: put_cartel_vilches.data.display_config.name_color, // #8cf0a8
+            slogan: put_cartel_vilches.data.display_config.slogan,
+            main_activities: put_cartel_vilches.data.display_config.main_activities,
+          });
+          
           console.log(put_cartel_vilches);
           
           this.Success_Message = put_cartel_vilches.message;
@@ -144,9 +157,13 @@ export class CartelVilches {
             this.Success_Message = '';
           }, 3000);
 
+          this.Form_Group_Cartel_Vilches.get('name_color')?.disable();
+          this.Form_Group_Cartel_Vilches.get('slogan')?.disable();
+          this.Form_Group_Cartel_Vilches.get('main_activities')?.disable();
+
           // this.Router_Cartel_Vilches.navigate(['admin-zona/informacion-general']);
 
-          this.LoadDisplay();
+          // this.LoadDisplay();
         }
         else
         {
@@ -180,7 +197,15 @@ export class CartelVilches {
             this.Success_Message_Presentacion = '';
           }, 3000);
 
-          this.LoadPresentacion();
+          this.Form_Group_Presentation.patchValue({
+            title: put_presentacion.data.title,
+            description: put_presentacion.data.description,
+          });
+
+          this.Form_Group_Presentation.get('title')?.disable();
+          this.Form_Group_Presentation.get('description')?.disable();
+
+          // this.LoadPresentacion();
         }
         else
         {

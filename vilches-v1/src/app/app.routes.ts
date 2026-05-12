@@ -9,7 +9,8 @@ import { DetallePackComponent } from './features/detalle-pack/detalle-pack';
 import { Negocio } from './features/negocio/negocio';
 import { Dashboard } from './features/dashboard/dashboard';
 import { IndexAdminZone } from './features/adminzone/pages/index-admin-zone/index-admin-zone';
-import { StoreAdminZone } from './features/adminzone/pages/store-admin-zone/store-admin-zone';
+import { Display_Vilches_Resolver, Presentacion_Vilches_Resolve } from './features/adminzone/resolvers/cartel-vilches-resolver';
+import { Perfil_Admin_Zone } from './features/adminzone/resolvers/admin-zone-resolver';
 import { CartelVilches } from './features/adminzone/pages/cartel-vilches/cartel-vilches';
 import { PerfilAdmin } from './shared/components/perfil-admin/perfil-admin';
 import { RegisterAdmin } from './features/adminzone/pages/register-admin/register-admin';
@@ -60,8 +61,8 @@ export const routes: Routes = [
             { path: 'home', component: Dashboard, data: { breadcrumb: 'Inicio' } },
             { path: 'index', component: IndexAdminZone, data: { breadcrumb: 'Admin Index' } },
             // { path: 'adminzone/store', component: StoreAdminZone }
-            { path: 'informacion-general', component: CartelVilches },
-            { path: 'perfil-admin', component: PerfilAdmin },
+            { path: 'informacion-general', component: CartelVilches, resolve: { display: Display_Vilches_Resolver, presentacion: Presentacion_Vilches_Resolve } },
+            { path: 'perfil-admin', component: PerfilAdmin, resolve: { userlogin: Perfil_Admin_Zone } },
         ]
     },
     {

@@ -2,9 +2,11 @@ import { Injectable, inject } from '@angular/core';
 import { Api } from '../../../core/services/api';
 import { Observable } from 'rxjs';
 import { AdminZone, Rows } from '../models/adminzone';
+import { UserDataAutenticated } from '../../../core/models/auth.model';
 import { AdminZoneMappers } from '../mappers/admin-zone-mappers';
 import { ResponsesBase } from '../../../core/responses/responses-base';
 import { ResponseAdminBusiness, ResponseRows, ResponsesRegisterAdminBusiness } from '../responses/responseadminbusiness';
+import { ResponseUserAutenticated } from '../../../core/responses/auth-responses';
 import { RequestsRegisterAdminBusiness } from '../requests/requests-admin-business';
 import { map } from 'rxjs/operators';
 
@@ -52,14 +54,14 @@ export class AdminZoneService {
     return this.api.post<ResponsesBase<ResponsesRegisterAdminBusiness>>(`${this.Create_Path}/register-complete`, request_admin_business);
   }
   
-  updateUser(id: number, user: Partial<Rows>): Observable<ResponsesBase<Rows>>
+  updateUser(id: number, user: Partial<UserDataAutenticated>): Observable<ResponsesBase<UserDataAutenticated>>
   {
     const request_perfil_admin = AdminZoneMappers.FromModelToRequestPerfilAdmin(user);
 
-    return this.api.patch<ResponsesBase<ResponseRows>>(`${this.Base_Path}/${id}`, request_perfil_admin)
+    return this.api.patch<ResponsesBase<ResponseUserAutenticated>>(`${this.Base_Path}/${id}`, request_perfil_admin)
     .pipe(
       map(response_peril_admin => ({
-          ...response_peril_admin, data: AdminZoneMappers.FromResponseToModelDetails(response_peril_admin.data)
+          ...response_peril_admin, data: AdminZoneMappers.FromResponseToModelPerfilAdmin(response_peril_admin.data)
         })
       )
     );

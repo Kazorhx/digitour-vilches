@@ -112,9 +112,9 @@ export class Auth {
   }
 
   // OBTENER USUARIO ADMINISTRADOR AUTENTICADO....
-  getUserAutenticated(): Observable<ResponsesBase<AdminAutenticated>>
+  getUserAutenticated(id: number): Observable<ResponsesBase<AdminAutenticated>>
   {
-    return this.api.get<ResponsesBase<ResponseAdminAutenticated>>(`${this.Base_Autenticated}`)
+    return this.api.get<ResponsesBase<ResponseAdminAutenticated>>(`${this.Base_Autenticated}/${id}`)
     .pipe(
       map(get_admin_autenticated => ({
           ...get_admin_autenticated, data: AuthMappers.FromResponseToModelAuthAdmin(get_admin_autenticated.data)
