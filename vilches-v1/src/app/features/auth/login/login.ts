@@ -93,7 +93,7 @@ export class Login {
           while (backdrops.length > 0) {
             backdrops[0].remove();
           }
-          this.Router_Process_Login.navigate(['admin-zona/home']);
+          this.Router_Process_Login.navigate(['vilches/admin-zona/home']);
           // console.log(login_response.data);
         }
         else if (login_response.success && login_response.data?.user.role_id === 2)

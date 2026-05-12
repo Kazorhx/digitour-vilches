@@ -51,7 +51,7 @@ export const routes: Routes = [
         ]
     },
     {
-        path: 'admin-zona',
+        path: 'vilches/admin-zona',
         component: PrivateLayout,
         data: { roles: ['zone_admin'] },
         canActivate: [authguardGuard, roleGuard],
