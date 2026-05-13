@@ -1,18 +1,20 @@
+@if (isUserLoggedIn) {
 <nav aria-label="breadcrumb" class="m-0 p-0">
    <ol class="breadcrumb bg-soft-primary m-0" style="border-radius: 0; margin-top: 0 !important;">
       @for (breadcrumb of breadcrumbService.breadcrumbs; track breadcrumb.url; let first = $first; let last = $last) {
-         @if (last) {
-            <li class="breadcrumb-item active" aria-current="page">{{ breadcrumb.label }}</li>
-         } @else {
-            <li class="breadcrumb-item">
-               <a [routerLink]="[breadcrumb.url]">
-                  @if (first) {
-                     <i class="ri-home-4-line me-1"></i>
-                  }
-                  {{ breadcrumb.label }}
-               </a>
-            </li>
-         }
+      @if (last) {
+      <li class="breadcrumb-item active" aria-current="page">{{ breadcrumb.label }}</li>
+      } @else {
+      <li class="breadcrumb-item">
+         <a [routerLink]="[breadcrumb.url]">
+            @if (first) {
+            <i class="ri-home-4-line me-1"></i>
+            }
+            {{ breadcrumb.label }}
+         </a>
+      </li>
+      }
       }
    </ol>
 </nav>
+}

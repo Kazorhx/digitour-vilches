@@ -4,18 +4,20 @@
   <router-outlet></router-outlet>
 
   <h1 class="text-center my-5 fw-bold">
-    Conoce a nuestros socios y se parte de nuestra <span style="color: #1877F2;">comunidad</span>
+    Conoce a nuestros panoramas y disfruta una gran experiencia mientras eres parte de nuestra <span
+      style="color: #1877F2;">comunidad</span>
   </h1>
 
   <div class="table-responsive mb-5 border-bottom">
-    <ul class="nav nav-tabs justify-content-lg-center flex-nowrap border-0" role="tablist" style="gap: 1rem;">
+    <ul class="nav nav-tabs justify-content-center mb-5" role="tablist"
+      style="border-bottom: 2px solid #e9ecef; gap: 0.3rem;">
       <li class="nav-item" *ngFor="let cat of categorias">
         <button class="nav-link bg-transparent fs-5 text-nowrap"
           [ngClass]="categoriaSeleccionada === cat ? 'active fw-bold' : 'text-secondary'"
           (click)="seleccionarCategoria(cat)" role="tab" [attr.aria-selected]="categoriaSeleccionada === cat"
-          style="border: none; border-bottom: 4px solid transparent; transition: all 0.3s ease; padding: 0.9rem 2rem; border-radius: 0;"
-          [style.border-bottom-color]="categoriaSeleccionada === cat ? 'cyan' : 'transparent'"
-          [style.color]="categoriaSeleccionada === cat ? 'cyan' : ''">
+          style="border: none; border-bottom: 3px solid transparent; transition: all 0.3s ease; padding: 0.8rem 1.6rem; border-radius: 0; font-size: 1.1rem;"
+          [style.border-bottom-color]="categoriaSeleccionada === cat ? '#198754' : 'transparent'"
+          [style.color]="categoriaSeleccionada === cat ? '#198754' : ''">
           {{ cat }}
         </button>
       </li>
@@ -34,7 +36,7 @@
       <div class="col" *ngFor="let socio of sociosPorCategoria(categoriaSeleccionada)">
 
         <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden"
-          style="border-bottom: 3px solid cyan !important;">
+          style="border-bottom: 3px solid #198754 !important;">
 
           <div class="position-relative">
             <img [src]="socio.imagenFondo" class="card-img-top" style="height: 220px; object-fit: cover;"

@@ -1,10 +1,12 @@
 import { Component, OnInit, signal, inject, effect } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { QRCodeComponent } from 'angularx-qrcode';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PerfilService } from './services/perfil-services';
 import { PerfilModel } from './models/perfil.model';
 import { PerfilMovimientos } from './models/perfil-movimientos';
+import { PerfilComunas } from './models/perfil-comunas';
 import { User } from './models/perfil.model';
 import { Auth } from '../../core/services/auth';
 import { finalize } from 'rxjs';
@@ -13,7 +15,7 @@ import DataTable from 'datatables.net-bs5';
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, QRCodeComponent],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })
@@ -30,6 +32,7 @@ export class Perfil implements OnInit {
 
   public user = signal<User | null>(null);
   public movimientosTabla = signal<PerfilMovimientos | null>(null);
+  public comunas = signal<PerfilComunas[] | null>(null);
   public eventos = signal<any[]>([]);
   public perfilModel = signal<PerfilModel | null>(null);
 
@@ -40,7 +43,6 @@ export class Perfil implements OnInit {
 
   public qrImagenUrl = 'assets/images/qr-default.png';
   public formPerfil!: FormGroup;
-  public comunasDisponibles = ['Arica', 'Camarones', 'Putre', 'General Lagos', 'Iquique', 'Alto Hospicio', 'Pozo Almonte', 'Camiña', 'Colchane', 'Huara', 'Pica', 'Antofagasta', 'Mejillones', 'Sierra Gorda', 'Taltal', 'Calama', 'Ollagüe', 'San Pedro de Atacama', 'Tocopilla', 'María Elena', 'Copiapó', 'Caldera', 'Tierra Amarilla', 'Vallenar', 'Alto del Carmen', 'Freirina', 'Huasco', 'Chañaral', 'Diego de Almagro', 'La Serena', 'Coquimbo', 'Andacollo', 'La Higuera', 'Paiguano', 'Vicuña', 'Illapel', 'Canela', 'Los Vilos', 'Salamanca', 'Ovalle', 'Combarbalá', 'Monte Patria', 'Punitaqui', 'Río Hurtado', 'Valparaíso', 'Casablanca', 'Concón', 'Juan Fernández', 'Puchuncaví', 'Quintero', 'Viña del Mar', 'Isla de Pascua', 'Los Andes', 'Calle Larga', 'Rinconada', 'San Esteban', 'La Ligua', 'Cabildo', 'Papudo', 'Petorca', 'Zapallar', 'Quillota', 'Calera', 'Hijuelas', 'La Cruz', 'Nogales', 'San Antonio', 'Algarrobo', 'Cartagena', 'El Quisco', 'El Tabo', 'Santo Domingo', 'San Felipe', 'Catemu', 'Llaillay', 'Panquehue', 'Putaendo', 'Santa María', 'Quilpué', 'Limache', 'Olmué', 'Villa Alemana', 'Santiago', 'Cerrillos', 'Cerro Navia', 'Conchalí', 'El Bosque', 'Estación Central', 'Huechuraba', 'Independencia', 'La Cisterna', 'La Florida', 'La Granja', 'La Pintana', 'La Reina', 'Las Condes', 'Lo Barnechea', 'Lo Espejo', 'Lo Prado', 'Macul', 'Maipú', 'Ñuñoa', 'Pedro Aguirre Cerda', 'Peñalolén', 'Providencia', 'Pudahuel', 'Quilicura', 'Quinta Normal', 'Recoleta', 'Renca', 'San Joaquín', 'San Miguel', 'San Ramón', 'Vitacura', 'Puente Alto', 'Pirque', 'San José de Maipo', 'Colina', 'Lampa', 'Tiltil', 'San Bernardo', 'Buin', 'Calera de Tango', 'Paine', 'Melipilla', 'Alhué', 'Curacaví', 'María Pinto', 'San Pedro', 'Talagante', 'El Monte', 'Isla de Maipo', 'Padre Hurtado', 'Peñaflor', 'Rancagua', 'Codegua', 'Coinco', 'Coltauco', 'Doñihue', 'Graneros', 'Las Cabras', 'Machalí', 'Malloa', 'Mostazal', 'Olivar', 'Peumo', 'Pichidegua', 'Quinta de Tilcoco', 'Rengo', 'Requínoa', 'San Vicente', 'Pichilemu', 'La Estrella', 'Litueche', 'Marchihue', 'Navidad', 'Paredones', 'San Fernando', 'Chépica', 'Chimbarongo', 'Lolol', 'Nancagua', 'Palmilla', 'Peralillo', 'Placilla', 'Pumanque', 'Santa Cruz', 'Talca', 'Constitución', 'Curepto', 'Empedrado', 'Maule', 'Pelarco', 'Pencahue', 'Río Claro', 'San Clemente', 'San Rafael', 'Cauquenes', 'Chanco', 'Pelluhue', 'Curicó', 'Hualañé', 'Licantén', 'Molina', 'Rauco', 'Romeral', 'Sagrada Familia', 'Teno', 'Vichuquén', 'Linares', 'Colbún', 'Longaví', 'Parral', 'Retiro', 'San Javier', 'Villa Alegre', 'Yerbas Buenas', 'Chillán', 'Bulnes', 'Chillán Viejo', 'El Carmen', 'Pemuco', 'Pinto', 'Quillón', 'San Ignacio', 'Yungay', 'Quirihue', 'Cobquecura', 'Coelemu', 'Ninhue', 'Portezuelo', 'Ránquil', 'Treguaco', 'San Carlos', 'Coihueco', 'Ñiquén', 'San Fabián', 'San Nicolás', 'Concepción', 'Coronel', 'Chiguayante', 'Florida', 'Hualpén', 'Lota', 'Penco', 'San Pedro de la Paz', 'Santa Juana', 'Talcahuano', 'Tomé', 'Hualqui', 'Lebu', 'Arauco', 'Cañete', 'Contulmo', 'Curanilahue', 'Los Álamos', 'Tirúa', 'Los Ángeles', 'Antuco', 'Cabrero', 'Laja', 'Mulchén', 'Nacimiento', 'Negrete', 'Quilaco', 'Quilleco', 'San Rosendo', 'Santa Bárbara', 'Tucapel', 'Yumbel', 'Alto Biobío', 'Temuco', 'Carahue', 'Cunco', 'Curarrehue', 'Freire', 'Galvarino', 'Gorbea', 'Lautaro', 'Loncoche', 'Melipeuco', 'Nueva Imperial', 'Padre Las Casas', 'Perquenco', 'Pitrufquén', 'Pucón', 'Saavedra', 'Teodoro Schmidt', 'Toltén', 'Vilcún', 'Villarrica', 'Cholchol', 'Angol', 'Collipulli', 'Curacautín', 'Ercilla', 'Lonquimay', 'Los Sauces', 'Lumaco', 'Purén', 'Renaico', 'Traiguén', 'Victoria', 'Valdivia', 'Corral', 'Lanco', 'Los Lagos', 'Máfil', 'Mariquina', 'Paillaco', 'Panguipulli', 'La Unión', 'Futrono', 'Lago Ranco', 'Río Bueno', 'Puerto Montt', 'Calbuco', 'Cochamó', 'Fresia', 'Frutillar', 'Los Muermos', 'Llanquihue', 'Maullín', 'Puerto Varas', 'Castro', 'Ancud', 'Chonchi', 'Curaco de Vélez', 'Dalcahue', 'Puqueldón', 'Queilén', 'Quellón', 'Quemchi', 'Quinchao', 'Osorno', 'Puerto Octay', 'Purranque', 'Puyehue', 'Río Negro', 'San Juan de la Costa', 'San Pablo', 'Chaitén', 'Futaleufú', 'Hualaihué', 'Palena', 'Coyhaique', 'Lago Verde', 'Aysén', 'Cisnes', 'Guaitecas', 'Cochrane', 'O\'Higgins', 'Tortel', 'Chile Chico', 'Río Ibáñez', 'Punta Arenas', 'Laguna Blanca', 'Río Verde', 'San Gregorio', 'Cabo de Hornos', 'Antártica', 'Porvenir', 'Primavera', 'Timaukel', 'Natales', 'Torres del Paine'];
 
   constructor() {
 
@@ -49,25 +51,11 @@ export class Perfil implements OnInit {
       email: ['', [Validators.required, Validators.email]],
       phone: [''],
       birth_year: [''],
-      commune: [''],
+      commune_id: [''],
       gender: ['']
     });
 
     // EFECTO: Cuando el usuario cargue, rellenamos el formulario automáticamente
-    effect(() => {
-      const data = this.perfilModel()?.user;
-      if (data) {
-        this.formPerfil.patchValue({
-          nickname: data.nickname,
-          email: data.email,
-          phone: data.phone,
-          birth_year: data.birth_year,
-          commune: data.commune,
-          gender: data.gender
-        }, { emitEvent: false });
-      }
-    });
-
     effect(() => {
       const movimientos = this.movimientosTabla();
       if (movimientos && movimientos.rows.length > 0) {
@@ -76,32 +64,60 @@ export class Perfil implements OnInit {
         }, 50);
       }
     });
+
+    effect(() => {
+      const get_user = this.perfilModel()?.user;
+      const listaComunas = this.comunas();
+
+      if (get_user && listaComunas) {
+        this.formPerfil.patchValue({
+          nickname: get_user.nickname,
+          email: get_user.email,
+          phone: get_user.phone,
+          birth_year: get_user.birth_year,
+          commune_id: get_user.commune_id ? Number(get_user.commune_id) : '',
+          gender: get_user.gender
+        }, { emitEvent: false });
+      }
+    });
   }
 
   ngOnInit(): void {
-    this.loadUserProfile();
-    this.loadMovimientos();
+    const touristData = this.authService.getTourist()();
+    const id = touristData?.id;
+
+    if (id) {
+      this.loadUserProfile(id);
+      this.loadMovimientos();
+      this.loadComunas();
+    } else {
+      this.errorMessage.set('Sesión no válida.');
+    }
   }
 
-  loadUserProfile(): void {
+  loadUserProfile(id: number): void {
     this.isLoading.set(true);
-    this.errorMessage.set(null);
-
-    this.perfilService.getPerfil()
+    this.perfilService.getPerfil(id)
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
         next: (response) => {
-          if (response.success) {
-            this.perfilModel.set(response.data);
-          } else {
-            this.errorMessage.set(response.message);
-          }
+          if (response.success) this.perfilModel.set(response.data);
         },
-        error: (err) => {
-          console.error('Error cargando perfil:', err);
-          this.errorMessage.set('Error crítico al conectar con el servidor.');
-        }
+        error: () => this.errorMessage.set('Error al cargar perfil.')
       });
+  }
+
+  loadComunas(): void {
+    this.perfilService.getComunas().subscribe({
+      next: (response) => {
+        if (response.success) {
+          this.comunas.set(response.data);
+        }
+      },
+      error: (err) => {
+        console.error('Error cargando comunas:', err);
+      }
+    });
   }
 
   copiarCodigo(): void {
@@ -116,18 +132,19 @@ export class Perfil implements OnInit {
 
   descargarQR(): void {
     const code = this.perfilModel()?.user?.code;
-    if (!this.qrImagenUrl || !code) return;
+    if (!code) return;
 
-    fetch(this.qrImagenUrl)
-      .then(res => res.blob())
-      .then(blob => {
-        const url = window.URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `QR_Usuario_${code}.png`;
-        link.click();
-        window.URL.revokeObjectURL(url);
-      });
+    const qrElement = document.querySelector('qrcode canvas') as HTMLCanvasElement;
+
+    if (qrElement) {
+      const url = qrElement.toDataURL('image/png');
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `QR_Usuario_${code}.png`;
+      link.click();
+    } else {
+      console.warn('Para descargar fácilmente, asegúrate de usar [elementType]="\'canvas\'"');
+    }
   }
 
   guardarCambios() {
@@ -136,11 +153,15 @@ export class Perfil implements OnInit {
     this.isLoading.set(true);
     this.errorMessage.set(null);
 
+    // Aseguramos que commune_id sea número antes de enviar si es necesario
+    const formValues = { ...this.formPerfil.value };
+    if (formValues.commune_id) formValues.commune_id = Number(formValues.commune_id);
+
     const modeloActualizado: PerfilModel = {
       ...this.perfilModel()!,
       user: {
         ...this.perfilModel()!.user,
-        ...this.formPerfil.value
+        ...formValues
       }
     };
 
@@ -150,27 +171,22 @@ export class Perfil implements OnInit {
         next: (update_perfil) => {
           if (update_perfil.success) {
             this.perfilModel.set(update_perfil.data);
-
             this.successMessage.set('¡Información actualizada con éxito!');
-            setTimeout(() => { window.location.reload(); }, 0)
+            setTimeout(() => this.successMessage.set(null), 3000);
+            // Ya no necesitas window.location.reload(), los signals harán la magia
           }
         },
         error: (err) => {
           console.error('Error al actualizar:', err);
-          this.errorMessage.set('No se pudo guardar la información. Intente nuevamente.');
+          this.errorMessage.set('No se pudo guardar la información.');
         }
       });
   }
 
   loadMovimientos(): void {
     this.perfilService.getMovements().subscribe({
-      next: (get_movimientos) => {
-        if (get_movimientos.success) {
-          this.movimientosTabla.set(get_movimientos.data);
-        }
-      },
-      error: (err) => {
-        console.error('Error cargando movimientos:', err);
+      next: (res) => {
+        if (res.success) this.movimientosTabla.set(res.data);
       }
     });
   }

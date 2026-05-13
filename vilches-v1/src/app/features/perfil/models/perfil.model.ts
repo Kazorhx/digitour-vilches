@@ -5,12 +5,15 @@ export interface PerfilModel {
 }
 
 export interface User {
+    id: number;
     nickname: string;
     phone: string;
     email: string;
     code: string;
-    commune: string;
+    commune_id: number;
     birth_year: string;
     gender: string;
     points: string;
+    created_at: string;
+    updated_at: string;
 }

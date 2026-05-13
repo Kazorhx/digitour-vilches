@@ -1,15 +1,16 @@
 export interface RequestPerfil {
+    id: number;
     nickname: string;
     phone: string;
     email: string;
     code: string;
     birth_year: string;
-    commune: string;
+    commune_id: number;
     gender: string;
     points: string;
 }
 
-export interface ResponsePerfilMovimientos {
+export interface RequestPerfilMovimientos {
     columns: ColumnaMovimientos[];
     rows: RowMovimientos[];
 }
@@ -24,4 +25,9 @@ export interface RowMovimientos {
     movement_type: string;
     created_at: string;
     points: string;
+}
+
+export interface RequestPerfilComunas {
+    id: number;
+    name: string;
 }

@@ -9,7 +9,7 @@ export interface ResponseUser {
     phone: string;
     email: string;
     code: string;
-    commune: string;
+    commune_id: number;
     birth_year: string;
     gender: string;
     points: string;
