@@ -1,0 +1,53 @@
+<div class="container pb-5" style="margin-top: 30px;">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card bg-white border-0 shadow-sm rounded-4 px-4 py-5 text-center qr-card">
+        
+        <div class="mb-4 text-center">
+          <label for="montoInput" class="form-label fw-bold text-muted text-uppercase mb-3" style="letter-spacing: 1px; font-size: 0.9rem;">Ingrese Monto</label>
+          <div class="d-flex justify-content-center">
+            <input 
+              id="montoInput" 
+              type="text" 
+              class="form-control form-control-lg text-center fw-bold rounded-4 shadow-sm" 
+              style="max-width: 280px; font-size: 2.5rem; height: 80px; color: var(--bs-primary); border: 2px solid var(--bs-primary-border-subtle);"
+              [value]="montoVisual" 
+              (input)="onMontoChange($event)"
+              placeholder="$0"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="mb-4 mt-2">
+          <button class="btn btn-primary btn-lg w-100 rounded-4 py-3 fw-bold shadow-sm text-uppercase" style="letter-spacing: 1px;" (click)="aceptarConsumo()">
+            <i class="ri-check-line me-1 fs-5 align-middle"></i> Aceptar
+          </button>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-center my-4 opacity-50">
+          <hr class="w-100 text-muted m-0">
+          <i class="ri-gift-line mx-3 text-muted fs-4"></i>
+          <hr class="w-100 text-muted m-0">
+        </div>
+
+        <div class="d-flex gap-3 justify-content-center mb-4">
+          <button class="btn btn-white border shadow-sm w-100 rounded-4 py-4 fw-bold text-dark action-btn" (click)="abrirPromo(1)">
+            <i class="ri-price-tag-3-fill mb-2 d-block fs-2 text-info"></i>
+            PROMO 1
+          </button>
+          <button class="btn btn-white border shadow-sm w-100 rounded-4 py-4 fw-bold text-dark action-btn" (click)="abrirPromo(2)">
+            <i class="ri-price-tag-3-fill mb-2 d-block fs-2 text-info"></i>
+            PROMO 2
+          </button>
+        </div>
+
+        <div class="alert alert-light border rounded-3 text-muted mb-0 text-start d-flex align-items-center" style="font-size: 0.85rem;">
+          <i class="ri-information-line fs-4 me-3 text-primary"></i>
+          <p class="mb-0">El sistema ya conoce el valor en pesos y el descuento asociado, por lo tanto, asigna automáticamente los puntos correspondientes a la compra.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

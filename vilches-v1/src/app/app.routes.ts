@@ -29,6 +29,8 @@ import { roleGuard } from './core/guards/role-guard';
 import { Socios } from './features/socios/socios';
 import { CambioContrasena } from './features/cambio-contrasena/cambio-contrasena';
 import { CambioContrasenaAdminNegocio } from './features/admin-negocio/cambio-contrasena-admin-negocio/cambio-contrasena-admin-negocio';
+import { OpcionesLecturaQrComponent } from './features/admin-negocio/opciones-lectura-qr/opciones-lectura-qr';
+import { ConsumoQrComponent } from './features/admin-negocio/consumo-qr/consumo-qr';
 
 export const routes: Routes = [
     {
@@ -81,6 +83,8 @@ export const routes: Routes = [
             { path: 'packs', component: PacksNegocioComponent, data: { breadcrumb: 'Packs' } },
             { path: 'servicios', component: ServiciosNegocioComponent, data: { breadcrumb: 'Servicios' } },
             { path: 'vilches/cambio-contrasena-admin', component: CambioContrasenaAdminNegocio },
+            { path: 'qr', component: OpcionesLecturaQrComponent, data: { breadcrumb: 'Opciones QR' } },
+            { path: 'qr/consumo', component: ConsumoQrComponent, data: { breadcrumb: 'Consumo QR' } },
         ]
     },
 ];
