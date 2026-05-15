@@ -1,8 +1,9 @@
-import { AdminZone, Rows } from "../models/adminzone";
+import { AdminZone, Rows, RowsDetails, Statuses } from "../models/adminzone";
 import { UserDataAutenticated } from "../../../core/models/auth.model";
-import { ResponseAdminBusiness, ResponseRows } from "../responses/responseadminbusiness";
+import { ResponseAdminBusiness, ResponseRows, ResponseRowsDetails, ResponsesStatuses } from "../responses/responseadminbusiness";
 import { ResponseUserAutenticated } from "../../../core/responses/auth-responses";
 import { RequestAdminZone, RequestPerfilAdminZona } from "../requests/requestadminzone";
+import { RequestsEditAdminBusiness } from "../requests/requests-admin-business";
 
 export class AdminZoneMappers
 {
@@ -14,13 +15,14 @@ export class AdminZoneMappers
         };
     }
 
-    static FromResponseToModelDetails(response_admin_zone_rows: ResponseRows): Rows
+    static FromResponseToModelDetails(response_admin_zone_rows: ResponseRowsDetails): RowsDetails
     {
         return {
             id: response_admin_zone_rows.id,
             name: response_admin_zone_rows.name,
             phone: response_admin_zone_rows.phone,
             email: response_admin_zone_rows.email,
+            business: response_admin_zone_rows.business,
         };
     }
 
@@ -31,6 +33,19 @@ export class AdminZoneMappers
             name: response_admin_zone_rows.name,
             phone: response_admin_zone_rows.phone,
             email: response_admin_zone_rows.email,
+        };
+    }
+
+    static FromResponseToModelStatusesList(responses_statuses_list: ResponsesStatuses[]): Statuses[]
+    {
+        return responses_statuses_list.map(this.FromResponseToModelStatuses);
+    }
+
+    static FromResponseToModelStatuses(responses_statuses: ResponsesStatuses): Statuses
+    {
+        return {
+            id: responses_statuses.id,
+            name: responses_statuses.name,
         };
     }
 
@@ -48,6 +63,16 @@ export class AdminZoneMappers
             name: model_perfil_admin_autenticated.name,
             email: model_perfil_admin_autenticated.email,
             phone: model_perfil_admin_autenticated.phone,
+        };
+    }
+
+    static FromModelToRequestEditAdminBusiness(model_edit_admin_business: Partial<RowsDetails>): Partial<RequestsEditAdminBusiness>
+    {
+        return {
+            name: model_edit_admin_business.name,
+            email: model_edit_admin_business.email,
+            phone: model_edit_admin_business.phone,
+            status_id: model_edit_admin_business.business?.status_id,
         };
     }
 }

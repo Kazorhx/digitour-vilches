@@ -17,9 +17,27 @@ export interface ResponseRows
     role_id: number;
     phone: string;
     email: string;
+    business_status: string;
     password: string;
     created_at: string;
     updated_at: string;
+}
+
+export interface ResponseRowsDetails
+{
+    id: number;
+    role_id: number;
+    name: string;
+    phone: string;
+    email: string;
+    business: ResponseRowsBusinessDetails;
+}
+
+export interface ResponseRowsBusinessDetails
+{
+    id: number;
+    status_id: number;
+    status_name: string;
 }
 
 export interface ResponsesRegisterAdminBusiness
@@ -47,4 +65,10 @@ export interface ResponsesBusinessRegisterAdminBusiness
     status_id: number;
     created_at: string;
     updated_at: string;
+}
+
+export interface ResponsesStatuses
+{
+    id: number;
+    name: string;
 }

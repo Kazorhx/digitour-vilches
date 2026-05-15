@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Auth } from '../../../core/services/auth';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { ReactiveFormsModule, FormGroup ,FormBuilder, Validators } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 
 declare var bootstrap: any;
@@ -292,6 +292,8 @@ export class Login {
   ChangeToAdmin(): void
   {
     this.login_admin = true;
+
+    this.Form_Login.reset();
   }
 
   ChangeToRegistry(): void
@@ -302,6 +304,8 @@ export class Login {
   ChangeToLogin(): void
   {
     this.login_admin = false;
+
+    this.Form_Login.reset();
     
     if (this.change_modal_register === true)
     {
@@ -313,10 +317,12 @@ export class Login {
   {
     if (this.login_phone === false)
     {
+      this.Form_Login.reset();
       this.login_phone = true;
     }
     else
     {
+      this.Form_Login.reset();
       this.login_phone = false;
     }
   }

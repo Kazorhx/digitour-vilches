@@ -7,6 +7,7 @@ import { BannerComponent } from './components/banner/banner';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 import { CartelVilchesService } from '../adminzone/services/cartel-vilches-service';
 import { CartelVilchesModel } from '../adminzone/models/cartel-vilches.model';
+import { Auth } from '../../core/services/auth';
 import { inject } from '@angular/core';
 
 @Component({
@@ -39,6 +40,11 @@ export class OrganizacionComponent implements OnInit {
     'Viñedos'
   ];
   categoriaSocioSeleccionada: string = 'Todos';
+
+  private authService = inject(Auth);
+  
+  tourist = this.authService.getTourist();
+  user = this.authService.getUser();
 
   constructor(private organizacionService: OrganizacionService) { }
 

@@ -88,9 +88,10 @@
                                         <td class="text-center"> {{ user.name || '-' }} </td>
                                         <td class="text-center"> {{ user.phone || '-' }} </td>
                                         <td class="text-center"> {{ user.email }} </td>
+                                        <td class="text-center"> {{ user.business_status }} </td>
                                         <td>
                                             <div class="d-flex justify-content-center gap-2">
-                                                <button class="btn btn-outline-success mb-1" (click)="LoadEditionEvent(user)" data-bs-toggle="modal" data-bs-target="#exampleModalScrollable">
+                                                <button class="btn btn-outline-success mb-1" (click)="loadFormAdminBusiness(user.id)" data-bs-toggle="modal" data-bs-target="#exampleModalScrollableEdit">
                                                     <i class="las la-edit me-0"></i>
                                                     <!-- Editar -->
                                                 </button>
@@ -129,6 +130,7 @@
                 <p><strong>Nombre:</strong> {{ user()?.name || '-' }} </p>
                 <p><strong>Teléfono:</strong> {{ user()?.phone || '-' }} </p>
                 <p><strong>Email:</strong> {{ user()?.email || '-' }} </p>
+                <p><strong>Estado:</strong> {{ user()?.business?.status_name || '-' }} </p>
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK!</button>
@@ -138,7 +140,7 @@
 </div>
 
 <!--  Eliminar -->
-<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<!-- <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
 <div class="modal-dialog" role="document">
     <div class="modal-content">
         <div class="modal-header bg-primary">
@@ -156,6 +158,86 @@
         </div>
     </div>
 </div>
-</div>
+</div> -->
+
 
 <app-store-admin-zone />
+
+<!-- ACTUALIZAR ADMIN NEGOCIO -->
+<div class="modal fade" id="exampleModalScrollableEdit" tabindex="-1" role="dialog" aria-labelledby="exampleModalScrollableTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-primary">
+                    <h1 class="mb-0">
+                        <div class="modal-animated text-white">
+                            Actualizar
+                        </div>
+                    </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="sign-in-from">
+                    <form [formGroup]="Form_Group_Admin_Business" (ngSubmit)="edit()" class="mt-4">
+                        <div class="modal-animated">
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputText1">Nombre</label>
+                                <input type="text" formControlName="name" class="form-control" [class.is-invalid]="Form_Group_Admin_Business.get('name')?.invalid && Form_Group_Admin_Business.get('name')?.touched" id="exampleInputText1" placeholder="Ingrese el nombre... ej: Nombre Apellido" required>
+                                <div class="invalid-feedback">
+                                    @if (Form_Group_Admin_Business.get('name')?.errors?.['required'])
+                                    {
+                                        Debes ingresar el Nombre!
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputphone">Teléfono</label>
+                                <input type="tel" formControlName="phone" class="form-control" [class.is-invalid]="Form_Group_Admin_Business.get('phone')?.invalid && Form_Group_Admin_Business.get('phone')?.touched" id="exampleInputphone" placeholder="Ingrese el teléfono... ej: +56987654321" required>
+                                <div class="invalid-feedback">
+                                    @if (Form_Group_Admin_Business.get('phone')?.errors?.['required'])
+                                    {
+                                        Debes ingresar el Teléfono!
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputEmail3">Email</label>
+                                <input type="email" formControlName="email" class="form-control" [class.is-invalid]="Form_Group_Admin_Business.get('email')?.invalid && Form_Group_Admin_Business.get('email')?.touched" id="exampleInputEmail3" placeholder="Ingrese el correo o email... ej: administrador@email.com" required>
+                                <div class="invalid-feedback">
+                                    @if (Form_Group_Admin_Business.get('email')?.errors?.['required'])
+                                    {
+                                        Debes ingresar el Email!
+                                    }
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleFormControlSelect1">Estado</label>
+                                <select class="form-select" formControlName="status_id" id="exampleFormControlSelect1">
+                                    <option value="" disabled="">Seleccione un estado</option>
+                                    @for (status of statuses(); track status.id)
+                                    {
+                                        <option [value]="status.id">{{ status.name }}</option>
+                                    }
+                                </select>
+                                <div class="invalid-feedback">
+                                    @if (Form_Group_Admin_Business.get('status_id')?.errors?.['required'])
+                                    {
+                                        Debes ingresar el Estado!
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-secondary mb-1" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="submit" class="btn btn-primary mb-1">
+                                    Actualizar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

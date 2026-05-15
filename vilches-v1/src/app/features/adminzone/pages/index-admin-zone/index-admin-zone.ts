@@ -1,17 +1,20 @@
 import { Component, signal, AfterViewInit } from '@angular/core';
 import { AdminZoneService } from '../../services/admin-zone-service';
 import { AdminZoneBridgeService } from '../../services/admin-zone-bridge-service';
-import { Columns, Rows } from '../../models/adminzone';
+import { Columns, Rows, RowsDetails, Statuses } from '../../models/adminzone';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { Inject, inject } from '@angular/core';
 import DataTable from 'datatables.net-bs5';
 import { StoreAdminZone } from '../store-admin-zone/store-admin-zone';
 import { effect } from '@angular/core';
+import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
+
+declare var bootstrap: any;
 
 @Component({
   selector: 'app-index-admin-zone',
-  imports: [StoreAdminZone],
+  imports: [StoreAdminZone, ReactiveFormsModule],
   templateUrl: './index-admin-zone.html',
   styleUrl: './index-admin-zone.css',
 })
@@ -20,16 +23,20 @@ export class IndexAdminZone{
   private Route_To_Form = inject(Router);
   private Admin_Zone_Service = inject(AdminZoneService);
   private Bridge_Index = inject(AdminZoneBridgeService);
+  private Form_Builder_Admin_Business = inject(FormBuilder);
   private dataTable: any;
 
   public users_columns = signal<Columns[]>([]);
   public users_rows = signal<Rows[]>([]);
   public isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
-  public user = signal<Rows | null>(null); // SEÑAL PARA EL GET BY ID....
+  public user = signal<RowsDetails | null>(null); // SEÑAL PARA EL GET BY ID....
+  public statuses = signal<Statuses[]>([]);
   public userToDelete = signal<number | null>(null);
+  public user_id = signal<number>(0);
 
   modo_edit = false;
+  Form_Group_Admin_Business!: FormGroup;
 
   Success_Message = ''; //Administrador Registrado / Actualizado / Eliminado
   Delete_Message = '';
@@ -78,6 +85,13 @@ export class IndexAdminZone{
   ngOnInit(): void
   {
     this.loadUsers();
+
+    this.Form_Group_Admin_Business = this.Form_Builder_Admin_Business.group({
+      name: ['', [Validators.required]],
+      phone: ['', [Validators.required]],
+      email: ['', [Validators.required, Validators.email]],
+      status_id: ['', [Validators.required]],
+    });
   }
 
   LoadEditionEvent(user: Rows): void
@@ -102,6 +116,7 @@ export class IndexAdminZone{
 
         if (getid_response.success)
         {
+          console.log(getid_response);
           this.user.set(getid_response.data);
         }
         else
@@ -125,7 +140,7 @@ export class IndexAdminZone{
           {
             this.users_rows.set(response.data.rows);
             this.users_columns.set(response.data.columns);
-            // console.log(this.users_rows());
+            console.log(this.users_rows());
             // console.log(this.users_columns());
             // this.Success_Message = 'Administradores Listados';
             // setTimeout(() => {
@@ -144,6 +159,76 @@ export class IndexAdminZone{
         console.log(err);
         this.isLoading.set(false);
       }
+    });
+  }
+
+  loadFormAdminBusiness(id: number): void
+  {
+    
+    this.Admin_Zone_Service.getUsersById(id).subscribe({
+      next: (getid_response) => {
+        
+        if (getid_response.success)
+          {
+          this.user.set(getid_response.data);
+          this.user_id.set(getid_response.data.id);
+
+          this.Form_Group_Admin_Business.patchValue({
+            name: this.user()?.name,
+            phone: this.user()?.phone,
+            email: this.user()?.email,
+            status_id: this.user()?.business.status_id,
+          });
+        }
+        else
+          {
+            this.errorMessage.set(getid_response.message);
+          }
+        },
+      error: (getid_response_error) => {
+        console.log(getid_response_error);
+      }
+    });
+
+    this.Admin_Zone_Service.getStatuses().subscribe({
+      next: (get_statuses) => {
+        if (get_statuses.success === true)
+        {
+          this.statuses.set(get_statuses.data);
+          console.log(get_statuses);
+        }
+      },
+      error: (error_get_statuses) => { console.log(error_get_statuses); },
+    });
+  }
+
+  edit(): void
+  {
+    this.Admin_Zone_Service.UpdateAdminBusiness(this.user_id(), this.Form_Group_Admin_Business.getRawValue()).subscribe({
+      next: (patch_admin_business) => {
+        if (patch_admin_business.success === true)
+        {
+          console.log(patch_admin_business);
+
+          const modalElement = document.getElementById('exampleModalScrollableEdit');
+          if (modalElement) {
+            const modalInstance = bootstrap.Modal.getInstance(modalElement)
+            || new bootstrap.Modal(modalElement);
+            modalInstance.hide();
+          }
+
+          document.body.classList.remove('modal-open');
+          const backdrops = document.getElementsByClassName('modal-backdrop');
+          while (backdrops.length > 0) {
+            backdrops[0].remove();
+          }
+        }
+        else
+        {
+          console.log(this.user_id());
+        }
+      },
+      error: (error_patch_admin_business) => { console.log(error_patch_admin_business); },
     });
   }
 
@@ -203,7 +288,7 @@ export class IndexAdminZone{
 
       columnDefs: [
         {
-          targets: 4,
+          targets: 5,
           orderable: false
         }
       ],
@@ -233,7 +318,7 @@ export class IndexAdminZone{
           let cell = secondRow.children[index];
 
           // evitar filtro en columna acciones
-          if (index === 4) {
+          if (index === 5) {
             cell.innerHTML = '';
             return;
           }
