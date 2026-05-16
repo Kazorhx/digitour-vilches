@@ -19,6 +19,7 @@ export class Navbar {
   
   CerrarSesionTourist(): void
   {
+    // const id_page = Number(this.route.snapshot.paramMap.get('id'));
     this.authService.logout(null).subscribe({
       next: (get_logout) => {
         if (get_logout.success)

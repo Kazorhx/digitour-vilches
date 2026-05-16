@@ -22,6 +22,7 @@ export class AdminZoneMappers
             name: response_admin_zone_rows.name,
             phone: response_admin_zone_rows.phone,
             email: response_admin_zone_rows.email,
+            status_id: response_admin_zone_rows.status_id,
             business: response_admin_zone_rows.business,
         };
     }
@@ -72,7 +73,7 @@ export class AdminZoneMappers
             name: model_edit_admin_business.name,
             email: model_edit_admin_business.email,
             phone: model_edit_admin_business.phone,
-            status_id: model_edit_admin_business.business?.status_id,
+            status_id: model_edit_admin_business.status_id,
         };
     }
 }

@@ -65,6 +65,7 @@ export class Auth {
     localStorage.removeItem('token');
     localStorage.removeItem('user_type');
     this.user.set(null);
+    localStorage.clear();
   }
   
   // Para el nombre del turista logueado....
@@ -90,6 +91,7 @@ export class Auth {
     localStorage.removeItem('token');
     localStorage.removeItem('user_type');
     this.tourist.set(null);
+    localStorage.clear();
   }
 
   getToken(): string | null // MÉTODO GET TOKEN PARA EL INTERCEPTOR Y GUARD....

@@ -25,6 +25,8 @@ export interface RowsDetails
     name: string;
     phone: string;
     email: string;
+    // business_id: number;
+    status_id: number;
     business: RowsBusinessDetails;
 }
 

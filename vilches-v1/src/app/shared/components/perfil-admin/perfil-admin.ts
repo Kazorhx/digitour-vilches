@@ -22,7 +22,7 @@ export class PerfilAdmin {
   private Activated_Route = inject(ActivatedRoute);
   
   // public user: any;
-  public user = this.authService.loadUser();
+  public user = this.authService.getUser();
 
   public user_login = signal<AdminAutenticated | null>(null);
   public user_login_id = signal<number>(0);
@@ -83,7 +83,7 @@ export class PerfilAdmin {
 
   Edit(): void
   {
-    this.Admin_Zone_Service.updateUser(this.user.id, this.Form_Group_Perfil_Admin.value).subscribe({
+    this.Admin_Zone_Service.updateUser(this.user().id, this.Form_Group_Perfil_Admin.value).subscribe({
       next: (put_perfil_admin) => {
         if (put_perfil_admin.success === true)
         {
@@ -102,6 +102,17 @@ export class PerfilAdmin {
             email: put_perfil_admin.data.email,
             phone: put_perfil_admin.data.phone,
           });
+
+          const current_user = this.authService.loadUser();
+
+          const updated_user = {
+            ...current_user,
+            name: put_perfil_admin.data.name,
+            email: put_perfil_admin.data.email,
+            phone: put_perfil_admin.data.phone,
+          };
+
+          this.authService.setUser(updated_user);
 
           this.Form_Group_Perfil_Admin.get('name')?.disable();
           this.Form_Group_Perfil_Admin.get('email')?.disable();

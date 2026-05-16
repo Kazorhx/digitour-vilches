@@ -27,6 +27,8 @@ export interface ResponseRowsDetails
 {
     id: number;
     role_id: number;
+    business_id: number;
+    status_id: number;
     name: string;
     phone: string;
     email: string;

@@ -56,9 +56,9 @@ export class AdminZoneService {
     return this.api.post<ResponsesBase<ResponsesRegisterAdminBusiness>>(`${this.Create_Path}/register-complete`, request_admin_business);
   }
 
-  UpdateAdminBusiness(id: number, model_edit_admin_business: RowsDetails): Observable<ResponsesBase<RowsDetails>>
+  UpdateAdminBusiness(id: number, model_update_admin_business: RowsDetails): Observable<ResponsesBase<RowsDetails>>
   {
-    const request_update_admin_business = AdminZoneMappers.FromModelToRequestEditAdminBusiness(model_edit_admin_business);
+    const request_update_admin_business = AdminZoneMappers.FromModelToRequestEditAdminBusiness(model_update_admin_business);
 
     return this.api.patch<ResponsesBase<ResponseRowsDetails>>(`${this.Base_Path_Business}/${id}`, request_update_admin_business)
     .pipe(

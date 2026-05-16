@@ -350,4 +350,9 @@ export class Login {
       this.forgot_password_tourist = false;
     }
   }
+
+  ResetForm(): void
+  {
+    this.Form_Login.reset();
+  }
 }

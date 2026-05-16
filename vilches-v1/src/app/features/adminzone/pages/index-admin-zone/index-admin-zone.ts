@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 import { Inject, inject } from '@angular/core';
 import DataTable from 'datatables.net-bs5';
+import DataTablesCore from 'datatables.net';
 import { StoreAdminZone } from '../store-admin-zone/store-admin-zone';
 import { effect } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
@@ -177,7 +178,7 @@ export class IndexAdminZone{
             name: this.user()?.name,
             phone: this.user()?.phone,
             email: this.user()?.email,
-            status_id: this.user()?.business.status_id,
+            status_id: this.user()?.status_id,
           });
         }
         else
@@ -195,7 +196,7 @@ export class IndexAdminZone{
         if (get_statuses.success === true)
         {
           this.statuses.set(get_statuses.data);
-          console.log(get_statuses);
+          // console.log(get_statuses);
         }
       },
       error: (error_get_statuses) => { console.log(error_get_statuses); },
@@ -222,6 +223,15 @@ export class IndexAdminZone{
           while (backdrops.length > 0) {
             backdrops[0].remove();
           }
+
+          this.Success_Message = patch_admin_business.message;
+          setTimeout(() => {
+            this.Success_Message = '';
+          }, 3000);
+          
+          this.loadUsers();
+
+          this.Form_Group_Admin_Business.reset();
         }
         else
         {
@@ -261,17 +271,15 @@ export class IndexAdminZone{
       }
     });
   }
-  
-  // ngAfterViewInit(): void {
-  //   setTimeout(() => {
-  //     this.initTable();
-  //   }, 200); // evita errores de render
-  // }
 
   initTable() {
 
     if (this.dataTable)
     {
+      this.dataTable.destroy();
+    }
+
+    if (DataTablesCore.isDataTable('#datatable')) {
       this.dataTable.destroy();
     }
     
@@ -302,6 +310,8 @@ export class IndexAdminZone{
           previous: "Anterior"
         }
       },
+
+      destroy: true,
 
       initComplete: function () {
         const api = this.api();
