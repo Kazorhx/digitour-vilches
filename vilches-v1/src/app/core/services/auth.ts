@@ -61,9 +61,9 @@ export class Auth {
   }
 
   clearUser() {
-    localStorage.removeItem('user');
-    localStorage.removeItem('token');
-    localStorage.removeItem('user_type');
+    // localStorage.removeItem('user');
+    // localStorage.removeItem('token');
+    // localStorage.removeItem('user_type');
     this.user.set(null);
     localStorage.clear();
   }
@@ -87,9 +87,9 @@ export class Auth {
   }
 
   clearTourist() {
-    localStorage.removeItem('tourist');
-    localStorage.removeItem('token');
-    localStorage.removeItem('user_type');
+    // localStorage.removeItem('tourist');
+    // localStorage.removeItem('token');
+    // localStorage.removeItem('user_type');
     this.tourist.set(null);
     localStorage.clear();
   }

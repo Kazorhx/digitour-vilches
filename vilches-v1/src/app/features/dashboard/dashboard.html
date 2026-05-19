@@ -2,29 +2,176 @@
 
 <div class="container">
     <div class="row">
-        <div class="col-lg-4">
+        <div class="col-lg-4 equal-card">
             <div class="card custom-card border-primary mb-3">
                 <div class="card-body">
-                    <h5 class="card-title text-dark"><b>Edad Frecuente</b></h5>   
-                    <h1 class="text-primary"><b>{{ ages() }}</b></h1>
+                    <h5 class="card-title text-dark"><b>Edad Frecuente</b></h5>
+                    @for (age of ages(); track $index)
+                    {
+                        @if ($first)
+                        {
+                            <!-- DESTACADO -->
+                            <div class="featured-age">
+
+                                <h1 class="featured-age-value">
+                                    {{ age.percentage }}%
+                                </h1>
+
+                                <div class="featured-age-label">
+                                    {{ age.label }}
+                                </div>
+
+                                <small class="featured-age-range">
+                                    {{ age.range }}
+                                </small>
+
+                                <div class="featured-age-total">
+                                    Total: {{ age.total }}
+                                </div>
+
+                            </div>
+                        }
+                    }
+                    <!-- RESTANTES -->
+                    <div class="mini-grid">
+
+                        @for (age of ages(); track $index)
+                        {
+                            @if (!$first)
+                            {
+                                <div class="mini-box">
+
+                                    <div class="mini-box-label">
+                                        {{ age.label }}
+                                    </div>
+
+                                    <small class="featured-age-range">
+                                        {{ age.range }}
+                                    </small>
+                                    
+                                    <div class="mini-box-value">
+                                        {{ age.percentage }}%
+                                    </div>
+
+                                    <small class="mini-box-total">
+                                        Total: {{ age.total }}
+                                    </small>
+
+                                </div>
+                            }
+                        }
+
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-lg-4">
+        <div class="col-lg-4 equal-card">
             <div class="card custom-card border-secondary mb-3">
                 <div class="card-body">
                     <h5 class="card-title text-dark"><b>Género Frecuente</b></h5>
-                    <h1 class="text-secondary"><b>{{ genders() }}</b></h1>
+                    @for (gender of genders(); track $index)
+                    {
+                        @if ($first)
+                        {
+                            <!-- DESTACADO -->
+                            <div class="featured-gender">
+
+                                <h1 class="featured-gender-value">
+                                    {{ gender.percentage }}%
+                                </h1>
+
+                                <div class="featured-gender-label">
+                                    {{ gender.label }}
+                                </div>
+
+                                <div class="featured-gender-total">
+                                    Total: {{ gender.total }}
+                                </div>
+
+                            </div>
+                        }
+                    }
+                    <!-- RESTANTES -->
+                    <div class="mini-grid">
+
+                        @for (gender of genders(); track $index)
+                        {
+                            @if (!$first)
+                            {
+                                <div class="mini-gender-box">
+
+                                    <div class="mini-gender-box-label">
+                                        {{ gender.label }}
+                                    </div>
+
+                                    <div class="mini-gender-box-value">
+                                        {{ gender.percentage }}%
+                                    </div>
+
+                                    <small class="mini-gender-box-total">
+                                        Total: {{ gender.total }}
+                                    </small>
+
+                                </div>
+                            }
+                        }
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-lg-4">
+        <div class="col-lg-4 equal-card">
             <div class="card custom-card border-success mb-3">
                 <div class="card-body">
                     <h5 class="card-title text-dark"><b>Comuna Frecuente</b></h5>
-                    <h1 class="text-success"><b>{{ communes() }}</b></h1>
+                    @for (commune of communes(); track $index)
+                    {
+                        @if ($first)
+                        {
+                            <!-- DESTACADO -->
+                            <div class="featured-commune">
+
+                                <h1 class="featured-commune-value">
+                                    {{ commune.percentage }}%
+                                </h1>
+
+                                <div class="featured-commune-label">
+                                    {{ commune.commune }}
+                                </div>
+
+                                <div class="featured-commune-total">
+                                    Total: {{ commune.total }}
+                                </div>
+
+                            </div>
+                        }
+                    }
+                    
+                    <!-- RESTANTES -->
+                    <div class="mini-grid">
+                        @for (commune of communes(); track $index)
+                        {
+                            @if (!$first)
+                            {
+                                <div class="mini-commune-box">
+    
+                                    <div class="mini-commune-box-label">
+                                        {{ commune.commune }}
+                                    </div>
+    
+                                    <div class="mini-commune-box-value">
+                                        {{ commune.percentage }}%
+                                    </div>
+    
+                                    <small class="mini-commune-box-total">
+                                        Total: {{ commune.total }}
+                                    </small>
+    
+                                </div>
+                            }
+                        }
+                    </div>
                 </div>
             </div>
         </div>

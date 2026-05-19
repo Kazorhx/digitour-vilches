@@ -17,3 +17,68 @@
 .cta-tiendas-btn:active {
   transform: translateY(0) scale(0.98);
 }
+
+/* CONTENEDOR */
+.promo-slider {
+  position: relative;
+  height: 50px;
+  overflow: hidden;
+
+  width: 100%;
+}
+
+/* TRACK */
+.promo-track {
+  display: flex;
+  flex-direction: column;
+
+  animation: slidePromo 9s infinite;
+}
+
+/* FRASES */
+.promo-item {
+  height: 50px;
+  min-height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 900;
+
+  color: #ffea00;
+
+  letter-spacing: 1px;
+
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000,
+     0 4px 10px rgba(0,0,0,0.7);
+
+  padding-inline: 1rem;
+}
+
+/* ANIMACIÓN */
+@keyframes slidePromo {
+
+  0%, 27% {
+    transform: translateY(0);
+  }
+
+  33%, 60% {
+    transform: translateY(-50px);
+  }
+
+  66%, 93% {
+    transform: translateY(-100px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}

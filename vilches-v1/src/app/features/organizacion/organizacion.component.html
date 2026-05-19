@@ -46,6 +46,30 @@
             style="font-size: 1rem; letter-spacing: 2px; text-shadow: 0 2px 8px rgba(0,0,0,0.6); opacity: 0.85;">
             {{ cartel_vilches()?.display_config?.main_activities || 'Bosques · Cascadas · Aventura · Cultura' }}
           </p>
+
+          @if (!user() && !tourist())
+          {
+            <!-- FRASES ANIMADAS -->
+            <div class="promo-slider mt-3">
+
+              <div class="promo-track">
+
+                <div class="promo-item">
+                  CANJEA Y GANA PUNTOS!
+                </div>
+
+                <div class="promo-item">
+                  REGÍSTRATE Y EMPIEZA GANANDO PUNTOS!
+                </div>
+
+                <div class="promo-item">
+                  REGÍSTRATE Y CANJEA POR PROMOCIONES Y ARTÍCULOS ÚNICOS!
+                </div>
+
+              </div>
+
+            </div>
+          }
         </div>
 
         @if (!user() && !tourist())

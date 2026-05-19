@@ -67,7 +67,7 @@ export class OrganizacionComponent implements OnInit {
         // La API de OBI a veces devuelve en res.data, y a veces directo
         const payload = res.data ? res.data : res;
         this.presentacion.set(payload);
-        console.log('✅ Presentación de la Organización cargada:', payload);
+        // console.log('✅ Presentación de la Organización cargada:', payload);
       },
       error: (err) => {
         console.error('❌ Error al cargar presentación de la Organización:', err);
@@ -80,7 +80,7 @@ export class OrganizacionComponent implements OnInit {
     this.Cartel_Vilches_Service.getCartelVilches().subscribe({
       next: (get_cartel_vilches) => {
         this.cartel_vilches.set(get_cartel_vilches.data);
-        console.log(get_cartel_vilches);
+        // console.log(get_cartel_vilches);
       },
       error: (error_get_cartel_vilches) => {
         console.log(error_get_cartel_vilches);

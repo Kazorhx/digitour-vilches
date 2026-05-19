@@ -42,27 +42,463 @@ h1
     }
 }
 
+/* CARD */
 .custom-card {
-    background-color: #ffffff;
-    border-width: 5px;
-    border-radius: 12px;
-    transition: all 0.3s ease;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+
+    border-width: 2px;
+
+    border-radius: 16px;
+
+    border-style: solid;
+
+    transition: all 0.25s ease;
+
     cursor: pointer;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.05),
+        0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-/* Hover elegante */
+/* BRILLO SUPERIOR */
+.custom-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: rgba(255,255,255,0.7);
+}
+
+/* HOVER */
 .custom-card:hover {
-    transform: scale(1.05);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.12),
+        0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
-/* Opcional: mejora visual del título */
+/* TITULO */
 .custom-card .card-title {
     font-size: 18px;
-    margin-bottom: 10px;
+
+    margin-bottom: 12px;
 }
 
-/* Número grande */
-.custom-card h1 {
-    font-size: 40px;
+/* LINEA */
+.mini-age-line {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 10px;
+
+    padding-bottom: 6px;
+
+    border-bottom: 1px solid #ececec;
+}
+
+/* LABEL */
+.age-label {
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #212529;
+}
+
+/* DATA */
+.age-data {
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #0d6efd;
+}
+
+/* RANGE */
+.age-range {
+    display: block;
+
+    color: #6c757d;
+
+    margin-bottom: 6px;
+
+    font-size: 12px;
+}
+
+/* LINEA */
+.mini-gender-line {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 10px;
+
+    padding-bottom: 6px;
+
+    border-bottom: 1px solid #ececec;
+}
+
+.mini-gender-line:last-child {
+    border-bottom: none;
+}
+
+/* LABEL */
+.gender-label {
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #212529;
+}
+
+/* DATA */
+.gender-data {
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #6c757d; /* secondary */
+}
+
+/* LINEA */
+.mini-commune-line {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 10px;
+
+    padding-bottom: 6px;
+
+    border-bottom: 1px solid #ececec;
+}
+
+.mini-commune-line:last-child {
+    border-bottom: none;
+}
+
+/* LABEL */
+.commune-label {
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #212529;
+}
+
+/* DATA */
+.commune-data {
+    font-size: 14px;
+
+    font-weight: 700;
+
+    color: #198754; /* success */
+}
+
+/* COLUMNAS */
+.equal-card {
+    display: flex;
+}
+
+/* CARD */
+.equal-card .custom-card {
+    width: 100%;
+}
+
+/* DESTACADO */
+.featured-age {
+    text-align: center;
+
+    padding: 0.7rem;
+
+    border-radius: 10px;
+
+    background: rgba(13,110,253,0.08);
+
+    margin-bottom: 0.7rem;
+}
+
+/* PORCENTAJE GRANDE */
+.featured-age-value {
+    font-size: 2rem;
+
+    font-weight: 900;
+
+    color: #0d6efd;
+
+    margin-bottom: 0.1rem;
+
+    line-height: 1;
+}
+
+/* LABEL */
+.featured-age-label {
+    font-size: 0.95rem;
+
+    font-weight: 800;
+
+    color: #212529;
+}
+
+/* RANGE */
+.featured-age-range {
+    color: #6c757d;
+
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 11px;
+}
+
+/* TOTAL */
+.featured-age-total {
+    margin-top: 4px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #0d6efd;
+}
+
+/* GRID */
+.mini-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 6px;
+}
+
+/* MINI BOX */
+.mini-box {
+    background: #f8f9fa;
+
+    border-radius: 10px;
+
+    padding: 6px;
+
+    text-align: center;
+
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* LABEL */
+.mini-box-label {
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: #212529;
+}
+
+/* VALUE */
+.mini-box-value {
+    font-size: 1rem;
+
+    font-weight: 900;
+
+    color: #0d6efd;
+
+    line-height: 1.1;
+}
+
+/* TOTAL */
+.mini-box-total {
+    font-size: 10px;
+
+    color: #6c757d;
+}
+
+/* DESTACADO GENDER */
+.featured-gender {
+    text-align: center;
+
+    padding: 0.7rem;
+
+    border-radius: 10px;
+
+    background: rgba(108,117,125,0.10);
+
+    margin-bottom: 0.7rem;
+}
+
+/* PORCENTAJE */
+.featured-gender-value {
+    font-size: 2rem;
+
+    font-weight: 900;
+
+    color: #6c757d;
+
+    margin-bottom: 0.1rem;
+
+    line-height: 1;
+}
+
+/* LABEL */
+.featured-gender-label {
+    font-size: 0.95rem;
+
+    font-weight: 800;
+
+    color: #212529;
+}
+
+/* TOTAL */
+.featured-gender-total {
+    margin-top: 4px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #6c757d;
+}
+
+/* MINI BOX */
+.mini-gender-box {
+    background: #f8f9fa;
+
+    border-radius: 10px;
+
+    padding: 6px;
+
+    text-align: center;
+
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* LABEL */
+.mini-gender-box-label {
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: #212529;
+}
+
+/* VALUE */
+.mini-gender-box-value {
+    font-size: 1rem;
+
+    font-weight: 900;
+
+    color: #6c757d;
+
+    line-height: 1.1;
+}
+
+/* TOTAL */
+.mini-gender-box-total {
+    font-size: 10px;
+
+    color: #6c757d;
+}
+
+/* COMMUNES */
+/* DESTACADO COMMUNE */
+.featured-commune {
+    text-align: center;
+
+    padding: 0.7rem;
+
+    border-radius: 10px;
+
+    background: rgba(25,135,84,0.10);
+
+    margin-bottom: 0.7rem;
+}
+
+/* PORCENTAJE */
+.featured-commune-value {
+    font-size: 2rem;
+
+    font-weight: 900;
+
+    color: #198754;
+
+    margin-bottom: 0.1rem;
+
+    line-height: 1;
+}
+
+/* LABEL */
+.featured-commune-label {
+    font-size: 0.95rem;
+
+    font-weight: 800;
+
+    color: #212529;
+}
+
+/* TOTAL */
+.featured-commune-total {
+    margin-top: 4px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #198754;
+}
+
+/* MINI BOX */
+.mini-commune-box {
+    background: #f8f9fa;
+
+    border-radius: 10px;
+
+    padding: 6px;
+
+    text-align: center;
+
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* LABEL */
+.mini-commune-box-label {
+    font-size: 11px;
+
+    font-weight: 700;
+
+    color: #212529;
+}
+
+/* VALUE */
+.mini-commune-box-value {
+    font-size: 1rem;
+
+    font-weight: 900;
+
+    color: #198754;
+
+    line-height: 1.1;
+}
+
+/* TOTAL */
+.mini-commune-box-total {
+    font-size: 10px;
+
+    color: #6c757d;
 }

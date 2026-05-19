@@ -1,25 +1,38 @@
+export interface MetricsDashboardResponse
+{
+    age_distribution: DashboardResponseAges[];
+    gender_distribution: DashboardResponseGenders[];
+    top_communes: DashboardResponseCommunes[];
+}
+
 export interface DashboardResponseAges
 {
-    age_frecuente: string;
+    // age_frecuente: string;
+    label: string;
+    range: string;
+    total: number;
+    percentage: number;
 }
 
 export interface DashboardResponseGenders
 {
-    gender: string;
-    // total: number; No por ahora!
+    label: string;
+    total: number;
+    percentage: number;
 }
 
 export interface DashboardResponseCommunes
 {
-    name: string;
-    // total: number; No por ahora!
+    commune: string;
+    total: number;
+    percentage: number;
 }
 
-export interface DashboardResponseBase<T>
-{
-    success: boolean;
-    code: number;
-    status: string;
-    message: string;
-    data: T;
-}
+// export interface DashboardResponseBase<T>
+// {
+//     success: boolean;
+//     code: number;
+//     status: string;
+//     message: string;
+//     data: T;
+// }
