@@ -1,10 +1,12 @@
 import { Component, AfterViewInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import DataTable from 'datatables.net-bs5';
+import DataTablesCore from 'datatables.net';
 // import DataTables from 'datatables.net';
 import { Inject, inject } from '@angular/core';
 import { DashboardService } from './services/dashboard-service';
-import { MetricsDashboard, DashboardAges, DashboardGenders, DashboardCommunes } from './models/dashboard.model';
+import { MetricsDashboard, DashboardAges, DashboardGenders, DashboardCommunes, DashboardBusinessColumns, DashboardBusinessRows } from './models/dashboard.model';
+import { effect } from '@angular/core';
 
 @Component({
   selector: 'app-dashboard',
@@ -15,18 +17,37 @@ import { MetricsDashboard, DashboardAges, DashboardGenders, DashboardCommunes } 
 export class Dashboard implements AfterViewInit {
 
   private Dashboard_Service = inject(DashboardService);
+  private dataTable: any;
 
   public MetricsDashboard = signal<MetricsDashboard | null>(null);
   public ages = signal<DashboardAges[]>([]);
   public genders = signal<DashboardGenders[]>([]);
   public communes = signal<DashboardCommunes[]>([]);
 
+  public columns_business = signal<DashboardBusinessColumns[]>([]);
+  public rows_business = signal<DashboardBusinessRows[]>([]);
+
   public isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
+  
+  constructor()
+  {
+    effect(() => {
+      const users_rows = this.rows_business();
+
+      if (users_rows.length > 0)
+      {
+        setTimeout(() => {
+          this.initTable();
+        }, 0);
+      }
+    });
+  }
 
   ngOnInit(): void
   {
     this.loadMetricsDashboard();
+    this.loadDashboardBusiness();
   }
 
   loadMetricsDashboard(): void
@@ -61,15 +82,41 @@ export class Dashboard implements AfterViewInit {
       }
     });
   }
+
+  loadDashboardBusiness(): void
+  {
+    this.Dashboard_Service.getDashboardBusiness().subscribe({
+      next: (get_business_dashboard) => {
+        if (get_business_dashboard.success === true)
+        {
+          this.columns_business.set(get_business_dashboard.data.columns);
+          // console.log(this.columns_business());
+
+          this.rows_business.set(get_business_dashboard.data.rows);
+          // console.log(this.rows_business());
+        }
+      },
+      error: (error_get_business_dashboard) => { console.log(error_get_business_dashboard); },
+    });
+  }
   
   ngAfterViewInit(): void {
     setTimeout(() => {
-      this.initTable();
       this.initTablePts();
     }, 200); // evita errores de render
   }
 
   initTable() {
+
+    if (this.dataTable)
+    {
+      this.dataTable.destroy();
+    }
+    
+    if (DataTablesCore.isDataTable('#datatable')) {
+      this.dataTable.destroy();
+    }
+
     new DataTable('#datatable', {
       paging: true,
       searching: true,
@@ -98,6 +145,7 @@ export class Dashboard implements AfterViewInit {
         }
       },
 
+      destroy: true,
 
       initComplete: function () {
         const api = this.api();

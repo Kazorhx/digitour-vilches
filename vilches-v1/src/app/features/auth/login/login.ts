@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { Auth } from '../../../core/services/auth';
 import { ReactiveFormsModule, FormGroup ,FormBuilder, Validators } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 
 declare var bootstrap: any;
 
@@ -129,9 +130,12 @@ export class Login {
           console.log(login_response.data);
         }
       },
-      error: (err_login) => {
-        this.error_login = 'Error Interno del Servidor';
-        console.log(err_login);
+      error: (err_login: HttpErrorResponse) => {
+        this.error_login = err_login.error?.message || 'Error Interno del Servidor';
+        // console.log(err_login);
+        setTimeout(() => {
+          this.error_login = '';
+        }, 3000);
       }
     });
   }
@@ -173,9 +177,12 @@ export class Login {
           console.log(login_response);
         }
       },
-      error: (err_login) => {
-        this.error_login = 'Error Interno del Servidor';
-        console.log(err_login);
+      error: (err_login: HttpErrorResponse) => {
+        this.error_login = err_login.error?.message || 'Error Interno del Servidor';
+        // console.log(err_login);
+        setTimeout(() => {
+          this.error_login = '';
+        }, 3000);
       }
     });
   }

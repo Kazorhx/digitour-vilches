@@ -28,6 +28,26 @@ export interface DashboardResponseCommunes
     percentage: number;
 }
 
+export interface ResponsesDashboardBusiness
+{
+    columns: ResponsesDashboardBusinessColumns[];
+    rows: ResponsesDashboardBusinessRows[];
+}
+
+export interface ResponsesDashboardBusinessColumns
+{
+    key: string;
+    label: string;
+}
+
+export interface ResponsesDashboardBusinessRows
+{
+    business_name: string;
+    active_events: number;
+    active_packs: number;
+    active_promotions: number;
+}
+
 // export interface DashboardResponseBase<T>
 // {
 //     success: boolean;

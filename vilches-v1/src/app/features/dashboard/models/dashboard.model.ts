@@ -26,3 +26,23 @@ export interface DashboardCommunes
     total: number;
     percentage: number;
 }
+
+export interface DashboardBusiness
+{
+    columns: DashboardBusinessColumns[];
+    rows: DashboardBusinessRows[];
+}
+
+export interface DashboardBusinessColumns
+{
+    key: string;
+    label: string;
+}
+
+export interface DashboardBusinessRows
+{
+    business_name: string;
+    active_events: number;
+    active_packs: number;
+    active_promotions: number;
+}
