@@ -1,10 +1,10 @@
 import { Injectable, inject } from '@angular/core';
 import { Api } from '../../../core/services/api';
 import { Observable } from 'rxjs';
-import { MetricsDashboard, DashboardBusiness } from '../models/dashboard.model';
+import { MetricsDashboard, DashboardBusiness, PointsAssignments } from '../models/dashboard.model';
 import { DashboardMetricsMapper } from '../mappers/dashboard-mappers';
 import { ResponsesBase } from '../../../core/responses/responses-base';
-import { MetricsDashboardResponse, ResponsesDashboardBusiness } from '../responses/dashboardresponses';
+import { MetricsDashboardResponse, ResponsesDashboardBusiness, ResponsesPointsAssignments } from '../responses/dashboardresponses';
 import { map } from 'rxjs/operators';
 
 @Injectable({
@@ -35,9 +35,20 @@ export class DashboardService {
     return this.api.get<ResponsesBase<ResponsesDashboardBusiness>>(`${this.Base_Path}/business-activity`)
     .pipe(
       map(get_dashboard_business => ({
-        ...get_dashboard_business, data: DashboardMetricsMapper.FromResponseToModelDashboardBusiness(get_dashboard_business.data)
+          ...get_dashboard_business, data: DashboardMetricsMapper.FromResponseToModelDashboardBusiness(get_dashboard_business.data)
         })
       )
     );
+  }
+
+  getPointAssignments(): Observable<ResponsesBase<PointsAssignments>>
+  {
+    return this.api.get<ResponsesBase<ResponsesPointsAssignments>>(`${this.Base_Path}/point-assignments`)
+    .pipe(
+      map(get_points_assignments => ({
+          ...get_points_assignments, data: DashboardMetricsMapper.FromResponseToModelPointsAssignments(get_points_assignments.data)
+        })
+      )
+    )
   }
 }

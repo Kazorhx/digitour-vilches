@@ -48,6 +48,26 @@ export interface ResponsesDashboardBusinessRows
     active_promotions: number;
 }
 
+export interface ResponsesPointsAssignments
+{
+    columns: ResponsesPointsAssignmentsColumns[];
+    rows: ResponsesPointsAssignmentsRows[];
+}
+
+export interface ResponsesPointsAssignmentsColumns
+{
+    key: string;
+    label: string;
+}
+
+export interface ResponsesPointsAssignmentsRows
+{
+    business_name: string;
+    movement_type: string;
+    tourist_name: string;
+    points: number;
+}
+
 // export interface DashboardResponseBase<T>
 // {
 //     success: boolean;

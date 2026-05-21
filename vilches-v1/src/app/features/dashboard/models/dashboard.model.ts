@@ -46,3 +46,23 @@ export interface DashboardBusinessRows
     active_packs: number;
     active_promotions: number;
 }
+
+export interface PointsAssignments
+{
+    columns: PointsAssignmentsColumns[];
+    rows: PointsAssignmentsRows[];
+}
+
+export interface PointsAssignmentsColumns
+{
+    key: string;
+    label: string;
+}
+
+export interface PointsAssignmentsRows
+{
+    business_name: string;
+    movement_type: string;
+    tourist_name: string;
+    points: number;
+}

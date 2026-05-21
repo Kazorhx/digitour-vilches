@@ -5,7 +5,7 @@ import DataTablesCore from 'datatables.net';
 // import DataTables from 'datatables.net';
 import { Inject, inject } from '@angular/core';
 import { DashboardService } from './services/dashboard-service';
-import { MetricsDashboard, DashboardAges, DashboardGenders, DashboardCommunes, DashboardBusinessColumns, DashboardBusinessRows } from './models/dashboard.model';
+import { MetricsDashboard, DashboardAges, DashboardGenders, DashboardCommunes, DashboardBusinessColumns, DashboardBusinessRows, PointsAssignmentsColumns, PointsAssignmentsRows } from './models/dashboard.model';
 import { effect } from '@angular/core';
 
 @Component({
@@ -14,7 +14,7 @@ import { effect } from '@angular/core';
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
-export class Dashboard implements AfterViewInit {
+export class Dashboard {
 
   private Dashboard_Service = inject(DashboardService);
   private dataTable: any;
@@ -26,6 +26,9 @@ export class Dashboard implements AfterViewInit {
 
   public columns_business = signal<DashboardBusinessColumns[]>([]);
   public rows_business = signal<DashboardBusinessRows[]>([]);
+
+  public columns_points_assignments = signal<PointsAssignmentsColumns[]>([]);
+  public rows_points_assignments = signal<PointsAssignmentsRows[]>([]);
 
   public isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
@@ -42,12 +45,24 @@ export class Dashboard implements AfterViewInit {
         }, 0);
       }
     });
+
+    effect(() => {
+      const points_rows = this.rows_points_assignments();
+
+      if (points_rows.length > 0)
+      {
+        setTimeout(() => {
+          this.initTablePts();
+        }, 0);
+      }
+    });
   }
 
   ngOnInit(): void
   {
     this.loadMetricsDashboard();
     this.loadDashboardBusiness();
+    this.loadPointsAssignments();
   }
 
   loadMetricsDashboard(): void
@@ -100,10 +115,21 @@ export class Dashboard implements AfterViewInit {
     });
   }
   
-  ngAfterViewInit(): void {
-    setTimeout(() => {
-      this.initTablePts();
-    }, 200); // evita errores de render
+  loadPointsAssignments(): void
+  {
+    this.Dashboard_Service.getPointAssignments().subscribe({
+      next: (get_points_assignments) => {
+        if (get_points_assignments.success === true)
+        {
+          this.columns_points_assignments.set(get_points_assignments.data.columns);
+          // console.log(this.columns_points_assignments());
+
+          this.rows_points_assignments.set(get_points_assignments.data.rows);
+          // console.log(this.rows_points_assignments());
+        }
+      },
+      error: (error_get_points_assignments) => { console.log(error_get_points_assignments); },
+    });
   }
 
   initTable() {
@@ -187,6 +213,16 @@ export class Dashboard implements AfterViewInit {
   }
 
   initTablePts() {
+
+    if (this.dataTable)
+    {
+      this.dataTable.destroy();
+    }
+
+    if (DataTablesCore.isDataTable('#datatable-pts')) {
+      this.dataTable.destroy();
+    }
+
     new DataTable('#datatable-pts', {
       paging: true,
       searching: true,
@@ -215,6 +251,7 @@ export class Dashboard implements AfterViewInit {
         }
       },
 
+      destroy: true,
 
       initComplete: function () {
         const api = this.api();

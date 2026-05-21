@@ -1,5 +1,5 @@
-import { MetricsDashboard, DashboardBusiness } from "../models/dashboard.model";
-import { MetricsDashboardResponse, ResponsesDashboardBusiness } from "../responses/dashboardresponses";
+import { MetricsDashboard, DashboardBusiness, PointsAssignments } from "../models/dashboard.model";
+import { MetricsDashboardResponse, ResponsesDashboardBusiness, ResponsesPointsAssignments } from "../responses/dashboardresponses";
 
 export class DashboardMetricsMapper
 {
@@ -17,6 +17,14 @@ export class DashboardMetricsMapper
         return {
             columns: response_business_dashboard.columns,
             rows: response_business_dashboard.rows,
+        };
+    }
+
+    static FromResponseToModelPointsAssignments(response_points_assignments: ResponsesPointsAssignments): PointsAssignments
+    {
+        return {
+            columns: response_points_assignments.columns,
+            rows: response_points_assignments.rows,
         };
     }
 }
