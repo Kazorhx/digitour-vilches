@@ -2,7 +2,7 @@ import { Component, OnInit, signal, inject, effect } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { QRCodeComponent } from 'angularx-qrcode';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PerfilService } from './services/perfil-services';
 import { PerfilModel } from './models/perfil.model';
 import { PerfilMovimientos } from './models/perfil-movimientos';
@@ -12,10 +12,12 @@ import { Auth } from '../../core/services/auth';
 import { finalize } from 'rxjs';
 import DataTable from 'datatables.net-bs5';
 
+declare var bootstrap: any;
+
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, QRCodeComponent],
+  imports: [CommonModule, ReactiveFormsModule, QRCodeComponent, RouterLink],
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })
@@ -75,7 +77,7 @@ export class Perfil implements OnInit {
           email: get_user.email,
           phone: get_user.phone,
           birth_year: get_user.birth_year,
-          commune_id: get_user.commune_id ? Number(get_user.commune_id) : '',
+          commune_id: get_user.commune.id,
           gender: get_user.gender
         }, { emitEvent: false });
       }
@@ -88,8 +90,9 @@ export class Perfil implements OnInit {
 
     if (id) {
       this.loadUserProfile(id);
-      this.loadMovimientos();
+      this.loadMovimientos(id);
       this.loadComunas();
+      this.loadEventos(id);
     } else {
       this.errorMessage.set('Sesión no válida.');
     }
@@ -118,6 +121,18 @@ export class Perfil implements OnInit {
         console.error('Error cargando comunas:', err);
       }
     });
+  }
+
+  loadEventos(id: number): void {
+    this.isLoading.set(true);
+    this.perfilService.getEventosPerfil(id)
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe({
+        next: (response) => {
+          if (response.success) this.eventos.set(response.data);
+        },
+        error: () => this.errorMessage.set('Error al cargar eventos.')
+      });
   }
 
   copiarCodigo(): void {
@@ -153,38 +168,64 @@ export class Perfil implements OnInit {
     this.isLoading.set(true);
     this.errorMessage.set(null);
 
-    // Aseguramos que commune_id sea número antes de enviar si es necesario
     const formValues = { ...this.formPerfil.value };
-    if (formValues.commune_id) formValues.commune_id = Number(formValues.commune_id);
+    const idComuna = formValues.commune_id ? String(formValues.commune_id) : String(this.perfilModel()!.user.commune.id);
 
     const modeloActualizado: PerfilModel = {
       ...this.perfilModel()!,
       user: {
         ...this.perfilModel()!.user,
-        ...formValues
+        nickname: formValues.nickname,
+        email: formValues.email,
+        phone: formValues.phone,
+        birth_year: formValues.birth_year,
+        gender: formValues.gender,
+        commune: {
+          id: Number(idComuna),
+          name: this.comunas()?.find(c => String(c.id) === idComuna)?.name || this.perfilModel()!.user.commune.name
+        }
       }
     };
 
-    this.perfilService.updatePerfil(modeloActualizado)
-      .pipe(finalize(() => this.isLoading.set(false)))
-      .subscribe({
-        next: (update_perfil) => {
-          if (update_perfil.success) {
-            this.perfilModel.set(update_perfil.data);
-            this.successMessage.set('¡Información actualizada con éxito!');
-            setTimeout(() => this.successMessage.set(null), 3000);
-            // Ya no necesitas window.location.reload(), los signals harán la magia
-          }
-        },
-        error: (err) => {
-          console.error('Error al actualizar:', err);
-          this.errorMessage.set('No se pudo guardar la información.');
+    this.perfilService.updatePerfil(modeloActualizado).subscribe({
+      next: (res: any) => {
+        if (res && res.data) {
+          this.perfilModel.set(res.data);
+        } else {
+          this.perfilModel.set(modeloActualizado);
         }
-      });
+
+        this.cerrarModal();
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        console.error("Detalle del error en la petición:", err);
+
+        this.perfilModel.set(modeloActualizado);
+        this.cerrarModal();
+        this.isLoading.set(false);
+      }
+    });
   }
 
-  loadMovimientos(): void {
-    this.perfilService.getMovements().subscribe({
+  private cerrarModal() {
+    const modalElement = document.getElementById('editModal');
+    if (modalElement) {
+      const modalInstance = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
+      modalInstance.hide();
+
+      const backdrop = document.querySelector('.modal-backdrop');
+      if (backdrop) {
+        backdrop.remove();
+        document.body.classList.remove('modal-open');
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+      }
+    }
+  }
+
+  loadMovimientos(id: number): void {
+    this.perfilService.getMovements(id).subscribe({
       next: (res) => {
         if (res.success) this.movimientosTabla.set(res.data);
       }
@@ -221,4 +262,6 @@ export class Perfil implements OnInit {
       }
     });
   }
+
+
 }

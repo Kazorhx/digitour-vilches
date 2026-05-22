@@ -43,7 +43,7 @@ export const routes: Routes = [
             { path: 'organizacion', component: OrganizacionComponent, data: { breadcrumb: 'Organización' } },
             { path: 'organizacion/evento/:id', component: DetalleEventoComponent, data: { breadcrumb: 'Evento' } },
             { path: 'organizacion/pack/:id', component: DetallePackComponent, data: { breadcrumb: 'Pack' } },
-            { path: 'vilches/negocio', component: Negocio, data: { breadcrumb: 'Negocios' } },
+            { path: 'vilches/negocio/:id', component: Negocio, data: { breadcrumb: 'Negocios' } },
             { path: 'vilches/socios', component: Socios, data: { breadcrumb: 'Socios' } },
             { path: 'vilches/perfil/:id', component: Perfil, data: { breadcrumb: 'Perfil' } },
             { path: 'vilches/aterrizaje', component: Aterrizaje },

@@ -1,15 +1,35 @@
-import { PerfilModel } from "../models/perfil.model";
+import { PerfilModel, User } from "../models/perfil.model";
 import { PerfilMovimientos } from "../models/perfil-movimientos";
-import { ResponsePerfil } from "../responses/responseperfil";
+import { ResponsePerfil, ResponseUser } from "../responses/responseperfil";
 import { RequestPerfil } from "../requests/requestperfil";
 import { PerfilComunas } from "../models/perfil-comunas";
+import { PerfilEventos } from "../models/perfil-eventos";
 
 export class PerfilMappers {
 
     static FromResponseToModelPerfil(response_perfil: ResponsePerfil): PerfilModel {
+        const user: ResponseUser = response_perfil.user;
+
+        const mappedUser: User = {
+            id: user.id,
+            nickname: user.nickname,
+            phone: user.phone,
+            email: user.email,
+            code: user.code,
+            birth_year: user.birth_year,
+            gender: user.gender,
+            points: user.points,
+            created_at: user.created_at,
+            updated_at: user.updated_at,
+            commune: {
+                id: user.commune.id,
+                name: user.commune.name
+            }
+        };
+
         return {
             user_type: response_perfil.user_type,
-            user: response_perfil.user,
+            user: mappedUser
         };
     }
 
@@ -21,7 +41,8 @@ export class PerfilMappers {
             email: model.user.email,
             code: model.user.code,
             birth_year: model.user.birth_year,
-            commune_id: Number(model.user.commune_id),
+            commune_id: String(model.user.commune.id),
+            commune: model.user.commune.name,
             gender: model.user.gender,
             points: model.user.points
         };
@@ -38,6 +59,16 @@ export class PerfilMappers {
         return comunas_perfil.map((comuna: any) => ({
             id: comuna.id,
             name: comuna.name
+        }));
+    }
+
+    static FromResponseToEventos(eventos_perfil: any): PerfilEventos[] {
+        return eventos_perfil.map((eventos: any) => ({
+            id: eventos.id,
+            title: eventos.title,
+            header: eventos.header,
+            main_image_url: eventos.main_image_url,
+            event_datetime: eventos.event_datetime
         }));
     }
 }

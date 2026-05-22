@@ -5,7 +5,8 @@ export interface RequestPerfil {
     email: string;
     code: string;
     birth_year: string;
-    commune_id: number;
+    commune_id: string;
+    commune: string;
     gender: string;
     points: string;
 }
@@ -30,4 +31,12 @@ export interface RowMovimientos {
 export interface RequestPerfilComunas {
     id: number;
     name: string;
+}
+
+export interface RequestPerfilEventos {
+    id: number;
+    title: string;
+    header: string;
+    main_image_url: string;
+    event_datetime: Date;
 }

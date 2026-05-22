@@ -6,9 +6,10 @@ import { PerfilModel } from "../models/perfil.model";
 import { PerfilMovimientos } from "../models/perfil-movimientos";
 import { PerfilComunas } from "../models/perfil-comunas";
 import { PerfilMappers } from "../mappers/perfil-mappers";
-import { map } from "rxjs/operators";
 import { ResponsePerfil } from "../responses/responseperfil";
-import id from "@angular/common/locales/id";
+import { map } from "rxjs/operators";
+import { PerfilEventos } from "../models/perfil-eventos";
+
 
 @Injectable({
     providedIn: 'root',
@@ -16,8 +17,7 @@ import id from "@angular/common/locales/id";
 export class PerfilService {
     private api = inject(Api);
     private readonly Base_Path = '/me/tourist/';
-    private readonly Path_update = '/tourists';
-    private readonly Path_movimientos = '/tourists';
+    private readonly Path_Toutist = '/tourists';
     private readonly Path_comunas = '/communes';
 
     getPerfil(id: number): Observable<ResponsesBase<PerfilModel>> {
@@ -33,7 +33,7 @@ export class PerfilService {
         const id = perfil.user.id
         const body = PerfilMappers.FromModelToRequest(perfil);
 
-        return this.api.patch<ResponsesBase<ResponsePerfil>>(`${this.Path_update}/${id}/profile`, body)
+        return this.api.patch<ResponsesBase<ResponsePerfil>>(`${this.Path_Toutist}/${id}/profile`, body)
             .pipe(
                 map((update_perfil: ResponsesBase<ResponsePerfil>) => {
                     return {
@@ -52,11 +52,20 @@ export class PerfilService {
             );
     }
 
-    getMovements(): Observable<ResponsesBase<PerfilMovimientos>> {
-        return this.api.get<ResponsesBase<PerfilMovimientos>>(`${this.Path_movimientos}/${id}/point-movements`)
+    getMovements(id: number): Observable<ResponsesBase<PerfilMovimientos>> {
+        return this.api.get<ResponsesBase<PerfilMovimientos>>(`${this.Path_Toutist}/${id}/point-movements`)
             .pipe(
                 map(get_movimientos => ({
                     ...get_movimientos, data: PerfilMappers.FromResponseToMovimientos(get_movimientos.data)
+                }))
+            );
+    }
+
+    getEventosPerfil(id: number): Observable<ResponsesBase<PerfilEventos[]>> {
+        return this.api.get<ResponsesBase<PerfilEventos[]>>(`${this.Path_Toutist}/${id}/registered-events`)
+            .pipe(
+                map(get_perfil_eventos => ({
+                    ...get_perfil_eventos, data: PerfilMappers.FromResponseToEventos(get_perfil_eventos.data)
                 }))
             );
     }
