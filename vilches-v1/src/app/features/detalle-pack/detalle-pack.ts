@@ -19,7 +19,7 @@ export class DetallePackComponent implements OnInit {
   cargando = true;
   tabActiva: 'descripcion' | 'incluye' | 'organizador' = 'descripcion';
 
-  volverUrl: string = '/organizacion';
+  volverUrl: string = '/vilches/organizacion';
 
   // Formulario de solicitud
   form = { nombre: '', email: '', telefono: '', fecha: '', personas: 1 };

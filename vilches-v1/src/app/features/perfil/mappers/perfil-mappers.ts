@@ -1,4 +1,4 @@
-import { PerfilModel, User } from "../models/perfil.model";
+import { PerfilModel, PerfilUser } from "../models/perfil.model";
 import { PerfilMovimientos } from "../models/perfil-movimientos";
 import { ResponsePerfil, ResponseUser } from "../responses/responseperfil";
 import { RequestPerfil } from "../requests/requestperfil";
@@ -10,7 +10,7 @@ export class PerfilMappers {
     static FromResponseToModelPerfil(response_perfil: ResponsePerfil): PerfilModel {
         const user: ResponseUser = response_perfil.user;
 
-        const mappedUser: User = {
+        const mappedUser: PerfilUser = {
             id: user.id,
             nickname: user.nickname,
             phone: user.phone,

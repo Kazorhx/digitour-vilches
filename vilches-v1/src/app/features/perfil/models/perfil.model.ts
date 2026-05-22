@@ -2,11 +2,11 @@ import { PerfilComunas } from "./perfil-comunas";
 
 export interface PerfilModel {
     user_type: string;
-    user: User;
+    user: PerfilUser;
 
 }
 
-export interface User {
+export interface PerfilUser {
     id: number;
     nickname: string;
     phone: string;

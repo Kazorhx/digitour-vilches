@@ -120,7 +120,7 @@ export class Login {
           while (backdrops.length > 0) {
             backdrops[0].remove();
           }
-          this.Router_Process_Login.navigate(['admin-negocio/panel-control']);
+          this.Router_Process_Login.navigate(['vilches/admin-negocio/panel-control']);
           // console.log(login_response.data);
         }
         else

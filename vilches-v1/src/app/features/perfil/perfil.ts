@@ -7,7 +7,7 @@ import { PerfilService } from './services/perfil-services';
 import { PerfilModel } from './models/perfil.model';
 import { PerfilMovimientos } from './models/perfil-movimientos';
 import { PerfilComunas } from './models/perfil-comunas';
-import { User } from './models/perfil.model';
+import { PerfilUser } from './models/perfil.model';
 import { Auth } from '../../core/services/auth';
 import { finalize } from 'rxjs';
 import DataTable from 'datatables.net-bs5';
@@ -32,7 +32,7 @@ export class Perfil implements OnInit {
   private dataTable: any;
 
 
-  public user = signal<User | null>(null);
+  public perfilUsuario = signal<PerfilUser | null>(null);
   public movimientosTabla = signal<PerfilMovimientos | null>(null);
   public comunas = signal<PerfilComunas[] | null>(null);
   public eventos = signal<any[]>([]);
@@ -104,7 +104,10 @@ export class Perfil implements OnInit {
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
         next: (response) => {
-          if (response.success) this.perfilModel.set(response.data);
+          if (response.success) {
+            this.perfilModel.set(response.data);
+            this.perfilUsuario.set(response.data.user);
+          }
         },
         error: () => this.errorMessage.set('Error al cargar perfil.')
       });
@@ -191,8 +194,10 @@ export class Perfil implements OnInit {
       next: (res: any) => {
         if (res && res.data) {
           this.perfilModel.set(res.data);
+          this.perfilUsuario.set(res.data.user);
         } else {
           this.perfilModel.set(modeloActualizado);
+          this.perfilUsuario.set(modeloActualizado.user);
         }
 
         this.cerrarModal();
@@ -202,6 +207,7 @@ export class Perfil implements OnInit {
         console.error("Detalle del error en la petición:", err);
 
         this.perfilModel.set(modeloActualizado);
+        this.perfilUsuario.set(modeloActualizado.user);
         this.cerrarModal();
         this.isLoading.set(false);
       }

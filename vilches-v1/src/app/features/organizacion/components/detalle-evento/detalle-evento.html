@@ -15,7 +15,7 @@
       <img [src]="evento.imagen_portada" [alt]="evento.nombre">
       <div class="de-hero-overlay">
         <!-- Volver atrás -->
-        <a routerLink="/organizacion" class="btn btn-sm btn-outline-light mb-3 align-self-start"
+        <a routerLink="/vilches/organizacion" class="btn btn-sm btn-outline-light mb-3 align-self-start"
            style="backdrop-filter: blur(4px); border-radius: 8px;">
           <i class="ri-arrow-left-line me-1"></i> Volver
         </a>
@@ -176,7 +176,7 @@
               </button>
               <p class="de-login-hint mt-2">
                 Debes tener una cuenta para inscribirte.<br>
-                <a routerLink="/organizacion" class="text-primary fw-semibold" style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE GRATIS</a>
+                <a routerLink="/vilches/organizacion" class="text-primary fw-semibold" style="text-transform: uppercase; letter-spacing: 0.5px;">REGÍSTRATE GRATIS</a>
                 o inicia sesión para continuar.
               </p>
             </div>
@@ -196,7 +196,7 @@
   <div *ngIf="!cargando && !evento" class="container py-5 text-center">
     <i class="ri-error-warning-line text-muted" style="font-size: 4rem;"></i>
     <h4 class="text-muted mt-3">No se encontró el evento</h4>
-    <a routerLink="/organizacion" class="btn btn-outline-success mt-3" style="border-radius: 8px;">
+    <a routerLink="/vilches/organizacion" class="btn btn-outline-success mt-3" style="border-radius: 8px;">
       <i class="ri-arrow-left-line me-1"></i>Volver a Organización
     </a>
   </div>

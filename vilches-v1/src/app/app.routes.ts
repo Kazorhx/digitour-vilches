@@ -6,7 +6,7 @@ import { Auth } from './shared/components/auth/auth';
 import { OrganizacionComponent } from './features/organizacion/organizacion.component'; // Importación de Juan
 import { DetalleEventoComponent } from './features/detalle-evento/detalle-evento';
 import { DetallePackComponent } from './features/detalle-pack/detalle-pack';
-import { Negocio } from './features/negocio/negocio';
+import { NegocioComponent } from './features/negocio/negocio';
 import { Dashboard } from './features/dashboard/dashboard';
 import { IndexAdminZone } from './features/adminzone/pages/index-admin-zone/index-admin-zone';
 import { Display_Vilches_Resolver, Presentacion_Vilches_Resolve } from './features/adminzone/resolvers/cartel-vilches-resolver';
@@ -39,11 +39,11 @@ export const routes: Routes = [
         data: { breadcrumb: 'Home' },
         children: [
             // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
-            { path: '', redirectTo: 'organizacion', pathMatch: 'full' },
-            { path: 'organizacion', component: OrganizacionComponent, data: { breadcrumb: 'Organización' } },
-            { path: 'organizacion/evento/:id', component: DetalleEventoComponent, data: { breadcrumb: 'Evento' } },
-            { path: 'organizacion/pack/:id', component: DetallePackComponent, data: { breadcrumb: 'Pack' } },
-            { path: 'vilches/negocio/:id', component: Negocio, data: { breadcrumb: 'Negocios' } },
+            { path: '', redirectTo: 'vilches/organizacion', pathMatch: 'full' },
+            { path: 'vilches/organizacion', component: OrganizacionComponent, data: { breadcrumb: 'Organización' } },
+            { path: 'vilches/organizacion/evento/:id', component: DetalleEventoComponent, data: { breadcrumb: 'Evento' } },
+            { path: 'vilches/organizacion/pack/:id', component: DetallePackComponent, data: { breadcrumb: 'Pack' } },
+            { path: 'vilches/negocio/:id', component: NegocioComponent, data: { breadcrumb: 'Negocios' } },
             { path: 'vilches/socios', component: Socios, data: { breadcrumb: 'Socios' } },
             { path: 'vilches/perfil/:id', component: Perfil, data: { breadcrumb: 'Perfil' } },
             { path: 'vilches/aterrizaje', component: Aterrizaje },
@@ -68,7 +68,7 @@ export const routes: Routes = [
         ]
     },
     {
-        path: 'admin-negocio',
+        path: 'vilches/admin-negocio',
         component: AdminNegocioLayout,
         data: { roles: ['business_admin'] },
         canActivate: [authguardGuard, roleGuard],
@@ -82,7 +82,7 @@ export const routes: Routes = [
             { path: 'promociones', component: PromocionesNegocioComponent, data: { breadcrumb: 'Promociones' } },
             { path: 'packs', component: PacksNegocioComponent, data: { breadcrumb: 'Packs' } },
             { path: 'servicios', component: ServiciosNegocioComponent, data: { breadcrumb: 'Servicios' } },
-            { path: 'vilches/cambio-contrasena-admin', component: CambioContrasenaAdminNegocio },
+            { path: 'cambio-contrasena-admin', component: CambioContrasenaAdminNegocio },
             { path: 'qr', component: OpcionesLecturaQrComponent, data: { breadcrumb: 'Opciones QR' } },
             { path: 'qr/consumo', component: ConsumoQrComponent, data: { breadcrumb: 'Consumo QR' } },
         ]

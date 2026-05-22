@@ -12,7 +12,7 @@ export const roleGuard: CanActivateFn = (route, state) => {
 
   if (!auth_user_type)
   {
-    router.navigate(['organizacion']);
+    router.navigate(['vilches/organizacion']);
     return false;
   }
 
@@ -32,7 +32,7 @@ export const roleGuard: CanActivateFn = (route, state) => {
   }
   if (auth_user_type === 'business_admin')
   {
-    router.navigate(['admin-negocio']);
+    router.navigate(['vilches/admin-negocio']);
   }
   
   // router.navigate(['organizacion']);

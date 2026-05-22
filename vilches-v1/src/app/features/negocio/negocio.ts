@@ -19,7 +19,7 @@ import { NegocioServicios } from './models/negocio-servicios';
   templateUrl: './negocio.html',
   styleUrl: './negocio.css',
 })
-export class Negocio implements OnInit {
+export class NegocioComponent implements OnInit {
 
   private authService = inject(Auth);
   private negocioServices = inject(NegocioService);

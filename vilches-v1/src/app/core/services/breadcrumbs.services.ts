@@ -38,7 +38,7 @@ export class BreadcrumbService {
           if (state && state.source === 'negocio') {
             breadcrumbs.push({ label: 'Negocios', url: '/negocio' });
           } else {
-            breadcrumbs.push({ label: 'Organización', url: '/organizacion' });
+            breadcrumbs.push({ label: 'Organización', url: '/vilches/organizacion' });
           }
         }
         breadcrumbs.push({ label: label, url: url });

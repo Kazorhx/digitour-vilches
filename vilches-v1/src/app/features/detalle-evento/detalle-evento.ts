@@ -19,7 +19,7 @@ export class DetalleEventoComponent implements OnInit {
   cargando = true;
   tabActiva: 'descripcion' | 'incluye' | 'organizador' = 'descripcion';
 
-  volverUrl: string = '/organizacion';
+  volverUrl: string = '/vilches/organizacion';
 
   // Formulario de inscripción
   form = { nombre: '', telefono: '', codigo: '' };
