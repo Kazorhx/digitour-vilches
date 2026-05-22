@@ -13,17 +13,17 @@ export class PerfilMappers {
         const mappedUser: PerfilUser = {
             id: user.id,
             nickname: user.nickname,
-            phone: user.phone,
+            phone: user.phone || '',
             email: user.email,
             code: user.code,
-            birth_year: user.birth_year,
-            gender: user.gender,
-            points: user.points,
+            birth_year: user.birth_year || '',
+            gender: user.gender || '',
+            points: user.points || '0',
             created_at: user.created_at,
             updated_at: user.updated_at,
             commune: {
-                id: user.commune.id,
-                name: user.commune.name
+                id: user?.commune?.id || 0,
+                name: user?.commune?.name || 'No registrado'
             }
         };
 

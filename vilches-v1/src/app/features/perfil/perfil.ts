@@ -75,10 +75,10 @@ export class Perfil implements OnInit {
         this.formPerfil.patchValue({
           nickname: get_user.nickname,
           email: get_user.email,
-          phone: get_user.phone,
-          birth_year: get_user.birth_year,
-          commune_id: get_user.commune.id,
-          gender: get_user.gender
+          phone: get_user.phone || null,
+          birth_year: get_user.birth_year || null,
+          commune_id: get_user.commune.id || null,
+          gender: get_user.gender || null
         }, { emitEvent: false });
       }
     });
@@ -109,7 +109,10 @@ export class Perfil implements OnInit {
             this.perfilUsuario.set(response.data.user);
           }
         },
-        error: () => this.errorMessage.set('Error al cargar perfil.')
+        error: (err) => {
+          console.error("Error al mapear o cargar el perfil:", err);
+          this.errorMessage.set('Error al cargar perfil.');
+        }
       });
   }
 
@@ -172,7 +175,7 @@ export class Perfil implements OnInit {
     this.errorMessage.set(null);
 
     const formValues = { ...this.formPerfil.value };
-    const idComuna = formValues.commune_id ? String(formValues.commune_id) : String(this.perfilModel()!.user.commune.id);
+    const idComuna = formValues.commune_id ? String(formValues.commune_id) : String(this.perfilModel()!.user.commune?.id || '');
 
     const modeloActualizado: PerfilModel = {
       ...this.perfilModel()!,
@@ -185,7 +188,7 @@ export class Perfil implements OnInit {
         gender: formValues.gender,
         commune: {
           id: Number(idComuna),
-          name: this.comunas()?.find(c => String(c.id) === idComuna)?.name || this.perfilModel()!.user.commune.name
+          name: this.comunas()?.find(c => String(c.id) === idComuna)?.name || this.perfilModel()!.user.commune?.name || 'No registrado'
         }
       }
     };
@@ -268,6 +271,4 @@ export class Perfil implements OnInit {
       }
     });
   }
-
-
 }
