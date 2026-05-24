@@ -20,6 +20,13 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
   private idNegocio: number = 1;
   private dataTableInstance: any = null;
 
+  // Signals for registered assistants datatable
+  public asistentesColumnas = signal<any[]>([]);
+  public asistentesFilas = signal<any[]>([]);
+  public cargandoAsistentes = signal<boolean>(false);
+  public eventoAsistentesSeleccionado = signal<EventoModel | null>(null);
+  private dataTableAsistentesInstance: any = null;
+
   ngOnInit(): void {
     this.cargarEventos();
   }
@@ -45,10 +52,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    setTimeout(() => {
-      this.initTable('#tablaAsistentes1', 4);
-      this.initTable('#tablaAsistentes2', 4);
-    }, 200);
+    // Left empty or for future hook since tables are initialized dynamically
   }
 
   initTable(selector: string, noFilterColIndex: number): any {
@@ -62,12 +66,12 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
         [5, 10, 25, 50, -1],
         [5, 10, 25, 50, "Todos"]
       ],
-      columnDefs: [
+      columnDefs: noFilterColIndex !== undefined && noFilterColIndex >= 0 ? [
         {
           targets: noFilterColIndex,
           orderable: false
         }
-      ],
+      ] : [],
       language: {
         search: "Buscar:",
         lengthMenu: "Mostrar _MENU_ registros",
@@ -179,6 +183,64 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       const modal = new (window as any).bootstrap.Modal(modalEl);
       modal.show();
     }
+  }
+
+  toggleAsistentes(evento: EventoModel): void {
+    const collapseEl = document.getElementById('collapseAsistentes');
+    if (!collapseEl) return;
+    
+    const bootstrap = (window as any).bootstrap;
+    let collapseInstance = bootstrap.Collapse.getInstance(collapseEl);
+    if (!collapseInstance) {
+      collapseInstance = new bootstrap.Collapse(collapseEl, { toggle: false });
+    }
+
+    if (this.eventoAsistentesSeleccionado()?.id === evento.id) {
+      collapseInstance.hide();
+      this.eventoAsistentesSeleccionado.set(null);
+      return;
+    }
+
+    this.eventoAsistentesSeleccionado.set(evento);
+    this.cargandoAsistentes.set(true);
+    
+    // Show collapse
+    collapseInstance.show();
+
+    if (this.dataTableAsistentesInstance) {
+      this.dataTableAsistentesInstance.destroy();
+      this.dataTableAsistentesInstance = null;
+    }
+
+    this.eventosService.getRegisteredTourists(this.idNegocio, evento.id).subscribe({
+      next: (response: any) => {
+        console.log('📋 Asistentes cargados:', response);
+        this.asistentesColumnas.set(response.columns || []);
+        this.asistentesFilas.set(response.rows || []);
+        this.cargandoAsistentes.set(false);
+        
+        setTimeout(() => {
+          // Initialize table with filterable columns
+          this.dataTableAsistentesInstance = this.initTable('#tablaAsistentesDinamica', -1);
+        }, 150);
+      },
+      error: (err: any) => {
+        console.error('Error al cargar asistentes:', err);
+        this.cargandoAsistentes.set(false);
+      }
+    });
+  }
+
+  cerrarAsistentes(): void {
+    const collapseEl = document.getElementById('collapseAsistentes');
+    if (collapseEl) {
+      const bootstrap = (window as any).bootstrap;
+      const collapseInstance = bootstrap.Collapse.getInstance(collapseEl);
+      if (collapseInstance) {
+        collapseInstance.hide();
+      }
+    }
+    this.eventoAsistentesSeleccionado.set(null);
   }
 
   guardarEvento(

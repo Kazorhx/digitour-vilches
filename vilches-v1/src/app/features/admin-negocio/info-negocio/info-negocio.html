@@ -11,7 +11,7 @@
       <!-- Columna Principal -->
       <div class="col-lg-7">
         <div class="card bg-white border-0 shadow-sm mb-4 rounded-4 overflow-hidden">
-          <div class="card-header bg-white tourist-card-header pt-4 pb-3 px-4">
+          <div class="card-header bg-white pt-4 pb-3 px-4">
             <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-file-list-3-line text-success me-2 fs-5 align-middle"></i>Datos Principales</h5>
             <p class="text-muted small mt-1 mb-0">Esta información es la clave para que te encuentren más rápido.</p>
           </div>
@@ -22,31 +22,31 @@
                 <label class="custom-label">Nombre oficial del negocio</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-store-3-line"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" value="Cabañas del Bosque Vilches">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().nombre" name="nombre">
                 </div>
               </div>
               
               <!-- Categoría -->
               <div class="col-md-12">
                 <label class="custom-label">Categoría Principal</label>
-                <select class="form-select custom-input" style="cursor: pointer;">
-                  <option selected>Alojamiento (Cabañas, Hostales, Camping)</option>
-                  <option>Gastronomía (Restaurantes, Comida Rápida)</option>
-                  <option>Actividades (Tours, Deportes, Recreación)</option>
+                <select class="form-select custom-input" style="cursor: pointer;" [(ngModel)]="infoNegocio().categoria" name="categoria">
+                  <option value="Alojamiento (Cabañas, Hostales, Camping)">Alojamiento (Cabañas, Hostales, Camping)</option>
+                  <option value="Gastronomía (Restaurantes, Comida Rápida)">Gastronomía (Restaurantes, Comida Rápida)</option>
+                  <option value="Actividades (Tours, Deportes, Recreación)">Actividades (Tours, Deportes, Recreación)</option>
                 </select>
               </div>
 
               <!-- Slogan/Resumen -->
               <div class="col-md-12">
                 <label class="custom-label">Frase gancho o eslogan</label>
-                <input type="text" class="form-control custom-input" value="Cabañas rodeadas de naturaleza en el corazón de Vilches" placeholder="Ej: Tu refugio en medio del bosque maulino...">
+                <input type="text" class="form-control custom-input" [(ngModel)]="infoNegocio().slogan" name="slogan" placeholder="Ej: Tu refugio en medio del bosque maulino...">
                 <div class="form-text text-muted mt-2"><i class="ri-magic-line text-warning me-1"></i>Aparece justo bajo tu nombre para enamorar al turista.</div>
               </div>
 
               <!-- Descripción -->
               <div class="col-md-12">
                 <label class="custom-label">Descripción completa para el viajero</label>
-                <textarea class="form-control custom-input" rows="5" placeholder="Cuenta la historia de tu lugar y por qué elegirte...">Nuestras cabañas están ubicadas en un entorno natural único, rodeado de bosque nativo. Ofrecemos descanso, tranquilidad y una experiencia auténtica en la precordillera de la Región del Maule.</textarea>
+                <textarea class="form-control custom-input" rows="5" [(ngModel)]="infoNegocio().descripcion" name="descripcion" placeholder="Cuenta la historia de tu lugar y por qué elegirte..."></textarea>
               </div>
             </div>
           </div>
@@ -58,7 +58,7 @@
         
         <!-- Tarjeta de Contacto -->
         <div class="card bg-white border-0 shadow-sm mb-4 rounded-4 overflow-hidden">
-          <div class="card-header bg-white tourist-card-header pt-4 pb-3 px-4">
+          <div class="card-header bg-white pt-4 pb-3 px-4">
             <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-contacts-book-2-line text-warning me-2 fs-5 align-middle"></i>Contacto y Horarios</h5>
           </div>
           <div class="card-body p-4 pt-3">
@@ -67,28 +67,28 @@
                 <label class="custom-label">WhatsApp de Reservas</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-whatsapp-line text-success"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" value="+56 9 8765 4321">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().whatsapp" name="whatsapp">
                 </div>
               </div>
               <div class="col-md-12">
                 <label class="custom-label">Instagram Profil</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-instagram-line text-danger"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" value="@cabanasbosquevilches" placeholder="@tuusuario">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().instagram" name="instagram" placeholder="@tuusuario">
                 </div>
               </div>
               <div class="col-6 mt-4">
                 <label class="custom-label">Hora Apertura</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-sun-cloudy-line text-warning"></i></span>
-                  <input type="time" class="form-control custom-input with-addon" value="08:00">
+                  <input type="time" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().horaApertura" name="horaApertura">
                 </div>
               </div>
               <div class="col-6 mt-4">
                 <label class="custom-label">Hora Cierre</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-moon-clear-line text-primary"></i></span>
-                  <input type="time" class="form-control custom-input with-addon" value="20:00">
+                  <input type="time" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().horaCierre" name="horaCierre">
                 </div>
               </div>
             </div>
@@ -97,7 +97,7 @@
 
         <!-- Tarjeta de Servicios -->
         <div class="card bg-white border-0 shadow-sm mb-4 rounded-4 overflow-hidden">
-          <div class="card-header bg-white tourist-card-header pt-4 pb-3 px-4">
+          <div class="card-header bg-white pt-4 pb-3 px-4">
             <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-sparkling-2-line text-warning me-2 fs-5 align-middle"></i>Atractivos Incluidos</h5>
             <p class="text-muted small mt-1 mb-0">Lo que hace tu lugar especial y cómodo.</p>
           </div>
@@ -105,18 +105,12 @@
             
             <!-- Contenedor dinámico de pills -->
             <div class="mb-3" id="serviciosContainer">
-              <span class="service-pill me-2 mb-2">
-                <i class="ri-wifi-line me-1"></i> Wifi <span class="remove-btn" onclick="this.parentElement.remove()">&times;</span>
-              </span>
-              <span class="service-pill me-2 mb-2">
-                <i class="ri-car-line me-1"></i> Estacionamiento Privado <span class="remove-btn" onclick="this.parentElement.remove()">&times;</span>
-              </span>
-              <span class="service-pill me-2 mb-2">
-                <i class="ri-fire-line me-1 text-danger"></i> Zona de Parrillas <span class="remove-btn" onclick="this.parentElement.remove()">&times;</span>
-              </span>
-              <span class="service-pill me-2 mb-2">
-                <i class="ri-water-flash-line me-1 text-info"></i> Piscina Natural <span class="remove-btn" onclick="this.parentElement.remove()">&times;</span>
-              </span>
+              @for (atractivo of infoNegocio().atractivos; track atractivo; let idx = $index) {
+                <span class="service-pill me-2 mb-2">
+                  <i class="ri-check-line me-1"></i> {{ atractivo }} 
+                  <span class="remove-btn" style="cursor: pointer;" (click)="removeServicio(idx)">&times;</span>
+                </span>
+              }
             </div>
 
             <!-- Input moderno para agregar -->
@@ -135,7 +129,7 @@
       <div class="col-12 text-center">
         <hr class="border-secondary opacity-25 mb-4">
         <h5 class="mb-3 fw-bold text-dark">¿Terminaste de afinar tu vitrina turística?</h5>
-        <button class="btn px-5 py-3 rounded-pill shadow fw-bold text-white mb-2" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.1rem; transition: transform 0.2s;">
+        <button (click)="guardarPerfil()" class="btn px-5 py-3 rounded-pill shadow fw-bold text-white mb-2" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.1rem; transition: transform 0.2s;">
           <i class="ri-check-double-line me-2"></i>Guardar Perfil y Publicar
         </button>
         <p class="text-muted small">Los cambios se reflejarán inmediatamente en la aplicación turística principal.</p>

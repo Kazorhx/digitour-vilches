@@ -23,6 +23,10 @@ export class EventosService {
     );
   }
 
+  getRegisteredTourists(businessId: number, eventId: number): Observable<any> {
+    return this.api.get<any>(`/businesses/${businessId}/events/${eventId}/registered-tourists`);
+  }
+
   getEventoDetail(businessId: number, eventId: number): Observable<ResponsesBase<EventoModel>> {
     return this.api.get<ResponsesBase<ResponseEventoDetail>>(`/businesses/${businessId}/events/${eventId}`).pipe(
       map(response => ({

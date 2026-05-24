@@ -4,7 +4,7 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
        <div>
          <h3 class="fw-bold text-dark"><i class="ri-image-2-line text-primary me-2"></i>Contenido Multimedia</h3>
-         <p class="text-secondary mb-0">Cabañas del Bosque Vilches · Sube la portada, logo y administra tu galería visual</p>
+         <p class="text-secondary mb-0">Cabañas del Bosque Vilches · Sube la portada y administra tu galería visual</p>
        </div>
        <div>
          <button class="btn btn-primary px-4 py-2"><i class="ri-save-line me-1"></i>Guardar todo</button>
@@ -12,37 +12,77 @@
     </div>
     
     <div class="row">
-      <div class="col-md-6 mb-3">
-        <div class="card bg-white border-0 shadow-sm mb-4 rounded-4 h-100">
-          <div class="card-header bg-white border-0 pt-4 pb-2"><div class="iq-header-title"><h5 class="card-title fw-bold"><i class="ri-image-edit-line text-primary me-2"></i>Imagen de portada</h5></div></div>
-          <div class="card-body p-4">
-            <div class="admin-upload-zone">
-              <i class="ri-image-add-line"></i>
-              <p class="mb-1">Arrastra aquí o haz clic para subir</p>
-              <small class="text-muted">JPG, PNG · Recomendado 1200×480px · Máx 5MB</small>
+      <!-- Columna Izquierda: Carga de Imagen de Portada -->
+      <div class="col-lg-6 mb-3">
+        <div class="card bg-white border-0 shadow-sm rounded-4 h-100">
+          <div class="card-header bg-white border-0 pt-4 pb-2">
+            <h5 class="card-title fw-bold m-0">
+              <i class="ri-image-edit-line text-primary me-2"></i>Imagen de portada
+            </h5>
+          </div>
+          <div class="card-body p-4 d-flex flex-column justify-content-between">
+            <div class="admin-upload-zone my-auto py-5">
+              <i class="ri-image-add-line text-primary" style="font-size: 3rem; opacity: 0.85;"></i>
+              <h6 class="fw-semibold mt-3 mb-1">Arrastra tu imagen aquí</h6>
+              <p class="text-muted small mb-3">o haz clic para buscar en tus archivos</p>
+              <span class="badge bg-light text-secondary border px-3 py-2" style="font-size: 0.75rem;">
+                JPG, PNG · Recomendado 1200×480px · Máx 5MB
+              </span>
             </div>
-            <div class="d-flex justify-content-end gap-2 mt-3">
-              <button class="btn btn-outline-secondary btn-sm">Restablecer</button>
-              <button class="btn btn-primary btn-sm"><i class="ri-save-line me-1"></i>Guardar portada</button>
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <button class="btn btn-outline-secondary btn-sm px-3"><i class="ri-refresh-line me-1"></i>Restablecer</button>
+              <button class="btn btn-primary btn-sm px-3"><i class="ri-save-line me-1"></i>Guardar portada</button>
             </div>
           </div>
         </div>
       </div>
-      <div class="col-md-6 mb-3">
-        <div class="card bg-white border-0 shadow-sm mb-4 rounded-4 h-100">
-          <div class="card-header bg-white border-0 pt-4 pb-2"><div class="iq-header-title"><h5 class="card-title fw-bold"><i class="ri-image-line text-primary me-2"></i>Logo del negocio</h5></div></div>
-          <div class="card-body p-4">
-            <div class="admin-upload-zone">
-              <i class="ri-upload-2-line"></i>
-              <p class="mb-1">PNG con fondo transparente</p>
-              <small class="text-muted">Imagen cuadrada · Máx 2MB</small>
+
+      <!-- Columna Derecha: Vista Previa de la Portada en la App -->
+      <div class="col-lg-6 mb-3">
+        <div class="card bg-white border-0 shadow-sm rounded-4 h-100">
+          <div class="card-header bg-white border-0 pt-4 pb-2">
+            <h5 class="card-title fw-bold m-0">
+              <i class="ri-eye-line text-primary me-2"></i>Vista previa de portada
+            </h5>
+          </div>
+          <div class="card-body p-4 d-flex flex-column justify-content-center">
+            <!-- Simulación de Banner Widescreen con Overlay -->
+            <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="aspect-ratio: 1200/480; background: linear-gradient(135deg, #1e3a8a, #3b82f6); min-height: 200px;">
+              
+              <!-- Badges flotantes glassmórficos de métricas simuladas -->
+              <div class="position-absolute top-0 end-0 m-3 d-flex gap-2" style="z-index: 10;">
+                <div class="glass-metric-badge">
+                  <i class="ri-star-fill text-warning"></i> 4.9 (48)
+                </div>
+                <div class="glass-metric-badge">
+                  <i class="ri-eye-line"></i> 1.2k visitas
+                </div>
+              </div>
+
+              <!-- Overlay gradiente oscuro inferior para legibilidad -->
+              <div class="position-absolute start-0 end-0 bottom-0 top-0 d-flex flex-column justify-content-end p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0) 100%);">
+                <!-- Badge de categoría -->
+                <span class="badge bg-success mb-2" style="font-size: 0.75rem; width: fit-content; border: 1px solid rgba(255,255,255,0.25);">
+                  <i class="ri-map-pin-line me-1"></i>Vilches Alto
+                </span>
+                <!-- Nombre del negocio -->
+                <h3 class="fw-bold text-white mb-1" style="font-size: 1.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.55);">
+                  Cabañas del Bosque Vilches
+                </h3>
+                <!-- Eslogan o descripción -->
+                <p class="text-white-50 small mb-0" style="text-shadow: 0 1px 2px rgba(0,0,0,0.45);">
+                  Disfruta de la naturaleza en cabañas acogedoras y senderos mágicos.
+                </p>
+              </div>
             </div>
-            <div class="d-flex justify-content-end mt-3">
-              <button class="btn btn-primary btn-sm"><i class="ri-save-line me-1"></i>Guardar logo</button>
-            </div>
+            <p class="text-muted small text-center mt-3 mb-0">
+              <i class="ri-information-line me-1"></i>Así es como los turistas verán tu imagen de portada en la aplicación móvil y web.
+            </p>
           </div>
         </div>
       </div>
+      
+      <!-- Galería de Imágenes -->
       <div class="col-12 mt-2">
         <div class="card bg-white border-0 shadow-sm mb-4 rounded-4">
           <div class="card-header bg-white d-flex justify-content-between border-0 pt-4 pb-2">
@@ -51,15 +91,113 @@
           </div>
           <div class="card-body p-4">
             <div class="row g-3">
-              <div class="col-md-2 col-4"><div class="admin-gallery-thumb" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)"><div class="admin-gallery-overlay"><button class="btn btn-light btn-sm"><i class="ri-edit-line"></i></button><button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button></div></div></div>
-              <div class="col-md-2 col-4"><div class="admin-gallery-thumb" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)"><div class="admin-gallery-overlay"><button class="btn btn-light btn-sm"><i class="ri-edit-line"></i></button><button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button></div></div></div>
-              <div class="col-md-2 col-4"><div class="admin-gallery-thumb" style="background:linear-gradient(135deg,#fef3c7,#fde68a)"><div class="admin-gallery-overlay"><button class="btn btn-light btn-sm"><i class="ri-edit-line"></i></button><button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button></div></div></div>
-              <div class="col-md-2 col-4"><div class="admin-gallery-thumb" style="background:linear-gradient(135deg,#f3e8ff,#e9d5ff)"><div class="admin-gallery-overlay"><button class="btn btn-light btn-sm"><i class="ri-edit-line"></i></button><button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button></div></div></div>
-              <div class="col-md-2 col-4"><div class="admin-gallery-thumb" style="background:linear-gradient(135deg,#ffedd5,#fed7aa)"><div class="admin-gallery-overlay"><button class="btn btn-light btn-sm"><i class="ri-edit-line"></i></button><button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button></div></div></div>
-              <div class="col-md-2 col-4"><div class="admin-gallery-thumb admin-gallery-add"><i class="ri-add-circle-line"></i><small>Agregar</small></div></div>
+              <div class="col-md-2 col-4">
+                <div class="admin-gallery-thumb">
+                  <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=400&q=80" alt="Cabaña Bosque">
+                  <div class="admin-gallery-overlay">
+                    <button class="btn btn-light btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(255,255,255,0.85);"><i class="ri-edit-line m-0"></i></button>
+                    <button class="btn btn-danger btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);"><i class="ri-delete-bin-line m-0"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2 col-4">
+                <div class="admin-gallery-thumb">
+                  <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=400&q=80" alt="Senderismo">
+                  <div class="admin-gallery-overlay">
+                    <button class="btn btn-light btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(255,255,255,0.85);"><i class="ri-edit-line m-0"></i></button>
+                    <button class="btn btn-danger btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);"><i class="ri-delete-bin-line m-0"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2 col-4">
+                <div class="admin-gallery-thumb">
+                  <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&q=80" alt="Tinas Calientes">
+                  <div class="admin-gallery-overlay">
+                    <button class="btn btn-light btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(255,255,255,0.85);"><i class="ri-edit-line m-0"></i></button>
+                    <button class="btn btn-danger btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);"><i class="ri-delete-bin-line m-0"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2 col-4">
+                <div class="admin-gallery-thumb">
+                  <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=400&q=80" alt="Fogón Nocturno">
+                  <div class="admin-gallery-overlay">
+                    <button class="btn btn-light btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(255,255,255,0.85);"><i class="ri-edit-line m-0"></i></button>
+                    <button class="btn btn-danger btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);"><i class="ri-delete-bin-line m-0"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2 col-4">
+                <div class="admin-gallery-thumb">
+                  <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80" alt="Vistas Cordillera">
+                  <div class="admin-gallery-overlay">
+                    <button class="btn btn-light btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(255,255,255,0.85);"><i class="ri-edit-line m-0"></i></button>
+                    <button class="btn btn-danger btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);"><i class="ri-delete-bin-line m-0"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2 col-4">
+                <div class="admin-gallery-thumb admin-gallery-add">
+                  <i class="ri-add-circle-line text-primary" style="font-size: 1.8rem;"></i>
+                  <small class="fw-semibold">Subir Foto</small>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- Estadísticas de Almacenamiento y Optimización -->
+      <div class="col-12 mt-2">
+        <div class="card bg-white border-0 shadow-sm rounded-4">
+          <div class="card-body p-4">
+            <div class="row g-4 align-items-center">
+              
+              <!-- Progreso de Almacenamiento -->
+              <div class="col-md-4 border-end pe-md-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-bold text-dark"><i class="ri-hard-drive-2-line text-primary me-2"></i>Espacio Usado</span>
+                  <span class="text-secondary small fw-semibold">12.4 MB / 100 MB</span>
+                </div>
+                <div class="storage-progress mb-2">
+                  <div class="storage-progress-bar" style="width: 12.4%;"></div>
+                </div>
+                <small class="text-muted"><i class="ri-checkbox-circle-line text-success me-1"></i>Tienes espacio para unas 60 fotos más.</small>
+              </div>
+
+              <!-- Consejos Rápidos de Impacto Visual -->
+              <div class="col-md-8 ps-md-4">
+                <h6 class="fw-bold text-dark mb-3"><i class="ri-lightbulb-line text-warning me-2"></i>Consejos para destacar tu Negocio</h6>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <div class="tip-card h-100">
+                      <div class="d-flex gap-2">
+                        <i class="ri-smartphone-line text-primary fs-5"></i>
+                        <div>
+                          <span class="fw-semibold text-dark d-block small">Optimiza la velocidad</span>
+                          <span class="text-secondary" style="font-size: 0.75rem;">Comprime tus imágenes antes de subirlas. Esto acelera la carga en los teléfonos de los turistas.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="tip-card h-100">
+                      <div class="d-flex gap-2">
+                        <i class="ri-customer-service-2-line text-success fs-5"></i>
+                        <div>
+                          <span class="fw-semibold text-dark d-block small">Fotos de alta demanda</span>
+                          <span class="text-secondary" style="font-size: 0.75rem;">Muestra los atractivos más consultados: tinajas de agua caliente, asaderas o terrazas con vistas a la cordillera.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
