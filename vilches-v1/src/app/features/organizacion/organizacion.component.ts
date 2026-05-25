@@ -55,6 +55,8 @@ export class OrganizacionComponent implements OnInit {
   public cartel_vilches = signal<CartelVilchesModel|null>(null);
   public presentacion = signal<any>(null);
   public Public_Business_Profile = signal<PublicBusinessProfile[]>([]);
+  
+  message_expired: string = '';
 
   ngOnInit(): void {
     this.cargarDatosAsincronos();
@@ -62,6 +64,12 @@ export class OrganizacionComponent implements OnInit {
     this.loadPresentacion();
     this.cargarSocios();
     this.loadPublicBusinessProfile();
+
+    this.message_expired = history.state.message;
+
+    setTimeout(() => {
+      this.message_expired = '';
+    }, 3000);
   }
 
   loadPresentacion(): void {

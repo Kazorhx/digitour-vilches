@@ -31,7 +31,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         
         localStorage.clear();
 
-        Router_Logout.navigate(['']);
+        Router_Logout.navigate([''], { state: { message: 'Tu sesión a EXPIRADO! Por favor vuelve a iniciar sesión' } });
       }
 
       return throwError(() => error);
