@@ -1,6 +1,11 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
+import { ResponsesBase } from '../../core/responses/responses-base';
+import { ResponsesPublicBusinessProfile } from './responses/organizacion-responses';
+import { map } from 'rxjs/operators';
+import { PublicBusinessProfileMappers } from './mappers/organizacion-mappers';
+import { PublicBusinessProfile } from './models/organizacion.model';
 import { Api } from '../../core/services/api';
 
 @Injectable({
@@ -9,10 +14,23 @@ import { Api } from '../../core/services/api';
 export class OrganizacionService {
   private api = inject(Api);
 
+  private Base_Path = '/businesses/profiles';
+
   constructor() { }
 
   getPresentation(orgId: number): Observable<any> {
     return this.api.get<any>(`/organizations/${orgId}/presentation`);
+  }
+
+  getPublicBusinessProfile(): Observable<ResponsesBase<PublicBusinessProfile[]>>
+  {
+    return this.api.get<ResponsesBase<ResponsesPublicBusinessProfile[]>>(`${this.Base_Path}`)
+    .pipe(
+      map(get_public_business_profile => ({
+        ...get_public_business_profile, data: PublicBusinessProfileMappers.FromResponsesToModelPublicBusinessProfileIndex(get_public_business_profile.data)
+      })
+      )
+    );
   }
 
   // Simulación del Endpoint de Promociones

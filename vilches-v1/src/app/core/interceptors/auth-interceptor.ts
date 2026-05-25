@@ -26,7 +26,8 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401)
       {
-        Auth_Service.logout(null);
+        Auth_Service.clearUser();
+        Auth_Service.clearTourist();
         
         localStorage.clear();
 

@@ -7,6 +7,7 @@ import { BannerComponent } from './components/banner/banner';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 import { CartelVilchesService } from '../adminzone/services/cartel-vilches-service';
 import { CartelVilchesModel } from '../adminzone/models/cartel-vilches.model';
+import { PublicBusinessProfile } from './models/organizacion.model';
 import { Auth } from '../../core/services/auth';
 import { inject } from '@angular/core';
 
@@ -53,12 +54,14 @@ export class OrganizacionComponent implements OnInit {
 
   public cartel_vilches = signal<CartelVilchesModel|null>(null);
   public presentacion = signal<any>(null);
+  public Public_Business_Profile = signal<PublicBusinessProfile[]>([]);
 
   ngOnInit(): void {
     this.cargarDatosAsincronos();
     this.loadCartelVilches();
     this.loadPresentacion();
     this.cargarSocios();
+    this.loadPublicBusinessProfile();
   }
 
   loadPresentacion(): void {
@@ -85,6 +88,17 @@ export class OrganizacionComponent implements OnInit {
       error: (error_get_cartel_vilches) => {
         console.log(error_get_cartel_vilches);
       }
+    });
+  }
+
+  loadPublicBusinessProfile(): void
+  {
+    this.organizacionService.getPublicBusinessProfile().subscribe({
+      next: (get_public_business_profile) => {
+        this.Public_Business_Profile.set(get_public_business_profile.data);
+        // console.log(this.Public_Business_Profile());
+      },
+      error: (error_get_public_business_profile) => { console.log(error_get_public_business_profile); },
     });
   }
 
