@@ -58,11 +58,19 @@ export class Dashboard {
     });
   }
 
+  message_role: string = '';
+
   ngOnInit(): void
   {
     this.loadMetricsDashboard();
     this.loadDashboardBusiness();
     this.loadPointsAssignments();
+
+    this.message_role = history.state.message;
+
+    setTimeout(() => {
+      this.message_role = '';
+    }, 3000);
   }
 
   loadMetricsDashboard(): void

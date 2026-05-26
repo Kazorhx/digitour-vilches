@@ -28,11 +28,11 @@ export const roleGuard: CanActivateFn = (route, state) => {
 
   if (auth_user_type === 'zone_admin')
   {
-    router.navigate(['admin-zona']);
+    router.navigate(['vilches/admin-zona'], { state: { message: 'No tienes permisos para acceder a ese sitio!' } });
   }
   if (auth_user_type === 'business_admin')
   {
-    router.navigate(['vilches/admin-negocio']);
+    router.navigate(['vilches/admin-negocio'], { state: { message: 'No tienes permisos para acceder a ese sitio!' } });
   }
   
   // router.navigate(['organizacion']);

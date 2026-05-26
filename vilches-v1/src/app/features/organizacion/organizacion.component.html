@@ -176,13 +176,13 @@
             <img [src]="public_business_profile.main_image_url" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Negocio">
           </div>
           <div class="card-body d-flex flex-column p-3">
-            <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ public_business_profile.business_name }}</h5>
+            <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ public_business_profile.business_name || 'Sin negocio' }}</h5>
             <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">
-              {{ public_business_profile.description| slice:0:100 }}...
+              {{ public_business_profile.description || 'Sin descripción' }}...
             </p>
             <div class="text-center mt-2 mb-3">
               <span class="badge bg-success px-3 py-2 bg-opacity-90 shadow-sm"
-                style="font-size: 0.95rem; border-radius: 8px;">{{ public_business_profile.category_name }}</span>
+                style="font-size: 0.95rem; border-radius: 8px;">{{ public_business_profile.category_name || 'Sin categoría' }}</span>
             </div>
             <button class="btn btn-outline-success w-100 rounded-pill fw-bold border-2 py-2"
               [routerLink]="['/negocio', public_business_profile.business_name]">

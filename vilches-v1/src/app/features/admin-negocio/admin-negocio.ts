@@ -10,4 +10,15 @@ import { RouterModule } from '@angular/router';
   styleUrl: './admin-negocio.css'
 })
 export class AdminNegocio {
+
+  message_role: string = '';
+
+  ngOnInit(): void
+  {
+    this.message_role = history.state.message;
+
+    setTimeout(() => {
+      this.message_role = '';
+    }, 3000);
+  }
 }
