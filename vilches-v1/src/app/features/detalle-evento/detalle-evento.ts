@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Evento } from '../../core/models/evento.model';
 import { DetalleTuristaService } from '../organizacion/detalle-turista.service';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
+import { Auth } from '../../core/services/auth';
 
 @Component({
   selector: 'app-detalle-evento',
@@ -26,21 +27,25 @@ export class DetalleEventoComponent implements OnInit {
   inscripcionEnviada = false;
   inscripcionError = false;
 
-  // TODO (auth): Reemplazar por this.authService.isLoggedIn()
-  isLoggedIn = false;
+  get isLoggedIn(): boolean {
+    return !!this.authService.getTourist()();
+  }
 
   constructor(
     private route: ActivatedRoute,
     private service: DetalleTuristaService,
+    private authService: Auth,
   ) {}
 
   ngOnInit(): void {
     if (history.state && history.state.source === 'negocio') {
-      this.volverUrl = '/negocio';
+      const bId = history.state.businessId;
+      this.volverUrl = bId ? `/vilches/negocio/${bId}` : '/vilches/organizacion';
     }
     
     const id = this.route.snapshot.paramMap.get('id');
-    this.service.getEvento(Number(id)).subscribe({
+    const businessId = history.state?.businessId ? Number(history.state.businessId) : 1;
+    this.service.getEvento(Number(id), businessId).subscribe({
       next: (data) => {
         this.evento = data;
         this.cargando = false;

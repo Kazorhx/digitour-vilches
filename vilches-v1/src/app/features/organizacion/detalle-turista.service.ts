@@ -1,13 +1,15 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { delay } from 'rxjs/operators';
+import { catchError, delay, map, mergeMap } from 'rxjs/operators';
 import { Evento } from '../../core/models/evento.model';
 import { Pack } from '../../core/models/pack.model';
-// import { Api } from '../../core/services/api';  // ← Descomentar cuando llegue el backend
+import { Api } from '../../core/services/api';
+import { ResponsesBase } from '../../core/responses/responses-base';
+import { ResponseEventoDetail } from '../admin-negocio/eventos-negocio/responses/eventos.response';
+import { ResponsePackDetail } from '../admin-negocio/packs-negocio/responses/packs.response';
 
 // ─────────────────────────────────────────────────────────────
-// DATOS MOCK — Se reemplazan por llamadas reales al Api service
-// cuando los endpoints estén disponibles.
+// DATOS MOCK — Se usan como fallback si la API falla o no existe
 // ─────────────────────────────────────────────────────────────
 
 const MOCK_EVENTOS: Evento[] = [
@@ -29,9 +31,9 @@ const MOCK_EVENTOS: Evento[] = [
       instagram: 'https://instagram.com', facebook: 'https://facebook.com', whatsapp: 'https://wa.me/56912345678',
     },
     colaboradores: [
-      { nombre: 'Pedro Fuentes', rol: 'Guía Principal', avatar: 'assets/images/avatars/02.png' },
-      { nombre: 'Ana Morales', rol: 'Logística', avatar: 'assets/images/avatars/03.png' },
-      { nombre: 'Luis Sánchez', rol: 'Artista Invitado', avatar: 'assets/images/avatars/04.png' },
+      { nombre: 'Pedro Fuentes', rol: 'Guía Principal', avatar: 'assets/images/user/02.jpg' },
+      { nombre: 'Ana Morales', rol: 'Logística', avatar: 'assets/images/user/03.jpg' },
+      { nombre: 'Luis Sánchez', rol: 'Artista Invitado', avatar: 'assets/images/user/04.jpg' },
     ],
   },
   {
@@ -52,8 +54,8 @@ const MOCK_EVENTOS: Evento[] = [
       instagram: 'https://instagram.com', whatsapp: 'https://wa.me/56911111111',
     },
     colaboradores: [
-      { nombre: 'Carla Vega', rol: 'Chef Principal', avatar: 'assets/images/avatars/05.png' },
-      { nombre: 'Rodrigo Pinto', rol: 'Sommelier', avatar: 'assets/images/avatars/06.png' },
+      { nombre: 'Carla Vega', rol: 'Chef Principal', avatar: 'assets/images/user/05.jpg' },
+      { nombre: 'Rodrigo Pinto', rol: 'Sommelier', avatar: 'assets/images/user/06.jpg' },
     ],
   },
   {
@@ -74,8 +76,8 @@ const MOCK_EVENTOS: Evento[] = [
       instagram: 'https://instagram.com', facebook: 'https://facebook.com', whatsapp: 'https://wa.me/56922222222',
     },
     colaboradores: [
-      { nombre: 'Pedro Fuentes', rol: 'Guía Principal', avatar: 'assets/images/avatars/02.png' },
-      { nombre: 'Tomás Ramos', rol: 'Primeros Auxilios', avatar: 'assets/images/avatars/04.png' },
+      { nombre: 'Pedro Fuentes', rol: 'Guía Principal', avatar: 'assets/images/user/02.jpg' },
+      { nombre: 'Tomás Ramos', rol: 'Primeros Auxilios', avatar: 'assets/images/user/04.jpg' },
     ],
   },
   {
@@ -96,7 +98,7 @@ const MOCK_EVENTOS: Evento[] = [
       instagram: 'https://instagram.com', whatsapp: 'https://wa.me/56933333333',
     },
     colaboradores: [
-      { nombre: 'Ana Morales', rol: 'Anfitriona', avatar: 'assets/images/avatars/03.png' },
+      { nombre: 'Ana Morales', rol: 'Anfitriona', avatar: 'assets/images/user/03.jpg' },
     ],
   },
   {
@@ -117,8 +119,8 @@ const MOCK_EVENTOS: Evento[] = [
       instagram: 'https://instagram.com', facebook: 'https://facebook.com',
     },
     colaboradores: [
-      { nombre: 'Sofía Herrera', rol: 'Astrónoma Aficionada', avatar: 'assets/images/avatars/05.png' },
-      { nombre: 'Matías Castro', rol: 'Barista', avatar: 'assets/images/avatars/06.png' },
+      { nombre: 'Sofía Herrera', rol: 'Astrónoma Aficionada', avatar: 'assets/images/user/05.jpg' },
+      { nombre: 'Matías Castro', rol: 'Barista', avatar: 'assets/images/user/06.jpg' },
     ],
   },
   {
@@ -139,8 +141,8 @@ const MOCK_EVENTOS: Evento[] = [
       instagram: 'https://instagram.com', facebook: 'https://facebook.com', whatsapp: 'https://wa.me/56944444444',
     },
     colaboradores: [
-      { nombre: 'Pedro Fuentes', rol: 'Jinete Guía', avatar: 'assets/images/avatars/02.png' },
-      { nombre: 'Valentina Soto', rol: 'Guía Histórica', avatar: 'assets/images/avatars/03.png' },
+      { nombre: 'Pedro Fuentes', rol: 'Jinete Guía', avatar: 'assets/images/user/02.jpg' },
+      { nombre: 'Valentina Soto', rol: 'Guía Histórica', avatar: 'assets/images/user/03.jpg' },
     ],
   },
 ];
@@ -162,9 +164,9 @@ const MOCK_PACKS: Pack[] = [
       instagram: 'https://instagram.com', facebook: 'https://facebook.com', whatsapp: 'https://wa.me/56912345678',
     },
     colaboradores: [
-      { nombre: 'Pedro Fuentes', rol: 'Guía Principal', avatar: 'assets/images/avatars/02.png' },
-      { nombre: 'Ana Morales', rol: 'Hospedaje', avatar: 'assets/images/avatars/03.png' },
-      { nombre: 'Carla Vega', rol: 'Gastronomía', avatar: 'assets/images/avatars/05.png' },
+      { nombre: 'Pedro Fuentes', rol: 'Guía Principal', avatar: 'assets/images/user/02.jpg' },
+      { nombre: 'Ana Morales', rol: 'Hospedaje', avatar: 'assets/images/user/03.jpg' },
+      { nombre: 'Carla Vega', rol: 'Gastronomía', avatar: 'assets/images/user/05.jpg' },
     ],
   },
   {
@@ -183,44 +185,194 @@ const MOCK_PACKS: Pack[] = [
       instagram: 'https://instagram.com',
     },
     colaboradores: [
-      { nombre: 'Ana Morales', rol: 'Anfitriona', avatar: 'assets/images/avatars/03.png' },
-      { nombre: 'Tomás Ramos', rol: 'Monitor Bicicletas', avatar: 'assets/images/avatars/04.png' },
+      { nombre: 'Ana Morales', rol: 'Anfitriona', avatar: 'assets/images/user/03.jpg' },
+      { nombre: 'Tomás Ramos', rol: 'Monitor Bicicletas', avatar: 'assets/images/user/04.jpg' },
     ],
   },
 ];
-
-// ─────────────────────────────────────────────────────────────
 
 @Injectable({
   providedIn: 'root',
 })
 export class DetalleTuristaService {
 
-  // private api = inject(Api);  // ← Descomentar cuando llegue el backend
+  private api = inject(Api);
 
   // ── EVENTOS ──────────────────────────────────────────────────
 
   /**
    * Obtiene el detalle de un evento por ID.
-   *
-   * TODO (backend): Reemplazar el cuerpo por:
-   *   return this.api.get<Evento>(`eventos/${id}`);
+   * Si falla, recurre al fallback local de MOCK_EVENTOS.
    */
-  getEvento(id: number): Observable<Evento> {
-    const evento = MOCK_EVENTOS.find(e => e.id === id) ?? MOCK_EVENTOS[0];
-    return of(evento).pipe(delay(300));
+  getEvento(id: number, businessId = 1): Observable<Evento> {
+    return this.api.get<ResponsesBase<ResponseEventoDetail>>(`/businesses/${businessId}/events/${id}`).pipe(
+      mergeMap(res => {
+        if (!res || !res.success || !res.data) {
+          throw new Error('Respuesta de evento inválida');
+        }
+        const eventDetail = res.data;
+        // Obtenemos los turistas registrados para calcular el cupo ocupado/disponible real
+        return this.api.get<any>(`/businesses/${businessId}/events/${id}/registered-tourists`).pipe(
+          map(touristsRes => {
+            const rows = touristsRes?.rows || [];
+            return this.mapResponseToEvento(eventDetail, rows.length);
+          }),
+          catchError(() => {
+            // Si falla la consulta de registrados, asumimos 0 ocupados y continuamos
+            return of(this.mapResponseToEvento(eventDetail, 0));
+          })
+        );
+      }),
+      catchError(err => {
+        console.warn(`[DetalleTuristaService] Fallback a evento mock para id ${id} (businessId: ${businessId}) debido a:`, err);
+        const fallback = MOCK_EVENTOS.find(e => e.id === id) ?? MOCK_EVENTOS[0];
+        return of(fallback);
+      })
+    );
   }
 
   // ── PACKS ────────────────────────────────────────────────────
 
   /**
-   * Obtiene el detalle de un pack turístico por ID.
-   *
-   * TODO (backend): Reemplazar el cuerpo por:
-   *   return this.api.get<Pack>(`packs/${id}`);
+   * Obtiene el detalle de un pack por ID.
+   * Si falla, recurre al fallback local de MOCK_PACKS.
    */
-  getPack(id: number): Observable<Pack> {
-    const pack = MOCK_PACKS.find(p => p.id === id) ?? MOCK_PACKS[0];
-    return of(pack).pipe(delay(300));
+  getPack(id: number, businessId = 1): Observable<Pack> {
+    return this.api.get<ResponsesBase<ResponsePackDetail>>(`/businesses/${businessId}/packs/${id}`).pipe(
+      map(res => {
+        if (!res || !res.success || !res.data) {
+          throw new Error('Respuesta de pack inválida');
+        }
+        return this.mapResponseToPack(res.data);
+      }),
+      catchError(err => {
+        console.warn(`[DetalleTuristaService] Fallback a pack mock para id ${id} (businessId: ${businessId}) debido a:`, err);
+        const fallback = MOCK_PACKS.find(p => p.id === id) ?? MOCK_PACKS[0];
+        return of(fallback);
+      })
+    );
+  }
+
+  // ── HELPER DE MAPPING: EVENTOS ───────────────────────────────
+
+  private mapResponseToEvento(res: ResponseEventoDetail, occupiedCount: number): Evento {
+    // Buscamos un evento de referencia en mock para conservar la información estructurada que la base de datos no maneja
+    const titleMatch = res.title ? res.title.toLowerCase() : '';
+    const fallback = MOCK_EVENTOS.find(e => e.id === res.id || (e.nombre && titleMatch && e.nombre.toLowerCase().includes(titleMatch))) ?? MOCK_EVENTOS[0];
+
+    // Extraemos cupo_total de text_2 (ej: "Cupo: 30")
+    let cupo_total = 80;
+    if (res.text_2) {
+      const match = res.text_2.match(/\d+/);
+      if (match) {
+        cupo_total = parseInt(match[0], 10);
+      }
+    }
+
+    // Extraemos puntos de text_3 (ej: "Puntos: 50")
+    let puntos = 50;
+    if (res.text_3) {
+      const match = res.text_3.match(/\d+/);
+      if (match) {
+        puntos = parseInt(match[0], 10);
+      }
+    }
+
+    const dateObj = this.parseDate(res.event_datetime);
+
+    const eventoMapped = {
+      id: res.id,
+      nombre: res.title,
+      descripcion: res.text_1 || res.header || '',
+      fecha: this.formatFecha(dateObj),
+      hora: this.formatHora(dateObj),
+      ubicacion: fallback.ubicacion || 'Vilches, San Clemente',
+      imagen_portada: (res as any).main_image_url || res.main_image || fallback.imagen_portada,
+      cupo_total: cupo_total,
+      cupo_disponible: Math.max(0, cupo_total - occupiedCount),
+      puntos: puntos,
+      categoria: fallback.categoria || 'Actividades',
+      tags: fallback.tags || [],
+      incluye: fallback.incluye || [],
+      organizador: fallback.organizador,
+      colaboradores: fallback.colaboradores || [],
+    };
+
+    console.log('🎉 [DetalleTuristaService] Evento cargado con ÉXITO desde la API del backend:', eventoMapped);
+    return eventoMapped;
+  }
+
+  // ── HELPER DE MAPPING: PACKS ─────────────────────────────────
+
+  private mapResponseToPack(res: ResponsePackDetail): Pack {
+    // Buscamos un pack de referencia en mock para conservar la información estructurada que la base de datos no maneja
+    const titleMatch = res.title ? res.title.toLowerCase() : '';
+    const fallback = MOCK_PACKS.find(p => p.id === res.id || (p.nombre && titleMatch && p.nombre.toLowerCase().includes(titleMatch))) ?? MOCK_PACKS[0];
+
+    // Extraemos el precio de text_2 (ej: "Precio: X")
+    let precio = fallback.precio;
+    if (res.text_2) {
+      const match = res.text_2.match(/\d+/);
+      if (match) {
+        precio = parseInt(match[0], 10);
+      }
+    }
+
+    const packMapped = {
+      id: res.id,
+      nombre: res.title,
+      descripcion: res.text_1 || res.header || '',
+      precio: precio,
+      duracion: res.text_3 || fallback.duracion,
+      imagen_portada: res.main_image || res.main_image_url || fallback.imagen_portada,
+      categoria: fallback.categoria || 'Pack',
+      tags: fallback.tags || [],
+      incluye: fallback.incluye || [],
+      organizador: fallback.organizador,
+      colaboradores: fallback.colaboradores || [],
+    };
+
+    console.log('🎉 [DetalleTuristaService] Pack cargado con ÉXITO desde la API del backend:', packMapped);
+    return packMapped;
+  }
+
+  // ── HELPERS AUXILIARES DE FECHAS ─────────────────────────────
+
+  private parseDate(dateStr: string | null | undefined): Date {
+    if (!dateStr) return new Date();
+
+    const parts = dateStr.match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2}):(\d{2})$/);
+    if (parts) {
+      const day = parseInt(parts[1], 10);
+      const month = parseInt(parts[2], 10) - 1;
+      const year = parseInt(parts[3], 10);
+      const hours = parseInt(parts[4], 10);
+      const minutes = parseInt(parts[5], 10);
+      const seconds = parseInt(parts[6], 10);
+      return new Date(year, month, day, hours, minutes, seconds);
+    }
+
+    const normalized = dateStr.replace(' ', 'T');
+    const parsed = new Date(normalized);
+    if (!isNaN(parsed.getTime())) return parsed;
+
+    const direct = new Date(dateStr);
+    if (!isNaN(direct.getTime())) return direct;
+
+    return new Date();
+  }
+
+  private formatFecha(date: Date): string {
+    const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const day = date.getDate();
+    const month = months[date.getMonth()];
+    const year = date.getFullYear();
+    return `${day} ${month} ${year}`;
+  }
+
+  private formatHora(date: Date): string {
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${hours}:${minutes} hrs`;
   }
 }

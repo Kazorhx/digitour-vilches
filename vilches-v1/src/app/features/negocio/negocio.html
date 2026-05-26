@@ -79,7 +79,7 @@
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ promo.title }}</h5>
                         <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ promo.description | slice:0:200 }}...</p>
                         <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
-                            [routerLink]="['/vilches/organizacion/pack', promo.id]">Ver Detalles</button>
+                            [routerLink]="['/vilches/organizacion/pack', promo.id]" [state]="{ source: 'negocio', businessId: n.id }">Ver Detalles</button>
                     </div>
                 </div>
             </div>
@@ -101,7 +101,7 @@
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ pack.title }}</h5>
                         <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ pack.header | slice:0:200 }}...</p>
                         <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
-                            [routerLink]="['/vilches/organizacion/pack', pack.id]">Ver Detalles</button>
+                            [routerLink]="['/vilches/organizacion/pack', pack.id]" [state]="{ source: 'negocio', businessId: n.id }">Ver Detalles</button>
                     </div>
                 </div>
             </div>
@@ -132,7 +132,7 @@
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ ev.title }}</h5>
                         <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ ev.header | slice:0:200 }}...</p>
                         <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
-                            [routerLink]="['/vilches/organizacion/evento', ev.id]">Ver Evento</button>
+                            [routerLink]="['/vilches/organizacion/evento', ev.id]" [state]="{ source: 'negocio', businessId: n.id }">Ver Evento</button>
                     </div>
                 </div>
             </div>

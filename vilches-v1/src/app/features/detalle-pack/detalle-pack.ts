@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { Pack } from '../../core/models/pack.model';
 import { DetalleTuristaService } from '../organizacion/detalle-turista.service';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
+import { Auth } from '../../core/services/auth';
 
 @Component({
   selector: 'app-detalle-pack',
@@ -26,26 +27,32 @@ export class DetallePackComponent implements OnInit {
   solicitudEnviada = false;
   solicitudError = false;
 
-  // TODO (auth): Reemplazar por this.authService.isLoggedIn()
-  isLoggedIn = false;
+  get isLoggedIn(): boolean {
+    return !!this.authService.getTourist()();
+  }
 
   constructor(
     private route: ActivatedRoute,
     private service: DetalleTuristaService,
+    private authService: Auth,
   ) {}
 
   ngOnInit(): void {
     if (history.state && history.state.source === 'negocio') {
-      this.volverUrl = '/negocio';
+      const bId = history.state.businessId;
+      this.volverUrl = bId ? `/vilches/negocio/${bId}` : '/vilches/organizacion';
     }
 
     const id = this.route.snapshot.paramMap.get('id');
-    this.service.getPack(Number(id)).subscribe({
+    const businessId = history.state?.businessId ? Number(history.state.businessId) : 1;
+    this.service.getPack(Number(id), businessId).subscribe({
       next: (data) => {
+        console.log('📦 [DetallePackComponent] Datos del pack recibidos en el componente:', data);
         this.pack = data;
         this.cargando = false;
       },
-      error: () => {
+      error: (err) => {
+        console.error('❌ [DetallePackComponent] Error recibido en el componente:', err);
         this.cargando = false;
       },
     });
