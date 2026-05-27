@@ -7,38 +7,57 @@
       <div class="swiper-slide">
         <div class="unified-grid">
 
-          <!-- Eventos - Foto 1 -->
-          <div class="unified-card"
-               style="background-image: url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80');">
-            <div class="unified-overlay">
-              <span class="banner-badge badge-eventos">Eventos</span>
-              <h3 class="banner-title">Noche de Guitarras</h3>
-              <p class="banner-date">15 Abril 2026</p>
-              <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', 1]">Ver mas &rarr;</button>
-            </div>
-          </div>
-
-          <!-- Panoramas - Foto 1 -->
-          <div class="unified-card"
-               style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80');">
-            <div class="unified-overlay">
-              <span class="banner-badge badge-panoramas">Panoramas</span>
-              <h3 class="banner-title">Cabalgata al Enladrillado</h3>
-              <p class="banner-date">Trekking Avanzado</p>
-              <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', 6]">Ver mas &rarr;</button>
-            </div>
-          </div>
-
-          <!-- Promociones - Foto 1 -->
-          <div class="unified-card"
-               style="background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80');">
-            <div class="unified-overlay">
-              <span class="banner-badge badge-promociones">Promociones</span>
-              <h3 class="banner-title">Pack Aventura Vilches</h3>
-              <p class="banner-date">Cabañas del Bosque</p>
-              <button class="banner-btn" [routerLink]="['/vilches/organizacion/pack', 1]">Ver mas &rarr;</button>
-            </div>
-          </div>
+          @for (first_event of Banner_Events(); track first_event.id)
+          {
+            @if ($first)
+            {
+              <!-- Eventos - Foto 1 -->
+              <div class="unified-card"
+                  [style.background-image]="'url(' + first_event.image_url + ')'">
+                <div class="unified-overlay">
+                  <span class="banner-badge badge-eventos">{{ first_event.label }}</span>
+                  <h3 class="banner-title">{{ first_event.title }}</h3>
+                  <p class="banner-date">{{ first_event.description }}</p>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', first_event.id]">Ver mas &rarr;</button>
+                </div>
+              </div>
+            }
+          }
+          
+          @for (first_pack of Banner_Packs(); track first_pack.id)
+          {
+            @if ($first)
+            {
+              <!-- Panoramas - Foto 1 -->
+              <div class="unified-card"
+                  [style.background-image]="'url('+ first_pack.image_url +')'">
+                <div class="unified-overlay">
+                  <span class="banner-badge badge-panoramas">{{ first_pack.label }}</span>
+                  <h3 class="banner-title">{{ first_pack.title }}</h3>
+                  <p class="banner-date">{{ first_pack.description }}</p>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', first_pack.id]">Ver mas &rarr;</button>
+                </div>
+              </div>
+            }
+          }
+          
+          @for (first_promotion of Banner_Promotions(); track first_promotion.id)
+          {
+            @if ($first)
+            {
+              <!-- Promociones - Foto 1 -->
+              <div class="unified-card"
+                  [style.background-image]="'url('+ first_promotion.image_url +')'">
+                <div class="unified-overlay">
+                  <span class="banner-badge badge-promociones">{{ first_promotion.label }}</span>
+                  <h3 class="banner-title">{{ first_promotion.title }}</h3>
+                  <p class="banner-date">{{ first_promotion.description }}</p>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/pack', first_promotion.id]">Ver mas &rarr;</button>
+                </div>
+              </div>
+            }
+          }
+          
 
         </div>
       </div>
@@ -47,38 +66,57 @@
       <div class="swiper-slide">
         <div class="unified-grid">
 
-          <!-- Eventos - Foto 2 -->
-          <div class="unified-card"
-               style="background-image: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80');">
-            <div class="unified-overlay">
-              <span class="banner-badge badge-eventos">Eventos</span>
-              <h3 class="banner-title">Menú Degustación</h3>
-              <p class="banner-date">19 Abril 2026</p>
-              <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', 2]">Ver mas &rarr;</button>
-            </div>
-          </div>
-
-          <!-- Panoramas - Foto 2 -->
-          <div class="unified-card"
-               style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=900&q=80');">
-            <div class="unified-overlay">
-              <span class="banner-badge badge-panoramas">Panoramas</span>
-              <h3 class="banner-title">Trekking "El Peumo"</h3>
-              <p class="banner-date">Senderismo Familiar</p>
-              <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', 3]">Ver mas &rarr;</button>
-            </div>
-          </div>
-
-          <!-- Promociones - Foto 2 -->
-          <div class="unified-card"
-               style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80');">
-            <div class="unified-overlay">
-              <span class="banner-badge badge-promociones">Promociones</span>
-              <h3 class="banner-title">Escapada Fin de Semana</h3>
-              <p class="banner-date">Descanso y Naturaleza</p>
-              <button class="banner-btn" [routerLink]="['/vilches/organizacion/pack', 2]">Ver mas &rarr;</button>
-            </div>
-          </div>
+          @for (events of Banner_Events(); track events.id)
+          {
+            @if (!$first)
+            {
+              <!-- Eventos - Foto 2 -->
+              <div class="unified-card"
+                  [style.background-image]="' url(' + events.image_url + ')'">
+                <div class="unified-overlay">
+                  <span class="banner-badge badge-eventos">{{ events.label }}</span>
+                  <h3 class="banner-title">{{ events.title }}</h3>
+                  <p class="banner-date">{{ events.description }}</p>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', events.id]">Ver mas &rarr;</button>
+                </div>
+              </div>
+            }
+          }
+          
+          @for (packs of Banner_Packs(); track packs.id)
+          {
+            @if (!$first)
+            {
+              <!-- Panoramas - Foto 2 -->
+              <div class="unified-card"
+                  [style.background-image]="'url('+ packs.image_url +')'">
+                <div class="unified-overlay">
+                  <span class="banner-badge badge-panoramas">{{ packs.label }}</span>
+                  <h3 class="banner-title">{{ packs.title }}</h3>
+                  <p class="banner-date">{{ packs.description }}</p>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', packs.id]">Ver mas &rarr;</button>
+                </div>
+              </div>
+            }
+          }
+          
+          @for (first_promotion of Banner_Promotions(); track first_promotion.id)
+          {
+            @if (!$first)
+            {
+              <!-- Promociones - Foto 2 -->
+              <div class="unified-card"
+                  style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80');">
+                <div class="unified-overlay">
+                  <span class="banner-badge badge-promociones">Promociones</span>
+                  <h3 class="banner-title">Escapada Fin de Semana</h3>
+                  <p class="banner-date">Descanso y Naturaleza</p>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/pack', 2]">Ver mas &rarr;</button>
+                </div>
+              </div>
+            }
+          }
+          
 
         </div>
       </div>

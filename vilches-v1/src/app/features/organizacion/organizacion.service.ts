@@ -3,9 +3,12 @@ import { Observable, of } from 'rxjs';
 import { delay } from 'rxjs/operators';
 import { ResponsesBase } from '../../core/responses/responses-base';
 import { ResponsesPublicBusinessProfile } from './responses/organizacion-responses';
+import { ResponsesBanner } from './responses/banner-responses';
 import { map } from 'rxjs/operators';
 import { PublicBusinessProfileMappers } from './mappers/organizacion-mappers';
+import { BannerMappers } from './mappers/banner-mappers';
 import { PublicBusinessProfile } from './models/organizacion.model';
+import { BannerModel } from './models/banner.model';
 import { Api } from '../../core/services/api';
 
 @Injectable({
@@ -15,6 +18,7 @@ export class OrganizacionService {
   private api = inject(Api);
 
   private Base_Path = '/businesses/profiles';
+  private Base_Path_Banner = '/organizations';
 
   constructor() { }
 
@@ -27,8 +31,19 @@ export class OrganizacionService {
     return this.api.get<ResponsesBase<ResponsesPublicBusinessProfile[]>>(`${this.Base_Path}`)
     .pipe(
       map(get_public_business_profile => ({
-        ...get_public_business_profile, data: PublicBusinessProfileMappers.FromResponsesToModelPublicBusinessProfileIndex(get_public_business_profile.data)
-      })
+          ...get_public_business_profile, data: PublicBusinessProfileMappers.FromResponsesToModelPublicBusinessProfileIndex(get_public_business_profile.data)
+        })
+      )
+    );
+  }
+
+  getBanner(): Observable<ResponsesBase<BannerModel>>
+  {
+    return this.api.get<ResponsesBase<ResponsesBanner>>(`${this.Base_Path_Banner}/1/home-items`)
+    .pipe(
+      map(get_banner => ({
+          ...get_banner, data: BannerMappers.FromResponseToModelBanner(get_banner.data)
+        })
       )
     );
   }

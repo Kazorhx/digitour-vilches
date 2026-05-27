@@ -296,7 +296,7 @@ export class IndexAdminZone{
 
       columnDefs: [
         {
-          targets: 5,
+          targets: 4,
           orderable: false
         }
       ],

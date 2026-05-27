@@ -70,13 +70,19 @@
                                 <tr>
                                     @for (column of users_columns(); track $index)
                                     {
-                                        <th class="text-center">{{ column.label }}</th>
+                                        @if (!$first)
+                                        {
+                                            <th class="text-center">{{ column.label }}</th>
+                                        }
                                     }
                                 </tr>
                                 <tr>
                                     @for (column of users_columns(); track $index)
                                     {
-                                        <th>{{ column.label }}</th>
+                                        @if (!$first)
+                                        {
+                                            <th>{{ column.label }}</th>
+                                        }
                                     }
                                 </tr>
                             </thead>
@@ -84,7 +90,7 @@
                                 @for (user of users_rows(); track user.id)
                                 {
                                     <tr>
-                                        <td class="text-center"> {{ user.id }} </td>
+                                        <!-- <td class="text-center"> {{ user.id }} </td> -->
                                         <td class="text-center"> {{ user.name || '-' }} </td>
                                         <td class="text-center"> {{ user.phone || '-' }} </td>
                                         <td class="text-center"> {{ user.email }} </td>
