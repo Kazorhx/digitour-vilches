@@ -1,5 +1,50 @@
 /* ── Detalle Evento — Estilos propios ──────────────────────── */
 
+/* Tabs */
+.de-tab-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #e9ecef;
+  margin-bottom: 1.5rem;
+}
+
+.de-tab-btn {
+  background: none;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #6c757d;
+  cursor: pointer;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s ease;
+}
+
+.de-tab-btn:hover {
+  color: #198754;
+}
+
+.de-tab-btn.active {
+  color: #198754;
+  font-weight: 700;
+  border-bottom-color: #198754;
+}
+
+.de-avatar-fallback {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+  border: 2px solid #198754;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #198754;
+  flex-shrink: 0;
+}
+
 /* Hero */
 .de-hero {
   position: relative;

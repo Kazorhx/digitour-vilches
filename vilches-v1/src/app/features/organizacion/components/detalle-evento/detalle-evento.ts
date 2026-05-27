@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Evento } from '../../../../core/models/evento.model';
@@ -16,6 +16,9 @@ export class DetalleEventoComponent implements OnInit {
 
   evento: Evento | null = null;
   cargando = true;
+  tabActiva: 'descripcion' | 'organizador' = 'descripcion';
+  businessId: number = 1;
+  negocioData = signal<any>(null);
 
   get isLoggedIn(): boolean {
     return !!this.authService.getTourist()();
@@ -29,8 +32,19 @@ export class DetalleEventoComponent implements OnInit {
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
-    const businessId = history.state?.businessId ? Number(history.state.businessId) : 1;
-    this.service.getEvento(Number(id), businessId).subscribe({
+    this.businessId = history.state?.businessId ? Number(history.state.businessId) : 1;
+    
+    // Fetch business details
+    this.service.getBusiness(this.businessId).subscribe({
+      next: (biz) => {
+        this.negocioData.set(biz);
+      },
+      error: (err) => {
+        console.error('Error fetching business for detail view:', err);
+      }
+    });
+
+    this.service.getEvento(Number(id), this.businessId).subscribe({
       next: (data) => {
         this.evento = data;
         this.cargando = false;
@@ -49,5 +63,16 @@ export class DetalleEventoComponent implements OnInit {
   get porcentajeCupo(): number {
     if (!this.evento || this.evento.cupo_total === 0) return 0;
     return Math.round((this.cupoOcupado / this.evento.cupo_total) * 100);
+  }
+
+  onAvatarError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    img.style.display = 'none';
+    const fallback = img.nextElementSibling as HTMLElement;
+    if (fallback) fallback.style.display = 'flex';
+  }
+
+  seleccionarTab(tab: 'descripcion' | 'organizador'): void {
+    this.tabActiva = tab;
   }
 }

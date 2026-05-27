@@ -7,7 +7,7 @@
         <p class="text-secondary mb-0">Cabañas del Bosque Vilches · Gestiona descuentos y beneficios para incentivar ventas</p>
       </div>
       <div>
-        <button class="btn btn-primary px-4 py-2" data-bs-toggle="modal" data-bs-target="#modalPromocion"><i class="ri-add-line me-1"></i>Crear promoción</button>
+        <button class="btn btn-primary px-4 py-2" (click)="abrirModalCrear()"><i class="ri-add-line me-1"></i>Crear promoción</button>
       </div>
     </div>
 
@@ -17,20 +17,31 @@
         <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
           <div class="card-body p-4">
             <div class="d-flex justify-content-between mb-2">
-              <span class="badge badge-success">Promoción</span>
+              <span class="badge" style="background:#dcfce7;color:#15803d">Promoción</span>
               <div class="d-flex gap-1">
-                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalPromocion"><i class="ri-edit-line"></i></button>
-                <button class="btn btn-danger btn-sm"><i class="ri-delete-bin-line"></i></button>
+                <button class="btn btn-primary btn-sm" (click)="abrirModalEditar(promo)"><i class="ri-edit-line"></i></button>
+                <button class="btn btn-danger btn-sm" (click)="eliminarPromocion(promo.id)"><i class="ri-delete-bin-line"></i></button>
               </div>
             </div>
-            <h5 class="fw-bold mt-2 mb-1">{{ promo.titulo }}</h5>
-            <p class="text-muted mb-3" style="font-size:.82rem">{{ promo.encabezado }}</p>
-            <div class="text-center p-3 mb-3 rounded" style="background:#f8f9fa">
-              <h2 class="text-primary fw-bold mb-0">{{ promo.texto1 }}</h2>
-              <small class="text-muted">{{ promo.texto2 }}</small>
+            
+            <div class="text-center mb-3" *ngIf="promo.imagenPrincipalUrl">
+              <img [src]="promo.imagenPrincipalUrl" alt="Imagen de la promoción" class="img-fluid rounded-4 shadow-sm" style="height: 180px; object-fit: cover; width: 100%;">
             </div>
-            <div class="d-flex align-items-center justify-content-between mb-1">
-              <small class="text-muted">{{ promo.texto3 }}</small>
+            <div class="text-center mb-3 p-4 rounded-4" style="background: #f8f9fa;" *ngIf="!promo.imagenPrincipalUrl">
+              <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
+            </div>
+
+            <h5 class="fw-bold mt-2 mb-1">{{ promo.titulo }}</h5>
+            <p class="text-secondary mb-3" style="font-size: 0.9rem; line-height: 1.5;">{{ promo.texto1 }}</p>
+
+            <div class="p-3 mb-2 rounded-3" style="background:#f8f9fa; border-left: 4px solid #10b981;" *ngIf="promo.texto2">
+              <p class="text-dark mb-0 fw-medium" style="font-size: 0.85rem;">{{ promo.texto2 }}</p>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mt-3" *ngIf="promo.texto3">
+              <span class="badge rounded-pill bg-light text-dark border px-3 py-2">
+                <i class="ri-copper-coin-line text-warning me-1"></i>{{ promo.texto3 }} Puntos
+              </span>
             </div>
           </div>
         </div>
@@ -49,68 +60,40 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header bg-primary">
-        <h5 class="modal-title text-white"><i class="ri-price-tag-3-line me-2"></i>Nueva Promoción</h5>
+        <h5 class="modal-title text-white" id="modalPromoTitle"><i class="ri-price-tag-3-line me-2"></i>Nueva Promoción</h5>
         <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
-      <form class="needs-validation" novalidate>
+      <form class="needs-validation" id="formPromo" novalidate>
         <div class="modal-body p-4 modal-animated">
           <div class="form-group mb-3">
             <label class="control-label">Título de la promoción</label>
-            <input class="form-control" placeholder="Ej: 2x1 Noche de Cabañas" required>
+            <input class="form-control" id="promoTituloInput" placeholder="Ej: Promo Piscinas" required #promoTitulo>
             <div class="invalid-feedback">Debes ingresar el título de la promoción.</div>
           </div>
           <div class="form-group mb-3">
             <label class="control-label">Descripción</label>
-            <textarea class="form-control" rows="2" placeholder="Condiciones de la promoción..." required></textarea>
+            <textarea class="form-control" id="promoDescripcionInput" rows="2" placeholder="Ej: Piscinas a mitad de precio" required #promoDescripcion></textarea>
             <div class="invalid-feedback">Debes ingresar una descripción.</div>
           </div>
-          <div class="row">
-            <div class="col-6">
-              <div class="form-group mb-3">
-                <label class="control-label">Tipo de descuento</label>
-                <select class="form-control" required>
-                  <option value="">Seleccionar...</option>
-                  <option>Porcentaje (%)</option>
-                  <option>Monto fijo ($)</option>
-                  <option>Producto gratis</option>
-                </select>
-                <div class="invalid-feedback">Selecciona un tipo de descuento.</div>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="form-group mb-3">
-                <label class="control-label">Valor</label>
-                <input class="form-control" placeholder="Ej: 50" required>
-                <div class="invalid-feedback">Ingresa el valor del descuento.</div>
-              </div>
-            </div>
+          <div class="form-group mb-3">
+            <label class="control-label">Texto Destacado (Highlight)</label>
+            <input class="form-control" id="promoHighlightInput" placeholder="Ej: Por tan solo 60 puntos, obtén un 10% de descuento." #promoHighlight>
           </div>
-          <div class="row">
-            <div class="col-6">
-              <div class="form-group mb-3">
-                <label class="control-label">Válido desde</label>
-                <input class="form-control" type="date" required>
-                <div class="invalid-feedback">Selecciona la fecha de inicio.</div>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="form-group mb-3">
-                <label class="control-label">Válido hasta</label>
-                <input class="form-control" type="date" required>
-                <div class="invalid-feedback">Selecciona la fecha de término.</div>
-              </div>
-            </div>
+          <div class="form-group mb-3">
+            <label class="control-label">Puntos Requeridos</label>
+            <input class="form-control" id="promoPuntosInput" type="number" placeholder="Ej: 60" #promoPuntos>
           </div>
           <div class="form-group">
-            <label class="control-label">Usos máximos</label>
-            <input class="form-control" type="number" placeholder="Dejar vacío = ilimitado">
+            <label class="control-label">Imagen de la promoción (Opcional si es edición)</label>
+            <input class="form-control" id="promoImagenInput" type="file" accept="image/*" #promoImagen>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-primary" onclick="const f=this.closest('form');f.classList.add('was-validated');if(!f.checkValidity()){return;}bootstrap.Modal.getInstance(this.closest('.modal')).hide();"><i class="ri-save-line me-1"></i>Guardar</button>
+          <button type="button" class="btn btn-primary" (click)="guardarPromocion(promoTitulo, promoDescripcion, promoHighlight, promoPuntos, promoImagen)"><i class="ri-save-line me-1"></i>Guardar</button>
         </div>
       </form>
     </div>
   </div>
 </div>
+

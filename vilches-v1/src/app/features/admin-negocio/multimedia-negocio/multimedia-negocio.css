@@ -129,3 +129,21 @@
   box-shadow: 0 4px 12px rgba(0,0,0,0.04);
   background: #ffffff;
 }
+
+/* Vista Previa Estilo Ventana de Navegador */
+.preview-device {
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  background: #ffffff;
+}
+
+.preview-device:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 32px rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.preview-device:hover .preview-img {
+  transform: scale(1.04) !important;
+}
+

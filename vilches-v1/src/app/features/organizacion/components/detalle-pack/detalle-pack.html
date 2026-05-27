@@ -40,85 +40,97 @@
 
           <!-- Metadatos -->
           <div class="row g-3 mb-4">
-            <div class="col-sm-6 col-md-4">
+            <div class="col-sm-12">
               <div class="dp-meta-item">
-                <i class="ri-time-line"></i>
-                <span><strong>Duración:</strong> {{ pack.duracion }}</span>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4">
-              <div class="dp-meta-item">
-                <i class="ri-wallet-3-line"></i>
-                <span><strong>Precio:</strong> {{ precioFormateado }} / persona</span>
-              </div>
-            </div>
-            <div class="col-sm-6 col-md-4">
-              <div class="dp-meta-item">
-                <i class="ri-star-line"></i>
-                <span><strong>Puntos DigiTour:</strong> +100 pts</span>
+                <i class="ri-map-pin-line"></i>
+                <span><strong>Ubicación:</strong> {{ pack.ubicacion }}</span>
               </div>
             </div>
           </div>
 
-          <!-- Descripción -->
-          <h5 class="fw-bold text-dark mb-2"><i class="ri-article-line text-success me-2"></i>Descripción</h5>
-          <p class="text-secondary mb-4" style="line-height: 1.75; font-size: 1rem;">
-            {{ pack.descripcion }}
-          </p>
-
-          <!-- Lo que incluye -->
-          <h5 class="fw-bold text-dark mb-3"><i class="ri-check-double-line text-success me-2"></i>¿Qué incluye?</h5>
-          <ul class="dp-incluye list-unstyled mb-4">
-            <li *ngFor="let item of pack.incluye">
-              <i class="ri-checkbox-circle-fill"></i>
-              {{ item }}
-            </li>
-          </ul>
-
-          <!-- Palabras clave -->
-          <h5 class="fw-bold text-dark mb-2"><i class="ri-price-tag-3-line text-success me-2"></i>Palabras clave</h5>
-          <div class="mb-5">
-            <span class="dp-tag" *ngFor="let tag of pack.tags"># {{ tag }}</span>
+          <!-- ── TABS DE CONTENIDO ─────────────────────────── -->
+          <div class="dp-tab-nav mb-0">
+            <button class="dp-tab-btn" [class.active]="tabActiva === 'descripcion'"
+              (click)="seleccionarTab('descripcion')">
+              <i class="ri-article-line me-1"></i>Descripción
+            </button>
+            <button class="dp-tab-btn" [class.active]="tabActiva === 'organizador'"
+              (click)="seleccionarTab('organizador')">
+              <i class="ri-store-2-line me-1"></i>Organizadores
+            </button>
           </div>
 
-          <!-- ── 3. REDES SOCIALES DEL ORGANIZADOR ───────────── -->
-          <div class="dp-org-card mb-4">
-            <h5 class="fw-bold text-dark mb-3">
-              <i class="ri-share-line text-success me-2"></i>Conéctate con el organizador
-            </h5>
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <img [src]="pack.organizador.avatar" [alt]="pack.organizador.nombre" class="dp-org-avatar">
-              <div>
-                <div class="fw-bold text-dark">{{ pack.organizador.nombre }}</div>
-                <div class="text-secondary" style="font-size: 0.88rem;">{{ pack.organizador.descripcion }}</div>
+          <!-- TAB: Descripción -->
+          <div *ngIf="tabActiva === 'descripcion'" class="pt-4 pb-2">
+            <p class="text-secondary mb-4" style="line-height: 1.75; font-size: 1rem;">
+              {{ pack.descripcion }}
+            </p>
+
+            <!-- Lo que incluye -->
+            <h5 class="fw-bold text-dark mb-3"><i class="ri-check-double-line text-success me-2"></i>¿Qué incluye?</h5>
+            <ul class="dp-incluye list-unstyled mb-4">
+              <li *ngFor="let item of pack.incluye">
+                <i class="ri-checkbox-circle-fill"></i>
+                {{ item }}
+              </li>
+            </ul>
+
+            <!-- Palabras clave -->
+            <h5 class="fw-bold text-dark mb-2"><i class="ri-price-tag-3-line text-success me-2"></i>Palabras clave</h5>
+            <div class="mb-5">
+              <span class="dp-tag" *ngFor="let tag of pack.tags"># {{ tag }}</span>
+            </div>
+          </div>
+
+          <!-- TAB: Organizadores -->
+          <div *ngIf="tabActiva === 'organizador'" class="pt-4 pb-2">
+            <!-- Business Card -->
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-light">
+              <div class="row g-0">
+                <div class="col-md-4" style="min-height: 150px; position: relative;">
+                  <img [src]="negocioData()?.profile?.header_image_url || 'assets/images/page-img/cabins.png'" 
+                       alt="Imagen del negocio" 
+                       class="img-fluid w-100 h-100" 
+                       style="object-fit: cover; position: absolute; top: 0; left: 0;">
+                </div>
+                <div class="col-md-8">
+                  <div class="card-body p-4 d-flex flex-column justify-content-between h-100">
+                    <div>
+                      <span class="badge bg-success mb-2" style="font-size: 0.75rem;">Organizador</span>
+                      <h4 class="card-title fw-bold text-dark mb-1">{{ negocioData()?.profile?.title }}</h4>
+                      <p class="card-text text-muted italic-slogan mb-3" style="font-size: 0.95rem; font-style: italic;">
+                        "{{ negocioData()?.profile?.header }}"
+                      </p>
+                    </div>
+                    <div>
+                      <a [routerLink]="['/vilches/negocio', businessId]" class="btn btn-success px-4 py-2 rounded-pill fw-semibold text-white shadow-sm hover-grow">
+                        <i class="ri-arrow-right-line me-1"></i>Conocer negocio
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="d-flex gap-2 flex-wrap">
-              <a *ngIf="pack.organizador.instagram" [href]="pack.organizador.instagram"
-                 target="_blank" class="btn btn-sm dp-btn-ig px-3" style="border-radius: 8px;">
-                <i class="ri-instagram-line me-1"></i>Instagram
-              </a>
-              <a *ngIf="pack.organizador.facebook" [href]="pack.organizador.facebook"
-                 target="_blank" class="btn btn-sm dp-btn-fb px-3" style="border-radius: 8px;">
-                <i class="ri-facebook-fill me-1"></i>Facebook
-              </a>
-              <a *ngIf="pack.organizador.whatsapp" [href]="pack.organizador.whatsapp"
-                 target="_blank" class="btn btn-sm dp-btn-wa px-3" style="border-radius: 8px;">
-                <i class="ri-whatsapp-line me-1"></i>WhatsApp
-              </a>
-            </div>
-          </div>
 
-          <!-- ── 4. COLABORADORES ─────────────────────────────── -->
-          <h5 class="fw-bold text-dark mb-3">
-            <i class="ri-team-line text-success me-2"></i>Organizadores y colaboradores
-          </h5>
-          <div class="d-flex flex-wrap gap-3 mb-2">
-            <div *ngFor="let colab of pack.colaboradores"
-                 class="text-center" style="min-width: 90px;">
-              <img [src]="colab.avatar" [alt]="colab.nombre" class="dp-colab-avatar mb-1">
-              <div class="fw-semibold" style="font-size: 0.82rem;">{{ colab.nombre }}</div>
-              <div class="text-muted" style="font-size: 0.75rem;">{{ colab.rol }}</div>
+            <!-- Collaborators inside tab -->
+            <div class="mt-4" *ngIf="pack.colaboradores && pack.colaboradores.length > 0">
+              <h6 class="fw-bold text-dark mb-3">
+                <i class="ri-team-line text-success me-2"></i>Equipo y Colaboradores
+              </h6>
+              <div class="d-flex flex-wrap gap-4">
+                <div *ngFor="let colab of pack.colaboradores" class="text-center" style="min-width: 80px;">
+                  <!-- Avatar con fallback -->
+                  <div class="d-flex justify-content-center mb-2">
+                    <img [src]="colab.avatar" [alt]="colab.nombre" class="dp-colab-avatar"
+                      (error)="onAvatarError($event)">
+                    <div class="dp-avatar-fallback" style="display:none">
+                      <i class="ri-user-3-line"></i>
+                    </div>
+                  </div>
+                  <div class="fw-semibold text-dark" style="font-size: 0.82rem;">{{ colab.nombre }}</div>
+                  <div class="text-muted" style="font-size: 0.75rem;">{{ colab.rol }}</div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -127,20 +139,13 @@
         <!-- ── Col Derecha: Panel de acción ──────────────────── -->
         <div class="col-lg-4">
           <div class="dp-panel">
-            <div class="text-center mb-2">
-              <div class="dp-precio">{{ precioFormateado }}</div>
-              <small class="text-muted">por persona</small>
-            </div>
-            <div class="text-center mb-3">
-              <span class="badge bg-success px-3 py-2" style="font-size: 0.85rem; border-radius: 8px;">
-                <i class="ri-star-fill me-1"></i>+100 puntos DigiTour
-              </span>
+            <!-- Generic Text -->
+            <div class="p-3 mb-3 rounded-4 bg-light text-secondary" style="font-size: 0.95rem; line-height: 1.6;">
+              <i class="ri-information-line text-success me-1" style="font-size: 1.1rem;"></i>
+              {{ pack.texto_generico }}
             </div>
 
             <hr class="my-3">
-            <div class="dp-meta-item mb-2">
-              <i class="ri-time-line"></i>{{ pack.duracion }}
-            </div>
             <div class="dp-meta-item mb-3">
               <i class="ri-suitcase-line"></i>{{ pack.categoria }}
             </div>

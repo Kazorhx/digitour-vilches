@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -19,6 +19,8 @@ export class DetallePackComponent implements OnInit {
   pack: Pack | null = null;
   cargando = true;
   tabActiva: 'descripcion' | 'incluye' | 'organizador' = 'descripcion';
+  businessId: number = 1;
+  negocioData = signal<any>(null);
 
   volverUrl: string = '/vilches/organizacion';
 
@@ -44,8 +46,19 @@ export class DetallePackComponent implements OnInit {
     }
 
     const id = this.route.snapshot.paramMap.get('id');
-    const businessId = history.state?.businessId ? Number(history.state.businessId) : 1;
-    this.service.getPack(Number(id), businessId).subscribe({
+    this.businessId = history.state?.businessId ? Number(history.state.businessId) : 1;
+    
+    // Fetch business details
+    this.service.getBusiness(this.businessId).subscribe({
+      next: (biz) => {
+        this.negocioData.set(biz);
+      },
+      error: (err) => {
+        console.error('Error fetching business for pack detail view:', err);
+      }
+    });
+
+    this.service.getPack(Number(id), this.businessId).subscribe({
       next: (data) => {
         console.log('📦 [DetallePackComponent] Datos del pack recibidos en el componente:', data);
         this.pack = data;

@@ -7,6 +7,7 @@ export interface ResponsePromocionesList {
     text_3: string | null;
     slug: string;
     main_image: string | null;
+    main_image_url?: string | null;
 }
 
 export interface ResponsePromocionDetail {
@@ -18,4 +19,5 @@ export interface ResponsePromocionDetail {
     text_3: string | null;
     slug: string;
     main_image: string | null;
+    main_image_url?: string | null;
 }

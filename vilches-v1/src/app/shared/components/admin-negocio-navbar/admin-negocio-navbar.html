@@ -9,6 +9,13 @@
                         <i class="las la-home"></i><span>Inicio (Dashboard)</span>
                     </a>
                 </li>
+                <!-- Ver Mi Negocio Público Link (CTA Destacado) -->
+                <li class="sidebar-cta-container px-3 my-2 text-center">
+                    <a [routerLink]="['/vilches/negocio', 1]" target="_blank" class="sidebar-cta-btn d-flex align-items-center justify-content-center gap-2">
+                        <i class="las la-external-link-alt" style="font-size: 1.1rem; color: #ffffff !important;"></i>
+                        <span style="color: #ffffff !important;">Ir a mi negocio</span>
+                    </a>
+                </li>
                 <li routerLinkActive="active">
                     <a routerLink="/vilches/admin-negocio/info" class=" ">
                         <i class="las la-info-circle"></i><span>Información General</span>

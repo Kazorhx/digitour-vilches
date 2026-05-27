@@ -34,3 +34,42 @@
     width: 100px;
     margin-right: -24px;
 }
+
+/* --- Botón destacado en barra lateral --- */
+.sidebar-cta-btn {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 10px 16px !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.sidebar-cta-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35) !important;
+    opacity: 0.95 !important;
+}
+
+/* Ocultar el botón lateral por defecto (ej. cuando la sidebar está contraída) */
+::ng-deep .sidebar-cta-container {
+    display: none !important;
+}
+
+/* Escritorio (> 991px): Mostrar cuando el sidebar está abierto (cuando body NO tiene la clase .sidebar-main) */
+@media (min-width: 992px) {
+    ::ng-deep body:not(.sidebar-main) .sidebar-cta-container {
+        display: block !important;
+    }
+}
+
+/* Móviles (<= 991px): Mostrar cuando el sidebar entra al lienzo (cuando body SÍ tiene la clase .sidebar-main) */
+@media (max-width: 991px) {
+    ::ng-deep body.sidebar-main .sidebar-cta-container {
+        display: block !important;
+    }
+}
+
+

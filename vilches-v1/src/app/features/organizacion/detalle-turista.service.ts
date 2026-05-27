@@ -253,40 +253,83 @@ export class DetalleTuristaService {
     );
   }
 
+  getBusiness(businessId: number): Observable<any> {
+    return this.api.get<any>(`/businesses/${businessId}/public-profile`).pipe(
+      map(res => {
+        if (!res || !res.success || !res.data) {
+          throw new Error('Respuesta de negocio inválida');
+        }
+        const data = res.data;
+        const profile = data.profile || {};
+        return {
+          id: data.id,
+          organization: data.organization,
+          category: data.category,
+          status: data.status,
+          profile: {
+            title: profile.title || 'Negocio Local',
+            header: profile.header || 'Disfruta de Vilches',
+            text_1: profile.text_1 || '',
+            text_2: profile.text_2 || null,
+            text_3: profile.text_3 || null,
+            contact_details: profile.contact_details || '',
+            social_media: profile.social_media || '',
+            header_image_url: profile.header_image_url || 'assets/images/page-img/cabins.png',
+            gallery_images: profile.gallery_images || [],
+            slug: profile.slug || ''
+          }
+        };
+      }),
+      catchError(err => {
+        console.warn(`[DetalleTuristaService] Fallback a negocio mock para id ${businessId} debido a:`, err);
+        return of({
+          id: businessId,
+          organization: 'Cabañas del Bosque Vilches',
+          category: 'Alojamiento',
+          status: true,
+          profile: {
+            title: 'Cabañas del Bosque Vilches',
+            header: 'Emprendimiento local comprometido con el turismo sustentable del Maule.',
+            text_1: 'Cabañas totalmente equipadas inmersas en el bosque nativo de Vilches.',
+            contact_details: '',
+            social_media: '',
+            header_image_url: 'assets/images/page-img/cabins.png',
+            gallery_images: [],
+            slug: 'cabanas-del-bosque-vilches'
+          }
+        });
+      })
+    );
+  }
+
   // ── HELPER DE MAPPING: EVENTOS ───────────────────────────────
 
   private mapResponseToEvento(res: ResponseEventoDetail, occupiedCount: number): Evento {
-    // Buscamos un evento de referencia en mock para conservar la información estructurada que la base de datos no maneja
     const titleMatch = res.title ? res.title.toLowerCase() : '';
     const fallback = MOCK_EVENTOS.find(e => e.id === res.id || (e.nombre && titleMatch && e.nombre.toLowerCase().includes(titleMatch))) ?? MOCK_EVENTOS[0];
 
-    // Extraemos cupo_total de text_2 (ej: "Cupo: 30")
-    let cupo_total = 80;
-    if (res.text_2) {
-      const match = res.text_2.match(/\d+/);
-      if (match) {
-        cupo_total = parseInt(match[0], 10);
-      }
-    }
+    // Para eventos, cupo_total se puede leer de fallback o ser 80 por defecto
+    const cupo_total = fallback.cupo_total || 80;
 
-    // Extraemos puntos de text_3 (ej: "Puntos: 50")
-    let puntos = 50;
+    // Puntos se leen de text_3
+    let puntos = fallback.puntos || 50;
     if (res.text_3) {
-      const match = res.text_3.match(/\d+/);
-      if (match) {
-        puntos = parseInt(match[0], 10);
+      const parsedPuntos = parseInt(res.text_3, 10);
+      if (!isNaN(parsedPuntos)) {
+        puntos = parsedPuntos;
       }
     }
 
     const dateObj = this.parseDate(res.event_datetime);
 
-    const eventoMapped = {
+    const eventoMapped: Evento = {
       id: res.id,
       nombre: res.title,
-      descripcion: res.text_1 || res.header || '',
+      eslogan: res.header || '',
+      descripcion: res.text_1 || '',
       fecha: this.formatFecha(dateObj),
       hora: this.formatHora(dateObj),
-      ubicacion: fallback.ubicacion || 'Vilches, San Clemente',
+      ubicacion: res.text_2 || fallback.ubicacion || 'Vilches, San Clemente',
       imagen_portada: (res as any).main_image_url || res.main_image || fallback.imagen_portada,
       cupo_total: cupo_total,
       cupo_disponible: Math.max(0, cupo_total - occupiedCount),
@@ -305,25 +348,18 @@ export class DetalleTuristaService {
   // ── HELPER DE MAPPING: PACKS ─────────────────────────────────
 
   private mapResponseToPack(res: ResponsePackDetail): Pack {
-    // Buscamos un pack de referencia en mock para conservar la información estructurada que la base de datos no maneja
     const titleMatch = res.title ? res.title.toLowerCase() : '';
     const fallback = MOCK_PACKS.find(p => p.id === res.id || (p.nombre && titleMatch && p.nombre.toLowerCase().includes(titleMatch))) ?? MOCK_PACKS[0];
 
-    // Extraemos el precio de text_2 (ej: "Precio: X")
-    let precio = fallback.precio;
-    if (res.text_2) {
-      const match = res.text_2.match(/\d+/);
-      if (match) {
-        precio = parseInt(match[0], 10);
-      }
-    }
-
-    const packMapped = {
+    const packMapped: Pack = {
       id: res.id,
       nombre: res.title,
-      descripcion: res.text_1 || res.header || '',
-      precio: precio,
-      duracion: res.text_3 || fallback.duracion,
+      eslogan: res.header || '',
+      descripcion: res.text_1 || '',
+      precio: fallback.precio, // Precio y duración fijos de fallback o genéricos
+      duracion: fallback.duracion,
+      ubicacion: res.text_2 || fallback.ubicacion || 'Vilches, San Clemente',
+      texto_generico: res.text_3 || fallback.texto_generico || 'Condiciones generales de reserva enviadas por el negocio.',
       imagen_portada: res.main_image || res.main_image_url || fallback.imagen_portada,
       categoria: fallback.categoria || 'Pack',
       tags: fallback.tags || [],

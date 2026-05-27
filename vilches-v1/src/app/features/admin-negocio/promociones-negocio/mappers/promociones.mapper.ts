@@ -12,7 +12,7 @@ export class PromocionesMapper {
             texto2: response.text_2 || undefined,
             texto3: response.text_3 || undefined,
             slug: response.slug,
-            imagenPrincipalUrl: response.main_image || undefined
+            imagenPrincipalUrl: (response as any).main_image_url || response.main_image || undefined
         };
     }
 

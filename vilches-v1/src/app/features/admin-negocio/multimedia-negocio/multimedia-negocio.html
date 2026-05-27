@@ -37,46 +37,47 @@
         </div>
       </div>
 
-      <!-- Columna Derecha: Vista Previa de la Portada en la App -->
+      <!-- Columna Derecha: Vista Previa de la Portada -->
       <div class="col-lg-6 mb-3">
-        <div class="card bg-white border-0 shadow-sm rounded-4 h-100">
+        <div class="card bg-white border-0 shadow-sm rounded-4 h-100 overflow-hidden preview-device">
           <div class="card-header bg-white border-0 pt-4 pb-2">
             <h5 class="card-title fw-bold m-0">
               <i class="ri-eye-line text-primary me-2"></i>Vista previa de portada
             </h5>
           </div>
-          <div class="card-body p-4 d-flex flex-column justify-content-center">
-            <!-- Simulación de Banner Widescreen con Overlay -->
-            <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="aspect-ratio: 1200/480; background: linear-gradient(135deg, #1e3a8a, #3b82f6); min-height: 200px;">
-              
-              <!-- Badges flotantes glassmórficos de métricas simuladas -->
-              <div class="position-absolute top-0 end-0 m-3 d-flex gap-2" style="z-index: 10;">
-                <div class="glass-metric-badge">
-                  <i class="ri-star-fill text-warning"></i> 4.9 (48)
-                </div>
-                <div class="glass-metric-badge">
-                  <i class="ri-eye-line"></i> 1.2k visitas
-                </div>
-              </div>
 
-              <!-- Overlay gradiente oscuro inferior para legibilidad -->
-              <div class="position-absolute start-0 end-0 bottom-0 top-0 d-flex flex-column justify-content-end p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0) 100%);">
-                <!-- Badge de categoría -->
-                <span class="badge bg-success mb-2" style="font-size: 0.75rem; width: fit-content; border: 1px solid rgba(255,255,255,0.25);">
-                  <i class="ri-map-pin-line me-1"></i>Vilches Alto
-                </span>
-                <!-- Nombre del negocio -->
-                <h3 class="fw-bold text-white mb-1" style="font-size: 1.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.55);">
-                  Cabañas del Bosque Vilches
+          <div class="card-body p-4 d-flex flex-column justify-content-center">
+            <!-- Portada de Negocio Simulada (Diseño Vitrina Real) -->
+            <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="aspect-ratio: 1200/520; min-height: 220px;">
+              <img [src]="negocioData()?.profile?.header_image_url || 'assets/images/page-img/profile-bg1.jpg'"
+                   alt="Imagen de portada"
+                   class="w-100 h-100 preview-img"
+                   style="object-fit: cover; transition: transform 0.5s;">
+                   
+              <!-- Gradiente de fondo oscuro y textos simulando la vitrina real -->
+              <div class="position-absolute w-100 h-100 d-flex flex-column justify-content-end p-4 text-start"
+                   style="top: 0; left: 0; background: linear-gradient(to top, rgba(6,26,15,0.85) 0%, rgba(10,40,20,0.4) 60%, rgba(0,0,0,0) 100%); z-index: 1;">
+                <p class="text-uppercase fw-semibold mb-1"
+                   style="letter-spacing: 4px; font-size: 0.65rem; color: #a8f0c0 !important; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
+                   ✦ BIENVENIDO A ✦
+                </p>
+                <h3 class="fw-black text-white m-0 text-uppercase text-truncate w-100" 
+                    style="font-family: 'Arial Black', Impact, sans-serif; font-size: 1.5rem; -webkit-text-stroke: 1px #8cf0a8; color: transparent; letter-spacing: 1px; text-shadow: 0 4px 15px rgba(140,249,168,0.15);">
+                  {{ negocioData()?.profile?.title || 'Cabañas del Bosque' }}
                 </h3>
-                <!-- Eslogan o descripción -->
-                <p class="text-white-50 small mb-0" style="text-shadow: 0 1px 2px rgba(0,0,0,0.45);">
-                  Disfruta de la naturaleza en cabañas acogedoras y senderos mágicos.
+                <p class="text-white-50 m-0 small text-truncate w-100 mt-1" style="font-style: italic; font-size: 0.8rem; color: #f8fafc !important;">
+                  {{ negocioData()?.profile?.header || 'Tu refugio en Vilches' }}
                 </p>
               </div>
+
+              <!-- Categoría en la portada -->
+              <span class="badge bg-success position-absolute top-0 start-0 m-3 shadow-sm" style="font-size: 0.7rem; z-index: 2;">
+                {{ negocioData()?.category || 'Alojamiento' }}
+              </span>
             </div>
+            
             <p class="text-muted small text-center mt-3 mb-0">
-              <i class="ri-information-line me-1"></i>Así es como los turistas verán tu imagen de portada en la aplicación móvil y web.
+              <i class="ri-information-line me-1"></i>Simulación interactiva de la portada pública en la aplicación.
             </p>
           </div>
         </div>
@@ -147,57 +148,7 @@
         </div>
       </div>
 
-      <!-- Estadísticas de Almacenamiento y Optimización -->
-      <div class="col-12 mt-2">
-        <div class="card bg-white border-0 shadow-sm rounded-4">
-          <div class="card-body p-4">
-            <div class="row g-4 align-items-center">
-              
-              <!-- Progreso de Almacenamiento -->
-              <div class="col-md-4 border-end pe-md-4">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="fw-bold text-dark"><i class="ri-hard-drive-2-line text-primary me-2"></i>Espacio Usado</span>
-                  <span class="text-secondary small fw-semibold">12.4 MB / 100 MB</span>
-                </div>
-                <div class="storage-progress mb-2">
-                  <div class="storage-progress-bar" style="width: 12.4%;"></div>
-                </div>
-                <small class="text-muted"><i class="ri-checkbox-circle-line text-success me-1"></i>Tienes espacio para unas 60 fotos más.</small>
-              </div>
 
-              <!-- Consejos Rápidos de Impacto Visual -->
-              <div class="col-md-8 ps-md-4">
-                <h6 class="fw-bold text-dark mb-3"><i class="ri-lightbulb-line text-warning me-2"></i>Consejos para destacar tu Negocio</h6>
-                <div class="row g-3">
-                  <div class="col-sm-6">
-                    <div class="tip-card h-100">
-                      <div class="d-flex gap-2">
-                        <i class="ri-smartphone-line text-primary fs-5"></i>
-                        <div>
-                          <span class="fw-semibold text-dark d-block small">Optimiza la velocidad</span>
-                          <span class="text-secondary" style="font-size: 0.75rem;">Comprime tus imágenes antes de subirlas. Esto acelera la carga en los teléfonos de los turistas.</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="tip-card h-100">
-                      <div class="d-flex gap-2">
-                        <i class="ri-customer-service-2-line text-success fs-5"></i>
-                        <div>
-                          <span class="fw-semibold text-dark d-block small">Fotos de alta demanda</span>
-                          <span class="text-secondary" style="font-size: 0.75rem;">Muestra los atractivos más consultados: tinajas de agua caliente, asaderas o terrazas con vistas a la cordillera.</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
 
     </div>
   </div>

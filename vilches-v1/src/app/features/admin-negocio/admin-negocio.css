@@ -30,3 +30,29 @@
 .bg-soft-success { background: rgba(0, 208, 148, 0.1); color: #00d094; }
 .bg-soft-warning { background: rgba(255, 151, 119, 0.1); color: #ff9777; }
 .bg-soft-info { background: rgba(61, 213, 243, 0.1); color: #3dd5f3; }
+
+/* Micro-animaciones y Utilidades */
+.hover-grow {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.hover-grow:hover {
+  transform: scale(1.03) !important;
+}
+
+/* Vista Previa Estilo Ventana de Navegador */
+.preview-device {
+  border: 1px solid rgba(0,0,0,0.08) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  background: #ffffff;
+}
+
+.preview-device:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 16px 32px rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.preview-device:hover .preview-img {
+  transform: scale(1.05) !important;
+}
+

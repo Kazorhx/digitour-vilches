@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -19,6 +19,8 @@ export class DetalleEventoComponent implements OnInit {
   evento: Evento | null = null;
   cargando = true;
   tabActiva: 'descripcion' | 'incluye' | 'organizador' = 'descripcion';
+  businessId: number = 1;
+  negocioData = signal<any>(null);
 
   volverUrl: string = '/vilches/organizacion';
 
@@ -44,8 +46,19 @@ export class DetalleEventoComponent implements OnInit {
     }
     
     const id = this.route.snapshot.paramMap.get('id');
-    const businessId = history.state?.businessId ? Number(history.state.businessId) : 1;
-    this.service.getEvento(Number(id), businessId).subscribe({
+    this.businessId = history.state?.businessId ? Number(history.state.businessId) : 1;
+    
+    // Fetch business details
+    this.service.getBusiness(this.businessId).subscribe({
+      next: (biz) => {
+        this.negocioData.set(biz);
+      },
+      error: (err) => {
+        console.error('Error fetching business for detail view:', err);
+      }
+    });
+
+    this.service.getEvento(Number(id), this.businessId).subscribe({
       next: (data) => {
         this.evento = data;
         this.cargando = false;
