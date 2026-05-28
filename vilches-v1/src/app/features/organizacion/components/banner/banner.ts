@@ -31,13 +31,13 @@ export class BannerComponent implements AfterViewInit {
     this.Banner_Service.getBanner().subscribe({
       next: (get_banner) => {
         this.Banner_Events.set(get_banner.data.events);
-        console.log(this.Banner_Events());
+        // console.log(this.Banner_Events());
 
         this.Banner_Packs.set(get_banner.data.packs);
-        console.log(this.Banner_Packs());
+        // console.log(this.Banner_Packs());
 
         this.Banner_Promotions.set(get_banner.data.promotions);
-        console.log(this.Banner_Promotions());
+        // console.log(this.Banner_Promotions());
       },
       error: (error_get_banner) => { console.log(error_get_banner); },
     });

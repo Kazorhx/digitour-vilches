@@ -1,6 +1,3 @@
-<!-- <p>login works!</p> -->
-
-
 <!-- MODAL LOGIN -->
 <div class="card-body">
     <!-- Modal -->
@@ -132,32 +129,17 @@
                                     <div class="form-group">
                                         <label class="form-label" for="exampleInputText1">Nombre Usuario</label>
                                         <input type="text" formControlName="nickname" class="form-control" [class.is-invalid]="Form_Login.get('nickname')?.invalid && Form_Login.get('nickname')?.touched" id="exampleInputText1" placeholder="Ingrese el Nombre de Usuario..." required="">
-                                        <div class="invalid-feedback">
-                                            @if (Form_Login.get('nickname')?.errors?.['required'])
-                                            {
-                                                Debes ingresar el Nombre de Usuario!
-                                            }
-                                        </div>
+                                        
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label" for="exampleInputText1">Correo</label>
                                         <input type="email" formControlName="email" class="form-control" [class.is-invalid]="Form_Login.get('email')?.invalid && Form_Login.get('email')?.touched" id="exampleInputText1" placeholder="Ingrese su correo..." required="">
-                                        <div class="invalid-feedback">
-                                            @if (Form_Login.get('email')?.errors?.['required'])
-                                            {
-                                                Debes ingresar el Correo!
-                                            }
-                                        </div>
+                                        
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label" for="exampleInputText1">Contraseña</label>
                                         <input type="password" formControlName="password" class="form-control" [class.is-invalid]="Form_Login.get('password')?.invalid && Form_Login.get('password')?.touched" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
-                                        <div class="invalid-feedback">
-                                            @if (Form_Login.get('password')?.errors?.['required'])
-                                            {
-                                                Debes ingresar la Contraseña!
-                                            }
-                                        </div>
+                                        
                                     </div>
                                     <div class="d-inline-block w-100">
                                         <div class="form-check d-inline-block mt-2 pt-1">
@@ -169,7 +151,7 @@
                                         </div>
                                     </div>
                                     <br><br>
-                                    <p id="error-login" class="text-danger"> {{ '' }} </p>
+                                    <p id="error-login" class="text-danger"> {{ error_login }} </p>
                                     <div class="sign-info">
                                         <span class="dark-color d-inline-block line-height-2"><a routerLink="/" class="text-primary" data-bs-toggle="modal" (click)="ChangeToLogin()"> Ya tengo una Cuenta! </a></span>
                                     </div>
@@ -185,22 +167,12 @@
                                     <div class="form-group">
                                         <label class="form-label" for="exampleInputText1">Correo</label>
                                         <input type="email" formControlName="email" class="form-control" [class.is-invalid]="Form_Login.get('email')?.invalid && Form_Login.get('email')?.touched" id="exampleInputText1" placeholder="Ingrese su correo..." required="">
-                                        <div class="invalid-feedback">
-                                            @if (Form_Login.get('email')?.errors?.['required'])
-                                            {
-                                                Debes ingresar el Correo!
-                                            }
-                                        </div>
+                                        
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label" for="exampleInputText1">Contraseña</label>
                                         <input type="password" formControlName="password" class="form-control" [class.is-invalid]="Form_Login.get('password')?.invalid && Form_Login.get('password')?.touched" id="exampleInputText1" placeholder="Ingrese su contraseña..." required="">
-                                        <div class="invalid-feedback">
-                                            @if (Form_Login.get('password')?.errors?.['required'])
-                                            {
-                                                Debes ingresar la Contraseña!
-                                            }
-                                        </div>
+                                        
                                     </div>
                                     
                                     <div class="d-inline-block w-100">

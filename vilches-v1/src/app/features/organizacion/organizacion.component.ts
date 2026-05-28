@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, computed, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
@@ -52,11 +52,33 @@ export class OrganizacionComponent implements OnInit {
   private Cartel_Vilches_Service = inject(CartelVilchesService);
   private http = inject(HttpClient);
 
+  public Is_Mobile = signal(window.innerWidth < 768);
   public cartel_vilches = signal<CartelVilchesModel|null>(null);
   public presentacion = signal<any>(null);
   public Public_Business_Profile = signal<PublicBusinessProfile[]>([]);
+  public Show_View_More_Button = computed(() => {
+
+    const limit = this.Is_Mobile() ? 6 : 8;
+
+    return this.Public_Business_Profile().length > limit;
+
+  });
+
+  public Visible_Business_Profile = computed(() => {
+
+    const limit = this.Is_Mobile() ? 6 : 8;
+
+    return this.Public_Business_Profile().slice(0, limit);
+
+  });
   
   message_expired: string = '';
+
+  @HostListener('window:resize')
+  onResize(): void
+  {
+    this.Is_Mobile.set(window.innerWidth < 768);
+  }
 
   ngOnInit(): void {
     this.cargarDatosAsincronos();

@@ -225,7 +225,13 @@ export class Login {
           console.log(get_register_tourist);
         }
       },
-      error: (error_register_tourist) => { console.log(error_register_tourist); }
+      error: (error_register_tourist) => {
+        // console.log(error_register_tourist);
+        this.error_login = error_register_tourist.error?.message;
+        setTimeout(() => {
+          this.error_login = '';
+        }, 3000);
+      }
     });
   }
 

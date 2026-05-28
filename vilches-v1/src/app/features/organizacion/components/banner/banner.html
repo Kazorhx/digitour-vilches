@@ -100,18 +100,18 @@
             }
           }
           
-          @for (first_promotion of Banner_Promotions(); track $index)
+          @for (promotions of Banner_Promotions(); track $index)
           {
             @if (!$first)
             {
               <!-- Promociones - Foto 2 -->
               <div class="unified-card"
-                  style="background-image: url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80');">
+                  [style.background-image]="'url(' + promotions.image_url +')'">
                 <div class="unified-overlay">
-                  <span class="banner-badge badge-promociones">Promociones</span>
-                  <h3 class="banner-title">Escapada Fin de Semana</h3>
-                  <p class="banner-date">Descanso y Naturaleza</p>
-                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/pack', 2]">Ver mas &rarr;</button>
+                  <span class="banner-badge badge-promociones">{{ promotions.label }}</span>
+                  <h3 class="banner-title">{{ promotions.title }}</h3>
+                  <p class="banner-date">{{ promotions.description }}</p>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/pack', promotions.id]">Ver mas &rarr;</button>
                 </div>
               </div>
             }

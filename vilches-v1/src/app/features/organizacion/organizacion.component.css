@@ -82,3 +82,39 @@
     transform: translateY(0);
   }
 }
+
+/* BOTON VER MAS */
+.explore-business-btn {
+
+    background: linear-gradient(135deg, #198754, #20c997);
+
+    border: none;
+
+    color: white;
+
+    font-size: 1rem;
+
+    letter-spacing: 0.5px;
+
+    transition: all 0.25s ease;
+
+    box-shadow:
+        0 8px 20px rgba(25,135,84,0.25);
+}
+
+/* HOVER */
+.explore-business-btn:hover {
+
+    transform: translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 14px 28px rgba(25,135,84,0.35);
+
+    filter: brightness(1.05);
+}
+
+/* CLICK */
+.explore-business-btn:active {
+
+    transform: scale(0.98);
+}

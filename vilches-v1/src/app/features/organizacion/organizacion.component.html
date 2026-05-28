@@ -136,7 +136,7 @@
     </div>
 
     <!-- ─── NEGOCIOS LOCALES ─── -->
-    <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-store-2-line text-success me-2"></i>Negocios Locales</h3>
+    <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-store-2-line text-success me-2"></i>Panoramas</h3>
 
     <!-- Pestañas de Categorías -->
     <ul class="nav nav-tabs justify-content-center mb-5" role="tablist"
@@ -162,12 +162,12 @@
     <!-- Spinner cargando -->
     <div *ngIf="listaSocios.length === 0" class="text-center py-5">
       <div class="spinner-border text-success mb-3" role="status"></div>
-      <p class="text-secondary">Cargando negocios locales...</p>
+      <p class="text-secondary">Cargando panoramas...</p>
     </div>
 
     <!-- Cards de Negocios -->
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mb-5">
-      @for (public_business_profile of Public_Business_Profile(); track $index)
+      @for (public_business_profile of Visible_Business_Profile(); track $index)
       {
         <div class="col">
         <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden"
@@ -194,6 +194,20 @@
       }
       
     </div>
+    @if (Show_View_More_Button())
+    {
+      <div class="text-center mb-5">
+
+        <button class="btn explore-business-btn px-5 py-3 fw-bold rounded-pill"
+          [routerLink]="['/vilches/socios']">
+
+          Ver más
+          <i class="ri-arrow-right-line ms-2"></i>
+
+        </button>
+
+      </div>
+    }
 
 
     <!-- ─── MAPA ─── -->
