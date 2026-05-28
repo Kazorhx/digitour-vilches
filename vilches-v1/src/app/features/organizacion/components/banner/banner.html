@@ -7,7 +7,7 @@
       <div class="swiper-slide">
         <div class="unified-grid">
 
-          @for (first_event of Banner_Events(); track first_event.id)
+          @for (first_event of Banner_Events(); track $index)
           {
             @if ($first)
             {
@@ -24,7 +24,7 @@
             }
           }
           
-          @for (first_pack of Banner_Packs(); track first_pack.id)
+          @for (first_pack of Banner_Packs(); track $index)
           {
             @if ($first)
             {
@@ -41,7 +41,7 @@
             }
           }
           
-          @for (first_promotion of Banner_Promotions(); track first_promotion.id)
+          @for (first_promotion of Banner_Promotions(); track $index)
           {
             @if ($first)
             {
@@ -66,7 +66,7 @@
       <div class="swiper-slide">
         <div class="unified-grid">
 
-          @for (events of Banner_Events(); track events.id)
+          @for (events of Banner_Events(); track $index)
           {
             @if (!$first)
             {
@@ -83,7 +83,7 @@
             }
           }
           
-          @for (packs of Banner_Packs(); track packs.id)
+          @for (packs of Banner_Packs(); track $index)
           {
             @if (!$first)
             {
@@ -100,7 +100,7 @@
             }
           }
           
-          @for (first_promotion of Banner_Promotions(); track first_promotion.id)
+          @for (first_promotion of Banner_Promotions(); track $index)
           {
             @if (!$first)
             {

@@ -94,6 +94,9 @@ export class Login {
           while (backdrops.length > 0) {
             backdrops[0].remove();
           }
+
+          this.ResetForm();
+
           this.Router_Process_Login.navigate(['vilches/admin-zona/home']);
           // console.log(login_response.data);
         }
@@ -122,6 +125,8 @@ export class Login {
           }
           this.Router_Process_Login.navigate(['vilches/admin-negocio/panel-control']);
           // console.log(login_response.data);
+
+          this.ResetForm();
         }
         else
         {
@@ -169,6 +174,8 @@ export class Login {
           while (backdrops.length > 0) {
             backdrops[0].remove();
           }
+
+          this.ResetForm();
         }
         else
         {
@@ -256,7 +263,14 @@ export class Login {
           
         }
       },
-      error: (error_post_forgot_password) => { console.log(error_post_forgot_password); }
+      error: (error_post_forgot_password) => {
+        this.error_not_found = error_post_forgot_password.error?.message;
+          
+        setTimeout(() => {
+          this.error_not_found = '';
+        }, 3000);
+        // console.log(error_post_forgot_password); 
+      }
     });
   }
 
@@ -292,7 +306,13 @@ export class Login {
           }, 3000);
         }
       },
-      error: (error_post_forgot_password) => { console.log(error_post_forgot_password); }
+      error: (error_post_forgot_password) => {
+        this.error_not_found = error_post_forgot_password.error?.message;
+        setTimeout(() => {
+          this.error_not_found = '';
+        }, 3000);
+        // console.log(error_post_forgot_password);
+      }
     });
   }
 

@@ -21,10 +21,10 @@ export class BannerComponent implements AfterViewInit {
   public Banner_Packs = signal<ModelPacksBanner[]>([]);
   public Banner_Promotions = signal<ModelPromotionsBanner[]>([]);
 
-  ngonInit()
-  {
-    this.loadBanner();
-  }
+  // ngOnInit()
+  // {
+  //   this.loadBanner();
+  // }
   
   loadBanner(): void
   {
