@@ -5,6 +5,7 @@ import DataTable from 'datatables.net-bs5';
 import { EventosService } from './services/eventos.service';
 import { EventoModel } from './models/eventos.model';
 import { Auth } from '../../../core/services/auth';
+import { EventosMapper } from './mappers/eventos.mapper';
 
 @Component({
   selector: 'app-eventos-negocio',
@@ -141,34 +142,46 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
   }
 
   abrirModalEditar(evento: EventoModel): void {
-    this.eventoEditando = evento;
-    
-    const titulo = document.getElementById('eventoTituloInput') as HTMLInputElement;
-    const fecha = document.getElementById('eventoFechaInput') as HTMLInputElement;
-    const hora = document.getElementById('eventoHoraInput') as HTMLInputElement;
-    const descripcion = document.getElementById('eventoDescripcionInput') as HTMLTextAreaElement;
-    const cupo = document.getElementById('eventoCupoInput') as HTMLInputElement;
-    const puntos = document.getElementById('eventoPuntosInput') as HTMLInputElement;
-    
-    if (titulo) titulo.value = evento.titulo;
-    if (descripcion) descripcion.value = evento.texto1;
-    if (cupo && evento.texto2) cupo.value = evento.texto2.replace('Cupo: ', '');
-    if (puntos && evento.texto3) puntos.value = evento.texto3.replace('Puntos: ', '');
-    
-    if (fecha && evento.fechaHoraEvento) {
-      const d = evento.fechaHoraEvento;
-      fecha.value = `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`;
-      hora.value = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
-    }
+    this.eventosService.getEventoDetail(this.idNegocio, evento.id).subscribe({
+      next: (response) => {
+        const detail = response.data;
+        this.eventoEditando = detail;
 
-    const modalTitle = document.getElementById('modalEventoTitle');
-    if (modalTitle) modalTitle.innerHTML = '<i class="ri-edit-line me-2"></i>Editar Evento';
+        const titulo = document.getElementById('eventoTituloInput') as HTMLInputElement;
+        const fecha = document.getElementById('eventoFechaInput') as HTMLInputElement;
+        const hora = document.getElementById('eventoHoraInput') as HTMLInputElement;
+        const descripcion = document.getElementById('eventoDescripcionInput') as HTMLTextAreaElement;
+        const cupo = document.getElementById('eventoCupoInput') as HTMLInputElement;
+        const puntos = document.getElementById('eventoPuntosInput') as HTMLInputElement;
+        
+        if (titulo) titulo.value = detail.titulo;
+        if (descripcion) descripcion.value = detail.texto1;
+        if (cupo) {
+          cupo.value = detail.texto2 ? detail.texto2.replace('Cupo: ', '') : '';
+        }
+        if (puntos) {
+          puntos.value = detail.texto3 ? detail.texto3.replace('Puntos: ', '') : '';
+        }
+        
+        if (fecha && detail.fechaHoraEvento) {
+          const d = detail.fechaHoraEvento;
+          fecha.value = `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')}`;
+          hora.value = `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+        }
 
-    const modalEl = document.getElementById('modalEvento');
-    if (modalEl) {
-      const modal = new (window as any).bootstrap.Modal(modalEl);
-      modal.show();
-    }
+        const modalTitle = document.getElementById('modalEventoTitle');
+        if (modalTitle) modalTitle.innerHTML = '<i class="ri-edit-line me-2"></i>Editar Evento';
+
+        const modalEl = document.getElementById('modalEvento');
+        if (modalEl) {
+          const modal = new (window as any).bootstrap.Modal(modalEl);
+          modal.show();
+        }
+      },
+      error: (err) => {
+        console.error('Error al obtener detalle del evento:', err);
+      }
+    });
   }
 
   addCodigoModal(): void {
@@ -182,12 +195,19 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
   }
 
   verDetalleEvento(evento: EventoModel): void {
-    this.eventoSeleccionado = evento;
-    const modalEl = document.getElementById('modalDetalleEvento');
-    if (modalEl) {
-      const modal = new (window as any).bootstrap.Modal(modalEl);
-      modal.show();
-    }
+    this.eventosService.getEventoDetail(this.idNegocio, evento.id).subscribe({
+      next: (response) => {
+        this.eventoSeleccionado = response.data;
+        const modalEl = document.getElementById('modalDetalleEvento');
+        if (modalEl) {
+          const modal = new (window as any).bootstrap.Modal(modalEl);
+          modal.show();
+        }
+      },
+      error: (err) => {
+        console.error('Error al obtener detalle del evento:', err);
+      }
+    });
   }
 
   toggleAsistentes(evento: EventoModel): void {
@@ -220,8 +240,12 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     this.eventosService.getRegisteredTourists(this.idNegocio, evento.id).subscribe({
       next: (response: any) => {
         console.log('📋 Asistentes cargados:', response);
-        this.asistentesColumnas.set(response.columns || []);
-        this.asistentesFilas.set(response.rows || []);
+        const data = response?.data || response;
+        const columns = data?.columns || [];
+        const rows = data?.rows || [];
+        
+        this.asistentesColumnas.set(columns);
+        this.asistentesFilas.set(rows);
         this.cargandoAsistentes.set(false);
         
         setTimeout(() => {
@@ -247,7 +271,6 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     }
     this.eventoAsistentesSeleccionado.set(null);
   }
-
   guardarEvento(
     titulo: HTMLInputElement,
     fecha: HTMLInputElement,
@@ -265,9 +288,8 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     }
 
     const slug = titulo.value.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-    const eventDatetime = `${fecha.value} ${hora.value}:00`;
 
-    const requestPayload = {
+    const modelData: Partial<EventoModel> = {
       titulo: titulo.value.trim(),
       encabezado: descripcion.value.trim().substring(0, 80),
       texto1: descripcion.value.trim(),
@@ -279,7 +301,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
 
     if (this.eventoEditando) {
       // MODO EDICIÓN
-      this.eventosService.updateEvento(this.idNegocio, this.eventoEditando.id, requestPayload).subscribe({
+      this.eventosService.updateEvento(this.idNegocio, this.eventoEditando.id, modelData).subscribe({
         next: (response) => {
           console.log('✅ Evento actualizado exitosamente:', response);
           
@@ -299,18 +321,32 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
             this.finalizarGuardado(titulo, fecha, hora, descripcion, cupo, puntos, imagen);
           }
         },
-        error: (err) => console.error('Error al actualizar evento', err)
+        error: (err) => {
+          console.error('❌ Error al actualizar evento:', err);
+          console.error('❌ Cuerpo detallado del error:', err.error);
+          console.error('❌ Datos de validación (data):', err.error?.data);
+          
+          let errorMsg = 'Error al actualizar el evento.';
+          if (err.error && err.error.data) {
+            errorMsg += '\n' + JSON.stringify(err.error.data, null, 2);
+          } else if (err.error && err.error.errors) {
+            errorMsg += '\n' + JSON.stringify(err.error.errors, null, 2);
+          }
+          alert(errorMsg);
+        }
       });
     } else {
       // MODO CREACIÓN
+      const requestPayload = EventosMapper.FromModelToRequest(modelData);
       const formData = new FormData();
-      formData.append('title', requestPayload.titulo);
-      formData.append('header', requestPayload.encabezado);
-      formData.append('text_1', requestPayload.texto1);
-      if (requestPayload.texto2) formData.append('text_2', requestPayload.texto2);
-      if (requestPayload.texto3) formData.append('text_3', requestPayload.texto3);
+      formData.append('title', requestPayload.title);
+      formData.append('header', requestPayload.header);
+      formData.append('text_1', requestPayload.text_1);
+      if (requestPayload.text_2) formData.append('text_2', requestPayload.text_2);
+      if (requestPayload.text_3) formData.append('text_3', requestPayload.text_3);
       formData.append('slug', requestPayload.slug);
-      formData.append('event_datetime', eventDatetime);
+      formData.append('event_datetime', requestPayload.event_datetime);
+      formData.append('reward_points', String(requestPayload.reward_points));
 
       if (imagen.files && imagen.files[0]) {
         formData.append('main_image', imagen.files[0]);
@@ -321,7 +357,19 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
           console.log('✅ Evento creado exitosamente:', response);
           this.finalizarGuardado(titulo, fecha, hora, descripcion, cupo, puntos, imagen);
         },
-        error: (err) => console.error('Error al crear evento', err)
+        error: (err) => {
+          console.error('❌ Error al crear evento:', err);
+          console.error('❌ Cuerpo detallado del error:', err.error);
+          console.error('❌ Datos de validación (data):', err.error?.data);
+          
+          let errorMsg = 'Error al crear el evento.';
+          if (err.error && err.error.data) {
+            errorMsg += '\n' + JSON.stringify(err.error.data, null, 2);
+          } else if (err.error && err.error.errors) {
+            errorMsg += '\n' + JSON.stringify(err.error.errors, null, 2);
+          }
+          alert(errorMsg);
+        }
       });
     }
   }

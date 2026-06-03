@@ -214,7 +214,8 @@ export class DetalleTuristaService {
         // Obtenemos los turistas registrados para calcular el cupo ocupado/disponible real
         return this.api.get<any>(`/businesses/${businessId}/events/${id}/registered-tourists`).pipe(
           map(touristsRes => {
-            const rows = touristsRes?.rows || [];
+            const data = touristsRes?.data || touristsRes;
+            const rows = data?.rows || (Array.isArray(data) ? data : []);
             return this.mapResponseToEvento(eventDetail, rows.length);
           }),
           catchError(() => {

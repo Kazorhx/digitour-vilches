@@ -11,34 +11,54 @@
     </div>
     </div>
 
-    <!-- CARDS DE PACKS -->
-    @for (pack of listaPacks(); track pack.id) {
-      <div class="col-md-4">
-        <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
-          <div class="card-body p-4">
-            <div class="d-flex justify-content-between mb-2">
-              <span class="badge" style="background:#f3e8ff;color:#7c3aed">Pack</span>
-              <div class="d-flex gap-1">
-                <button class="btn btn-primary btn-sm" (click)="abrirModalEditar(pack)"><i class="ri-edit-line"></i></button>
-                <button class="btn btn-danger btn-sm" (click)="eliminarPack(pack.id)"><i class="ri-delete-bin-line"></i></button>
-              </div>
-            </div>
-            
-            <div class="text-center mb-3" *ngIf="pack.imagenPrincipalUrl">
-              <img [src]="pack.imagenPrincipalUrl" alt="Imagen del pack" class="img-fluid rounded-4 shadow-sm" style="height: 180px; object-fit: cover; width: 100%;">
-            </div>
-            <div class="text-center mb-3 p-4 rounded-4" style="background: #f8f9fa;" *ngIf="!pack.imagenPrincipalUrl">
-              <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
-            </div>
-            <h5 class="fw-bold mt-2 mb-1">{{ pack.titulo }}</h5>
-            <p class="text-secondary mb-0" style="font-size: 0.9rem; line-height: 1.5;">{{ pack.texto1 }}</p>
-          </div>
+    @if (isLoading() && listaPacks().length === 0) {
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="text-muted mt-2">Cargando packs turísticos...</p>
+      </div>
+    } @else if (listaPacks().length === 0) {
+      <!-- Mensaje vacío (se mostrará cuando no haya packs) -->
+      <div class="col-12 text-center py-5">
+        <div class="p-5 rounded-4 shadow-sm" style="background: linear-gradient(145deg, #faf5ff 0%, #ffffff 100%); border: 1px solid rgba(124, 58, 237, 0.15);">
+          <i class="ri-suitcase-line" style="font-size: 4rem; color: #7c3aed; opacity: 0.3;"></i>
+          <h4 class="fw-bold text-dark mt-3">Aún no tienes packs turísticos creados</h4>
+          <p class="text-muted mb-4" style="max-width: 500px; margin: 0 auto;">
+            Agrupa tus mejores actividades y servicios para ofrecerlos de forma conjunta y atractiva.
+            Crea tu primer pack turístico para ofrecer experiencias completas.
+          </p>
+          <button class="btn btn-primary px-4 py-2" (click)="abrirModalCrear()">
+            <i class="ri-add-line me-1"></i>Crear mi primer pack
+          </button>
         </div>
       </div>
-    } @empty {
-      <div class="col-12 text-center py-5">
-        <p class="text-muted">No hay packs disponibles. Crea el primero haciendo clic en "Crear pack".</p>
-      </div>
+    } @else {
+      <!-- CARDS DE PACKS -->
+      @for (pack of listaPacks(); track pack.id) {
+        <div class="col-md-4">
+          <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-body p-4">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="badge" style="background:#f3e8ff;color:#7c3aed">Pack</span>
+                <div class="d-flex gap-1">
+                  <button class="btn btn-primary btn-sm" (click)="abrirModalEditar(pack)"><i class="ri-edit-line"></i></button>
+                  <button class="btn btn-danger btn-sm" (click)="eliminarPack(pack.id)"><i class="ri-delete-bin-line"></i></button>
+                </div>
+              </div>
+              
+              <div class="text-center mb-3" *ngIf="pack.imagenPrincipalUrl">
+                <img [src]="pack.imagenPrincipalUrl" alt="Imagen del pack" class="img-fluid rounded-4 shadow-sm" style="height: 180px; object-fit: cover; width: 100%;">
+              </div>
+              <div class="text-center mb-3 p-4 rounded-4" style="background: #f8f9fa;" *ngIf="!pack.imagenPrincipalUrl">
+                <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
+              </div>
+              <h5 class="fw-bold mt-2 mb-1">{{ pack.titulo }}</h5>
+              <p class="text-secondary mb-0" style="font-size: 0.9rem; line-height: 1.5;">{{ pack.texto1 || pack.encabezado }}</p>
+            </div>
+          </div>
+        </div>
+      }
     }
   </div>
 </div>

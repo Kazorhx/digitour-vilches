@@ -4,34 +4,45 @@ import { RequestUpdateEvento } from '../requests/eventos.request';
 
 export class EventosMapper {
     static FromResponseToModel(response: ResponseEventosList | ResponseEventoDetail): EventoModel {
+        const rawPointsVal = response.text_3 !== null && response.text_3 !== undefined ? response.text_3 : 
+                             (((response as any).reward_points !== null && (response as any).reward_points !== undefined) ? `Puntos: ${(response as any).reward_points}` : undefined);
+
         return {
             id: response.id,
             titulo: response.title,
             encabezado: response.header,
             texto1: response.text_1 || '',
             texto2: response.text_2 || undefined,
-            texto3: response.text_3 || undefined,
+            texto3: rawPointsVal || undefined,
             slug: response.slug || '',
             fechaHoraEvento: EventosMapper.parseDate(response.event_datetime),
             imagenPrincipalUrl: (response as any).main_image_url || response.main_image || undefined
         };
     }
 
-    static FromModelToRequest(model: Partial<EventoModel>): Partial<RequestUpdateEvento> {
+    static FromModelToRequest(model: Partial<EventoModel>): RequestUpdateEvento {
         let formattedDate = '';
         if (model.fechaHoraEvento) {
             const d = model.fechaHoraEvento;
-            formattedDate = `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, '0')}-${d.getDate().toString().padStart(2, '0')} ${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}:00`;
+            const day = d.getDate().toString().padStart(2, '0');
+            const month = (d.getMonth() + 1).toString().padStart(2, '0');
+            const year = d.getFullYear();
+            const hours = d.getHours().toString().padStart(2, '0');
+            const minutes = d.getMinutes().toString().padStart(2, '0');
+            formattedDate = `${day}/${month}/${year} ${hours}:${minutes}:00`;
         }
 
+        const puntosCleaned = model.texto3 ? model.texto3.replace(/\D/g, '') : '0';
+
         return {
-            title: model.titulo,
-            header: model.encabezado,
-            text_1: model.texto1,
+            title: model.titulo || '',
+            header: model.encabezado || '',
+            text_1: model.texto1 || '',
             text_2: model.texto2 || null,
             text_3: model.texto3 || null,
-            slug: model.slug,
-            event_datetime: formattedDate !== '' ? formattedDate : undefined
+            slug: model.slug || '',
+            event_datetime: formattedDate,
+            reward_points: Number(puntosCleaned || 0)
         };
     }
 

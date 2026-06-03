@@ -18,6 +18,7 @@ export class PacksNegocioComponent implements OnInit {
   private auth = inject(Auth);
   
   public listaPacks = signal<PackModel[]>([]);
+  public isLoading = signal<boolean>(false);
   private idNegocio: number = 1; // ID de ejemplo, debe ser reemplazado por la lógica de sesión real
 
   ngOnInit(): void {
@@ -27,13 +28,16 @@ export class PacksNegocioComponent implements OnInit {
   }
 
   cargarPacks(): void {
+    this.isLoading.set(true);
     this.packsService.getPacks(this.idNegocio).subscribe({
       next: (response: any) => {
-        this.listaPacks.set(response.data);
+        this.listaPacks.set(response.data || []);
         console.log('Packs cargados:', response.data);
+        this.isLoading.set(false);
       },
       error: (err: any) => {
         console.error('Error al cargar packs', err);
+        this.isLoading.set(false);
       }
     });
   }
@@ -69,26 +73,34 @@ export class PacksNegocioComponent implements OnInit {
   }
 
   abrirModalEditar(pack: PackModel): void {
-    this.packEditando = pack;
-    
-    const titulo = document.getElementById('packTituloInput') as HTMLInputElement;
-    const descripcion = document.getElementById('packDescripcionInput') as HTMLTextAreaElement;
-    const precio = document.getElementById('packPrecioInput') as HTMLInputElement;
-    const duracion = document.getElementById('packDuracionInput') as HTMLInputElement;
-    
-    if (titulo) titulo.value = pack.titulo;
-    if (descripcion) descripcion.value = pack.texto1;
-    if (precio && pack.texto2) precio.value = pack.texto2;
-    if (duracion && pack.texto3) duracion.value = pack.texto3;
+    this.packsService.getPackDetail(this.idNegocio, pack.id).subscribe({
+      next: (response) => {
+        const detail = response.data;
+        this.packEditando = detail;
 
-    const modalTitle = document.getElementById('modalPackTitle');
-    if (modalTitle) modalTitle.innerHTML = '<i class="ri-edit-line me-2"></i>Editar Pack Turístico';
+        const titulo = document.getElementById('packTituloInput') as HTMLInputElement;
+        const descripcion = document.getElementById('packDescripcionInput') as HTMLTextAreaElement;
+        const precio = document.getElementById('packPrecioInput') as HTMLInputElement;
+        const duracion = document.getElementById('packDuracionInput') as HTMLInputElement;
+        
+        if (titulo) titulo.value = detail.titulo;
+        if (descripcion) descripcion.value = detail.texto1;
+        if (precio) precio.value = detail.texto2 || '';
+        if (duracion) duracion.value = detail.texto3 || '';
 
-    const modalEl = document.getElementById('modalPack');
-    if (modalEl) {
-      const modal = new (window as any).bootstrap.Modal(modalEl);
-      modal.show();
-    }
+        const modalTitle = document.getElementById('modalPackTitle');
+        if (modalTitle) modalTitle.innerHTML = '<i class="ri-edit-line me-2"></i>Editar Pack Turístico';
+
+        const modalEl = document.getElementById('modalPack');
+        if (modalEl) {
+          const modal = new (window as any).bootstrap.Modal(modalEl);
+          modal.show();
+        }
+      },
+      error: (err) => {
+        console.error('Error al obtener detalle del pack:', err);
+      }
+    });
   }
 
   guardarPack(
@@ -118,6 +130,7 @@ export class PacksNegocioComponent implements OnInit {
 
     if (this.packEditando) {
       // MODO EDICIÓN
+      this.isLoading.set(true);
       this.packsService.updatePack(this.idNegocio, this.packEditando.id, requestPayload).subscribe({
         next: (response) => {
           console.log('✅ Pack actualizado exitosamente:', response);
@@ -137,10 +150,14 @@ export class PacksNegocioComponent implements OnInit {
             this.finalizarGuardado(titulo, descripcion, precio, duracion, imagen);
           }
         },
-        error: (err) => console.error('Error al actualizar pack', err)
+        error: (err) => {
+          this.isLoading.set(false);
+          console.error('Error al actualizar pack', err);
+        }
       });
     } else {
       // MODO CREACIÓN
+      this.isLoading.set(true);
       const formData = new FormData();
       formData.append('title', requestPayload.titulo);
       formData.append('header', requestPayload.encabezado);
@@ -159,6 +176,7 @@ export class PacksNegocioComponent implements OnInit {
           this.finalizarGuardado(titulo, descripcion, precio, duracion, imagen);
         },
         error: (err) => {
+          this.isLoading.set(false);
           console.error('❌ Error al crear pack:', err);
           alert('Error al crear el pack. Revisa la consola para más detalles.');
         }
@@ -182,6 +200,7 @@ export class PacksNegocioComponent implements OnInit {
 
   eliminarPack(id: number): void {
     if (confirm('¿Estás seguro de que deseas eliminar este pack? Esta acción no se puede deshacer.')) {
+      this.isLoading.set(true);
       this.packsService.deletePack(this.idNegocio, id).subscribe({
         next: () => {
           console.log('✅ Pack eliminado');
@@ -189,6 +208,7 @@ export class PacksNegocioComponent implements OnInit {
         },
         error: (err) => {
           console.error('Error al eliminar pack', err);
+          this.isLoading.set(false);
         }
       });
     }

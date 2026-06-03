@@ -6,4 +6,5 @@ export interface RequestUpdateEvento {
     text_3: string | null;
     slug: string;
     event_datetime: string;
+    reward_points: number;
 }

@@ -7,4 +7,5 @@ export interface PromocionModel {
     texto3?: string;
     slug: string;
     imagenPrincipalUrl?: string;
+    available_promotions?: number;
 }

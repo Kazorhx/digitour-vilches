@@ -19,6 +19,7 @@ export class PromocionesNegocioComponent implements OnInit {
   private auth = inject(Auth);
   
   public listaPromociones = signal<PromocionModel[]>([]);
+  public isLoading = signal<boolean>(false);
   private idNegocio: number = 1;
 
   public promoEditando: PromocionModel | null = null;
@@ -30,13 +31,16 @@ export class PromocionesNegocioComponent implements OnInit {
   }
 
   cargarPromociones(): void {
+    this.isLoading.set(true);
     this.promocionesService.getPromociones(this.idNegocio).subscribe({
       next: (response: any) => {
-        this.listaPromociones.set(response.data);
+        this.listaPromociones.set(response.data || []);
         console.log('Promociones cargadas:', response.data);
+        this.isLoading.set(false);
       },
       error: (err: any) => {
         console.error('Error al cargar promociones', err);
+        this.isLoading.set(false);
       }
     });
   }
@@ -65,11 +69,13 @@ export class PromocionesNegocioComponent implements OnInit {
     const descripcion = document.getElementById('promoDescripcionInput') as HTMLTextAreaElement;
     const highlight = document.getElementById('promoHighlightInput') as HTMLInputElement;
     const puntos = document.getElementById('promoPuntosInput') as HTMLInputElement;
+    const limite = document.getElementById('promoLimiteInput') as HTMLInputElement;
 
     if (titulo) titulo.value = promo.titulo;
     if (descripcion) descripcion.value = promo.texto1;
     if (highlight) highlight.value = promo.texto2 || '';
     if (puntos) puntos.value = promo.texto3 || '';
+    if (limite) limite.value = String(promo.available_promotions || 0);
 
     const modalTitle = document.getElementById('modalPromoTitle');
     if (modalTitle) modalTitle.innerHTML = '<i class="ri-edit-line me-2"></i>Editar Promoción';
@@ -81,11 +87,25 @@ export class PromocionesNegocioComponent implements OnInit {
     }
   }
 
+  preventNegativeInput(event: KeyboardEvent): void {
+    if (event.key === '-' || event.key === 'e' || event.key === '+' || event.key === ',') {
+      event.preventDefault();
+    }
+  }
+
+  validateNonNegative(event: any): void {
+    const val = Number(event.target.value);
+    if (val < 0 || isNaN(val)) {
+      event.target.value = '0';
+    }
+  }
+
   guardarPromocion(
     titulo: HTMLInputElement,
     descripcion: HTMLTextAreaElement,
     highlight: HTMLInputElement,
     puntos: HTMLInputElement,
+    limite: HTMLInputElement,
     imagen: HTMLInputElement
   ): void {
     // Validar campos requeridos
@@ -95,15 +115,23 @@ export class PromocionesNegocioComponent implements OnInit {
       if (!form.checkValidity()) return;
     }
 
+    let limitVal = Number(limite?.value || 0);
+    if (limitVal < 0 || isNaN(limitVal)) {
+      alert('El límite de canjes no puede ser negativo.');
+      return;
+    }
+
     const modelData: Partial<PromocionModel> = {
       titulo: titulo.value.trim(),
       texto1: descripcion.value.trim(),
       texto2: highlight.value.trim() || undefined,
-      texto3: puntos.value.trim() || undefined
+      texto3: puntos.value.trim() || undefined,
+      available_promotions: limitVal
     };
 
     if (this.promoEditando) {
       // MODO EDICIÓN
+      this.isLoading.set(true);
       this.promocionesService.updatePromocion(this.idNegocio, this.promoEditando.id, modelData).subscribe({
         next: (response) => {
           console.log('✅ Promoción actualizada exitosamente:', response);
@@ -112,18 +140,19 @@ export class PromocionesNegocioComponent implements OnInit {
             this.promocionesService.updateImagenPromocion(this.idNegocio, this.promoEditando!.id, imagen.files[0]).subscribe({
               next: () => {
                 console.log('✅ Imagen actualizada exitosamente');
-                this.finalizarGuardado(titulo, descripcion, highlight, puntos, imagen);
+                this.finalizarGuardado(titulo, descripcion, highlight, puntos, limite, imagen);
               },
               error: (err) => {
                 console.error('Error al actualizar imagen:', err);
-                this.finalizarGuardado(titulo, descripcion, highlight, puntos, imagen);
+                this.finalizarGuardado(titulo, descripcion, highlight, puntos, limite, imagen);
               }
             });
           } else {
-            this.finalizarGuardado(titulo, descripcion, highlight, puntos, imagen);
+            this.finalizarGuardado(titulo, descripcion, highlight, puntos, limite, imagen);
           }
         },
         error: (err) => {
+          this.isLoading.set(false);
           console.error('❌ Error al actualizar promoción:', err);
           console.error('❌ Cuerpo detallado del error:', err.error);
           console.error('❌ Datos de validación (data):', err.error?.data);
@@ -139,6 +168,7 @@ export class PromocionesNegocioComponent implements OnInit {
       });
     } else {
       // MODO CREACIÓN
+      this.isLoading.set(true);
       const requestPayload = PromocionesMapper.FromModelToRequest(modelData);
       const formData = new FormData();
       formData.append('title', requestPayload.title);
@@ -154,9 +184,10 @@ export class PromocionesNegocioComponent implements OnInit {
       this.promocionesService.createPromocion(this.idNegocio, formData).subscribe({
         next: (response) => {
           console.log('✅ Promoción creada exitosamente:', response);
-          this.finalizarGuardado(titulo, descripcion, highlight, puntos, imagen);
+          this.finalizarGuardado(titulo, descripcion, highlight, puntos, limite, imagen);
         },
         error: (err) => {
+          this.isLoading.set(false);
           console.error('❌ Error al crear promoción:', err);
           console.error('❌ Cuerpo detallado del error:', err.error);
           console.error('❌ Datos de validación (data):', err.error?.data);
@@ -178,6 +209,7 @@ export class PromocionesNegocioComponent implements OnInit {
     descripcion: HTMLTextAreaElement,
     highlight: HTMLInputElement,
     puntos: HTMLInputElement,
+    limite: HTMLInputElement,
     imagen: HTMLInputElement
   ) {
     this.cargarPromociones();
@@ -190,11 +222,13 @@ export class PromocionesNegocioComponent implements OnInit {
     descripcion.value = '';
     highlight.value = '';
     puntos.value = '';
+    if (limite) limite.value = '';
     imagen.value = '';
   }
 
   eliminarPromocion(id: number): void {
     if (confirm('¿Estás seguro de que deseas eliminar esta promoción? Esta acción no se puede deshacer.')) {
+      this.isLoading.set(true);
       this.promocionesService.deletePromocion(this.idNegocio, id).subscribe({
         next: () => {
           console.log('✅ Promoción eliminada');
@@ -202,6 +236,7 @@ export class PromocionesNegocioComponent implements OnInit {
         },
         error: (err) => {
           console.error('Error al eliminar promoción', err);
+          this.isLoading.set(false);
         }
       });
     }
