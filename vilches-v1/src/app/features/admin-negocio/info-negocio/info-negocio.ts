@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { InfoNegocioService } from './services/info-negocio.service';
+import { Auth } from '../../../core/services/auth';
 
 export interface InfoNegocioModel {
   nombre: string;
@@ -24,6 +25,8 @@ export interface InfoNegocioModel {
 })
 export class InfoNegocioComponent implements OnInit {
   private infoNegocioService = inject(InfoNegocioService);
+  private auth = inject(Auth);
+  
   private idNegocio: number = 1;
 
   // Signal holding the active state of the business info form
@@ -40,6 +43,8 @@ export class InfoNegocioComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    const user = this.auth.getUser()();
+    this.idNegocio = user?.business?.id || user?.business_id || 1;
     this.cargarDatosVitrina();
   }
 

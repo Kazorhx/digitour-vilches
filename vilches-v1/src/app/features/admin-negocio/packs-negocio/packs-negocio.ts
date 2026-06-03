@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 
 import { PacksService } from './services/packs.service';
 import { PackModel } from './models/packs.model';
+import { Auth } from '../../../core/services/auth';
 
 @Component({
   selector: 'app-packs-negocio',
@@ -14,10 +15,14 @@ import { PackModel } from './models/packs.model';
 export class PacksNegocioComponent implements OnInit {
   
   private packsService = inject(PacksService);
+  private auth = inject(Auth);
+  
   public listaPacks = signal<PackModel[]>([]);
   private idNegocio: number = 1; // ID de ejemplo, debe ser reemplazado por la lógica de sesión real
 
   ngOnInit(): void {
+    const user = this.auth.getUser()();
+    this.idNegocio = user?.business?.id || user?.business_id || 1;
     this.cargarPacks();
   }
 

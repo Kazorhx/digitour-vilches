@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 
 import { PromocionesService } from './services/promociones.service';
 import { PromocionModel } from './models/promociones.model';
+import { Auth } from '../../../core/services/auth';
+import { PromocionesMapper } from './mappers/promociones.mapper';
 
 @Component({
   selector: 'app-promociones-negocio',
@@ -14,12 +16,16 @@ import { PromocionModel } from './models/promociones.model';
 export class PromocionesNegocioComponent implements OnInit {
 
   private promocionesService = inject(PromocionesService);
+  private auth = inject(Auth);
+  
   public listaPromociones = signal<PromocionModel[]>([]);
-  private idNegocio: number = 1; // ID de ejemplo, debe ser reemplazado por la lógica de sesión real
+  private idNegocio: number = 1;
 
   public promoEditando: PromocionModel | null = null;
 
   ngOnInit(): void {
+    const user = this.auth.getUser()();
+    this.idNegocio = user?.business?.id || user?.business_id || 1;
     this.cargarPromociones();
   }
 
@@ -62,8 +68,8 @@ export class PromocionesNegocioComponent implements OnInit {
 
     if (titulo) titulo.value = promo.titulo;
     if (descripcion) descripcion.value = promo.texto1;
-    if (highlight && promo.texto2) highlight.value = promo.texto2;
-    if (puntos && promo.texto3) puntos.value = promo.texto3;
+    if (highlight) highlight.value = promo.texto2 || '';
+    if (puntos) puntos.value = promo.texto3 || '';
 
     const modalTitle = document.getElementById('modalPromoTitle');
     if (modalTitle) modalTitle.innerHTML = '<i class="ri-edit-line me-2"></i>Editar Promoción';
@@ -89,20 +95,16 @@ export class PromocionesNegocioComponent implements OnInit {
       if (!form.checkValidity()) return;
     }
 
-    const slug = titulo.value.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
-
-    const requestPayload = {
+    const modelData: Partial<PromocionModel> = {
       titulo: titulo.value.trim(),
-      encabezado: descripcion.value.trim().substring(0, 80),
       texto1: descripcion.value.trim(),
       texto2: highlight.value.trim() || undefined,
-      texto3: puntos.value.trim() || undefined,
-      slug: slug
+      texto3: puntos.value.trim() || undefined
     };
 
     if (this.promoEditando) {
       // MODO EDICIÓN
-      this.promocionesService.updatePromocion(this.idNegocio, this.promoEditando.id, requestPayload).subscribe({
+      this.promocionesService.updatePromocion(this.idNegocio, this.promoEditando.id, modelData).subscribe({
         next: (response) => {
           console.log('✅ Promoción actualizada exitosamente:', response);
 
@@ -121,17 +123,29 @@ export class PromocionesNegocioComponent implements OnInit {
             this.finalizarGuardado(titulo, descripcion, highlight, puntos, imagen);
           }
         },
-        error: (err) => console.error('Error al actualizar promoción', err)
+        error: (err) => {
+          console.error('❌ Error al actualizar promoción:', err);
+          console.error('❌ Cuerpo detallado del error:', err.error);
+          console.error('❌ Datos de validación (data):', err.error?.data);
+          
+          let errorMsg = 'Error al actualizar la promoción.';
+          if (err.error && err.error.data) {
+            errorMsg += '\n' + JSON.stringify(err.error.data, null, 2);
+          } else if (err.error && err.error.errors) {
+            errorMsg += '\n' + JSON.stringify(err.error.errors, null, 2);
+          }
+          alert(errorMsg);
+        }
       });
     } else {
       // MODO CREACIÓN
+      const requestPayload = PromocionesMapper.FromModelToRequest(modelData);
       const formData = new FormData();
-      formData.append('title', requestPayload.titulo);
-      formData.append('header', requestPayload.encabezado);
-      formData.append('text_1', requestPayload.texto1);
-      if (requestPayload.texto2) formData.append('text_2', requestPayload.texto2);
-      if (requestPayload.texto3) formData.append('text_3', requestPayload.texto3);
-      formData.append('slug', requestPayload.slug);
+      formData.append('title', requestPayload.title);
+      formData.append('description', requestPayload.description);
+      formData.append('service_price', String(requestPayload.service_price));
+      formData.append('discount_percentage', String(requestPayload.discount_percentage));
+      formData.append('available_promotions', String(requestPayload.available_promotions));
 
       if (imagen.files && imagen.files[0]) {
         formData.append('main_image', imagen.files[0]);
@@ -144,13 +158,28 @@ export class PromocionesNegocioComponent implements OnInit {
         },
         error: (err) => {
           console.error('❌ Error al crear promoción:', err);
-          alert('Error al crear la promoción. Revisa la consola para más detalles.');
+          console.error('❌ Cuerpo detallado del error:', err.error);
+          console.error('❌ Datos de validación (data):', err.error?.data);
+          
+          let errorMsg = 'Error al crear la promoción.';
+          if (err.error && err.error.data) {
+            errorMsg += '\n' + JSON.stringify(err.error.data, null, 2);
+          } else if (err.error && err.error.errors) {
+            errorMsg += '\n' + JSON.stringify(err.error.errors, null, 2);
+          }
+          alert(errorMsg);
         }
       });
     }
   }
 
-  finalizarGuardado(titulo: any, descripcion: any, highlight: any, puntos: any, imagen: any) {
+  finalizarGuardado(
+    titulo: HTMLInputElement,
+    descripcion: HTMLTextAreaElement,
+    highlight: HTMLInputElement,
+    puntos: HTMLInputElement,
+    imagen: HTMLInputElement
+  ) {
     this.cargarPromociones();
     const modalEl = document.getElementById('modalPromocion');
     if (modalEl) {

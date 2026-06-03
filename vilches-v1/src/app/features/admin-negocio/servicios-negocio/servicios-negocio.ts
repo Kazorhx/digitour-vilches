@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ServiciosService } from './services/servicios.service';
 import { ServicioModel } from './models/servicios.model';
+import { Auth } from '../../../core/services/auth';
 
 @Component({
   selector: 'app-servicios-negocio',
@@ -12,6 +13,7 @@ import { ServicioModel } from './models/servicios.model';
 })
 export class ServiciosNegocioComponent implements OnInit {
   private serviciosService = inject(ServiciosService);
+  private auth = inject(Auth);
 
   public listaServicios = signal<ServicioModel[]>([]);
   public servicioSeleccionado: ServicioModel | null = null;
@@ -23,6 +25,8 @@ export class ServiciosNegocioComponent implements OnInit {
   private idNegocio: number = 1; // ID de ejemplo, debe ser reemplazado por la lógica de sesión real
 
   ngOnInit(): void {
+    const user = this.auth.getUser()();
+    this.idNegocio = user?.business?.id || user?.business_id || 1;
     this.cargarServicios();
   }
 

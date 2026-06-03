@@ -1,23 +1,25 @@
 export interface ResponsePromocionesList {
     id: number;
     title: string;
-    header: string;
-    text_1: string;
-    text_2: string | null;
-    text_3: string | null;
-    slug: string;
-    main_image: string | null;
+    description: string;
+    highlight_text: string | null;
+    discount_percentage: number | null;
+    required_points: number | null;
+    available_promotions: number | null;
+    is_unlimited: boolean | number;
     main_image_url?: string | null;
+    main_image?: string | null;
 }
 
 export interface ResponsePromocionDetail {
     id: number;
     title: string;
-    header: string;
-    text_1: string;
-    text_2: string | null;
-    text_3: string | null;
-    slug: string;
-    main_image: string | null;
+    description: string;
+    highlight_text: string | null;
+    discount_percentage: number | null;
+    required_points: number | null;
+    available_promotions: number | null;
+    is_unlimited: boolean | number;
     main_image_url?: string | null;
+    main_image?: string | null;
 }

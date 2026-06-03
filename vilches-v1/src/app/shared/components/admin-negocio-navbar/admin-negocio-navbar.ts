@@ -17,6 +17,11 @@ export class AdminNegocioNavbar {
 
   user = this.authService.getUser();
 
+  get businessId(): number {
+    const u = this.user();
+    return u?.business?.id || u?.business_id || 1;
+  }
+
   CerrarSesion(): void
   {
     this.authService.logout(null).subscribe({

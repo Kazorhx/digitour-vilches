@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DetalleTuristaService } from '../organizacion/detalle-turista.service';
+import { Auth } from '../../core/services/auth';
 
 @Component({
   selector: 'app-admin-negocio',
@@ -13,6 +14,8 @@ import { DetalleTuristaService } from '../organizacion/detalle-turista.service';
 export class AdminNegocio implements OnInit {
 
   private service = inject(DetalleTuristaService);
+  private auth = inject(Auth);
+  
   public businessId: number = 1;
   public negocioData = signal<any>(null);
   message_role: string = '';
@@ -24,6 +27,13 @@ export class AdminNegocio implements OnInit {
     setTimeout(() => {
       this.message_role = '';
     }, 3000);
+
+    const user = this.auth.getUser()();
+    console.log('DEBUG: AdminNegocio logged in user object:', user);
+    
+    // Resolve business ID checking nested relationship or flat ID
+    this.businessId = user?.business?.id || user?.business_id || 1;
+    console.log('DEBUG: AdminNegocio resolved businessId:', this.businessId);
 
     this.cargarDatosNegocio();
   }

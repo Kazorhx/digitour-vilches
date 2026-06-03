@@ -7,23 +7,26 @@ export class PromocionesMapper {
         return {
             id: response.id,
             titulo: response.title,
-            encabezado: response.header,
-            texto1: response.text_1,
-            texto2: response.text_2 || undefined,
-            texto3: response.text_3 || undefined,
-            slug: response.slug,
-            imagenPrincipalUrl: (response as any).main_image_url || response.main_image || undefined
+            encabezado: response.description ? response.description.substring(0, 80) : '',
+            texto1: response.description,
+            texto2: response.highlight_text || undefined,
+            texto3: response.required_points !== null && response.required_points !== undefined ? String(response.required_points) : undefined,
+            slug: response.title ? response.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') : '',
+            imagenPrincipalUrl: response.main_image_url || response.main_image || undefined
         };
     }
 
-    static FromModelToRequest(model: Partial<PromocionModel>): Partial<RequestUpdatePromocion> {
+    static FromModelToRequest(model: Partial<PromocionModel>): RequestUpdatePromocion {
+        const highlightVal = model.texto2 || '';
+        const pctMatch = highlightVal.match(/(\d+)\s*%/);
+        const discount = pctMatch ? Number(pctMatch[1]) : 10; // Default to 10% if not found in text
+
         return {
-            title: model.titulo,
-            header: model.encabezado,
-            text_1: model.texto1,
-            text_2: model.texto2 || null,
-            text_3: model.texto3 || null,
-            slug: model.slug
+            title: model.titulo || '',
+            description: model.texto1 || '',
+            service_price: model.texto3 ? Number(model.texto3) : 0,
+            discount_percentage: discount,
+            available_promotions: 0 // Default to unlimited (0)
         };
     }
 }

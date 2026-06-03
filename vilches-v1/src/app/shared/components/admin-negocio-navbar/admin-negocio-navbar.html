@@ -11,7 +11,7 @@
                 </li>
                 <!-- Ver Mi Negocio Público Link (CTA Destacado) -->
                 <li class="sidebar-cta-container px-3 my-2 text-center">
-                    <a [routerLink]="['/vilches/negocio', 1]" target="_blank" class="sidebar-cta-btn d-flex align-items-center justify-content-center gap-2">
+                    <a [routerLink]="['/vilches/negocio', businessId]" target="_blank" class="sidebar-cta-btn d-flex align-items-center justify-content-center gap-2">
                         <i class="las la-external-link-alt" style="font-size: 1.1rem; color: #ffffff !important;"></i>
                         <span style="color: #ffffff !important;">Ir a mi negocio</span>
                     </a>
@@ -73,7 +73,7 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav  ms-auto navbar-list" style="padding-top: 5px;">
                     <li class="nav-item dropdown">
-                        <a href="#" class="   d-flex align-items-center dropdown-toggle" id="drop-down-arrow" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a style="cursor: pointer;" class="   d-flex align-items-center dropdown-toggle" id="drop-down-arrow" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fa fa-user-circle nav-user-icon" alt="user"></i>
                             <div class="caption">
                                 <h6 class="mb-0 line-height">{{ user()?.name }}</h6>

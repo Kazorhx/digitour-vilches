@@ -4,6 +4,7 @@ import DataTable from 'datatables.net-bs5';
 
 import { EventosService } from './services/eventos.service';
 import { EventoModel } from './models/eventos.model';
+import { Auth } from '../../../core/services/auth';
 
 @Component({
   selector: 'app-eventos-negocio',
@@ -15,6 +16,8 @@ import { EventoModel } from './models/eventos.model';
 export class EventosNegocioComponent implements OnInit, AfterViewInit {
   
   private eventosService = inject(EventosService);
+  private auth = inject(Auth);
+  
   public listaEventos = signal<EventoModel[]>([]);
   public eventoSeleccionado: EventoModel | null = null;
   private idNegocio: number = 1;
@@ -28,6 +31,8 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
   private dataTableAsistentesInstance: any = null;
 
   ngOnInit(): void {
+    const user = this.auth.getUser()();
+    this.idNegocio = user?.business?.id || user?.business_id || 1;
     this.cargarEventos();
   }
 
