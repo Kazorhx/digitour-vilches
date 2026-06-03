@@ -72,12 +72,8 @@
                 style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
                 <i class="ri-map-pin-2-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
-                  <p
-                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
-                    Comuna</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
-                    perfilModel()?.user?.commune?.name || 'No registrado'
-                    }}</p>
+                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;"> Comuna </p>
+                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{ perfilModel()?.user?.commune?.name || 'No registrado' }}</p>
                 </div>
               </div>
             </div>
@@ -330,7 +326,7 @@
             <div class="mb-3">
               <label class="form-label fw-semibold">Comuna</label>
               <select formControlName="commune_id" class="form-select rounded-3">
-                <option value="">Seleccione su comuna</option>
+                <option [value]="null">Seleccione su comuna</option>
                 @for (c of comunas(); track c.id) {
                 <option [value]="c.id">{{ c.name }}</option>
                 }
@@ -378,7 +374,7 @@
           <h5 class="modal-title fw-bold">
             <i class="ri-lock-password-line me-2"></i>Cambiar Contraseña
           </h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" [disabled]="isLoading()"></button>
         </div>
         <div class="modal-body p-4 text-center">
           <p class="text-secondary mb-4" style="font-size: 1.1rem;">
@@ -386,10 +382,18 @@
             completar.
           </p>
           <form>
-            <button type="button" class="btn w-100 py-1 rounded-pill fw-bold text-white shadow-sm"
-              style="background-color: #00B4D8; font-size: 1.2rem;" (click)="enviarCorreoRecuperacion()"
-              data-bs-dismiss="modal">
-              Enviar mail
+            <button type="button" class="btn w-100 py-2 rounded-pill fw-bold text-white shadow-sm d-flex align-items-center justify-content-center"
+              style="background-color: #00B4D8; font-size: 1.2rem;" 
+              (click)="enviarCorreoRecuperacion()"
+              data-bs-dismiss="modal"
+              [disabled]="isLoading()">
+              
+              @if (isLoading()) {
+                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                Enviando...
+              } @else {
+                Enviar mail
+              }
             </button>
           </form>
         </div>

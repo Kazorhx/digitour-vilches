@@ -9,12 +9,12 @@ export interface PerfilModel {
 export interface PerfilUser {
     id: number;
     nickname: string;
-    phone: string;
+    phone: string | null;
     email: string;
     code: string;
     commune: PerfilComunas;
-    birth_year: string;
-    gender: string;
+    birth_year: string | null;
+    gender: string | null;
     points: string;
     created_at: string;
     updated_at: string;

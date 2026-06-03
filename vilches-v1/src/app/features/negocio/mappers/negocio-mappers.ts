@@ -32,7 +32,7 @@ export class NegocioMappers {
         return negocio_packs.map((pack: any) => ({
             id: pack.id,
             title: pack.title,
-            header: pack.header || pack.description,
+            header: pack.header,
             main_image_url: pack.main_image_url
         }));
     }
@@ -40,32 +40,32 @@ export class NegocioMappers {
     static FromResponseToServicios(negocio_servicios: any[]): NegocioServicios[] {
         return negocio_servicios.map((servicio: any) => ({
             id: servicio.id,
-            title: servicio.title || servicio.name,
+            title: servicio.title,
             description: servicio.description,
-            main_image_url: servicio.main_image_url || servicio.image_url
+            main_image_url: servicio.main_image_url
         }));
     }
 
     static FromResponseToPromociones(negocio_promociones: any[]): NegocioPromocion[] {
         return negocio_promociones.map((promocion: any) => ({
             id: promocion.id,
-            title: promocion.title || promocion.name,
+            title: promocion.title,
             description: promocion.description,
             highlight_text: promocion.highlight_text || '',
             discount_percentage: promocion.discount_percentage || 0,
-            required_points: promocion.required_points || promocion.price || 0,
+            required_points: promocion.required_points || 0,
             available_promotions: promocion.available_promotions || 0,
             is_unlimited: promocion.is_unlimited || false,
-            main_image_urls: promocion.main_image_urls || promocion.image_url
+            main_image_url: promocion.main_image_url
         }));
     }
 
     static FromResponseToEventos(negocio_eventos: any[]): NegocioEventos[] {
         return negocio_eventos.map((evento: any) => ({
             id: evento.id,
-            title: evento.title || evento.name,
-            header: evento.header || evento.description,
-            main_image_url: evento.main_image_url || evento.image_url,
+            title: evento.title,
+            header: evento.header,
+            main_image_url: evento.main_image_url,
             event_datetime: new Date(evento.event_datetime)
         }));
     }

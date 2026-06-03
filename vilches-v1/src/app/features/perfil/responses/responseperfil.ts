@@ -8,12 +8,12 @@ export interface ResponsePerfil {
 export interface ResponseUser {
     id: number;
     nickname: string;
-    phone: string;
+    phone: string | null;
     email: string;
     code: string;
     commune: PerfilComunas;
-    birth_year: string;
-    gender: string;
+    birth_year: string | null;
+    gender: string | null;
     points: string;
     softdeleted: boolean;
     created_at: string;

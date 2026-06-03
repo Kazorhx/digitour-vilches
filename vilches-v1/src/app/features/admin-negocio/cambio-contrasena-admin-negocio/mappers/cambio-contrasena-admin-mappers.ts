@@ -9,10 +9,10 @@ export class CambioContrasenaAdminMappers {
         };
     }
 
-    static ToRequest(form_data: any, token_url: string, model_cambio_contrasena?: CambioContrasenaAdmin): CambioContrasenaAdmin {
+    static ToRequest(token_url: string, contrasena_admin_nueva: string): CambioContrasenaAdmin {
         return {
             token: token_url,
-            password: form_data.password,
+            password: contrasena_admin_nueva,
         };
     }
 }

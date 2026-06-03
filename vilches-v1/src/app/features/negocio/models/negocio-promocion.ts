@@ -7,5 +7,5 @@ export interface NegocioPromocion {
     required_points: number;
     available_promotions: number;
     is_unlimited: boolean;
-    main_image_urls: string;
+    main_image_url: string;
 }

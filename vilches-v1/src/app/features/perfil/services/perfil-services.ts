@@ -9,6 +9,7 @@ import { PerfilMappers } from "../mappers/perfil-mappers";
 import { ResponsePerfil } from "../responses/responseperfil";
 import { map } from "rxjs/operators";
 import { PerfilEventos } from "../models/perfil-eventos";
+import { RequestCambioContrasena } from "../requests/requestperfil";
 
 
 @Injectable({
@@ -19,6 +20,7 @@ export class PerfilService {
     private readonly Base_Path = '/me/tourist/';
     private readonly Path_Toutist = '/tourists';
     private readonly Path_comunas = '/communes';
+    private readonly Path_contrasena = "/tourists/forgot-password";
 
     getPerfil(id: number): Observable<ResponsesBase<PerfilModel>> {
         return this.api.get<ResponsesBase<ResponsePerfil>>(`${this.Base_Path}` + id)
@@ -68,5 +70,11 @@ export class PerfilService {
                     ...get_perfil_eventos, data: PerfilMappers.FromResponseToEventos(get_perfil_eventos.data)
                 }))
             );
+    }
+
+    CambioContrasena(email: string): Observable<ResponsesBase<any>> {
+        const body: RequestCambioContrasena = { email: email.trim() };
+
+        return this.api.post<ResponsesBase<any>>(`${this.Path_contrasena}`, body);
     }
 }

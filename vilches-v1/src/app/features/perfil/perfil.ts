@@ -174,44 +174,59 @@ export class Perfil implements OnInit {
     this.isLoading.set(true);
     this.errorMessage.set(null);
 
-    const formValues = { ...this.formPerfil.value };
-    const idComuna = formValues.commune_id ? String(formValues.commune_id) : String(this.perfilModel()!.user.commune?.id || '');
+    const formValues = this.formPerfil.value;
+    const perfilActual = this.perfilModel()!;
 
+    const idComunaSelected = formValues.commune_id;
+    
+    let comunaObj: PerfilComunas = { 
+      id: null, 
+      name: null 
+    };
+
+    if (
+      idComunaSelected !== null && 
+      idComunaSelected !== 'null' && 
+      idComunaSelected !== '' && 
+      Number(idComunaSelected) > 0
+    ) {
+      const comunaEncontrada = this.comunas()?.find(c => Number(c.id) === Number(idComunaSelected));
+      comunaObj = {
+        id: Number(idComunaSelected),
+        name: comunaEncontrada ? comunaEncontrada.name : null
+      };
+    }
     const modeloActualizado: PerfilModel = {
-      ...this.perfilModel()!,
+      ...perfilActual,
       user: {
-        ...this.perfilModel()!.user,
+        ...perfilActual.user,
         nickname: formValues.nickname,
         email: formValues.email,
-        phone: formValues.phone,
-        birth_year: formValues.birth_year,
-        gender: formValues.gender,
-        commune: {
-          id: Number(idComuna),
-          name: this.comunas()?.find(c => String(c.id) === idComuna)?.name || this.perfilModel()!.user.commune?.name || 'No registrado'
-        }
+        phone: formValues.phone ? String(formValues.phone).trim() : null,
+        birth_year: formValues.birth_year ? String(formValues.birth_year).trim() : null,
+        gender: formValues.gender ? String(formValues.gender).trim() : null,
+        commune: comunaObj
       }
     };
 
     this.perfilService.updatePerfil(modeloActualizado).subscribe({
-      next: (res: any) => {
-        if (res && res.data) {
+      next: (res) => {
+        if (res && res.success && res.data) {
           this.perfilModel.set(res.data);
           this.perfilUsuario.set(res.data.user);
         } else {
           this.perfilModel.set(modeloActualizado);
           this.perfilUsuario.set(modeloActualizado.user);
         }
-
+        
         this.cerrarModal();
         this.isLoading.set(false);
+        this.successMessage.set('¡Perfil actualizado con éxito!');
+        setTimeout(() => this.successMessage.set(null), 3000);
       },
       error: (err) => {
-        console.error("Detalle del error en la petición:", err);
-
-        this.perfilModel.set(modeloActualizado);
-        this.perfilUsuario.set(modeloActualizado.user);
-        this.cerrarModal();
+        console.error("Detalle del error final en la petición:", err);
+        this.errorMessage.set('No se pudieron guardar los cambios. Verifique los datos.');
         this.isLoading.set(false);
       }
     });
@@ -243,10 +258,34 @@ export class Perfil implements OnInit {
 
   enviarCorreoRecuperacion(): void {
     const email = this.perfilModel()?.user?.email;
-    if (email) {
-      this.successMessage.set(`Correo de recuperación enviado a ${email}`);
-      setTimeout(() => this.successMessage.set(null), 4000);
+    
+    if (!email) {
+      this.errorMessage.set('No se encontró un correo electrónico válido.');
+      return;
     }
+
+    this.isLoading.set(true);
+    this.errorMessage.set(null);
+    this.successMessage.set(null);
+
+    this.perfilService.CambioContrasena(email)
+      .pipe(
+        finalize(() => this.isLoading.set(false))
+      )
+      .subscribe({
+        next: (response) => {
+          if (response.success) {
+            this.successMessage.set(`¡Se ha enviado el correo de recuperación exitosamente a ${email}!`);
+            setTimeout(() => this.successMessage.set(null), 4000);
+          } else {
+            this.errorMessage.set('Hubo un problema al procesar la solicitud en el servidor.');
+          }
+        },
+        error: (err) => {
+          console.error("Error al solicitar recuperación de contraseña:", err);
+          this.errorMessage.set('No se pudo enviar el correo. Por favor, inténtelo más tarde.');
+        }
+      });
   }
 
   initTable(): void {

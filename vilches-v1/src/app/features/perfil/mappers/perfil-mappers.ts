@@ -7,45 +7,70 @@ import { PerfilEventos } from "../models/perfil-eventos";
 
 export class PerfilMappers {
 
-    static FromResponseToModelPerfil(response_perfil: ResponsePerfil): PerfilModel {
-        const user: ResponseUser = response_perfil.user;
+    static FromResponseToModelPerfil(response_perfil: any): PerfilModel {
+        let userSource = response_perfil?.user ? response_perfil.user : (response_perfil?.data ? response_perfil.data : response_perfil);
+
+        const limpiarCampo = (val: any) => {
+            if (!val || String(val).trim() === '') return '';
+            return String(val).trim();
+        };
 
         const mappedUser: PerfilUser = {
-            id: user.id,
-            nickname: user.nickname,
-            phone: user.phone || '',
-            email: user.email,
-            code: user.code,
-            birth_year: user.birth_year || '',
-            gender: user.gender || '',
-            points: user.points || '0',
-            created_at: user.created_at,
-            updated_at: user.updated_at,
+            id: userSource?.id || 0,
+            nickname: userSource?.nickname || '',
+            email: userSource?.email || '',
+            code: userSource?.code || '',
+            points: userSource?.points || '0',
+            created_at: userSource?.created_at || '',
+            updated_at: userSource?.updated_at || '',
+            
+            phone: limpiarCampo(userSource?.phone),
+            birth_year: limpiarCampo(userSource?.birth_year),
+            gender: limpiarCampo(userSource?.gender),
+            
             commune: {
-                id: user?.commune?.id || 0,
-                name: user?.commune?.name || 'No registrado'
+                id: userSource?.commune?.id || 0,
+                name: (userSource?.commune?.name && userSource.commune.name.trim() !== null) 
+                    ? userSource.commune.name.trim() 
+                    : 'No registrado'
             }
         };
 
         return {
-            user_type: response_perfil.user_type,
+            user_type: response_perfil?.user_type || 'tourist',
             user: mappedUser
         };
     }
 
     static FromModelToRequest(model: PerfilModel): RequestPerfil {
-        return {
+        const tieneComuna = model.user.commune && 
+                            model.user.commune.id !== null && 
+                            Number(model.user.commune.id) > 0;
+
+        const request: RequestPerfil = {
             id: model.user.id,
             nickname: model.user.nickname,
-            phone: model.user.phone,
             email: model.user.email,
             code: model.user.code,
-            birth_year: model.user.birth_year,
-            commune_id: String(model.user.commune.id),
-            commune: model.user.commune.name,
-            gender: model.user.gender,
-            points: model.user.points
+            points: String(model.user.points || '0'),
+            
+            phone: (model.user.phone && model.user.phone.trim() !== '') ? String(model.user.phone).trim() : null,
+            birth_year: (model.user.birth_year && String(model.user.birth_year).trim() !== '') ? String(model.user.birth_year).trim() : null,
+            gender: (model.user.gender && model.user.gender.trim() !== '') ? model.user.gender.trim() : null,
+            
+            commune_id: null,
+            commune: null
         };
+
+        if (tieneComuna) {
+            request.commune_id = String(model.user.commune.id);
+            request.commune = model.user.commune.name ? model.user.commune.name.trim() : null;
+        } else {
+            request.commune_id = null;
+            request.commune = null;
+        }
+
+        return request;
     }
 
     static FromResponseToMovimientos(movimientos_perfil: any): PerfilMovimientos {

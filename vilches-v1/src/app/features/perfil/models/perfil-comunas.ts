@@ -1,4 +1,4 @@
 export interface PerfilComunas {
-    id: number;
-    name: string;
+    id: number | null;
+    name: string | null;
 }

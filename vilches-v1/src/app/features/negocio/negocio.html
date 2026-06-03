@@ -70,16 +70,21 @@
                 <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden"
                     style="border-bottom: 3px solid #198754 !important;">
                     <div class="position-relative">
-                        <img [src]="promo.main_image_urls" class="card-img-top" style="height: 220px; object-fit: cover;">
+                        <img [src]="promo.main_image_url" class="card-img-top" style="height: 220px; object-fit: cover;">
                         <div class="position-absolute top-0 end-0 p-3">
-                            <span class="badge bg-success px-2 py-1 bg-opacity-90 shadow-sm">Puntos: {{ promo.required_points }}</span>
+                            <span class="badge bg-success px-2 py-1 bg-opacity-90 shadow-sm" style="font-size: 0.8rem;">Puntos necesarios: {{ promo.required_points }}</span>
                         </div>
                     </div>
                     <div class="card-body d-flex flex-column p-3">
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ promo.title }}</h5>
-                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ promo.description | slice:0:200 }}...</p>
-                        <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
-                            [routerLink]="['/vilches/organizacion/pack', promo.id]" [state]="{ source: 'negocio', businessId: n.id }">Ver Detalles</button>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ promo.description | slice:0:200 }}...</p>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ promo.highlight_text | slice:0:200 }}...</p>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">Cantidad de la promoción: 
+                        @if (promo.available_promotions === 0) {
+                            ilimitado
+                        } @else {
+                            {{ promo.available_promotions }}
+                        }</p>
                     </div>
                 </div>
             </div>
@@ -99,7 +104,7 @@
                     </div>
                     <div class="card-body d-flex flex-column p-3">
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ pack.title }}</h5>
-                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ pack.header | slice:0:200 }}...</p>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ pack.header | slice:0:200 }}...</p>
                         <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
                             [routerLink]="['/vilches/organizacion/pack', pack.id]" [state]="{ source: 'negocio', businessId: n.id }">Ver Detalles</button>
                     </div>
@@ -130,7 +135,8 @@
                     <img [src]="ev.main_image_url" class="card-img-top" style="height: 220px; object-fit: cover;">
                     <div class="card-body d-flex flex-column p-3">
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ ev.title }}</h5>
-                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">{{ ev.header | slice:0:200 }}...</p>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ ev.header | slice:0:200 }}...</p>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ (ev.event_datetime && ev.event_datetime.toString() !== 'Invalid Date') ? (ev.event_datetime | date: 'HH:mm MM/dd/yyyy') : 'Fecha expirada' }}</p>
                         <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
                             [routerLink]="['/vilches/organizacion/evento', ev.id]" [state]="{ source: 'negocio', businessId: n.id }">Ver Evento</button>
                     </div>
@@ -150,11 +156,24 @@
                     <img [src]="servicio.main_image_url" class="card-img-top" style="height: 200px; object-fit: cover;">
                     <div class="card-body p-3">
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ servicio.title }}</h5>
-                        <p class="card-text text-secondary mb-0" style="font-size: 0.9rem;">{{ servicio.description | slice:0:200 }}...</p>
+                        <p class="card-text text-secondary mb-0" style="font-size: 1rem;">{{ servicio.description | slice:0:200 }}...</p>
                     </div>
                 </div>
             </div>
             }
+        </div>
+        }
+
+        @if ( n.profile.text_2 ) {
+        <div class="my-5 px-3 py-5 rounded-4 shadow-sm"
+            style="background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%); border: 1px solid rgba(25, 135, 84, 0.15);">
+            <h2 class="fw-bold text-dark mb-4" style="font-size: clamp(1.5rem, 4vw, 2.2rem);">
+                Tambien te ofrecemos...
+            </h2>
+            <p class="lead mx-auto text-secondary mb-0"
+                style="max-width: 800px; font-size: clamp(1.1rem, 2.5vw, 1.4rem); line-height: 1.6;">
+                {{ n.profile.text_2 }}
+            </p>
         </div>
         }
 

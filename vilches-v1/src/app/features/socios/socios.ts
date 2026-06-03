@@ -1,8 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
+import { SociosService } from './services/socios-services';
+import { SociosModel } from './models/socios.model';
+import { CategoriaModel } from './models/categorias.model';
+import { forkJoin } from 'rxjs';
+
+export interface PestañaCategoria {
+  id: number | string;
+  name: string;
+}
 
 @Component({
   selector: 'app-socios',
@@ -12,41 +20,53 @@ import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
   styleUrl: './socios.css',
 })
 export class Socios implements OnInit {
-  listaSocios: any[] = [];
+  private sociosServices = inject(SociosService);
 
-  // Categorías fijas solicitadas
-  categorias: string[] = [
-    'Todos',
-    'Hostales',
-    'Refugios',
-    'Cabañas',
-    'Centros de turismo',
-    'Operadores turísticos',
-    'Guías',
-    'Servicios de alimentación',
-    'Viñedos'
-  ];
+  public listaSocios = signal<SociosModel[]>([]);
+  public listaCategoriasBackend = signal<CategoriaModel[]>([]);
+  public isLoading = signal<boolean>(true);
 
-  categoriaSeleccionada: string = this.categorias[0]
+  public categoriaSeleccionada = signal<PestañaCategoria>({ id: 'Todos', name: 'Todos' });
 
-  private http = inject(HttpClient);
+  public categorias = computed<PestañaCategoria[]>(() => {
+    const delBackend = this.listaCategoriasBackend();
+    return [{ id: 'Todos', name: 'Todos' }, ...delBackend];
+  });
 
-  constructor() { }
+  public sociosFiltrados = computed<SociosModel[]>(() => {
+    const seleccionada = this.categoriaSeleccionada();
+    const socios = this.listaSocios();
 
-  ngOnInit() {
-    this.http.get<any[]>('assets/data/socios3.json').subscribe(res => {
-      this.listaSocios = res || [];
-    });
-  }
-
-  seleccionarCategoria(cat: string) {
-    this.categoriaSeleccionada = cat;
-  }
-
-  sociosPorCategoria(categoria: string): any[] {
-    if (categoria === 'Todos') {
-      return this.listaSocios;
+    if (seleccionada.id === 'Todos') {
+      return socios;
     }
-    return this.listaSocios.filter(socio => socio.categoria === categoria);
+    return socios.filter(socio => socio.category_id === seleccionada.id);
+  });
+
+  ngOnInit(): void {
+    this.cargarDatos();
+  }
+
+  public seleccionarCategoria(categoria: PestañaCategoria): void {
+    this.categoriaSeleccionada.set(categoria);
+  }
+
+  private cargarDatos(): void {
+    this.isLoading.set(true);
+
+    forkJoin({
+      socios: this.sociosServices.getSocios(),
+      categorias: this.sociosServices.getCategoriasSocios()
+    }).subscribe({
+      next: ({ socios, categorias }) => {
+        this.listaSocios.set(socios.data);
+        this.listaCategoriasBackend.set(categorias.data);
+        this.isLoading.set(false);
+      },
+      error: (error) => {
+        console.error('Error cargando los datos de socios/categorías:', error);
+        this.isLoading.set(false);
+      }
+    });
   }
 }

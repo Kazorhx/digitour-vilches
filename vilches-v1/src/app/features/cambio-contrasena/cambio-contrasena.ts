@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CambioContrasenaMappers } from './mappers/cambio-contrasena-mappers';
 import { CambioContrasenaService } from './services/cambio-contrasena-services';
 
 @Component({
@@ -13,15 +12,16 @@ import { CambioContrasenaService } from './services/cambio-contrasena-services';
 export class CambioContrasena implements OnInit {
   Form_Group_Cambio: FormGroup;
   token_seguro: string = '';
+  mostrarAlert: boolean = false;
 
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
-    private CambioContrasenaService: CambioContrasenaService,
+    private cambioContrasenaService: CambioContrasenaService,
     private router: Router
   ) {
     this.Form_Group_Cambio = this.fb.group({
-      contraseña: ['', [Validators.required, Validators.minLength(6)]]
+      password: ['', [Validators.required, Validators.minLength(6)]]
     });
   }
 
@@ -29,20 +29,37 @@ export class CambioContrasena implements OnInit {
     this.token_seguro = this.route.snapshot.queryParamMap.get('token') || '';
 
     if (!this.token_seguro) {
-      console.error('No se encontró un token válido en la URL');
+      alert('Error: El enlace de recuperación no incluye un token válido.');
+      console.error('No se encontró el query parameter "token" en la URL');
     }
   }
 
   cambiarContrasena(): void {
-    if (this.Form_Group_Cambio.invalid) return;
+    if (this.Form_Group_Cambio.invalid) {
+      alert('Por favor, ingresa una contraseña válida.');
+      return;
+    }
 
-    this.CambioContrasenaService.updateContrasena(this.token_seguro, this.Form_Group_Cambio.value).subscribe({
-      next: (response: any) => {
-        alert('Contraseña actualizada con éxito');
-        this.router.navigate(['/login']);
+    if (!this.token_seguro) {
+      alert('No se puede procesar la solicitud porque falta el token de seguridad.');
+      return;
+    }
+
+    const nuevaPassword = this.Form_Group_Cambio.value.password;
+
+    this.cambioContrasenaService.updateContrasena(this.token_seguro, nuevaPassword).subscribe({
+      next: (response) => {
+        this.mostrarAlert = true; 
+        
+        this.Form_Group_Cambio.disable(); 
+
+        setTimeout(() => {
+          this.router.navigate(['/']);
+        }, 3000);
       },
-      error: (err: any) => {
-        console.error('Error al cambiar contraseña', err);
+      error: (err) => {
+        console.error('Error en el servidor al cambiar contraseña', err);
+        alert('Ocurrió un error al actualizar la contraseña. Inténtalo de nuevo.');
       }
     });
   }

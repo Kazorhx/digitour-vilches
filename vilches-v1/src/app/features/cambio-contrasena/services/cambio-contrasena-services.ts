@@ -2,9 +2,7 @@ import { Injectable, inject } from "@angular/core";
 import { Api } from "../../../core/services/api";
 import { Observable } from "rxjs";
 import { ResponsesBase } from "../../../core/responses/responses-base";
-import { CambioContrasena } from "../models/cambio-contrasena.model";
 import { CambioContrasenaMappers } from "../mappers/cambio-contrasena-mappers";
-import { map } from "rxjs/operators";
 
 @Injectable({
     providedIn: 'root',
@@ -12,26 +10,11 @@ import { map } from "rxjs/operators";
 export class CambioContrasenaService {
     private api = inject(Api);
 
-    private Base_Path = 'vilches/cambio-contrasena';
+    private Base_Path = '/tourists/reset-password';
 
-    getContrasena(id: number): Observable<ResponsesBase<CambioContrasena>> {
-        return this.api.get<ResponsesBase<CambioContrasena>>(`${this.Base_Path}/${id}`)
-            .pipe(
-                map(cambio_contrasena => ({
-                    ...cambio_contrasena, data: CambioContrasenaMappers.ToResponse(cambio_contrasena.data)
-                }))
-            );
-    }
+    updateContrasena(token: string, password: string): Observable<ResponsesBase<any>> {
+        const bodyRequest = CambioContrasenaMappers.ToRequest(token, password);
 
-    updateContrasena(token: string, contraseña: string): Observable<ResponsesBase<CambioContrasena>> {
-
-        const cambio_contrasena = CambioContrasenaMappers.ToRequest(token, contraseña);
-
-        return this.api.put<ResponsesBase<CambioContrasena>>(`${this.Base_Path}/${token}`, cambio_contrasena)
-            .pipe(
-                map(cambio_contrasena => ({
-                    ...cambio_contrasena, data: CambioContrasenaMappers.ToResponse(cambio_contrasena.data)
-                }))
-            );
+        return this.api.post<ResponsesBase<any>>(`${this.Base_Path}`, bodyRequest);
     }
 }

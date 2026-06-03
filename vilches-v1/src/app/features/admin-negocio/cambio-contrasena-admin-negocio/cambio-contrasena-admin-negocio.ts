@@ -13,42 +13,56 @@ import { CambioContrasenaAdminService } from './services/cambio-contrasena-admin
 export class CambioContrasenaAdminNegocio implements OnInit {
   Form_Group_Cambio: FormGroup;
   token_seguro: string = '';
+  mostrarAlert: boolean = false;
 
-  private cambioService = inject(CambioContrasenaAdminService);
-  private fb = inject(FormBuilder);
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
+  
 
-  constructor() {
-    this.Form_Group_Cambio = this.fb.group({
-      contrasena: ['', [Validators.required, Validators.minLength(3)]]
-    });
-  }
+  constructor(
+      private fb: FormBuilder,
+      private route: ActivatedRoute,
+      private cambioContrasenaAdminService: CambioContrasenaAdminService,
+      private router: Router
+    ) {
+      this.Form_Group_Cambio = this.fb.group({
+        password: ['', [Validators.required, Validators.minLength(6)]]
+      });
+    }
 
   ngOnInit(): void {
     this.token_seguro = this.route.snapshot.queryParamMap.get('token') || '';
 
     if (!this.token_seguro) {
-      alert('Error: El enlace de recuperación es inválido o ha expirado.');
+      alert('Error: El enlace de recuperación no incluye un token válido.');
+      console.error('No se encontró el query parameter "token" en la URL');
     }
   }
 
-  cambiarContrasenaAdmin(): void {
-    if (this.Form_Group_Cambio.invalid || !this.token_seguro) {
-      this.Form_Group_Cambio.markAllAsTouched();
+  cambiarContrasena(): void {
+    if (this.Form_Group_Cambio.invalid) {
+      alert('Por favor, ingresa una contraseña válida.');
       return;
     }
 
-    const nuevaContrasena = this.Form_Group_Cambio.get('contrasena')?.value;
+    if (!this.token_seguro) {
+      alert('No se puede procesar la solicitud porque falta el token de seguridad.');
+      return;
+    }
 
-    this.cambioService.updateContrasena(this.token_seguro, nuevaContrasena).subscribe({
-      next: () => {
-        alert('¡Contraseña actualizada con éxito!');
-        this.router.navigate(['/login']);
+    const nuevaPassword = this.Form_Group_Cambio.value.password;
+
+    this.cambioContrasenaAdminService.updateContrasenaAdmin(this.token_seguro, nuevaPassword).subscribe({
+      next: (response) => {
+        this.mostrarAlert = true; 
+        
+        this.Form_Group_Cambio.disable(); 
+
+        setTimeout(() => {
+          this.router.navigate(['/']);
+        }, 3000);
       },
       error: (err) => {
-        console.error('Error en la petición POST:', err);
-        alert('No se pudo restablecer la contraseña. Intente nuevamente.');
+        console.error('Error en el servidor al cambiar contraseña', err);
+        alert('Ocurrió un error al actualizar la contraseña. Inténtalo de nuevo.');
       }
     });
   }

@@ -1,13 +1,13 @@
 export interface RequestPerfil {
     id: number;
     nickname: string;
-    phone: string;
+    phone: string | null;
     email: string;
     code: string;
-    birth_year: string;
-    commune_id: string;
-    commune: string;
-    gender: string;
+    birth_year: string | null;
+    commune_id: string | null;
+    commune: string | null;
+    gender: string | null;
     points: string;
 }
 
@@ -39,4 +39,8 @@ export interface RequestPerfilEventos {
     header: string;
     main_image_url: string;
     event_datetime: Date;
+}
+
+export interface RequestCambioContrasena {
+    email: string;
 }

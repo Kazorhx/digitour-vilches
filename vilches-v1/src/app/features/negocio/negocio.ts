@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { finalize } from 'rxjs';
@@ -15,7 +15,7 @@ import { NegocioServicios } from './models/negocio-servicios';
 @Component({
   selector: 'app-negocio',
   standalone: true,
-  imports: [CommonModule, Breadcrumbs, RouterLink],
+  imports: [CommonModule, Breadcrumbs, RouterLink, DatePipe],
   templateUrl: './negocio.html',
   styleUrl: './negocio.css',
 })
@@ -35,7 +35,6 @@ export class NegocioComponent implements OnInit {
   public negocioevento = signal<NegocioEventos[]>([]);
   public negocioservicio = signal<NegocioServicios[]>([]);
 
-  // Variables manuales para el mapa y la galería
   public mapaSeguroUrl: SafeResourceUrl = '';
   public galeriaFotos: { url_imagen: string }[] = [];
 
