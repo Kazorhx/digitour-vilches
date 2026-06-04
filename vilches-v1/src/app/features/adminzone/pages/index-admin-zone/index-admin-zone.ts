@@ -127,6 +127,27 @@ export class IndexAdminZone{
       },
       error: (getid_response_error) => {
         console.log(getid_response_error);
+
+        const modalElement = document.getElementById('exampleModalCenter');
+
+        if (modalElement) {
+          const modalInstance =
+            bootstrap.Modal.getInstance(modalElement) ||
+            new bootstrap.Modal(modalElement);
+
+          modalInstance.hide();
+        }
+
+        // Limpieza completa del body
+        document.body.classList.remove('modal-open');
+        document.body.style.removeProperty('overflow');
+        document.body.style.removeProperty('padding-right');
+
+        // Eliminar backdrop
+        document
+          .querySelectorAll('.modal-backdrop')
+          .forEach(backdrop => backdrop.remove());
+        
       }
     });
   }
@@ -188,6 +209,27 @@ export class IndexAdminZone{
         },
       error: (getid_response_error) => {
         console.log(getid_response_error);
+        
+        const modalElement = document.getElementById('exampleModalScrollableEdit');
+
+        if (modalElement) {
+          const modalInstance =
+            bootstrap.Modal.getInstance(modalElement) ||
+            new bootstrap.Modal(modalElement);
+
+          modalInstance.hide();
+        }
+
+        // Limpieza completa del body
+        document.body.classList.remove('modal-open');
+        document.body.style.removeProperty('overflow');
+        document.body.style.removeProperty('padding-right');
+
+        // Eliminar backdrop
+        document
+          .querySelectorAll('.modal-backdrop')
+          .forEach(backdrop => backdrop.remove());
+        
       }
     });
 

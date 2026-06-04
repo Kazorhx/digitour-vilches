@@ -103,6 +103,10 @@ export class StoreAdminZone {
         }
       },
       error: (err) => {
+        const modalElement = document.getElementById('exampleModalScrollable');
+        const modal = bootstrap.Modal.getInstance(modalElement);
+        modal.hide();
+        
         console.log(err);
       }
     });
