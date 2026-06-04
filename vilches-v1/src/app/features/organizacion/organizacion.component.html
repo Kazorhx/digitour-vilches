@@ -167,7 +167,7 @@
 
     <!-- Cards de Negocios -->
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mb-5">
-      @for (public_business_profile of Visible_Business_Profile(); track $index)
+      @for (public_business_profile of Visible_Business_Profile(); track public_business_profile.id)
       {
         <div class="col">
         <div class="card shadow-sm border-0 h-100 rounded-4 overflow-hidden"
@@ -185,8 +185,8 @@
                 style="font-size: 0.95rem; border-radius: 8px;">{{ public_business_profile.category_name || 'Sin categoría' }}</span>
             </div>
             <button class="btn btn-outline-success w-100 rounded-pill fw-bold border-2 py-2"
-              [routerLink]="['/negocio', public_business_profile.business_name]">
-              Conocer negocio
+              [routerLink]="['/vilches/negocio/', public_business_profile.id]">
+              Conocer negocio {{ public_business_profile.id }}
             </button>
           </div>
         </div>
@@ -199,7 +199,7 @@
       <div class="text-center mb-5">
 
         <button class="btn explore-business-btn px-5 py-3 fw-bold rounded-pill"
-          [routerLink]="['/vilches/socios']">
+          [routerLink]="['/vilches/panoramas']">
 
           Ver más
           <i class="ri-arrow-right-line ms-2"></i>
