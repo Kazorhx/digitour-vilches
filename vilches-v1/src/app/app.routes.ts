@@ -49,6 +49,7 @@ export const routes: Routes = [
             { path: 'vilches/aterrizaje', component: Aterrizaje },
             { path: 'aterrizaje-digitour', component: Landing },
             { path: 'vilches/cambio-contrasena-turista', component: CambioContrasena },
+            { path: 'vilches/cambio-contrasena-admin', component: CambioContrasenaAdminNegocio },
             { path: 'vilches/registro-admin-negocio', component: RegisterAdmin },
             { path: 'vilches/QR-turista/:codigo', component: OpcionesLecturaQrComponent },
         ]
@@ -83,7 +84,6 @@ export const routes: Routes = [
             { path: 'promociones', component: PromocionesNegocioComponent, data: { breadcrumb: 'Promociones' } },
             { path: 'packs', component: PacksNegocioComponent, data: { breadcrumb: 'Packs' } },
             { path: 'servicios', component: ServiciosNegocioComponent, data: { breadcrumb: 'Servicios' } },
-            { path: 'cambio-contrasena-admin', component: CambioContrasenaAdminNegocio },
         ]
     },
 ];
