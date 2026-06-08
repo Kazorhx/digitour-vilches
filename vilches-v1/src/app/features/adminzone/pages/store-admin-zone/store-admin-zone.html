@@ -8,18 +8,9 @@
             <div class="modal-header bg-primary">
                 <!-- <h5 class="modal-title" id="exampleModalScrollableTitle"> -->
                     <h1 class="mb-0">
-                        @if (modo_edit === false)
-                        {
-                            <div class="modal-animated text-white">
-                                Registrar
-                            </div>
-                        }
-                        @else
-                        {
-                            <div class="modal-animated text-white">
-                                Actualizar
-                            </div>
-                        }
+                        <div class="modal-animated text-white">
+                            Registrar
+                        </div>
                     </h1>
                 <!-- </h5> -->
                 <!-- <h5 class="modal-title" id="exampleModalScrollableTitle"> -->
@@ -34,46 +25,13 @@
                 <div class="sign-in-from">
                     <form [formGroup]="Form_Admin" (ngSubmit)="create()" class="mt-4">
                         <div class="modal-animated">
-                            <!-- <div class="form-group">
-                                <label class="form-label" for="exampleInputText1">Nombre</label>
-                                <input type="text" formControlName="name" class="form-control" [class.is-invalid]="Form_Admin.get('name')?.invalid && Form_Admin.get('name')?.touched" id="exampleInputText1" placeholder="Ingrese el nombre... ej: Nombre Apellido" required>
-                                <div class="invalid-feedback">
-                                    @if (Form_Admin.get('name')?.errors?.['required'])
-                                    {
-                                        Debes ingresar el Nombre!
-                                    }
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label" for="exampleInputphone">Teléfono</label>
-                                <input type="tel" formControlName="phone" class="form-control" [class.is-invalid]="Form_Admin.get('phone')?.invalid && Form_Admin.get('phone')?.touched" id="exampleInputphone" placeholder="Ingrese el teléfono... ej: +56987654321" required>
-                                <div class="invalid-feedback">
-                                    @if (Form_Admin.get('phone')?.errors?.['required'])
-                                    {
-                                        Debes ingresar el Teléfono!
-                                    }
-                                </div>
-                            </div> -->
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputEmail3">Email</label>
                                 <input type="email" formControlName="email" class="form-control" [class.is-invalid]="Form_Admin.get('email')?.invalid && Form_Admin.get('email')?.touched" id="exampleInputEmail3" placeholder="Ingrese el correo o email... ej: administrador@email.com" required>
-                                <div class="invalid-feedback">
-                                    @if (Form_Admin.get('email')?.errors?.['required'])
-                                    {
-                                        Debes ingresar el Email!
-                                    }
-                                </div>
+                                
                             </div>
-                            <!-- <div class="form-group">
-                                <label class="form-label" for="exampleInputPassword3">Contraseña</label>
-                                <input type="password" formControlName="password" class="form-control" [class.is-invalid]="Form_Admin.get('password')?.invalid && Form_Admin.get('password')?.touched" id="exampleInputPassword3" placeholder="Ingrese la contraseña..." required>
-                                <div class="invalid-feedback">
-                                    @if (Form_Admin.get('password')?.errors?.['required'])
-                                    {
-                                        Debes ingresar la contraseña!
-                                    }
-                                </div>
-                            </div> -->
+
+                            <p id="error-login" class="text-danger"> {{ Error_Message_Link() }} </p>
 
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-outline-secondary mb-1" data-bs-dismiss="modal" (click)="CancelForm()">Cancelar</button>

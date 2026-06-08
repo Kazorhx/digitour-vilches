@@ -29,10 +29,10 @@ export class CartelVilches {
   Form_Group_Presentation!: FormGroup;
   
   Success_Message = '';
-  Error_Message = '';
+  Error_Message = signal<string>('');
 
   Success_Message_Presentacion = '';
-  Error_Message_Presentacion = '';
+  Error_Message_Presentacion = signal<string>('');
 
   ngOnInit(): void
   {
@@ -169,14 +169,17 @@ export class CartelVilches {
         {
           console.log(put_cartel_vilches);
           
-          this.Error_Message = put_cartel_vilches.message;
+          this.Error_Message.set(put_cartel_vilches.message);
 
           setTimeout(() => {
-            this.Error_Message = '';
+            this.Error_Message.set('');
           }, 3000);
         }
       },
-      error: (error_put_cartel_vilches) => { console.log(error_put_cartel_vilches); }
+      error: (error_put_cartel_vilches) => {
+        this.Error_Message.set(error_put_cartel_vilches.error?.message);
+        console.log(error_put_cartel_vilches); 
+      }
     });
   }
 
@@ -210,14 +213,22 @@ export class CartelVilches {
         else
         {
           console.log(put_presentacion);
-          this.Error_Message_Presentacion = put_presentacion.message;
+          this.Error_Message_Presentacion.set(put_presentacion.message);
             
           setTimeout(() => {
-            this.Error_Message_Presentacion = '';
+            this.Error_Message_Presentacion.set('');
           }, 3000);
         }
       },
-      error: (error_put_presentacion) => { console.log(error_put_presentacion); }
+      error: (error_put_presentacion) => {
+
+        this.Error_Message_Presentacion.set(error_put_presentacion.error?.message + '! Campos incompletos o inválidos');
+        setTimeout(() => {
+          this.Error_Message_Presentacion.set('');
+        }, 3000);
+
+        console.log(error_put_presentacion); 
+      }
     });
   }
   

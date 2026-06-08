@@ -30,7 +30,7 @@ export class PerfilAdmin {
   Form_Group_Perfil_Admin!: FormGroup;
 
   Success_Message = '';
-  Error_Message = '';
+  Error_Message = signal<string>('');
 
   ngOnInit(): void
   {
@@ -124,14 +124,21 @@ export class PerfilAdmin {
         {
           console.log(put_perfil_admin);
 
-          this.Error_Message = put_perfil_admin.message;
+          this.Error_Message.set(put_perfil_admin.message);
           
           setTimeout(() => {
-            this.Error_Message = '';
+            this.Error_Message.set('');
           }, 3000);
         }
       },
-      error: (error_put_perfil_admin) => { console.log(error_put_perfil_admin); }
+      error: (error_put_perfil_admin) => {
+        this.Error_Message.set(error_put_perfil_admin.error?.message + '! Campos incompletos o inválidos');
+        setTimeout(() => {
+          this.Error_Message.set('');
+        }, 3000);
+        
+        console.log(error_put_perfil_admin); 
+      }
     });
   }
   

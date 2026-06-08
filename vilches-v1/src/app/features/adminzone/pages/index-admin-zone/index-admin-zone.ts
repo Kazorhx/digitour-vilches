@@ -42,18 +42,20 @@ export class IndexAdminZone{
   Success_Message = ''; //Administrador Registrado / Actualizado / Eliminado
   Delete_Message = '';
   Cancel_Message = ''; //Acción Desecha no se ha realizado ninguna acción!
+  
+  Error_Message = signal<string>('');
 
   constructor()
   {
     // EFECTO PARA LA OPCIÓN DE CANCELAR
-    effect(() => {
-      if (this.Bridge_Index.Cancel_Action())
-      {
-        this.CancelAction();
+    // effect(() => {
+    //   if (this.Bridge_Index.Cancel_Action())
+    //   {
+    //     this.CancelAction();
 
-        this.Bridge_Index.ResetCancel();
-      }
-    });
+    //     this.Bridge_Index.ResetCancel();
+    //   }
+    // });
 
     // EFECTO PARA INSERTAR EN EL FORM
     effect(() => {
@@ -100,14 +102,6 @@ export class IndexAdminZone{
     this.modo_edit = true;
     
     this.Bridge_Index.TriggerEdit(user);
-  }
-
-  CancelAction(): void
-  {
-    this.Cancel_Message = 'Acción Cancelada no se ha realizado ninguna acción!';
-    setTimeout(() => {
-      this.Cancel_Message = '';
-    }, 4000);
   }
   
   DetailsUser(id: number): void
@@ -162,7 +156,7 @@ export class IndexAdminZone{
           {
             this.users_rows.set(response.data.rows);
             this.users_columns.set(response.data.columns);
-            console.log(this.users_rows());
+            // console.log(this.users_rows());
             // console.log(this.users_columns());
             // this.Success_Message = 'Administradores Listados';
             // setTimeout(() => {
@@ -280,7 +274,16 @@ export class IndexAdminZone{
           console.log(this.user_id());
         }
       },
-      error: (error_patch_admin_business) => { console.log(error_patch_admin_business); },
+      error: (error_patch_admin_business) => {
+
+        this.Error_Message.set(error_patch_admin_business.error?.message + '! campos incompletos o inválidos');
+
+        setTimeout(() => {
+          this.Error_Message.set('');
+        }, 3000);
+
+        console.log(error_patch_admin_business); 
+      },
     });
   }
 
