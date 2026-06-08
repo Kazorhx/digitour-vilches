@@ -40,7 +40,7 @@ export class OrganizacionComponent implements OnInit {
     'Servicios de alimentación',
     'Viñedos'
   ];
-  categoriaSocioSeleccionada: string = 'Todos';
+  public categoriaSocioSeleccionada = signal('Todos');
 
   private authService = inject(Auth);
   
@@ -60,7 +60,7 @@ export class OrganizacionComponent implements OnInit {
 
     const limit = this.Is_Mobile() ? 6 : 8;
 
-    return this.Public_Business_Profile().length > limit;
+    return this.Filtered_Business_Profile().length > limit;
 
   });
 
@@ -68,7 +68,22 @@ export class OrganizacionComponent implements OnInit {
 
     const limit = this.Is_Mobile() ? 6 : 8;
 
-    return this.Public_Business_Profile().slice(0, limit);
+    return this.Filtered_Business_Profile().slice(0, limit);
+
+  });
+
+  public Filtered_Business_Profile = computed(() => {
+
+    // console.log('Categoría:', this.categoriaSocioSeleccionada());
+
+    if (this.categoriaSocioSeleccionada() === 'Todos')
+    {
+      return this.Public_Business_Profile();
+    }
+
+    return this.Public_Business_Profile().filter(
+      business => business.category_name === this.categoriaSocioSeleccionada()
+    );
 
   });
   
@@ -126,7 +141,7 @@ export class OrganizacionComponent implements OnInit {
     this.organizacionService.getPublicBusinessProfile().subscribe({
       next: (get_public_business_profile) => {
         this.Public_Business_Profile.set(get_public_business_profile.data);
-        // console.log(this.Public_Business_Profile());
+        console.log(this.Public_Business_Profile());
       },
       error: (error_get_public_business_profile) => { console.log(error_get_public_business_profile); },
     });
@@ -157,11 +172,11 @@ export class OrganizacionComponent implements OnInit {
   }
 
   seleccionarCategoriaSocio(cat: string) {
-    this.categoriaSocioSeleccionada = cat;
+    this.categoriaSocioSeleccionada.set(cat);
   }
 
   sociosPorCategoria(): any[] {
-    if (this.categoriaSocioSeleccionada === 'Todos') {
+    if (this.categoriaSocioSeleccionada() === 'Todos') {
       return this.listaSocios;
     }
     return this.listaSocios.filter(s => s.categoria === this.categoriaSocioSeleccionada);
