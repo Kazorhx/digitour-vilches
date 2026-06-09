@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
@@ -26,6 +26,8 @@ export class StoreAdminZone {
   currentUserId: number | null = null;
 
   modo_edit = false;
+
+  Error_Message_Link = signal<string>('');
   
   constructor()
   {
@@ -71,10 +73,10 @@ export class StoreAdminZone {
   
   create(): void
   {
-    if (this.Form_Admin.invalid)
-    {
-      return;
-    }
+    // if (this.Form_Admin.invalid)
+    // {
+    //   return;
+    // }
 
     // const formValue = this.Form_Admin.value;
 
@@ -103,59 +105,21 @@ export class StoreAdminZone {
         }
       },
       error: (err) => {
-        const modalElement = document.getElementById('exampleModalScrollable');
-        const modal = bootstrap.Modal.getInstance(modalElement);
-        modal.hide();
         
-        console.log(err);
+        if (err.error?.code === 422)
+        {
+          this.Error_Message_Link.set(err.error?.message + '! Campo incompleto o inválido');
+          console.log(err);
+        }
+        else
+        {
+          console.log(err);
+          const modalElement = document.getElementById('exampleModalScrollable');
+          const modal = bootstrap.Modal.getInstance(modalElement);
+          modal.hide();
+        }
+        
       }
     });
   }
-
-  /*edit(): void
-  {
-    if (this.Form_Admin.invalid || this.currentUserId === null)
-    {
-      return;
-    }
-
-    const formValue = this.Form_Admin.value;
-
-    const request: Partial<RequestAdminZone> = {
-      // name: formValue.name,
-      // role_id: 2,
-      // phone: formValue.phone,
-      email: formValue.email,
-      password: formValue.password
-    };
-
-    this.Admin_Zone_Service_Store.updateUser(this.currentUserId, request)
-      .subscribe({
-        next: (response) => {
-
-          if (response.success)
-          {
-
-            this.Bridge_Store.TriggerSuccess('Administrador Actualizado!');
-
-            // Cerrar Modal
-            const modalElement = document.getElementById('exampleModalScrollable');
-            const modal = bootstrap.Modal.getInstance(modalElement);
-            modal.hide();
-
-            // RESETEAR FORMULARIO
-            this.Form_Admin.reset();
-
-            // RESETEAR MODO EDICIÓN
-            this.modo_edit = false;
-
-            // LIMPIAR ID ADMIN SELECCIONADO
-            this.currentUserId = null;
-          }
-        },
-        error: (err) => {
-          console.log(err);
-        }
-      });
-  }*/
 }

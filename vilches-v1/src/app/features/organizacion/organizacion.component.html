@@ -82,6 +82,10 @@
                 <div class="promo-item">
                   REGÍSTRATE Y CANJEA POR PROMOCIONES Y ARTÍCULOS ÚNICOS!
                 </div>
+                
+                <div class="promo-item">
+                  CANJEA Y GANA PUNTOS!
+                </div>
 
               </div>
 
@@ -143,20 +147,20 @@
       style="border-bottom: 2px solid #e9ecef; gap: 0.3rem;">
       <li class="nav-item" *ngFor="let cat of categoriasSocios">
         <button class="nav-link bg-transparent"
-          [ngClass]="categoriaSocioSeleccionada === cat ? 'active fw-bold' : 'text-secondary'"
+          [ngClass]="categoriaSocioSeleccionada() === cat ? 'active fw-bold' : 'text-secondary'"
           (click)="seleccionarCategoriaSocio(cat)" role="tab"
-          [attr.aria-selected]="categoriaSocioSeleccionada === cat ? 'true' : 'false'"
+          [attr.aria-selected]="categoriaSocioSeleccionada() === cat ? 'true' : 'false'"
           style="border: none; border-bottom: 3px solid transparent; transition: all 0.3s ease; padding: 0.8rem 1.6rem; border-radius: 0; font-size: 1.1rem;"
-          [style.border-bottom-color]="categoriaSocioSeleccionada === cat ? '#198754' : 'transparent'"
-          [style.color]="categoriaSocioSeleccionada === cat ? '#198754' : ''">
+          [style.border-bottom-color]="categoriaSocioSeleccionada() === cat ? '#198754' : 'transparent'"
+          [style.color]="categoriaSocioSeleccionada() === cat ? '#198754' : ''">
           {{ cat }}
         </button>
       </li>
     </ul>
 
     <!-- Mensaje vacío -->
-    <div *ngIf="sociosPorCategoria().length === 0 && listaSocios.length > 0" class="text-center py-5">
-      <p class="text-secondary fs-5">No hay socios registrados en la categoría <strong>{{ categoriaSocioSeleccionada }}</strong>.</p>
+    <div *ngIf="Filtered_Business_Profile().length === 0" class="text-center py-5">
+      <p class="text-secondary fs-5">No hay socios registrados en la categoría <strong>{{ categoriaSocioSeleccionada() }}</strong>.</p>
     </div>
 
     <!-- Spinner cargando -->

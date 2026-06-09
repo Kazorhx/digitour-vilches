@@ -21,7 +21,7 @@
 /* CONTENEDOR */
 .promo-slider {
   position: relative;
-  height: 50px;
+  height: 70px;
   overflow: hidden;
 
   width: 100%;
@@ -37,8 +37,8 @@
 
 /* FRASES */
 .promo-item {
-  height: 50px;
-  min-height: 50px;
+  height: 70px;
+  min-height: 70px;
 
   display: flex;
   align-items: center;
@@ -46,7 +46,7 @@
 
   text-align: center;
 
-  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-size: clamp(1.3rem, 2.8vw, 2rem);
   font-weight: 900;
 
   color: #ffea00;
@@ -66,20 +66,24 @@
 /* ANIMACIÓN */
 @keyframes slidePromo {
 
-  0%, 27% {
+  0%, 22% {
     transform: translateY(0);
   }
 
-  33%, 60% {
-    transform: translateY(-50px);
+  25%, 47% {
+    transform: translateY(-70px);
   }
 
-  66%, 93% {
-    transform: translateY(-100px);
+  50%, 72% {
+    transform: translateY(-140px);
+  }
+
+  75%, 97% {
+    transform: translateY(-210px);
   }
 
   100% {
-    transform: translateY(0);
+    transform: translateY(-210px);
   }
 }
 
