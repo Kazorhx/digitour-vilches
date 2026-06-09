@@ -4,12 +4,19 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
        <div>
          <h3 class="fw-bold text-dark"><i class="ri-image-2-line text-primary me-2"></i>Contenido Multimedia</h3>
-         <p class="text-secondary mb-0">Cabañas del Bosque Vilches · Sube la portada y administra tu galería visual</p>
-       </div>
-       <div>
-         <button class="btn btn-primary px-4 py-2"><i class="ri-save-line me-1"></i>Guardar todo</button>
+         <p class="text-secondary mb-0">{{ negocioData()?.profile?.title || 'Mi Negocio' }} · Sube la portada y administra tu galería visual</p>
        </div>
     </div>
+
+    <!-- LOADING STATE -->
+    @if (isLoading()) {
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="text-muted mt-3">Cargando contenido multimedia...</p>
+      </div>
+    } @else {
     
     <div class="row">
       <!-- Columna Izquierda: Carga de Imagen de Portada -->
@@ -21,17 +28,75 @@
             </h5>
           </div>
           <div class="card-body p-4 d-flex flex-column justify-content-between">
-            <div class="admin-upload-zone my-auto py-5">
-              <i class="ri-image-add-line text-primary" style="font-size: 3rem; opacity: 0.85;"></i>
-              <h6 class="fw-semibold mt-3 mb-1">Arrastra tu imagen aquí</h6>
-              <p class="text-muted small mb-3">o haz clic para buscar en tus archivos</p>
-              <span class="badge bg-light text-secondary border px-3 py-2" style="font-size: 0.75rem;">
-                JPG, PNG · Recomendado 1200×480px · Máx 5MB
-              </span>
-            </div>
+            
+            <!-- Input oculto para selección de archivo -->
+            <input type="file" 
+                   #portadaInput 
+                   (change)="onPortadaSelected($event)" 
+                   accept="image/jpeg,image/png,image/webp"
+                   class="d-none">
+
+            <!-- Zona de Drop / Selección -->
+            @if (!portadaPreviewUrl()) {
+              <div class="admin-upload-zone my-auto py-5"
+                   [class.admin-upload-zone-active]="isDraggingPortada()"
+                   (click)="triggerPortadaInput()"
+                   (dragover)="onDragOver($event, 'portada')"
+                   (dragleave)="onDragLeave($event, 'portada')"
+                   (drop)="onDrop($event, 'portada')">
+                <i class="ri-image-add-line text-primary" style="font-size: 3rem; opacity: 0.85;"></i>
+                <h6 class="fw-semibold mt-3 mb-1">Arrastra tu imagen aquí</h6>
+                <p class="text-muted small mb-3">o haz clic para buscar en tus archivos</p>
+                <span class="badge bg-light text-secondary border px-3 py-2" style="font-size: 0.75rem;">
+                  JPG, PNG, WebP · Recomendado 1200×480px · Máx 5MB
+                </span>
+              </div>
+            } @else {
+              <!-- Preview de imagen seleccionada -->
+              <div class="position-relative rounded-4 overflow-hidden shadow-sm my-auto" 
+                   style="aspect-ratio: 1200/480;">
+                <img [src]="portadaPreviewUrl()" 
+                     alt="Preview portada" 
+                     class="w-100 h-100" 
+                     style="object-fit: cover;">
+                <div class="position-absolute top-0 end-0 m-2">
+                  <span class="badge bg-warning text-dark px-2 py-1" style="font-size: 0.7rem;">
+                    <i class="ri-upload-cloud-2-line me-1"></i>Pendiente de subir
+                  </span>
+                </div>
+
+                @if (isUploadingPortada()) {
+                  <div class="upload-overlay">
+                    <div class="spinner-border text-white" role="status">
+                      <span class="visually-hidden">Subiendo...</span>
+                    </div>
+                    <p class="text-white mt-2 mb-0 fw-semibold">Subiendo portada...</p>
+                  </div>
+                }
+              </div>
+            }
+
             <div class="d-flex justify-content-end gap-2 mt-4">
-              <button class="btn btn-outline-secondary btn-sm px-3"><i class="ri-refresh-line me-1"></i>Restablecer</button>
-              <button class="btn btn-primary btn-sm px-3"><i class="ri-save-line me-1"></i>Guardar portada</button>
+              @if (portadaPreviewUrl()) {
+                <button type="button" class="btn btn-outline-secondary btn-sm px-3" 
+                        (click)="resetPortada()"
+                        [disabled]="isUploadingPortada()">
+                  <i class="ri-refresh-line me-1"></i>Descartar
+                </button>
+                <button type="button" class="btn btn-primary btn-sm px-3" 
+                        (click)="subirPortada()"
+                        [disabled]="isUploadingPortada()">
+                  @if (isUploadingPortada()) {
+                    <span class="spinner-border spinner-border-sm me-1" role="status"></span>Subiendo...
+                  } @else {
+                    <i class="ri-save-line me-1"></i>Guardar portada
+                  }
+                </button>
+              } @else {
+                <button type="button" class="btn btn-outline-primary btn-sm px-3" (click)="triggerPortadaInput()">
+                  <i class="ri-image-add-line me-1"></i>Seleccionar imagen
+                </button>
+              }
             </div>
           </div>
         </div>
@@ -49,7 +114,7 @@
           <div class="card-body p-4 d-flex flex-column justify-content-center">
             <!-- Portada de Negocio Simulada (Diseño Vitrina Real) -->
             <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="aspect-ratio: 1200/520; min-height: 220px;">
-              <img [src]="negocioData()?.profile?.header_image_url || 'assets/images/page-img/profile-bg1.jpg'"
+              <img [src]="getDisplayPortadaUrl()"
                    alt="Imagen de portada"
                    class="w-100 h-100 preview-img"
                    style="object-fit: cover; transition: transform 0.5s;">
@@ -63,7 +128,7 @@
                 </p>
                 <h3 class="fw-black text-white m-0 text-uppercase text-truncate w-100" 
                     style="font-family: 'Arial Black', Impact, sans-serif; font-size: 1.5rem; -webkit-text-stroke: 1px #8cf0a8; color: transparent; letter-spacing: 1px; text-shadow: 0 4px 15px rgba(140,249,168,0.15);">
-                  {{ negocioData()?.profile?.title || 'Cabañas del Bosque' }}
+                  {{ negocioData()?.profile?.title || 'Mi Negocio' }}
                 </h3>
                 <p class="text-white-50 m-0 small text-truncate w-100 mt-1" style="font-style: italic; font-size: 0.8rem; color: #f8fafc !important;">
                   {{ negocioData()?.profile?.header || 'Tu refugio en Vilches' }}
@@ -86,69 +151,139 @@
       <!-- Galería de Imágenes -->
       <div class="col-12 mt-2">
         <div class="card bg-white border-0 shadow-sm mb-4 rounded-4">
-          <div class="card-header bg-white d-flex justify-content-between border-0 pt-4 pb-2">
-            <div class="iq-header-title"><h5 class="card-title fw-bold"><i class="ri-gallery-line text-primary me-2"></i>Galería de imágenes</h5></div>
-            <button class="btn btn-outline-primary btn-sm"><i class="ri-add-line me-1"></i>Agregar imagen</button>
+          <div class="card-header bg-white d-flex justify-content-between align-items-center border-0 pt-4 pb-2">
+            <div class="iq-header-title">
+              <h5 class="card-title fw-bold">
+                <i class="ri-gallery-line text-primary me-2"></i>Galería de imágenes
+                @if (galleryImages().length > 0) {
+                  <span class="badge bg-primary-subtle text-primary ms-2" style="font-size: 0.7rem;">
+                    {{ galleryImages().length }} {{ galleryImages().length === 1 ? 'imagen' : 'imágenes' }}
+                  </span>
+                }
+              </h5>
+            </div>
+            <button type="button" class="btn btn-outline-primary btn-sm" 
+                    (click)="triggerGaleriaInput()"
+                    [disabled]="isUploadingGallery()">
+              @if (isUploadingGallery()) {
+                <span class="spinner-border spinner-border-sm me-1" role="status"></span>Subiendo...
+              } @else {
+                <i class="ri-add-line me-1"></i>Agregar imagen
+              }
+            </button>
           </div>
           <div class="card-body p-4">
-            <div class="row g-3">
-              <div class="col-md-2 col-4">
-                <div class="admin-gallery-thumb">
-                  <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=400&q=80" alt="Cabaña Bosque">
-                  <div class="admin-gallery-overlay">
-                    <button class="btn btn-light btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(255,255,255,0.85);"><i class="ri-edit-line m-0"></i></button>
-                    <button class="btn btn-danger btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);"><i class="ri-delete-bin-line m-0"></i></button>
+            <!-- Input oculto galería -->
+            <input type="file" 
+                   #galeriaInput 
+                   (change)="onGalleryFileSelected($event)" 
+                   accept="image/jpeg,image/png,image/webp"
+                   class="d-none">
+
+            @if (galleryImages().length === 0 && !isUploadingGallery()) {
+              <!-- Estado vacío galería -->
+              <div class="admin-upload-zone py-5 text-center"
+                   [class.admin-upload-zone-active]="isDraggingGallery()"
+                   (click)="triggerGaleriaInput()"
+                   (dragover)="onDragOver($event, 'gallery')"
+                   (dragleave)="onDragLeave($event, 'gallery')"
+                   (drop)="onDrop($event, 'gallery')">
+                <i class="ri-gallery-upload-line text-primary" style="font-size: 3rem; opacity: 0.7;"></i>
+                <h6 class="fw-semibold mt-3 mb-1">Tu galería está vacía</h6>
+                <p class="text-muted small mb-3">Arrastra imágenes aquí o haz clic para subir la primera foto de tu galería</p>
+                <span class="badge bg-light text-secondary border px-3 py-2" style="font-size: 0.75rem;">
+                  JPG, PNG, WebP · Máx 5MB por imagen
+                </span>
+              </div>
+            } @else {
+              <div class="row g-3"
+                   (dragover)="onDragOver($event, 'gallery')"
+                   (dragleave)="onDragLeave($event, 'gallery')"
+                   (drop)="onDrop($event, 'gallery')">
+                
+                @for (imgUrl of galleryImages(); track imgUrl) {
+                  <div class="col-md-2 col-4">
+                    <div class="admin-gallery-thumb" [class.admin-gallery-deleting]="deletingImageUrl() === imgUrl">
+                      <img [src]="imgUrl" [alt]="'Imagen de galería'">
+                      <div class="admin-gallery-overlay">
+                        <button type="button" class="btn btn-danger btn-sm rounded-circle" 
+                                (click)="abrirConfirmacionEliminar(imgUrl)"
+                                style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);">
+                          <i class="ri-delete-bin-line m-0"></i>
+                        </button>
+                      </div>
+                      @if (deletingImageUrl() === imgUrl) {
+                        <div class="upload-overlay" style="border-radius: 0.75rem;">
+                          <div class="spinner-border spinner-border-sm text-white" role="status"></div>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                }
+                
+                <!-- Slot para agregar nueva imagen -->
+                <div class="col-md-2 col-4">
+                  <div class="admin-gallery-thumb admin-gallery-add" 
+                       (click)="triggerGaleriaInput()"
+                       [class.admin-upload-zone-active]="isDraggingGallery()">
+                    @if (isUploadingGallery()) {
+                      <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                      <small class="fw-semibold">Subiendo...</small>
+                    } @else {
+                      <i class="ri-add-circle-line text-primary" style="font-size: 1.8rem;"></i>
+                      <small class="fw-semibold">Subir Foto</small>
+                    }
                   </div>
                 </div>
               </div>
-              <div class="col-md-2 col-4">
-                <div class="admin-gallery-thumb">
-                  <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=400&q=80" alt="Senderismo">
-                  <div class="admin-gallery-overlay">
-                    <button class="btn btn-light btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(255,255,255,0.85);"><i class="ri-edit-line m-0"></i></button>
-                    <button class="btn btn-danger btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);"><i class="ri-delete-bin-line m-0"></i></button>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-2 col-4">
-                <div class="admin-gallery-thumb">
-                  <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&q=80" alt="Tinas Calientes">
-                  <div class="admin-gallery-overlay">
-                    <button class="btn btn-light btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(255,255,255,0.85);"><i class="ri-edit-line m-0"></i></button>
-                    <button class="btn btn-danger btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);"><i class="ri-delete-bin-line m-0"></i></button>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-2 col-4">
-                <div class="admin-gallery-thumb">
-                  <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=400&q=80" alt="Fogón Nocturno">
-                  <div class="admin-gallery-overlay">
-                    <button class="btn btn-light btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(255,255,255,0.85);"><i class="ri-edit-line m-0"></i></button>
-                    <button class="btn btn-danger btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);"><i class="ri-delete-bin-line m-0"></i></button>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-2 col-4">
-                <div class="admin-gallery-thumb">
-                  <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&q=80" alt="Vistas Cordillera">
-                  <div class="admin-gallery-overlay">
-                    <button class="btn btn-light btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(255,255,255,0.85);"><i class="ri-edit-line m-0"></i></button>
-                    <button class="btn btn-danger btn-sm rounded-circle" style="backdrop-filter: blur(4px); background: rgba(220,53,69,0.85);"><i class="ri-delete-bin-line m-0"></i></button>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-2 col-4">
-                <div class="admin-gallery-thumb admin-gallery-add">
-                  <i class="ri-add-circle-line text-primary" style="font-size: 1.8rem;"></i>
-                  <small class="fw-semibold">Subir Foto</small>
-                </div>
-              </div>
-            </div>
+            }
           </div>
         </div>
       </div>
 
-
-
     </div>
+    }<!-- fin @else (no loading) -->
+
+    <!-- Modal de confirmación de eliminación -->
+    @if (showDeleteModal()) {
+      <div class="modal-backdrop-custom" (click)="cancelarEliminar()"></div>
+      <div class="modal-custom">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden" style="max-width: 420px; width: 90vw;">
+          <div class="card-body p-4 text-center">
+            <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                 style="width: 60px; height: 60px; border-radius: 50%; background: rgba(220,53,69,0.1);">
+              <i class="ri-delete-bin-line text-danger" style="font-size: 1.5rem;"></i>
+            </div>
+            <h5 class="fw-bold mb-2">¿Eliminar esta imagen?</h5>
+            <p class="text-muted small mb-4">Esta acción no se puede deshacer. La imagen será eliminada permanentemente de tu galería.</p>
+            <div class="d-flex gap-2 justify-content-center">
+              <button type="button" class="btn btn-outline-secondary px-4" (click)="cancelarEliminar()">Cancelar</button>
+              <button type="button" class="btn btn-danger px-4" (click)="confirmarEliminar()">
+                <i class="ri-delete-bin-line me-1"></i>Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Toast Notification -->
+    @if (toastMessage) {
+      <div class="toast-notification" 
+           [class.toast-success]="toastType === 'success'"
+           [class.toast-danger]="toastType === 'danger'"
+           [class.toast-info]="toastType === 'info'">
+        <div class="d-flex align-items-center gap-2">
+          @if (toastType === 'success') {
+            <i class="ri-checkbox-circle-fill"></i>
+          } @else if (toastType === 'danger') {
+            <i class="ri-error-warning-fill"></i>
+          } @else {
+            <i class="ri-information-fill"></i>
+          }
+          <span>{{ toastMessage }}</span>
+        </div>
+      </div>
+    }
+
   </div>

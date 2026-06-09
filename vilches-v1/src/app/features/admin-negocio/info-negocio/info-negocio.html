@@ -30,9 +30,14 @@
               <div class="col-md-12">
                 <label class="custom-label">Categoría Principal</label>
                 <select class="form-select custom-input" style="cursor: pointer;" [(ngModel)]="infoNegocio().categoria" name="categoria">
-                  <option value="Alojamiento (Cabañas, Hostales, Camping)">Alojamiento (Cabañas, Hostales, Camping)</option>
-                  <option value="Gastronomía (Restaurantes, Comida Rápida)">Gastronomía (Restaurantes, Comida Rápida)</option>
-                  <option value="Actividades (Tours, Deportes, Recreación)">Actividades (Tours, Deportes, Recreación)</option>
+                  <option value="Hostales">Hostales</option>
+                  <option value="Refugios">Refugios</option>
+                  <option value="Cabañas">Cabañas</option>
+                  <option value="Centros de turismo">Centros de turismo</option>
+                  <option value="Operadores turísticos">Operadores turísticos</option>
+                  <option value="Guías">Guías</option>
+                  <option value="Servicios de alimentación">Servicios de alimentación</option>
+                  <option value="Viñedos">Viñedos</option>
                 </select>
               </div>
 
@@ -47,6 +52,12 @@
               <div class="col-md-12">
                 <label class="custom-label">Descripción completa para el viajero</label>
                 <textarea class="form-control custom-input" rows="5" [(ngModel)]="infoNegocio().descripcion" name="descripcion" placeholder="Cuenta la historia de tu lugar y por qué elegirte..."></textarea>
+              </div>
+
+              <!-- Referencia Geográfica y Horarios (Texto 3) -->
+              <div class="col-md-12">
+                <label class="custom-label">Referencia geográfica del lugar y horarios</label>
+                <textarea class="form-control custom-input" rows="3" [(ngModel)]="infoNegocio().referenciaGeografica" name="referenciaGeografica" placeholder="Ej: Frente a la plaza principal, abierto de Lunes a Viernes de 9:00 a 18:00..."></textarea>
               </div>
             </div>
           </div>
@@ -103,14 +114,20 @@
           </div>
           <div class="card-body p-4 pt-3">
             
-            <!-- Contenedor dinámico de pills -->
+            <!-- Contenedor dinámico de atractivos en lista simple (sin diseño) -->
             <div class="mb-3" id="serviciosContainer">
-              @for (atractivo of infoNegocio().atractivos; track atractivo; let idx = $index) {
-                <span class="service-pill me-2 mb-2">
-                  <i class="ri-check-line me-1"></i> {{ atractivo }} 
-                  <span class="remove-btn" style="cursor: pointer;" (click)="removeServicio(idx)">&times;</span>
-                </span>
-              }
+              <ul class="list-group list-group-flush border rounded-3 p-2 bg-light bg-opacity-50">
+                @for (atractivo of infoNegocio().atractivos; track atractivo; let idx = $index) {
+                  <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent py-2 border-0">
+                    <span class="text-dark"><i class="ri-check-line text-success me-2 fw-bold"></i>{{ atractivo }}</span>
+                    <button type="button" class="btn btn-sm text-danger p-0 border-0 fw-bold" style="font-size: 1.1rem; line-height: 1;" (click)="removeServicio(idx)">&times;</button>
+                  </li>
+                } @empty {
+                  <li class="list-group-item bg-transparent text-muted py-2 border-0 small">
+                    No se han agregado atractivos aún.
+                  </li>
+                }
+              </ul>
             </div>
 
             <!-- Input moderno para agregar -->

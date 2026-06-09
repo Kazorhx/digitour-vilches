@@ -261,12 +261,12 @@ export class DetalleTuristaService {
           throw new Error('Respuesta de negocio inválida');
         }
         const data = res.data;
-        const profile = data.profile || {};
+        const profile = data.profile || data;
         return {
           id: data.id,
-          organization: data.organization,
-          category: data.category,
-          status: data.status,
+          organization: data.organization || profile.title || 'Negocio Local',
+          category: data.category || '',
+          status: data.status !== undefined ? data.status : true,
           profile: {
             title: profile.title || 'Negocio Local',
             header: profile.header || 'Disfruta de Vilches',
@@ -275,8 +275,8 @@ export class DetalleTuristaService {
             text_3: profile.text_3 || null,
             contact_details: profile.contact_details || '',
             social_media: profile.social_media || '',
-            header_image_url: profile.header_image_url || 'assets/images/page-img/cabins.png',
-            gallery_images: profile.gallery_images || [],
+            header_image_url: profile.header_image_url || profile.header_image || 'assets/images/page-img/cabins.png',
+            gallery_images: profile.gallery_images || profile.gallery || [],
             slug: profile.slug || ''
           }
         };

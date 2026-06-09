@@ -7,23 +7,24 @@ import { ResponseNegocio } from "../responses/responsenegocio";
 
 export class NegocioMappers {
 
-    static FromResponseToModelNegocio(model_negocio: ResponseNegocio): NegocioModel {
+    static FromResponseToModelNegocio(model_negocio: any): NegocioModel {
+        const profile = model_negocio.profile || model_negocio;
         return {
             id: model_negocio.id,
-            organization: model_negocio.organization,
-            category: null,
+            organization: model_negocio.organization || profile.title || 'Negocio Local',
+            category: model_negocio.category || null,
             status: model_negocio.status,
             profile: {
-                title: model_negocio.profile.title,
-                header: model_negocio.profile.header,
-                text_1: model_negocio.profile.text_1,
-                text_2: model_negocio.profile.text_2,
-                text_3: model_negocio.profile.text_3,
-                contact_details: model_negocio.profile.contact_details,
-                social_media: model_negocio.profile.social_media,
-                header_image_url: model_negocio.profile.header_image_url,
-                gallery_images: model_negocio.profile.gallery_images || [],
-                slug: model_negocio.profile.slug
+                title: profile.title || 'Negocio Local',
+                header: profile.header || '',
+                text_1: profile.text_1 || '',
+                text_2: profile.text_2 || null,
+                text_3: profile.text_3 || null,
+                contact_details: profile.contact_details || '',
+                social_media: profile.social_media || '',
+                header_image_url: profile.header_image_url || profile.header_image || 'assets/images/page-img/cabins.png',
+                gallery_images: profile.gallery_images || profile.gallery || [],
+                slug: profile.slug || ''
             }
         };
     }

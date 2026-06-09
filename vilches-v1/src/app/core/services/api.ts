@@ -33,9 +33,12 @@ export class Api {
     return this.http.patch<T>(`${this.Endpoint_Base}${path}`, body);
   }
 
-  delete<T>(path: string): Observable<T>
+  delete<T>(path: string, body?: any): Observable<T>
   {
-    return this.http.delete<T>(`${this.Endpoint_Base}${path}`);
+    return this.http.delete<T>(`${this.Endpoint_Base}${path}`, {
+      body,
+      headers: body ? { 'Content-Type': 'application/json' } : undefined
+    });
   }
 
   private formatErrors = (err: any, path: string) => {
