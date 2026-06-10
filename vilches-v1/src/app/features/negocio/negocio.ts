@@ -26,7 +26,7 @@ export class NegocioComponent implements OnInit {
   private sanitizer = inject(DomSanitizer);
   private route = inject(ActivatedRoute);
 
-  user = signal<any>(null);
+  user = this.authService.getUser();
   tourist = this.authService.getTourist();
 
   public negocio = signal<NegocioModel | null>(null);
