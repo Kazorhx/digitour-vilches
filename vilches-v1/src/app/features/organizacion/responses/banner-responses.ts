@@ -8,6 +8,7 @@ export interface ResponsesBanner
 export interface ResponsesEventsBanner
 {
     id: number;
+    business_id: number;
     type: string;
     label: string;
     title: string;
@@ -18,6 +19,7 @@ export interface ResponsesEventsBanner
 export interface ResponsesPacksBanner
 {
     id: number;
+    business_id: number;
     type: string;
     label: string;
     title: string;

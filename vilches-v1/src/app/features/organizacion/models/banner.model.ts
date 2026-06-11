@@ -8,6 +8,7 @@ export interface BannerModel
 export interface ModelEventsBanner
 {
     id: number;
+    business_id: number;
     label: string;
     title: string;
     description: string;
@@ -17,6 +18,7 @@ export interface ModelEventsBanner
 export interface ModelPacksBanner
 {
     id: number;
+    business_id: number;
     label: string;
     title: string;
     description: string;
