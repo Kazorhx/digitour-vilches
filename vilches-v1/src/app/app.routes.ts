@@ -41,8 +41,8 @@ export const routes: Routes = [
             // RUTAS PÚBLICAS (AQUÍ VA LO DE JUAN Y JORGE)
             { path: '', redirectTo: 'vilches/organizacion', pathMatch: 'full' },
             { path: 'vilches/organizacion', component: OrganizacionComponent, data: { breadcrumb: 'Organización' } },
-            { path: 'vilches/organizacion/evento/:id', component: DetalleEventoComponent, data: { breadcrumb: 'Evento' } },
-            { path: 'vilches/organizacion/pack/:id', component: DetallePackComponent, data: { breadcrumb: 'Pack' } },
+            { path: 'vilches/organizacion/negocio/:id1/evento/:id', component: DetalleEventoComponent, data: { breadcrumb: 'Evento' } },
+            { path: 'vilches/organizacion/negocio/:id1/pack/:id', component: DetallePackComponent, data: { breadcrumb: 'Pack' } },
             { path: 'vilches/negocio/:id', component: NegocioComponent, data: { breadcrumb: 'Negocio' } },
             { path: 'vilches/panoramas', component: Socios, data: { breadcrumb: 'Socios' } },
             { path: 'vilches/perfil/:id', component: Perfil, data: { breadcrumb: 'Perfil' } },

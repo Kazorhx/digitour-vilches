@@ -1,9 +1,11 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Evento } from '../../core/models/evento.model';
+import { DetalleEventoModel, DetalleEventoOrganizersModel } from './models/detalle_evento.model';
 import { DetalleTuristaService } from '../organizacion/detalle-turista.service';
+import { DetalleEventoService } from './services/detalle-evento-service';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 import { Auth } from '../../core/services/auth';
 
@@ -32,12 +34,16 @@ export class DetalleEventoComponent implements OnInit {
   get isLoggedIn(): boolean {
     return !!this.authService.getTourist()();
   }
+  private detalle_evento_service = inject(DetalleEventoService);
 
   constructor(
     private route: ActivatedRoute,
     private service: DetalleTuristaService,
     private authService: Auth,
   ) {}
+
+  public detalle_evento = signal<DetalleEventoModel | null>(null);
+  public organizers_evento = signal<DetalleEventoOrganizersModel[]>([]);
 
   ngOnInit(): void {
     if (history.state && history.state.source === 'negocio') {
@@ -58,6 +64,11 @@ export class DetalleEventoComponent implements OnInit {
       }
     });
 
+    const id_business = Number(this.route.snapshot.paramMap.get('id1'));
+    const id_event = Number(this.route.snapshot.paramMap.get('id'));
+    
+    this.DetailsEvent(id_business, id_event);
+
     this.service.getEvento(Number(id), this.businessId).subscribe({
       next: (data) => {
         this.evento = data;
@@ -66,6 +77,19 @@ export class DetalleEventoComponent implements OnInit {
       error: () => {
         this.cargando = false;
       },
+    });
+  }
+
+  DetailsEvent(id_business: number, id_event: number)
+  {
+    this.detalle_evento_service.getEventDetails(id_business, id_event).subscribe({
+      next: (get_event_detail) => {
+        this.detalle_evento.set(get_event_detail.data);
+        this.organizers_evento.set(get_event_detail.data.organizers);
+        console.log(this.detalle_evento());
+        console.log(this.organizers_evento());
+      },
+      error: (error_get_event_detail) => { console.log(error_get_event_detail); },
     });
   }
 

@@ -21,15 +21,15 @@
           style="backdrop-filter: blur(4px); border-radius: 8px;">
           <i class="ri-arrow-left-line me-1"></i>Volver
         </a>
-        <!-- Badge categoría -->
-        <span class="badge bg-success mb-2" style="font-size: 0.8rem; width: fit-content;">
-          <i class="ri-suitcase-line me-1"></i>{{ pack.categoria }}
-        </span>
         <!-- Título -->
         <h1 class="fw-black text-white mb-0"
           style="font-size: clamp(1.8rem, 5vw, 3rem); text-shadow: 0 3px 12px rgba(0,0,0,0.5);">
-          {{ pack.nombre }}
+          {{ detalle_packs_model()?.title }}
         </h1>
+        <h3 class="fw-black text-white mb-0"
+          style="font-size: clamp(1.8rem, 5vw, 3rem); text-shadow: 0 3px 12px rgba(0,0,0,0.5);">
+          {{ detalle_packs_model()?.header }}
+        </h3>
       </div>
     </div>
 
@@ -67,71 +67,41 @@
             <p class="text-secondary" style="line-height: 1.9; font-size: 1.25rem;">
               {{ pack.descripcion }}
             </p>
-            <!-- Incluye integrado -->
-            <div class="mt-4">
-              <h6 class="fw-bold text-dark mb-3">
-                <i class="ri-checkbox-circle-line text-success me-2"></i>Este pack incluye
-              </h6>
-              <ul class="dp-incluye list-unstyled">
-                <li *ngFor="let item of pack.incluye">
-                  <i class="ri-checkbox-circle-fill"></i>
-                  {{ item }}
-                </li>
-              </ul>
-            </div>
           </div>
 
-          <!-- TAB: Organizadores -->
-          <div *ngIf="tabActiva === 'organizador'" class="pt-4 pb-2">
-            <!-- Business Card -->
-            <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-light">
-              <div class="row g-0">
-                <div class="col-md-4" style="min-height: 150px; position: relative;">
-                  <img [src]="negocioData()?.profile?.header_image_url || 'assets/images/page-img/cabins.png'" 
-                       alt="Imagen del negocio" 
-                       class="img-fluid w-100 h-100" 
-                       style="object-fit: cover; position: absolute; top: 0; left: 0;">
-                </div>
-                <div class="col-md-8">
-                  <div class="card-body p-4 d-flex flex-column justify-content-between h-100">
-                    <div>
-                      <span class="badge bg-success mb-2" style="font-size: 0.75rem;">Organizador</span>
-                      <h4 class="card-title fw-bold text-dark mb-1">{{ negocioData()?.profile?.title }}</h4>
-                      <p class="card-text text-muted italic-slogan mb-3" style="font-size: 0.95rem; font-style: italic;">
-                        "{{ negocioData()?.profile?.header }}"
-                      </p>
-                    </div>
-                    <div>
-                      <a [routerLink]="['/vilches/negocio', businessId]" class="btn btn-success px-4 py-2 rounded-pill fw-semibold text-white shadow-sm hover-grow">
-                        <i class="ri-arrow-right-line me-1"></i>Conocer negocio
-                      </a>
+          @for (detalle_pack_organizer_model of detalle_packs_organizers_model(); track detalle_pack_organizer_model.business_id)
+          {
+            <!-- TAB: Organizadores -->
+            <div *ngIf="tabActiva === 'organizador'" class="pt-4 pb-2">
+              <!-- Business Card -->
+              <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-light">
+                <div class="row g-0">
+                  <div class="col-md-4" style="min-height: 150px; position: relative;">
+                    <img [src]="detalle_pack_organizer_model.header_image_url" 
+                        alt="Imagen del negocio" 
+                        class="img-fluid w-100 h-100" 
+                        style="object-fit: cover; position: absolute; top: 0; left: 0;">
+                  </div>
+                  <div class="col-md-8">
+                    <div class="card-body p-4 d-flex flex-column justify-content-between h-100">
+                      <div>
+                        <span class="badge bg-success mb-2" style="font-size: 0.75rem;">{{ detalle_pack_organizer_model.category_name }}</span>
+                        <h4 class="card-title fw-bold text-dark mb-1">{{ detalle_pack_organizer_model.business_name }}</h4>
+                      </div>
+                      <div>
+                        <a [routerLink]="['/vilches/negocio', detalle_pack_organizer_model.business_id]" class="btn btn-success px-4 py-2 rounded-pill fw-semibold text-white shadow-sm hover-grow">
+                          <i class="ri-arrow-right-line me-1"></i>Conocer negocio
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Collaborators inside tab -->
-            <div class="mt-4" *ngIf="pack.colaboradores && pack.colaboradores.length > 0">
-              <h6 class="fw-bold text-dark mb-3">
-                <i class="ri-team-line text-success me-2"></i>Equipo y Colaboradores
-              </h6>
-              <div class="d-flex flex-wrap gap-4">
-                <div *ngFor="let colab of pack.colaboradores" class="text-center" style="min-width: 80px;">
-                  <!-- Avatar con fallback -->
-                  <div class="d-flex justify-content-center mb-2">
-                    <img [src]="colab.avatar" [alt]="colab.nombre" class="dp-colab-avatar"
-                      (error)="onAvatarError($event)">
-                    <div class="dp-avatar-fallback" style="display:none">
-                      <i class="ri-user-3-line"></i>
-                    </div>
-                  </div>
-                  <div class="fw-semibold text-dark" style="font-size: 0.82rem;">{{ colab.nombre }}</div>
-                  <div class="text-muted" style="font-size: 0.75rem;">{{ colab.rol }}</div>
-                </div>
-              </div>
+              
             </div>
-          </div>
+          }
+          
 
         </div>
 
@@ -167,7 +137,8 @@
                 <i class="ri-store-2-line text-secondary mb-2" style="font-size: 2.5rem;"></i>
                 <h6 class="fw-bold text-dark mt-2 mb-2">Contacto Presencial</h6>
                 <p class="text-muted mb-0" style="font-size: 0.9rem; line-height: 1.5;">
-                  Para más información y solicitar este pack, por favor diríjase al local del organizador (<strong>{{ pack.organizador.nombre }}</strong>) o contáctelos a través de sus redes sociales.
+                  <!-- Para más información y solicitar este pack, por favor diríjase al local del organizador (<strong>{{ pack.organizador.nombre }}</strong>) o contáctelos a través de sus redes sociales. -->
+                  Para más información sobre este pack, por favor diríjase al perfil de los organizadores, para contactarlos a través de sus redes sociales
                 </p>
               </div>
             </ng-template>

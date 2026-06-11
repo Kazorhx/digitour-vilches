@@ -1,9 +1,11 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Pack } from '../../core/models/pack.model';
+import { DetallePacksModel, DetallePacksOrganizersModel } from './models/detalle-pack.model';
 import { DetalleTuristaService } from '../organizacion/detalle-turista.service';
+import { DetallePackService } from './services/detalle-pack-service';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 import { Auth } from '../../core/services/auth';
 
@@ -33,11 +35,16 @@ export class DetallePackComponent implements OnInit {
     return !!this.authService.getTourist()();
   }
 
+  private detalle_pack_service = inject(DetallePackService);
+
   constructor(
     private route: ActivatedRoute,
     private service: DetalleTuristaService,
     private authService: Auth,
   ) {}
+
+  public detalle_packs_model = signal<DetallePacksModel | null>(null);
+  public detalle_packs_organizers_model = signal<DetallePacksOrganizersModel[]>([]);
 
   ngOnInit(): void {
     if (history.state && history.state.source === 'negocio') {
@@ -68,6 +75,24 @@ export class DetallePackComponent implements OnInit {
         console.error('❌ [DetallePackComponent] Error recibido en el componente:', err);
         this.cargando = false;
       },
+    });
+
+    const id_business = Number(this.route.snapshot.paramMap.get('id1'));
+    const id_pack = Number(this.route.snapshot.paramMap.get('id'));
+    
+    this.DetailsPacks(id_business, id_pack);
+  }
+  
+  DetailsPacks(id_business: number, id_pack: number)
+  {
+    this.detalle_pack_service.getPacksDetails(id_business, id_pack).subscribe({
+      next: (get_event_detail) => {
+        this.detalle_packs_model.set(get_event_detail.data);
+        this.detalle_packs_organizers_model.set(get_event_detail.data.organizers);
+        console.log(this.detalle_packs_model());
+        console.log(this.detalle_packs_organizers_model());
+      },
+      error: (error_get_event_detail) => { console.log(error_get_event_detail); },
     });
   }
 

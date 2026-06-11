@@ -18,7 +18,7 @@
                   <span class="banner-badge badge-eventos">{{ first_event.label }}</span>
                   <h3 class="banner-title">{{ first_event.title }}</h3>
                   <p class="banner-date">{{ first_event.description }}</p>
-                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', first_event.id]">Ver mas &rarr;</button>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', 1, 'evento', first_event.id]">Ver mas &rarr;</button>
                 </div>
               </div>
             }
@@ -35,7 +35,7 @@
                   <span class="banner-badge badge-panoramas">{{ first_pack.label }}</span>
                   <h3 class="banner-title">{{ first_pack.title }}</h3>
                   <p class="banner-date">{{ first_pack.description }}</p>
-                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', first_pack.id]">Ver mas &rarr;</button>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', 1, 'pack', first_pack.id]">Ver mas &rarr;</button>
                 </div>
               </div>
             }
@@ -52,7 +52,6 @@
                   <span class="banner-badge badge-promociones">{{ first_promotion.label }}</span>
                   <h3 class="banner-title">{{ first_promotion.title }}</h3>
                   <p class="banner-date">{{ first_promotion.description }}</p>
-                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/pack', first_promotion.id]">Ver mas &rarr;</button>
                 </div>
               </div>
             }
@@ -77,7 +76,7 @@
                   <span class="banner-badge badge-eventos">{{ events.label }}</span>
                   <h3 class="banner-title">{{ events.title }}</h3>
                   <p class="banner-date">{{ events.description }}</p>
-                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', events.id]">Ver mas &rarr;</button>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', 1, 'evento', events.id]">Ver mas &rarr;</button>
                 </div>
               </div>
             }
@@ -94,7 +93,7 @@
                   <span class="banner-badge badge-panoramas">{{ packs.label }}</span>
                   <h3 class="banner-title">{{ packs.title }}</h3>
                   <p class="banner-date">{{ packs.description }}</p>
-                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/evento', packs.id]">Ver mas &rarr;</button>
+                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', 1,'/pack', packs.id]">Ver mas &rarr;</button>
                 </div>
               </div>
             }
@@ -111,7 +110,6 @@
                   <span class="banner-badge badge-promociones">{{ promotions.label }}</span>
                   <h3 class="banner-title">{{ promotions.title }}</h3>
                   <p class="banner-date">{{ promotions.description }}</p>
-                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/pack', promotions.id]">Ver mas &rarr;</button>
                 </div>
               </div>
             }
