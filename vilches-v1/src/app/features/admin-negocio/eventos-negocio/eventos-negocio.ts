@@ -301,16 +301,17 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     this.eventoAsistentesSeleccionado.set(null);
   }
 
-  isColaboradorSelected(id: number): boolean {
-    return this.colaboradoresSeleccionadosIds.includes(id);
+  isColaboradorSelected(id: any): boolean {
+    return this.colaboradoresSeleccionadosIds.map(Number).includes(Number(id));
   }
 
-  toggleColaborador(id: number): void {
-    const idx = this.colaboradoresSeleccionadosIds.indexOf(id);
+  toggleColaborador(id: any): void {
+    const numericId = Number(id);
+    const idx = this.colaboradoresSeleccionadosIds.map(Number).indexOf(numericId);
     if (idx > -1) {
-      this.colaboradoresSeleccionadosIds = this.colaboradoresSeleccionadosIds.filter(x => x !== id);
+      this.colaboradoresSeleccionadosIds = this.colaboradoresSeleccionadosIds.filter(x => Number(x) !== numericId);
     } else {
-      this.colaboradoresSeleccionadosIds = [...this.colaboradoresSeleccionadosIds, id];
+      this.colaboradoresSeleccionadosIds = [...this.colaboradoresSeleccionadosIds, numericId];
     }
   }
 
@@ -319,18 +320,19 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     const val = Number(selectEl.value);
     if (!val || isNaN(val)) return;
 
-    if (!this.colaboradoresSeleccionadosIds.includes(val)) {
+    if (!this.colaboradoresSeleccionadosIds.map(Number).includes(val)) {
       this.colaboradoresSeleccionadosIds = [...this.colaboradoresSeleccionadosIds, val];
     }
     selectEl.value = 'null';
   }
 
-  removeColaborador(id: number): void {
-    this.colaboradoresSeleccionadosIds = this.colaboradoresSeleccionadosIds.filter(x => x !== id);
+  removeColaborador(id: any): void {
+    const numericId = Number(id);
+    this.colaboradoresSeleccionadosIds = this.colaboradoresSeleccionadosIds.filter(x => Number(x) !== numericId);
   }
 
-  getSocioNameById(id: number): string {
-    const socio = this.otrosSocios().find(s => s.id === id);
+  getSocioNameById(id: any): string {
+    const socio = this.otrosSocios().find(s => Number(s.id) === Number(id));
     return socio ? socio.business_name : '';
   }
 

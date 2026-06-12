@@ -66,3 +66,38 @@
     opacity: 1;
   }
 }
+
+/* --- Estilo personalizado para colaboradores (Formato Azul/Celeste, rectangular con esquinas redondeadas) --- */
+.colab-badge {
+  background-color: #e3f2fd !important;
+  color: #0d6efd !important;
+  border: 1px solid #b3d7ff !important;
+  font-weight: 500 !important;
+  border-radius: 6px !important;
+  padding: 0.4rem 0.75rem !important;
+  font-size: 0.85rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  transition: all 0.2s ease-in-out;
+}
+
+.colab-badge:hover {
+  background-color: #d0e7ff !important;
+  border-color: #80bdff !important;
+  box-shadow: 0 2px 4px rgba(13, 110, 253, 0.1);
+}
+
+.colab-badge .btn-close {
+  filter: invert(39%) sepia(87%) saturate(1376%) hue-rotate(202deg) brightness(97%) contrast(91%) !important;
+  opacity: 0.8 !important;
+  width: 0.65em !important;
+  height: 0.65em !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transition: opacity 0.15s ease-in-out;
+}
+
+.colab-badge .btn-close:hover {
+  opacity: 1 !important;
+}
