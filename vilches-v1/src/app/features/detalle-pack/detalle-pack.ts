@@ -91,6 +91,7 @@ export class DetallePackComponent implements OnInit {
         this.detalle_packs_organizers_model.set(get_event_detail.data.organizers);
         console.log(this.detalle_packs_model());
         console.log(this.detalle_packs_organizers_model());
+        this.cargando = false;
       },
       error: (error_get_event_detail) => { console.log(error_get_event_detail); },
     });

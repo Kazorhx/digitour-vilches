@@ -39,17 +39,26 @@ export class DetalleEventoComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private service: DetalleTuristaService,
-    private authService: Auth,
   ) {}
-
+  private authService = inject(Auth);
+  
   public detalle_evento = signal<DetalleEventoModel | null>(null);
   public organizers_evento = signal<DetalleEventoOrganizersModel[]>([]);
+  public signal_id_business = signal<number>(0);
+  public signal_id_event = signal<number>(0);
+
+  public Success_Message = signal<string>('');
+  public Error_Message = signal<string>('');
+
+  tourist = this.authService.getTourist();
 
   ngOnInit(): void {
     if (history.state && history.state.source === 'negocio') {
       const bId = history.state.businessId;
       this.volverUrl = bId ? `/vilches/negocio/${bId}` : '/vilches/organizacion';
     }
+
+    // console.log(this.tourist()?.id || null);
     
     const id = this.route.snapshot.paramMap.get('id');
     this.businessId = history.state?.businessId ? Number(history.state.businessId) : 1;
@@ -66,18 +75,21 @@ export class DetalleEventoComponent implements OnInit {
 
     const id_business = Number(this.route.snapshot.paramMap.get('id1'));
     const id_event = Number(this.route.snapshot.paramMap.get('id'));
+
+    this.signal_id_business.set(id_business);
+    this.signal_id_event.set(id_event);
     
     this.DetailsEvent(id_business, id_event);
 
-    this.service.getEvento(Number(id), this.businessId).subscribe({
-      next: (data) => {
-        this.evento = data;
-        this.cargando = false;
-      },
-      error: () => {
-        this.cargando = false;
-      },
-    });
+    // this.service.getEvento(Number(id), this.businessId).subscribe({
+    //   next: (data) => {
+    //     this.evento = data;
+    //     this.cargando = false;
+    //   },
+    //   error: () => {
+    //     this.cargando = false;
+    //   },
+    // });
   }
 
   DetailsEvent(id_business: number, id_event: number)
@@ -86,8 +98,9 @@ export class DetalleEventoComponent implements OnInit {
       next: (get_event_detail) => {
         this.detalle_evento.set(get_event_detail.data);
         this.organizers_evento.set(get_event_detail.data.organizers);
-        console.log(this.detalle_evento());
-        console.log(this.organizers_evento());
+        // console.log(this.detalle_evento());
+        // console.log(this.organizers_evento());
+        this.cargando = false;
       },
       error: (error_get_event_detail) => { console.log(error_get_event_detail); },
     });
@@ -114,9 +127,27 @@ export class DetalleEventoComponent implements OnInit {
     if (fallback) fallback.style.display = 'flex';
   }
 
-  enviarInscripcion(): void {
+  enviarInscripcion(id_business: number, id_event: number, id_tourist: number): void {
     // Aquí iría la lógica del backend para guardar al usuario en el evento
-    this.inscripcionEnviada = true;
+    // this.inscripcionEnviada = true;
+    this.detalle_evento_service.createInscripcionEvento(null, id_business, id_event, id_tourist).subscribe({
+      next: (post_inscripcion) => {
+        // console.log(post_inscripcion);
+        this.Success_Message.set(post_inscripcion.message);
+
+        setTimeout(() => {
+          this.Success_Message.set('');
+        }, 3000);
+      },
+      error: (error_post_inscripcion) => {
+        this.Error_Message.set(error_post_inscripcion.error?.message);
+        setTimeout(() => {
+          this.Error_Message.set('');
+        }, 3000);
+
+        // console.log(error_post_inscripcion);
+      },
+    });
   }
 
   resetInscripcion(): void {

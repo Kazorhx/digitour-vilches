@@ -16,7 +16,7 @@ export class DetalleEventoService {
   private Base_Path = '/businesses';
   private Sub_Path = 'events';
 
-  getEventDetails(id_business: number, id_event: number,): Observable<ResponsesBase<DetalleEventoModel>>
+  getEventDetails(id_business: number, id_event: number): Observable<ResponsesBase<DetalleEventoModel>>
   {
     return this.api.get<ResponsesBase<DetalleEventoResponses>>(`${this.Base_Path}/${id_business}/${this.Sub_Path}/${id_event}`)
     .pipe(
@@ -25,5 +25,10 @@ export class DetalleEventoService {
         })
       )
     );
+  }
+
+  createInscripcionEvento(request_inscripcion: null, id_business: number, id_event: number, id_tourists: number): Observable<ResponsesBase<null>>
+  {
+    return this.api.post<ResponsesBase<null>>(`${this.Base_Path}/${id_business}/${this.Sub_Path}/${id_event}/tourists/${id_tourists}/registrations`, request_inscripcion)
   }
 }
