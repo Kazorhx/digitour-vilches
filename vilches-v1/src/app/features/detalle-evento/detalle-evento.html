@@ -83,15 +83,19 @@
             </p>
           </div>
 
-          @for (organizer_evento of organizers_evento(); track organizer_evento.business_id)
-          {
-            <!-- TAB: Organizadores -->
-            <div *ngIf="tabActiva === 'organizador'" class="pt-4 pb-2">
-              <!-- Business Card -->
-              <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-light">
-                <div class="row g-0">
-                  <div class="col-md-4" style="min-height: 150px; position: relative;">
-                    <img [src]="organizer_evento.header_image_url" 
+          <div class="row g-3">
+
+            @for (organizer_evento of organizers_evento(); track organizer_evento.business_id)
+            {
+              <div class="col-12 col-md-6">
+
+                <!-- TAB: Organizadores -->
+                <div *ngIf="tabActiva === 'organizador'" class="pt-4 pb-2">
+                  <!-- Business Card -->
+                  <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-light">
+                    <div class="row g-0">
+                      <div class="col-md-4" style="min-height: 150px; position: relative;">
+                        <img [src]="organizer_evento.header_image_url" 
                         alt="Imagen del negocio" 
                         class="img-fluid w-100 h-100" 
                         style="object-fit: cover; position: absolute; top: 0; left: 0;">
@@ -109,13 +113,15 @@
                         </a>
                       </div>
                     </div>
-                      
+                    
                   </div>
                 </div>
               </div>
             </div>
+          </div>
           }
-
+        </div>
+        
         </div>
 
         <!-- ── Columna Derecha: Panel de acción ──────────── -->

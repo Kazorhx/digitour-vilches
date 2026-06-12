@@ -5,7 +5,12 @@
   position: relative;
   height: 420px;
   overflow: hidden;
-  border-radius: 0 0 1.5rem 1.5rem;
+  border-radius: 1.5rem 1.5rem 1.5rem 1.5rem;
+
+  margin-left: 12px;
+  margin-right: 12px;
+
+  /* margin-inline: 12px; */
 }
 
 .de-hero img {
