@@ -54,7 +54,21 @@
                 <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
               </div>
               <h5 class="fw-bold mt-2 mb-1">{{ pack.titulo }}</h5>
-              <p class="text-secondary mb-0" style="font-size: 0.9rem; line-height: 1.5;">{{ pack.texto1 || pack.encabezado }}</p>
+              <p class="text-secondary mb-3" style="font-size: 0.9rem; line-height: 1.5;">{{ pack.texto1 || pack.encabezado }}</p>
+              
+              <!-- Collaborators list on card -->
+              <div class="mt-2 pt-2 border-top" *ngIf="pack.colaboradorIds && pack.colaboradorIds.length">
+                <small class="text-muted d-block mb-1"><i class="ri-hand-heart-line me-1"></i>Colaboradores:</small>
+                <div class="d-flex flex-wrap gap-1">
+                  @for (id of pack.colaboradorIds; track id) {
+                    @if (getSocioNameById(id); as name) {
+                      <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-10 px-2.5 py-1.5 rounded-pill" style="font-size: 0.8rem;">
+                        {{ name }}
+                      </span>
+                    }
+                  }
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -83,38 +97,43 @@
             <textarea class="form-control" id="packDescripcionInput" rows="3" placeholder="¿Qué incluye este pack?" required #packDescripcion></textarea>
             <div class="invalid-feedback">Debes ingresar una descripción.</div>
           </div>
-          <div class="row">
-            <div class="col-6">
-              <div class="form-group mb-3">
-                <label class="control-label">Precio por persona</label>
-                <input class="form-control" id="packPrecioInput" placeholder="$" required #packPrecio>
-                <div class="invalid-feedback">Ingresa el precio.</div>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="form-group mb-3">
-                <label class="control-label">Duración</label>
-                <input class="form-control" id="packDuracionInput" placeholder="Seleccionar..." required #packDuracion>
-                <div class="invalid-feedback">Indica la duración.</div>
-              </div>
-            </div>
+          <!-- Colaboración en conjunto -->
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="esColaboracionCheckbox" [(ngModel)]="esColaboracion" name="esColaboracion" style="cursor: pointer;">
+            <label class="form-check-label fw-semibold" for="esColaboracionCheckbox" style="cursor: pointer;">¿Es un pack en colaboración?</label>
           </div>
+
+          <div class="form-group mb-3" *ngIf="esColaboracion">
+            <label class="control-label">Seleccionar Colaboradores (Administradores de Negocios)</label>
+            <select class="form-select mb-2" (change)="addColaborador($event)">
+              <option value="null" disabled selected>-- Elige un negocio colaborador --</option>
+              @for (socio of otrosSocios(); track socio.id) {
+                <option [value]="socio.id" *ngIf="!isColaboradorSelected(socio.id)">{{ socio.business_name }} ({{ socio.category_name }})</option>
+              }
+            </select>
+            
+            <!-- List of selected collaborators -->
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              @for (id of colaboradoresSeleccionadosIds; track id) {
+                @if (getSocioNameById(id); as name) {
+                  <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-3 py-2 rounded-pill d-flex align-items-center gap-2" style="font-size: 0.9rem;">
+                    {{ name }}
+                    <button type="button" class="btn-close p-0 border-0" style="font-size: 0.75rem;" (click)="removeColaborador(id)"></button>
+                  </span>
+                }
+              }
+            </div>
+            <div class="invalid-feedback d-block" *ngIf="colaboradoresSeleccionadosIds.length === 0 && esColaboracion">Debes seleccionar al menos un colaborador.</div>
+          </div>
+
           <div class="form-group mb-3">
-            <label class="control-label">Servicios incluidos</label>
-            <div id="packServiciosModal" class="mb-2">
-              <span class="badge badge-success me-1">Alojamiento <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
-              <span class="badge badge-success me-1">Guía turístico <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:4px">×</span></span>
-            </div>
-            <input class="form-control form-control-sm" id="packServicioInput" #packInput placeholder="+ Agregar servicio (Enter)" (keydown.enter)="addPackServicioModal(packInput)">
-          </div>
-          <div class="form-group">
             <label class="control-label">Imagen del pack (Opcional si es edición)</label>
             <input class="form-control" id="packImagenInput" type="file" accept="image/*" #packImagen>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-primary" (click)="guardarPack(packTitulo, packDescripcion, packPrecio, packDuracion, packImagen)"><i class="ri-save-line me-1"></i>Guardar pack</button>
+          <button type="button" class="btn btn-primary" (click)="guardarPack(packTitulo, packDescripcion, packImagen)"><i class="ri-save-line me-1"></i>Guardar pack</button>
         </div>
       </form>
     </div>

@@ -8,4 +8,8 @@ export interface EventoModel {
     slug: string;
     fechaHoraEvento: Date;
     imagenPrincipalUrl?: string;
+    capacity: number | null;
+    reward_points: number;
+    colaboradorId?: number | null;
+    colaboradorIds?: number[];
 }

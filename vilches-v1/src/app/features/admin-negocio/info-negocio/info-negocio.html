@@ -41,9 +41,9 @@
                 </select>
               </div>
 
-              <!-- Slogan/Resumen -->
+              <!-- Eslogan -->
               <div class="col-md-12">
-                <label class="custom-label">Frase gancho o eslogan</label>
+                <label class="custom-label">Eslogan</label>
                 <input type="text" class="form-control custom-input" [(ngModel)]="infoNegocio().slogan" name="slogan" placeholder="Ej: Tu refugio en medio del bosque maulino...">
                 <div class="form-text text-muted mt-2"><i class="ri-magic-line text-warning me-1"></i>Aparece justo bajo tu nombre para enamorar al turista.</div>
               </div>
@@ -54,10 +54,10 @@
                 <textarea class="form-control custom-input" rows="5" [(ngModel)]="infoNegocio().descripcion" name="descripcion" placeholder="Cuenta la historia de tu lugar y por qué elegirte..."></textarea>
               </div>
 
-              <!-- Referencia Geográfica y Horarios (Texto 3) -->
+              <!-- Otros Servicios (Texto 2) -->
               <div class="col-md-12">
-                <label class="custom-label">Referencia geográfica del lugar y horarios</label>
-                <textarea class="form-control custom-input" rows="3" [(ngModel)]="infoNegocio().referenciaGeografica" name="referenciaGeografica" placeholder="Ej: Frente a la plaza principal, abierto de Lunes a Viernes de 9:00 a 18:00..."></textarea>
+                <label class="custom-label">Otros servicios que ofrecen</label>
+                <textarea class="form-control custom-input" rows="4" [(ngModel)]="infoNegocio().otrosServicios" name="otrosServicios" placeholder="Detalla otros servicios que ofreces a tus clientes..."></textarea>
               </div>
             </div>
           </div>
@@ -70,72 +70,89 @@
         <!-- Tarjeta de Contacto -->
         <div class="card bg-white border-0 shadow-sm mb-4 rounded-4 overflow-hidden">
           <div class="card-header bg-white pt-4 pb-3 px-4">
-            <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-contacts-book-2-line text-warning me-2 fs-5 align-middle"></i>Contacto y Horarios</h5>
+            <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-contacts-book-2-line text-warning me-2 fs-5 align-middle"></i>Contacto</h5>
           </div>
           <div class="card-body p-4 pt-3">
             <div class="row g-3">
               <div class="col-md-12 mt-2">
-                <label class="custom-label">WhatsApp de Reservas</label>
+                <label class="custom-label">Teléfono de contacto (Prefijo +56)</label>
                 <div class="input-group">
-                  <span class="input-group-text custom-addon"><i class="ri-whatsapp-line text-success"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().whatsapp" name="whatsapp">
+                  <span class="input-group-text custom-addon"><i class="ri-phone-line text-success"></i></span>
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().telefono" name="telefono" placeholder="+56912345678">
                 </div>
               </div>
               <div class="col-md-12">
-                <label class="custom-label">Instagram Profil</label>
+                <label class="custom-label">Correo electrónico</label>
+                <div class="input-group">
+                  <span class="input-group-text custom-addon"><i class="ri-mail-line text-primary"></i></span>
+                  <input type="email" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().correo" name="correo" placeholder="ejemplo@negocio.com">
+                </div>
+              </div>
+              <div class="col-md-12">
+                <label class="custom-label">Instagram (Opcional)</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-instagram-line text-danger"></i></span>
                   <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().instagram" name="instagram" placeholder="@tuusuario">
                 </div>
               </div>
-              <div class="col-6 mt-4">
-                <label class="custom-label">Hora Apertura</label>
+              <div class="col-md-12">
+                <label class="custom-label">Facebook (Opcional)</label>
                 <div class="input-group">
-                  <span class="input-group-text custom-addon"><i class="ri-sun-cloudy-line text-warning"></i></span>
-                  <input type="time" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().horaApertura" name="horaApertura">
-                </div>
-              </div>
-              <div class="col-6 mt-4">
-                <label class="custom-label">Hora Cierre</label>
-                <div class="input-group">
-                  <span class="input-group-text custom-addon"><i class="ri-moon-clear-line text-primary"></i></span>
-                  <input type="time" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().horaCierre" name="horaCierre">
+                  <span class="input-group-text custom-addon"><i class="ri-facebook-line text-primary"></i></span>
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().facebook" name="facebook" placeholder="https://facebook.com/tunegocio">
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Tarjeta de Servicios -->
+        <!-- Tarjeta de Horarios y Ubicación -->
         <div class="card bg-white border-0 shadow-sm mb-4 rounded-4 overflow-hidden">
           <div class="card-header bg-white pt-4 pb-3 px-4">
-            <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-sparkling-2-line text-warning me-2 fs-5 align-middle"></i>Atractivos Incluidos</h5>
-            <p class="text-muted small mt-1 mb-0">Lo que hace tu lugar especial y cómodo.</p>
+            <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-map-pin-line text-success me-2 fs-5 align-middle"></i>Ubicación y Horarios</h5>
+            <p class="text-muted small mt-1 mb-0">Ayuda a los turistas a saber cuándo y cómo llegar.</p>
           </div>
           <div class="card-body p-4 pt-3">
-            
-            <!-- Contenedor dinámico de atractivos en lista simple (sin diseño) -->
-            <div class="mb-3" id="serviciosContainer">
-              <ul class="list-group list-group-flush border rounded-3 p-2 bg-light bg-opacity-50">
-                @for (atractivo of infoNegocio().atractivos; track atractivo; let idx = $index) {
-                  <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent py-2 border-0">
-                    <span class="text-dark"><i class="ri-check-line text-success me-2 fw-bold"></i>{{ atractivo }}</span>
-                    <button type="button" class="btn btn-sm text-danger p-0 border-0 fw-bold" style="font-size: 1.1rem; line-height: 1;" (click)="removeServicio(idx)">&times;</button>
-                  </li>
-                } @empty {
-                  <li class="list-group-item bg-transparent text-muted py-2 border-0 small">
-                    No se han agregado atractivos aún.
-                  </li>
-                }
-              </ul>
+            <div class="row g-3">
+              <div class="col-md-12">
+                <label class="custom-label">Horarios de atención</label>
+                <div class="input-group">
+                  <span class="input-group-text custom-addon"><i class="ri-time-line text-warning"></i></span>
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().horariosAtencion" name="horariosAtencion" placeholder="Ej: Lunes a Viernes 09:00 a 18:00">
+                </div>
+              </div>
+              <div class="col-md-12">
+                <label class="custom-label">Ubicación física escrita</label>
+                <div class="input-group">
+                  <span class="input-group-text custom-addon"><i class="ri-map-pin-line text-danger"></i></span>
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().ubicacionFisica" name="ubicacionFisica" placeholder="Ej: Camino a Vilches Alto Km 12">
+                </div>
+              </div>
+              
+              <!-- Referencias Geográficas (Texto 3 Array) -->
+              <div class="col-md-12 mt-3">
+                <label class="custom-label">Referencias de geolocalización</label>
+                <div class="mb-3" id="geolocContainer">
+                  <ul class="list-group list-group-flush border rounded-3 p-2 bg-light bg-opacity-50">
+                    @for (ref of infoNegocio().referenciasGeograficas; track ref; let idx = $index) {
+                      <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent py-2 border-0">
+                        <span class="text-dark"><i class="ri-map-pin-2-line text-success me-2 fw-bold"></i>{{ ref }}</span>
+                        <button type="button" class="btn btn-sm text-danger p-0 border-0 fw-bold" style="font-size: 1.1rem; line-height: 1;" (click)="removeServicio(idx)">&times;</button>
+                      </li>
+                    } @empty {
+                      <li class="list-group-item bg-transparent text-muted py-2 border-0 small">
+                        No se han agregado referencias geográficas aún.
+                      </li>
+                    }
+                  </ul>
+                </div>
+                <!-- Input moderno para agregar -->
+                <div class="input-group">
+                  <span class="input-group-text custom-addon bg-transparent border-end-0 pe-1"><i class="ri-add-line text-success fw-bold fs-5"></i></span>
+                  <input type="text" class="form-control custom-input border-start-0 ps-1 bg-transparent" placeholder="Ej: Cerca de la cascada (Enter)" id="geolocInput" #geolocInput (keydown.enter)="addServicio(geolocInput)">
+                </div>
+              </div>
             </div>
-
-            <!-- Input moderno para agregar -->
-            <div class="input-group mt-3">
-              <span class="input-group-text custom-addon bg-transparent border-end-0 pe-1"><i class="ri-add-line text-success fw-bold fs-5"></i></span>
-              <input type="text" class="form-control custom-input border-start-0 ps-1 bg-transparent" placeholder="Ej: Tinajas Calientes (Presiona Enter)" id="servicioInput" #servicioInput (keydown.enter)="addServicio(servicioInput)">
-            </div>
-            
           </div>
         </div>
       </div>

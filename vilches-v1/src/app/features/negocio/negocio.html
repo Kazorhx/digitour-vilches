@@ -237,18 +237,16 @@
         }
 
         
+        @if (horariosAtencion) {
         <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-calendar-event-line text-success me-2"></i>Horarios de atención</h3>
         <div class="my-5 px-3 py-5 rounded-4 shadow-sm"
             style="background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%); border: 1px solid rgba(25, 135, 84, 0.15);">
             <p class="lead mx-auto text-secondary mb-0"
                 style="max-width: 800px; font-size: clamp(1.1rem, 2.5vw, 1.4rem); line-height: 1.6;">
-                Lunes - Martes - Miercoles: 09:00 - 13:00 / 14:00 - 18:00
-            </p>
-            <p class="lead mx-auto text-secondary mb-0"
-                style="max-width: 800px; font-size: clamp(1.1rem, 2.5vw, 1.4rem); line-height: 1.6;">
-                Jueves - Viernes - Sabado: 09:30 - 13:00 / 14:00 - 18:30
+                {{ horariosAtencion }}
             </p>
         </div>
+        }
         
 
         <h3 class="mt-5 mb-4 fw-bold text-dark"><i class="ri-map-pin-line text-success me-2"></i>Cómo llegar</h3>
@@ -259,10 +257,12 @@
                     <iframe [src]="mapaSeguroUrl" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
                 </div>
             </div>
-            @if (n.profile.text_3) {
-                <p class="text-center text-secondary mb-0 mt-3 fw-semibold small">
-                    <i class="ri-direction-line me-1"></i>{{ n.profile.text_3 }}
-                </p>
+            @if (referenciasGeograficas.length > 0) {
+                <div class="text-center mt-3 mb-2">
+                    @for (ref of referenciasGeograficas; track ref) {
+                        <span class="badge bg-success bg-opacity-10 text-success me-2 px-3 py-2" style="font-size: 0.9rem; border-radius: 8px;"><i class="ri-map-pin-2-line me-1"></i>{{ ref }}</span>
+                    }
+                </div>
             }
         </div>
 
@@ -280,7 +280,7 @@
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-center px-md-5 mx-auto" 
                 style="max-width: 1400px; width: 100%;"> <p class="lead text-secondary mb-3 mb-md-0 text-start fw-bold"
                 style="font-size: clamp(1rem, 2.2vw, 1.3rem); line-height: 1.6; flex: 1;">
-                    <i class="ri-map-pin-line text-success me-2"></i>Dirección: Vilches, Chile
+                    <i class="ri-map-pin-line text-success me-2"></i>Dirección: {{ ubicacionFisica || 'Vilches, Chile' }}
                 </p>
                 
                 <div class="lead text-secondary mb-0 text-start text-md-center fw-bold d-flex flex-column align-items-start align-items-md-center"
@@ -289,10 +289,18 @@
                     <span style="color: black;">Contáctanos Aquí</span>
                     
                     <div class="d-flex gap-3 mt-2" style="font-size: 1.8rem;">
-                        <a href="#" class="text-secondary hover-success"><i class="ri-facebook-box-fill" style="color: blue;"></i></a>
-                        <a href="#" class="text-secondary hover-success"><i class="ri-instagram-fill" style="color: #e1306c"></i></a>
-                        <a href="#" class="text-secondary hover-success"><i class="ri-whatsapp-fill" style="color: green;"></i></a>
-                        <a href="#" class="text-secondary hover-success"><i class="ri-mail-fill"></i></a>
+                        @if (facebookUrl) {
+                            <a [href]="facebookUrl" target="_blank" class="text-secondary hover-success"><i class="ri-facebook-box-fill" style="color: blue;"></i></a>
+                        }
+                        @if (instagramUrl) {
+                            <a [href]="instagramUrl" target="_blank" class="text-secondary hover-success"><i class="ri-instagram-fill" style="color: #e1306c"></i></a>
+                        }
+                        @if (telefonoUrl) {
+                            <a [href]="telefonoUrl" class="text-secondary hover-success"><i class="ri-phone-fill" style="color: #198754;"></i></a>
+                        }
+                        @if (correoUrl) {
+                            <a [href]="correoUrl" target="_blank" class="text-secondary hover-success"><i class="ri-mail-fill"></i></a>
+                        }
                     </div>
                     
                 </div> <div class="d-none d-md-block" style="flex: 0.5;"></div>
@@ -300,19 +308,16 @@
             </div>
         </div>
 
-        <a href="#" 
-        class="position-fixed bottom-0 end-0 mb-4 me-4 d-flex align-items-center justify-content-center rounded-circle shadow-lg" 
-        style="background-color: #25d366; width: 60px; height: 60px; z-index: 9999; transition: transform 0.2s;"
+        @if (telefonoUrl) {
+        <a [href]="telefonoUrl" 
+        class="position-fixed bottom-0 end-0 mb-4 me-4 d-flex align-items-center justify-content-center rounded-circle shadow-lg text-white" 
+        style="background-color: #198754; width: 60px; height: 60px; z-index: 9999; transition: transform 0.2s; font-size: 1.8rem;"
         onmouseover="this.style.transform='scale(1.1)'"
         onmouseout="this.style.transform='scale(1)'"
-        target="_blank" 
-        rel="noopener noreferrer" 
-        aria-label="WhatsApp">
-        
-            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
-                alt="WhatsApp" 
-                style="width: 34px; height: 34px;">
+        aria-label="Llamar">
+            <i class="ri-phone-fill"></i>
         </a>
+        }
     }
 
 </div>

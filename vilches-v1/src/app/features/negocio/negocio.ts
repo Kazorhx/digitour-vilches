@@ -37,6 +37,17 @@ export class NegocioComponent implements OnInit {
 
   public mapaSeguroUrl: SafeResourceUrl = '';
   public galeriaFotos: { url_imagen: string }[] = [];
+  
+  // New parsed properties for Vitrina
+  public telefono: string = '';
+  public correo: string = '';
+  public instagramUrl: string = '';
+  public facebookUrl: string = '';
+  public correoUrl: string = '';
+  public telefonoUrl: string = '';
+  public horariosAtencion: string = '';
+  public ubicacionFisica: string = '';
+  public referenciasGeograficas: string[] = [];
 
   public isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
@@ -69,8 +80,54 @@ export class NegocioComponent implements OnInit {
           if (response.success && response.data) {
             this.negocio.set(response.data);
 
+            const profile = response.data.profile;
+
+            // Parse text_3: geolocalizaciones | Horario: ... | Dirección: ...
+            const text3 = profile.text_3 || '';
+            const parts = text3.split(' | Horario: ');
+            const geolocPart = parts[0] || '';
+            this.referenciasGeograficas = geolocPart && !geolocPart.startsWith('http')
+              ? geolocPart.split(',').map((x: string) => x.trim()).filter(Boolean)
+              : [];
+
+            if (parts[1]) {
+              const subParts = parts[1].split(' | Dirección: ');
+              this.horariosAtencion = subParts[0] || '';
+              this.ubicacionFisica = subParts[1] || '';
+            } else {
+              this.horariosAtencion = '';
+              this.ubicacionFisica = '';
+            }
+
+            // Parse contact_details: telefono | correo
+            const contact = profile.contact_details || '';
+            const contactParts = contact.split('|');
+            this.telefono = contactParts[0] || '';
+            this.correo = contactParts[1] || '';
+
+            // Parse social_media: instagram | facebook
+            const social = profile.social_media || '';
+            const socialParts = social.split('|');
+            const insta = socialParts[0] || '';
+            const fb = socialParts[1] || '';
+
+            // Generate URLs
+            this.instagramUrl = insta ? (insta.startsWith('http') ? insta : `https://instagram.com/${insta.replace('@', '')}`) : '';
+            this.facebookUrl = fb ? (fb.startsWith('http') ? fb : `https://facebook.com/${fb}`) : '';
+            this.correoUrl = this.correo ? `mailto:${this.correo}` : '';
+            
+            // Format phone URL: prefix is +56
+            if (this.telefono) {
+              this.telefonoUrl = `tel:${this.telefono}`;
+            } else {
+              this.telefonoUrl = '';
+            }
+
             // Sanitización manual del iframe de mapas
-            const urlMapa = response.data.profile.text_3 || 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d51378.1130638531!2d-71.1215119!3d-35.5891361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x966f8be0092bcbb1%3A0xc3f10f44f944bf91!2sVilches%2C%20San%20Clemente%2C%20Maule!5e0!3m2!1ses-419!2scl!4v1710384784910!5m2!1ses-419!2scl';
+            let urlMapa = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d51378.1130638531!2d-71.1215119!3d-35.5891361!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x966f8be0092bcbb1%3A0xc3f10f44f944bf91!2sVilches%2C%20San%20Clemente%2C%20Maule!5e0!3m2!1ses-419!2scl!4v1710384784910!5m2!1ses-419!2scl';
+            if (text3.startsWith('http')) {
+              urlMapa = text3;
+            }
             this.mapaSeguroUrl = this.sanitizer.bypassSecurityTrustResourceUrl(urlMapa);
 
             // Estructuración manual del array plano para el carrusel

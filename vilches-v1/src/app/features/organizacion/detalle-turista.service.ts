@@ -309,13 +309,25 @@ export class DetalleTuristaService {
     const titleMatch = res.title ? res.title.toLowerCase() : '';
     const fallback = MOCK_EVENTOS.find(e => e.id === res.id || (e.nombre && titleMatch && e.nombre.toLowerCase().includes(titleMatch))) ?? MOCK_EVENTOS[0];
 
-    // Para eventos, cupo_total se puede leer de fallback o ser 80 por defecto
-    const cupo_total = fallback.cupo_total || 80;
+    // Mapear cupo_total (capacity)
+    let cupo_total: number | null = null;
+    if ((res as any).capacity !== undefined && (res as any).capacity !== null) {
+      cupo_total = (res as any).capacity;
+    } else if (res.text_2 && res.text_2.includes('Cupo: ')) {
+      const val = Number(res.text_2.replace('Cupo: ', ''));
+      if (!isNaN(val)) cupo_total = val;
+    } else if (res.text_2 === null || res.text_2 === undefined || res.text_2.trim() === '') {
+      cupo_total = null; // Unlimited
+    } else {
+      cupo_total = fallback.cupo_total || 80;
+    }
 
-    // Puntos se leen de text_3
+    // Mapear puntos (reward_points)
     let puntos = fallback.puntos || 50;
-    if (res.text_3) {
-      const parsedPuntos = parseInt(res.text_3, 10);
+    if ((res as any).reward_points !== undefined && (res as any).reward_points !== null) {
+      puntos = Number((res as any).reward_points);
+    } else if (res.text_3) {
+      const parsedPuntos = parseInt(res.text_3.replace('Puntos: ', ''), 10);
       if (!isNaN(parsedPuntos)) {
         puntos = parsedPuntos;
       }
@@ -330,10 +342,10 @@ export class DetalleTuristaService {
       descripcion: res.text_1 || '',
       fecha: this.formatFecha(dateObj),
       hora: this.formatHora(dateObj),
-      ubicacion: res.text_2 || fallback.ubicacion || 'Vilches, San Clemente',
+      ubicacion: res.text_2 && !res.text_2.startsWith('Cupo: ') ? res.text_2 : (fallback.ubicacion || 'Vilches, San Clemente'),
       imagen_portada: (res as any).main_image_url || res.main_image || fallback.imagen_portada,
       cupo_total: cupo_total,
-      cupo_disponible: Math.max(0, cupo_total - occupiedCount),
+      cupo_disponible: cupo_total !== null ? Math.max(0, cupo_total - occupiedCount) : null,
       puntos: puntos,
       categoria: fallback.categoria || 'Actividades',
       tags: fallback.tags || [],

@@ -7,6 +7,27 @@ export class EventosMapper {
         const rawPointsVal = response.text_3 !== null && response.text_3 !== undefined ? response.text_3 : 
                              (((response as any).reward_points !== null && (response as any).reward_points !== undefined) ? `Puntos: ${(response as any).reward_points}` : undefined);
 
+        const parsedCapacity = (response as any).capacity !== undefined && (response as any).capacity !== null 
+            ? (response as any).capacity 
+            : (response.text_2 && response.text_2.includes('Cupo: ') ? Number(response.text_2.replace('Cupo: ', '')) : null);
+
+        const parsedRewardPoints = (response as any).reward_points !== undefined && (response as any).reward_points !== null
+            ? Number((response as any).reward_points)
+            : (response.text_3 && response.text_3.includes('Puntos: ') ? Number(response.text_3.replace('Puntos: ', '')) : 0);
+
+        let colabIds: number[] = [];
+        if ((response as any).collaborators) {
+            const colabs = (response as any).collaborators;
+            if (Array.isArray(colabs)) {
+                colabIds = colabs.map((c: any) => typeof c === 'object' && c !== null ? (c.id || c.business_id) : Number(c)).filter(Boolean);
+            }
+        }
+        if (colabIds.length === 0) {
+            if ((response as any).collaborator_business_id) {
+                colabIds = [Number((response as any).collaborator_business_id)];
+            }
+        }
+
         return {
             id: response.id,
             titulo: response.title,
@@ -16,7 +37,11 @@ export class EventosMapper {
             texto3: rawPointsVal || undefined,
             slug: response.slug || '',
             fechaHoraEvento: EventosMapper.parseDate(response.event_datetime),
-            imagenPrincipalUrl: (response as any).main_image_url || response.main_image || undefined
+            imagenPrincipalUrl: (response as any).main_image_url || response.main_image || undefined,
+            capacity: parsedCapacity,
+            reward_points: parsedRewardPoints,
+            colaboradorId: colabIds.length ? colabIds[0] : null,
+            colaboradorIds: colabIds
         };
     }
 
@@ -29,21 +54,24 @@ export class EventosMapper {
             const year = d.getFullYear();
             const hours = d.getHours().toString().padStart(2, '0');
             const minutes = d.getMinutes().toString().padStart(2, '0');
-            formattedDate = `${day}/${month}/${year} ${hours}:${minutes}:00`;
+            formattedDate = `${year}-${month}-${day} ${hours}:${minutes}:00`;
         }
 
-        const puntosCleaned = model.texto3 ? model.texto3.replace(/\D/g, '') : '0';
+        const firstColabId = model.colaboradorIds && model.colaboradorIds.length ? model.colaboradorIds[0] : (model.colaboradorId || null);
 
         return {
             title: model.titulo || '',
             header: model.encabezado || '',
             text_1: model.texto1 || '',
-            text_2: model.texto2 || null,
-            text_3: model.texto3 || null,
+            text_2: model.capacity !== null && model.capacity !== undefined ? `Cupo: ${model.capacity}` : null,
+            text_3: model.reward_points !== undefined ? `Puntos: ${model.reward_points}` : null,
             slug: model.slug || '',
             event_datetime: formattedDate,
-            reward_points: Number(puntosCleaned || 0)
-        };
+            reward_points: model.reward_points || 0,
+            capacity: model.capacity !== undefined ? model.capacity : null,
+            collaborator_business_id: firstColabId,
+            collaborators: model.colaboradorIds || []
+        } as any;
     }
 
     static parseDate(dateStr: string | null | undefined): Date {

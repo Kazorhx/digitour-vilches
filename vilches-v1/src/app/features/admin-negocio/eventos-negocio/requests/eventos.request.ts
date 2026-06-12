@@ -7,4 +7,6 @@ export interface RequestUpdateEvento {
     slug: string;
     event_datetime: string;
     reward_points: number;
+    capacity?: number | null;
+    collaborator_business_id?: number | null;
 }

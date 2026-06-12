@@ -1,16 +1,18 @@
 import { Component, AfterViewInit, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import DataTable from 'datatables.net-bs5';
 
 import { EventosService } from './services/eventos.service';
 import { EventoModel } from './models/eventos.model';
 import { Auth } from '../../../core/services/auth';
 import { EventosMapper } from './mappers/eventos.mapper';
+import { SociosService } from '../../socios/services/socios-services';
 
 @Component({
   selector: 'app-eventos-negocio',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './eventos-negocio.html',
   styleUrl: './eventos-negocio.css'
 })
@@ -18,11 +20,18 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
   
   private eventosService = inject(EventosService);
   private auth = inject(Auth);
+  private sociosService = inject(SociosService);
   
   public listaEventos = signal<EventoModel[]>([]);
   public eventoSeleccionado: EventoModel | null = null;
+  public isCupoIlimitado: boolean = false;
   private idNegocio: number = 1;
   private dataTableInstance: any = null;
+
+  // Collaboration picklist properties
+  public otrosSocios = signal<any[]>([]);
+  public esColaboracion: boolean = false;
+  public colaboradoresSeleccionadosIds: number[] = [];
 
   // Signals for registered assistants datatable
   public asistentesColumnas = signal<any[]>([]);
@@ -35,6 +44,17 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     const user = this.auth.getUser()();
     this.idNegocio = user?.business?.id || user?.business_id || 1;
     this.cargarEventos();
+    this.cargarOtrosSocios();
+  }
+
+  cargarOtrosSocios(): void {
+    this.sociosService.getSocios().subscribe({
+      next: (response) => {
+        // filter out current business from collaborators list
+        this.otrosSocios.set((response.data || []).filter((s: any) => s.id !== this.idNegocio));
+      },
+      error: (err) => console.error('Error al cargar otros socios:', err)
+    });
   }
 
   cargarEventos(): void {
@@ -126,6 +146,9 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
 
   abrirModalCrear(): void {
     this.eventoEditando = null;
+    this.isCupoIlimitado = false;
+    this.esColaboracion = false;
+    this.colaboradoresSeleccionadosIds = [];
     const form = document.getElementById('formEvento') as HTMLFormElement;
     if (form) {
       form.reset();
@@ -147,7 +170,13 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
         const detail = response.data;
         this.eventoEditando = detail;
 
+        this.isCupoIlimitado = detail.capacity === null || detail.capacity === undefined;
+        this.esColaboracion = !!detail.colaboradorIds?.length || !!detail.colaboradorId;
+        this.colaboradoresSeleccionadosIds = detail.colaboradorIds || (detail.colaboradorId ? [detail.colaboradorId] : []);
+
         const titulo = document.getElementById('eventoTituloInput') as HTMLInputElement;
+        const eslogan = document.getElementById('eventoEsloganInput') as HTMLInputElement;
+        if (eslogan) eslogan.value = detail.encabezado || '';
         const fecha = document.getElementById('eventoFechaInput') as HTMLInputElement;
         const hora = document.getElementById('eventoHoraInput') as HTMLInputElement;
         const descripcion = document.getElementById('eventoDescripcionInput') as HTMLTextAreaElement;
@@ -157,10 +186,10 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
         if (titulo) titulo.value = detail.titulo;
         if (descripcion) descripcion.value = detail.texto1;
         if (cupo) {
-          cupo.value = detail.texto2 ? detail.texto2.replace('Cupo: ', '') : '';
+          cupo.value = detail.capacity !== null && detail.capacity !== undefined ? String(detail.capacity) : '';
         }
         if (puntos) {
-          puntos.value = detail.texto3 ? detail.texto3.replace('Puntos: ', '') : '';
+          puntos.value = detail.reward_points !== undefined ? String(detail.reward_points) : '0';
         }
         
         if (fecha && detail.fechaHoraEvento) {
@@ -271,8 +300,43 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     }
     this.eventoAsistentesSeleccionado.set(null);
   }
+
+  isColaboradorSelected(id: number): boolean {
+    return this.colaboradoresSeleccionadosIds.includes(id);
+  }
+
+  toggleColaborador(id: number): void {
+    const idx = this.colaboradoresSeleccionadosIds.indexOf(id);
+    if (idx > -1) {
+      this.colaboradoresSeleccionadosIds = this.colaboradoresSeleccionadosIds.filter(x => x !== id);
+    } else {
+      this.colaboradoresSeleccionadosIds = [...this.colaboradoresSeleccionadosIds, id];
+    }
+  }
+
+  addColaborador(event: Event): void {
+    const selectEl = event.target as HTMLSelectElement;
+    const val = Number(selectEl.value);
+    if (!val || isNaN(val)) return;
+
+    if (!this.colaboradoresSeleccionadosIds.includes(val)) {
+      this.colaboradoresSeleccionadosIds = [...this.colaboradoresSeleccionadosIds, val];
+    }
+    selectEl.value = 'null';
+  }
+
+  removeColaborador(id: number): void {
+    this.colaboradoresSeleccionadosIds = this.colaboradoresSeleccionadosIds.filter(x => x !== id);
+  }
+
+  getSocioNameById(id: number): string {
+    const socio = this.otrosSocios().find(s => s.id === id);
+    return socio ? socio.business_name : '';
+  }
+
   guardarEvento(
     titulo: HTMLInputElement,
+    eslogan: HTMLInputElement,
     fecha: HTMLInputElement,
     hora: HTMLInputElement,
     descripcion: HTMLTextAreaElement,
@@ -287,16 +351,28 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       if (!form.checkValidity()) return;
     }
 
-    const slug = titulo.value.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    const slug = titulo.value.trim().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '');
+
+    const capacityVal = this.isCupoIlimitado ? null : (cupo.value ? Number(cupo.value) : null);
+    const pointsVal = puntos.value ? Number(puntos.value) : 0;
+
+    const firstColabId = this.esColaboracion && this.colaboradoresSeleccionadosIds.length ? this.colaboradoresSeleccionadosIds[0] : null;
 
     const modelData: Partial<EventoModel> = {
       titulo: titulo.value.trim(),
-      encabezado: descripcion.value.trim().substring(0, 80),
+      encabezado: eslogan.value.trim(),
       texto1: descripcion.value.trim(),
-      texto2: cupo.value ? `Cupo: ${cupo.value}` : undefined,
-      texto3: puntos.value ? `Puntos: ${puntos.value}` : undefined,
+      texto2: capacityVal !== null ? `Cupo: ${capacityVal}` : undefined,
+      texto3: `Puntos: ${pointsVal}`,
       slug: slug,
-      fechaHoraEvento: new Date(`${fecha.value}T${hora.value}:00`)
+      fechaHoraEvento: new Date(`${fecha.value}T${hora.value}:00`),
+      capacity: capacityVal,
+      reward_points: pointsVal,
+      colaboradorId: firstColabId,
+      colaboradorIds: this.esColaboracion ? this.colaboradoresSeleccionadosIds : []
     };
 
     if (this.eventoEditando) {
@@ -310,15 +386,15 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
             this.eventosService.updateImagenEvento(this.idNegocio, this.eventoEditando!.id, imagen.files[0]).subscribe({
               next: () => {
                 console.log('✅ Imagen actualizada exitosamente');
-                this.finalizarGuardado(titulo, fecha, hora, descripcion, cupo, puntos, imagen);
+                this.finalizarGuardado(titulo, eslogan, fecha, hora, descripcion, cupo, puntos, imagen);
               },
               error: (err) => {
                 console.error('Error al actualizar imagen:', err);
-                this.finalizarGuardado(titulo, fecha, hora, descripcion, cupo, puntos, imagen);
+                this.finalizarGuardado(titulo, eslogan, fecha, hora, descripcion, cupo, puntos, imagen);
               }
             });
           } else {
-            this.finalizarGuardado(titulo, fecha, hora, descripcion, cupo, puntos, imagen);
+            this.finalizarGuardado(titulo, eslogan, fecha, hora, descripcion, cupo, puntos, imagen);
           }
         },
         error: (err) => {
@@ -347,6 +423,15 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       formData.append('slug', requestPayload.slug);
       formData.append('event_datetime', requestPayload.event_datetime);
       formData.append('reward_points', String(requestPayload.reward_points));
+      if (capacityVal !== null) {
+        formData.append('capacity', String(capacityVal));
+      }
+
+      // Send collaborator business ids if selected
+      if (this.esColaboracion && this.colaboradoresSeleccionadosIds.length) {
+        formData.append('collaborator_business_id', String(this.colaboradoresSeleccionadosIds[0]));
+        formData.append('collaborators', JSON.stringify(this.colaboradoresSeleccionadosIds));
+      }
 
       if (imagen.files && imagen.files[0]) {
         formData.append('main_image', imagen.files[0]);
@@ -355,7 +440,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       this.eventosService.createEvento(this.idNegocio, formData).subscribe({
         next: (response) => {
           console.log('✅ Evento creado exitosamente:', response);
-          this.finalizarGuardado(titulo, fecha, hora, descripcion, cupo, puntos, imagen);
+          this.finalizarGuardado(titulo, eslogan, fecha, hora, descripcion, cupo, puntos, imagen);
         },
         error: (err) => {
           console.error('❌ Error al crear evento:', err);
@@ -374,7 +459,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     }
   }
 
-  finalizarGuardado(titulo: any, fecha: any, hora: any, descripcion: any, cupo: any, puntos: any, imagen: any) {
+  finalizarGuardado(titulo: any, eslogan: any, fecha: any, hora: any, descripcion: any, cupo: any, puntos: any, imagen: any) {
     this.cargarEventos();
     const modalEl = document.getElementById('modalEvento');
     if (modalEl) {
@@ -383,12 +468,16 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     }
     // Limpiar formulario
     titulo.value = '';
+    if (eslogan) eslogan.value = '';
     fecha.value = '';
     hora.value = '';
     descripcion.value = '';
     cupo.value = '';
     puntos.value = '';
     imagen.value = '';
+    this.isCupoIlimitado = false;
+    this.esColaboracion = false;
+    this.colaboradoresSeleccionadosIds = [];
   }
 
   eliminarEvento(id: number): void {

@@ -56,12 +56,12 @@ export class DetalleEventoComponent implements OnInit {
   }
 
   get cupoOcupado(): number {
-    if (!this.evento) return 0;
+    if (!this.evento || this.evento.cupo_total === null || this.evento.cupo_disponible === null) return 0;
     return this.evento.cupo_total - this.evento.cupo_disponible;
   }
 
   get porcentajeCupo(): number {
-    if (!this.evento || this.evento.cupo_total === 0) return 0;
+    if (!this.evento || this.evento.cupo_total === null || this.evento.cupo_total === 0) return 0;
     return Math.round((this.cupoOcupado / this.evento.cupo_total) * 100);
   }
 

@@ -1,30 +1,39 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 import { PacksService } from './services/packs.service';
 import { PackModel } from './models/packs.model';
 import { Auth } from '../../../core/services/auth';
+import { SociosService } from '../../socios/services/socios-services';
 
 @Component({
   selector: 'app-packs-negocio',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './packs-negocio.html',
   styleUrl: './packs-negocio.css'
 })
 export class PacksNegocioComponent implements OnInit {
   
   private packsService = inject(PacksService);
+  private sociosService = inject(SociosService);
   private auth = inject(Auth);
   
   public listaPacks = signal<PackModel[]>([]);
   public isLoading = signal<boolean>(false);
-  private idNegocio: number = 1; // ID de ejemplo, debe ser reemplazado por la lógica de sesión real
+  private idNegocio: number = 1;
+
+  // Collaboration picklist properties
+  public otrosSocios = signal<any[]>([]);
+  public esColaboracion: boolean = false;
+  public colaboradoresSeleccionadosIds: number[] = [];
 
   ngOnInit(): void {
     const user = this.auth.getUser()();
     this.idNegocio = user?.business?.id || user?.business_id || 1;
     this.cargarPacks();
+    this.cargarOtrosSocios();
   }
 
   cargarPacks(): void {
@@ -41,22 +50,24 @@ export class PacksNegocioComponent implements OnInit {
       }
     });
   }
-  addPackServicioModal(input: HTMLInputElement): void {
-    if (!input.value.trim()) return;
-    const container = input.parentElement;
-    if (container) {
-      const div = document.createElement('div');
-      div.className = 'input-group mt-2';
-      div.innerHTML = `<input class="form-control form-control-sm" value="${input.value.trim()}" readonly><button class="btn btn-outline-danger btn-sm" onclick="this.parentElement.remove()"><i class="ri-delete-bin-line"></i></button>`;
-      container.parentElement?.insertBefore(div, container.nextSibling);
-      input.value = '';
-    }
+
+  cargarOtrosSocios(): void {
+    this.sociosService.getSocios().subscribe({
+      next: (response) => {
+        // filter out current business from collaborators list
+        this.otrosSocios.set((response.data || []).filter((s: any) => s.id !== this.idNegocio));
+      },
+      error: (err) => console.error('Error al cargar otros socios:', err)
+    });
   }
 
   public packEditando: PackModel | null = null;
 
   abrirModalCrear(): void {
     this.packEditando = null;
+    this.esColaboracion = false;
+    this.colaboradoresSeleccionadosIds = [];
+
     const form = document.getElementById('formPack') as HTMLFormElement;
     if (form) {
       form.reset();
@@ -78,15 +89,14 @@ export class PacksNegocioComponent implements OnInit {
         const detail = response.data;
         this.packEditando = detail;
 
+        this.esColaboracion = !!detail.colaboradorIds?.length || !!detail.colaboradorId;
+        this.colaboradoresSeleccionadosIds = detail.colaboradorIds || (detail.colaboradorId ? [detail.colaboradorId] : []);
+
         const titulo = document.getElementById('packTituloInput') as HTMLInputElement;
         const descripcion = document.getElementById('packDescripcionInput') as HTMLTextAreaElement;
-        const precio = document.getElementById('packPrecioInput') as HTMLInputElement;
-        const duracion = document.getElementById('packDuracionInput') as HTMLInputElement;
         
         if (titulo) titulo.value = detail.titulo;
         if (descripcion) descripcion.value = detail.texto1;
-        if (precio) precio.value = detail.texto2 || '';
-        if (duracion) duracion.value = detail.texto3 || '';
 
         const modalTitle = document.getElementById('modalPackTitle');
         if (modalTitle) modalTitle.innerHTML = '<i class="ri-edit-line me-2"></i>Editar Pack Turístico';
@@ -103,11 +113,42 @@ export class PacksNegocioComponent implements OnInit {
     });
   }
 
+  isColaboradorSelected(id: number): boolean {
+    return this.colaboradoresSeleccionadosIds.includes(id);
+  }
+
+  toggleColaborador(id: number): void {
+    const idx = this.colaboradoresSeleccionadosIds.indexOf(id);
+    if (idx > -1) {
+      this.colaboradoresSeleccionadosIds = this.colaboradoresSeleccionadosIds.filter(x => x !== id);
+    } else {
+      this.colaboradoresSeleccionadosIds = [...this.colaboradoresSeleccionadosIds, id];
+    }
+  }
+
+  addColaborador(event: Event): void {
+    const selectEl = event.target as HTMLSelectElement;
+    const val = Number(selectEl.value);
+    if (!val || isNaN(val)) return;
+
+    if (!this.colaboradoresSeleccionadosIds.includes(val)) {
+      this.colaboradoresSeleccionadosIds = [...this.colaboradoresSeleccionadosIds, val];
+    }
+    selectEl.value = 'null';
+  }
+
+  removeColaborador(id: number): void {
+    this.colaboradoresSeleccionadosIds = this.colaboradoresSeleccionadosIds.filter(x => x !== id);
+  }
+
+  getSocioNameById(id: number): string {
+    const socio = this.otrosSocios().find(s => s.id === id);
+    return socio ? socio.business_name : '';
+  }
+
   guardarPack(
     titulo: HTMLInputElement,
     descripcion: HTMLTextAreaElement,
-    precio: HTMLInputElement,
-    duracion: HTMLInputElement,
     imagen: HTMLInputElement
   ): void {
     // Validar campos requeridos
@@ -117,15 +158,24 @@ export class PacksNegocioComponent implements OnInit {
       if (!form.checkValidity()) return;
     }
 
-    const slug = titulo.value.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    // Slug generation replacing spaces with hyphens, removing accents and non-alphanumeric chars
+    const slug = titulo.value.trim().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/[^a-z0-9-]/g, '');
+
+    const firstColabId = this.esColaboracion && this.colaboradoresSeleccionadosIds.length ? this.colaboradoresSeleccionadosIds[0] : null;
+    const colabIdsStr = this.esColaboracion && this.colaboradoresSeleccionadosIds.length ? this.colaboradoresSeleccionadosIds.join(',') : null;
 
     const requestPayload = {
       titulo: titulo.value.trim(),
-      encabezado: descripcion.value.trim().substring(0, 80),
+      encabezado: null,
       texto1: descripcion.value.trim(),
-      texto2: precio.value.trim(),
-      texto3: duracion.value.trim(),
-      slug: slug
+      texto2: colabIdsStr,
+      texto3: null,
+      slug: slug,
+      colaboradorId: firstColabId,
+      colaboradorIds: this.esColaboracion ? this.colaboradoresSeleccionadosIds : []
     };
 
     if (this.packEditando) {
@@ -139,15 +189,15 @@ export class PacksNegocioComponent implements OnInit {
             this.packsService.updateImagenPack(this.idNegocio, this.packEditando!.id, imagen.files[0]).subscribe({
               next: () => {
                 console.log('✅ Imagen actualizada exitosamente');
-                this.finalizarGuardado(titulo, descripcion, precio, duracion, imagen);
+                this.finalizarGuardado(titulo, descripcion, imagen);
               },
               error: (err) => {
                 console.error('Error al actualizar imagen:', err);
-                this.finalizarGuardado(titulo, descripcion, precio, duracion, imagen);
+                this.finalizarGuardado(titulo, descripcion, imagen);
               }
             });
           } else {
-            this.finalizarGuardado(titulo, descripcion, precio, duracion, imagen);
+            this.finalizarGuardado(titulo, descripcion, imagen);
           }
         },
         error: (err) => {
@@ -160,11 +210,15 @@ export class PacksNegocioComponent implements OnInit {
       this.isLoading.set(true);
       const formData = new FormData();
       formData.append('title', requestPayload.titulo);
-      formData.append('header', requestPayload.encabezado);
       formData.append('text_1', requestPayload.texto1);
-      if (requestPayload.texto2) formData.append('text_2', requestPayload.texto2);
-      if (requestPayload.texto3) formData.append('text_3', requestPayload.texto3);
       formData.append('slug', requestPayload.slug);
+      
+      // Send collaborator business ids if selected
+      if (this.esColaboracion && this.colaboradoresSeleccionadosIds.length) {
+        formData.append('text_2', this.colaboradoresSeleccionadosIds.join(','));
+        formData.append('collaborator_business_id', String(this.colaboradoresSeleccionadosIds[0]));
+        formData.append('collaborators', JSON.stringify(this.colaboradoresSeleccionadosIds));
+      }
 
       if (imagen.files && imagen.files[0]) {
         formData.append('main_image', imagen.files[0]);
@@ -173,7 +227,7 @@ export class PacksNegocioComponent implements OnInit {
       this.packsService.createPack(this.idNegocio, formData).subscribe({
         next: (response) => {
           console.log('✅ Pack creado exitosamente:', response);
-          this.finalizarGuardado(titulo, descripcion, precio, duracion, imagen);
+          this.finalizarGuardado(titulo, descripcion, imagen);
         },
         error: (err) => {
           this.isLoading.set(false);
@@ -184,7 +238,7 @@ export class PacksNegocioComponent implements OnInit {
     }
   }
 
-  finalizarGuardado(titulo: any, descripcion: any, precio: any, duracion: any, imagen: any) {
+  finalizarGuardado(titulo: any, descripcion: any, imagen: any) {
     this.cargarPacks();
     const modalEl = document.getElementById('modalPack');
     if (modalEl) {
@@ -193,9 +247,9 @@ export class PacksNegocioComponent implements OnInit {
     }
     titulo.value = '';
     descripcion.value = '';
-    precio.value = '';
-    duracion.value = '';
     imagen.value = '';
+    this.esColaboracion = false;
+    this.colaboradoresSeleccionadosIds = [];
   }
 
   eliminarPack(id: number): void {

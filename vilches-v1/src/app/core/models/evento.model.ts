@@ -22,8 +22,8 @@ export interface Evento {
   hora: string;
   ubicacion: string;
   imagen_portada: string;
-  cupo_total: number;
-  cupo_disponible: number;
+  cupo_total: number | null;
+  cupo_disponible: number | null;
   puntos: number;
   categoria: string;
   tags: string[];

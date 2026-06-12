@@ -9,12 +9,14 @@ export interface InfoNegocioModel {
   categoria: string;
   slogan: string;
   descripcion: string;
-  whatsapp: string;
+  otrosServicios: string;
+  telefono: string;
+  correo: string;
   instagram: string;
-  horaApertura: string;
-  horaCierre: string;
-  atractivos: string[];
-  referenciaGeografica: string;
+  facebook: string;
+  horariosAtencion: string;
+  ubicacionFisica: string;
+  referenciasGeograficas: string[];
 }
 
 @Component({
@@ -36,12 +38,14 @@ export class InfoNegocioComponent implements OnInit {
     categoria: 'Hostales',
     slogan: '',
     descripcion: '',
-    whatsapp: '',
+    otrosServicios: '',
+    telefono: '',
+    correo: '',
     instagram: '',
-    horaApertura: '',
-    horaCierre: '',
-    atractivos: [],
-    referenciaGeografica: ''
+    facebook: '',
+    horariosAtencion: '',
+    ubicacionFisica: '',
+    referenciasGeograficas: []
   });
 
   ngOnInit(): void {
@@ -68,33 +72,48 @@ export class InfoNegocioComponent implements OnInit {
           else if (catId === 7) categoriaString = 'Servicios de alimentación';
           else if (catId === 8) categoriaString = 'Viñedos';
 
-          // Mapear atractivos (text_2) a string[]
-          const atractivosArray = raw.text_2 
-            ? raw.text_2.split(',').map((x: string) => x.trim()).filter((x: string) => x !== '')
+          // Mapear otros servicios (text_2) a string
+          const otrosServiciosText = raw.text_2 || '';
+
+          // Mapear text_3 (referencias geográficas, horarios de atención, ubicación física escrita)
+          // Formato esperado en BD: geoloc1, geoloc2 | Horario: <horariosAtencion> | Dirección: <ubicacionFisica>
+          const parts = (raw.text_3 || '').split(' | Horario: ');
+          const geolocPart = parts[0] || '';
+          const referenciasGeograficasArray = geolocPart
+            ? geolocPart.split(',').map((x: string) => x.trim()).filter((x: string) => x !== '')
             : [];
 
-          // Mapear text_3 (geografía y horarios)
-          const parts = (raw.text_3 || '').split(' | Horario: ');
-          const ref = parts[0] || '';
-          let openHour = '08:00';
-          let closeHour = '20:00';
+          let horariosText = '';
+          let ubicacionText = '';
           if (parts[1]) {
-            const hoursParts = parts[1].split(' a ');
-            if (hoursParts[0]) openHour = hoursParts[0].trim();
-            if (hoursParts[1]) closeHour = hoursParts[1].trim();
+            const subParts = parts[1].split(' | Dirección: ');
+            horariosText = subParts[0] || '';
+            ubicacionText = subParts[1] || '';
           }
+
+          // Mapear contact_details (telefono | correo)
+          const contactParts = (raw.contact_details || '').split('|');
+          const telefonoText = contactParts[0] || '';
+          const correoText = contactParts[1] || '';
+
+          // Mapear social_media (instagram | facebook)
+          const socialParts = (raw.social_media || '').split('|');
+          const instagramText = socialParts[0] || '';
+          const facebookText = socialParts[1] || '';
 
           this.infoNegocio.set({
             nombre: raw.title || '',
             categoria: categoriaString,
             slogan: raw.header || '',
             descripcion: raw.text_1 || '',
-            whatsapp: raw.contact_details || '',
-            instagram: raw.social_media || '',
-            horaApertura: openHour,
-            horaCierre: closeHour,
-            atractivos: atractivosArray,
-            referenciaGeografica: ref
+            otrosServicios: otrosServiciosText,
+            telefono: telefonoText,
+            correo: correoText,
+            instagram: instagramText,
+            facebook: facebookText,
+            horariosAtencion: horariosText,
+            ubicacionFisica: ubicacionText,
+            referenciasGeograficas: referenciasGeograficasArray
           });
           console.log('✅ Datos de vitrina cargados con éxito:', raw);
         }
@@ -109,7 +128,7 @@ export class InfoNegocioComponent implements OnInit {
     
     this.infoNegocio.update(info => ({
       ...info,
-      atractivos: [...info.atractivos, val]
+      referenciasGeograficas: [...info.referenciasGeograficas, val]
     }));
     
     input.value = '';
@@ -118,7 +137,7 @@ export class InfoNegocioComponent implements OnInit {
   removeServicio(index: number): void {
     this.infoNegocio.update(info => ({
       ...info,
-      atractivos: info.atractivos.filter((_, i) => i !== index)
+      referenciasGeograficas: info.referenciasGeograficas.filter((_, i) => i !== index)
     }));
   }
 
@@ -138,22 +157,26 @@ export class InfoNegocioComponent implements OnInit {
       case 'Viñedos': catId = 8; break;
     }
 
-    // Unir atractivos por coma
-    const text2 = info.atractivos.join(', ');
+    // Unir referencias geográficas
+    const geolocalizaciones = info.referenciasGeograficas.join(', ');
 
-    // Combinar referencia geográfica y horarios en text_3
-    const text3 = info.referenciaGeografica + (info.horaApertura && info.horaCierre ? ' | Horario: ' + info.horaApertura + ' a ' + info.horaCierre : '');
+    // Combinar referencias geográficas, horarios y dirección física en text_3
+    const text3 = geolocalizaciones + ' | Horario: ' + (info.horariosAtencion || '') + ' | Dirección: ' + (info.ubicacionFisica || '');
+
+    // Formatear contact_details y social_media
+    const contactDetails = (info.telefono || '') + '|' + (info.correo || '');
+    const socialMedia = (info.instagram || '') + '|' + (info.facebook || '');
 
     // Construir el payload del backend
     const payload = {
       category_id: catId,
       title: info.nombre,
-      header: info.slogan,
-      text_1: info.descripcion,
-      text_2: text2 || null,
+      header: info.slogan || null,
+      text_1: info.descripcion || null,
+      text_2: info.otrosServicios || null,
       text_3: text3 || null,
-      contact_details: info.whatsapp || null,
-      social_media: info.instagram || null
+      contact_details: contactDetails || null,
+      social_media: socialMedia || null
     };
 
     console.log('💾 Guardando perfil de vitrina:', payload);
