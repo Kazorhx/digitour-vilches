@@ -51,13 +51,28 @@
             <div class="col-sm-6 col-md-4">
               <div class="de-meta-item">
                 <i class="ri-map-pin-line"></i>
-                <span>{{ detalle_evento()?.text_2 }}</span>
+                <span>{{ detalle_evento()?.text_2 || 'No ingresada' }}</span>
               </div>
             </div>
             <div class="col-sm-6 col-md-4">
               <div class="de-meta-item">
                 <i class="ri-star-line"></i>
                 <span><strong>Puntos:</strong> +{{ detalle_evento()?.reward_points }} pts DigiTour</span>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <div class="de-meta-item">
+                <i class="ri-user-line"></i>
+                <span><strong>Cupos:</strong>
+                  @if (capacity_event() === null)
+                  {
+                    {{ 'Ilimitados' }}
+                  }
+                  @else
+                  {
+                    {{ detalle_evento()?.capacity + ' persona(s)' }}
+                  }
+                </span>
               </div>
             </div>
           </div>
@@ -134,7 +149,7 @@
               <i class="ri-star-line"></i>
               <span>+{{ detalle_evento()?.reward_points }} pts DigiTour</span>
             </div>
-            <div class="de-meta-item mb-3"><i class="ri-map-pin-line"></i>{{ detalle_evento()?.text_2 }}</div>
+            <div class="de-meta-item mb-3"><i class="ri-map-pin-line"></i>{{ detalle_evento()?.text_2 || 'No ingresada' }}</div>
             <hr class="my-3">
 
             <!-- Lógica de botones de inscripción -->

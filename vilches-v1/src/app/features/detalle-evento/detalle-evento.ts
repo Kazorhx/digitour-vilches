@@ -49,6 +49,7 @@ export class DetalleEventoComponent implements OnInit {
 
   public Success_Message = signal<string>('');
   public Error_Message = signal<string>('');
+  public capacity_event = signal<number | null>(null);
 
   tourist = this.authService.getTourist();
 
@@ -98,6 +99,7 @@ export class DetalleEventoComponent implements OnInit {
       next: (get_event_detail) => {
         this.detalle_evento.set(get_event_detail.data);
         this.organizers_evento.set(get_event_detail.data.organizers);
+        this.capacity_event.set(get_event_detail.data.capacity);
         // console.log(this.detalle_evento());
         // console.log(this.organizers_evento());
         this.cargando = false;

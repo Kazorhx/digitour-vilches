@@ -15,6 +15,7 @@ export class DetalleEventoMappers
             main_image_url: detalle_evento_response.main_image_url,
             event_datetime: detalle_evento_response.event_datetime,
             reward_points: detalle_evento_response.reward_points,
+            capacity: detalle_evento_response.capacity,
             organizers: detalle_evento_response.organizers,
         };
     }

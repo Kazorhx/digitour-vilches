@@ -6,9 +6,11 @@ export interface DetalleEventoModel
     header: string;
     text_1: string;
     text_2: string;
+    // DIRECCIÓN CAPACITY....
     main_image_url: string;
     event_datetime: string;
     reward_points: number;
+    capacity: number;
     organizers: DetalleEventoOrganizersModel[];
 }
 

@@ -10,6 +10,7 @@ export interface DetalleEventoResponses
     main_image_url: string;
     event_datetime: string;
     reward_points: number;
+    capacity: number
     organizers: DetalleEventoOrganizersResponses[];
     softdeleted: boolean;
 }
