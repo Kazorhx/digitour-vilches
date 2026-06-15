@@ -41,8 +41,8 @@ export class PacksMapper {
             title: model.titulo,
             header: null, // header is null
             text_1: model.texto1,
-            text_2: colabIdsStr,
-            text_3: null, // duration is deleted
+            text_2: model.texto2 || null,
+            text_3: model.texto3 || null,
             slug: model.slug,
             collaborator_business_id: firstColabId,
             collaborators: model.colaboradorIds || []

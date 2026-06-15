@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MultimediaService } from './services/multimedia.service';
 import { DetalleTuristaService } from '../../organizacion/detalle-turista.service';
 import { Auth } from '../../../core/services/auth';
+import { Api } from '../../../core/services/api';
 
 @Component({
   selector: 'app-multimedia-negocio',
@@ -16,6 +17,7 @@ export class MultimediaNegocioComponent implements OnInit {
   private multimediaService = inject(MultimediaService);
   private detalleTuristaService = inject(DetalleTuristaService);
   private auth = inject(Auth);
+  private api = inject(Api);
 
   @ViewChild('portadaInput') portadaInput!: ElementRef<HTMLInputElement>;
   @ViewChild('galeriaInput') galeriaInput!: ElementRef<HTMLInputElement>;
@@ -60,12 +62,31 @@ export class MultimediaNegocioComponent implements OnInit {
     this.isLoading.set(true);
     this.detalleTuristaService.getBusiness(this.businessId).subscribe({
       next: (data) => {
-        this.negocioData.set(data);
-        const profile = data?.profile || {};
-        this.headerImageUrl.set(profile.header_image_url || '');
-        this.portadaCacheBuster.set(Date.now());
-        this.galleryImages.set(profile.gallery_images || []);
-        this.isLoading.set(false);
+        // Fetch raw business data to get the real slogan without fallback
+        this.api.get<any>(`/businesses/${this.businessId}/public-profile`).subscribe({
+          next: (rawRes) => {
+            const rawData = rawRes?.data || rawRes || {};
+            const realSlogan = rawData.header || '';
+            if (data && data.profile) {
+              data.profile.header = realSlogan;
+            }
+            this.negocioData.set(data);
+            const profile = data?.profile || {};
+            this.headerImageUrl.set(profile.header_image_url || '');
+            this.portadaCacheBuster.set(Date.now());
+            this.galleryImages.set(profile.gallery_images || []);
+            this.isLoading.set(false);
+          },
+          error: (err) => {
+            console.error('Error fetching raw public profile for slogan:', err);
+            this.negocioData.set(data);
+            const profile = data?.profile || {};
+            this.headerImageUrl.set(profile.header_image_url || '');
+            this.portadaCacheBuster.set(Date.now());
+            this.galleryImages.set(profile.gallery_images || []);
+            this.isLoading.set(false);
+          }
+        });
       },
       error: (err) => {
         console.error('Error al cargar datos del negocio:', err);

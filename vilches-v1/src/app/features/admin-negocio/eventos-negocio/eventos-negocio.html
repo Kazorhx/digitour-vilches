@@ -172,6 +172,11 @@
           <p class="fw-semibold text-dark mb-0">{{ eventoSeleccionado.encabezado }}</p>
         </div>
 
+        <div class="mb-3" *ngIf="eventoSeleccionado.texto2">
+          <small class="text-muted d-block mb-1">Dirección / Ubicación</small>
+          <p class="fw-semibold text-dark mb-0">{{ eventoSeleccionado.texto2 }}</p>
+        </div>
+
         <div class="mb-3">
           <small class="text-muted d-block mb-1">Descripción</small>
           <p class="text-secondary mb-0">{{ eventoSeleccionado.texto1 }}</p>
@@ -230,6 +235,11 @@
           <div class="form-group mb-3">
             <label class="control-label">Eslogan o subtítulo (Opcional)</label>
             <input class="form-control" id="eventoEsloganInput" placeholder="Ej: Una velada mágica en el bosque" #eventoEslogan>
+          </div>
+          <div class="form-group mb-3">
+            <label class="control-label">Dirección del evento</label>
+            <input class="form-control" id="eventoDireccionInput" placeholder="Ej: Av. Las Tres Tazas, Km 15, Vilches" required #eventoDireccion>
+            <div class="invalid-feedback">Debes ingresar la dirección del evento.</div>
           </div>
           <div class="row">
             <div class="col-6">
@@ -307,7 +317,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-primary" (click)="guardarEvento(eventoTitulo, eventoEslogan, eventoFecha, eventoHora, eventoDescripcion, eventoCupo, eventoPuntos, eventoImagen)"><i class="ri-save-line me-1"></i>Guardar evento</button>
+          <button type="button" class="btn btn-primary" (click)="guardarEvento(eventoTitulo, eventoEslogan, eventoDireccion, eventoFecha, eventoHora, eventoDescripcion, eventoCupo, eventoPuntos, eventoImagen)"><i class="ri-save-line me-1"></i>Guardar evento</button>
         </div>
       </form>
     </div>

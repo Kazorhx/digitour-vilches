@@ -54,6 +54,9 @@
                 <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
               </div>
               <h5 class="fw-bold mt-2 mb-1">{{ pack.titulo }}</h5>
+              <p class="text-secondary mb-1" style="font-size: 0.9rem; line-height: 1.5; font-weight: 500;" *ngIf="pack.texto2">
+                <i class="ri-time-line text-primary me-1"></i>{{ pack.texto2 }}
+              </p>
               <p class="text-secondary mb-3" style="font-size: 0.9rem; line-height: 1.5;">{{ pack.texto1 || pack.encabezado }}</p>
               
               <!-- Collaborators list on card -->
@@ -97,6 +100,15 @@
             <textarea class="form-control" id="packDescripcionInput" rows="3" placeholder="¿Qué incluye este pack?" required #packDescripcion></textarea>
             <div class="invalid-feedback">Debes ingresar una descripción.</div>
           </div>
+          <div class="form-group mb-3">
+            <label class="control-label">Duración del pack</label>
+            <input class="form-control" id="packDuracionInput" placeholder="Ej: Duración 3 días / 2 noches" required #packDuracion>
+            <div class="invalid-feedback">Debes ingresar la duración del pack.</div>
+          </div>
+          <div class="form-group mb-3">
+            <label class="control-label">Información adicional / Condiciones (Opcional)</label>
+            <textarea class="form-control" id="packInfoAdicionalInput" rows="2" placeholder="Ej: No incluye propinas..." #packInfoAdicional></textarea>
+          </div>
           <!-- Colaboración en conjunto -->
           <div class="form-check form-switch mb-3">
             <input class="form-check-input" type="checkbox" id="esColaboracionCheckbox" [(ngModel)]="esColaboracion" name="esColaboracion" style="cursor: pointer;">
@@ -133,7 +145,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-primary" (click)="guardarPack(packTitulo, packDescripcion, packImagen)"><i class="ri-save-line me-1"></i>Guardar pack</button>
+          <button type="button" class="btn btn-primary" (click)="guardarPack(packTitulo, packDuracion, packDescripcion, packInfoAdicional, packImagen)"><i class="ri-save-line me-1"></i>Guardar pack</button>
         </div>
       </form>
     </div>

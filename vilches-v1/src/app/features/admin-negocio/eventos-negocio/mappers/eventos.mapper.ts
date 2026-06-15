@@ -63,7 +63,7 @@ export class EventosMapper {
             title: model.titulo || '',
             header: model.encabezado || '',
             text_1: model.texto1 || '',
-            text_2: model.capacity !== null && model.capacity !== undefined ? `Cupo: ${model.capacity}` : null,
+            text_2: model.texto2 || null,
             text_3: model.reward_points !== undefined ? `Puntos: ${model.reward_points}` : null,
             slug: model.slug || '',
             event_datetime: formattedDate,
