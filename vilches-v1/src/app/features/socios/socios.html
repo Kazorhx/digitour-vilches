@@ -7,8 +7,8 @@
     Conoce nuestros panoramas y disfruta una gran experiencia mientras eres parte de nuestra <span style="color: #1877F2;">comunidad</span>
   </h1>
 
-  <div class="table-responsive mb-5">
-    <ul class="nav nav-tabs justify-content-center mb-5" role="tablist" style="border-bottom: 2px solid #e9ecef; gap: 0.3rem;">
+  <div class="table-responsive mb-2">
+    <ul class="nav nav-tabs justify-content-center mb-3" role="tablist" style="border-bottom: 2px solid #e9ecef; gap: 0.3rem;">
       <li class="nav-item" *ngFor="let cat of categorias()">
         <button class="nav-link bg-transparent fs-5 text-nowrap"
           [ngClass]="categoriaSeleccionada().id === cat.id ? 'active fw-bold' : 'text-secondary'"
@@ -26,7 +26,7 @@
     </ul>
   </div>
 
-  <div class="container-fluid py-4 px-3 px-lg-5">
+  <div class="container-fluid py-3 px-3 px-lg-5">
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mb-5">
       
       @for (socio of sociosFiltrados(); track socio.id) {
@@ -39,7 +39,7 @@
             <div class="card-body d-flex flex-column p-3">
               <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ socio.business_name || 'Sin negocio' }}</h5>
               <p class="card-text flex-grow-1 text-secondary" style="font-size: 0.9rem;">
-                {{ socio.description || 'Sin descripción' }}...
+                {{ socio.description || 'Sin descripción ' | slice:0:95 }}...
               </p>
               <div class="text-center mt-2 mb-3">
                 <span class="badge bg-success px-3 py-2 bg-opacity-90 shadow-sm"

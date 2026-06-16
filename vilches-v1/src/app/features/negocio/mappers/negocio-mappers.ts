@@ -19,9 +19,19 @@ export class NegocioMappers {
                 header: profile.header || '',
                 text_1: profile.text_1 || '',
                 text_2: profile.text_2 || null,
-                text_3: profile.text_3 || null,
-                contact_details: profile.contact_details || '',
-                social_media: profile.social_media || '',
+                text_3: profile.text_3 ? {
+                    geolocation_reference: profile.text_3.geolocation_reference || '',
+                    opening_hours: profile.text_3.opening_hours || '',
+                    physical_address: profile.text_3.physical_address || ''
+                } : null,
+                contact_details: {
+                    phone: profile.contact_details?.phone || '',
+                    email: profile.contact_details?.email || ''
+                },
+                social_media: profile.social_media ? {
+                    instagram: profile.social_media.instagram || '',
+                    facebook: profile.social_media.facebook || ''
+                } : null,
                 header_image_url: profile.header_image_url || profile.header_image || 'assets/images/page-img/cabins.png',
                 gallery_images: profile.gallery_images || profile.gallery || [],
                 slug: profile.slug || ''
