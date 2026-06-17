@@ -55,13 +55,13 @@
                      letter-spacing: 1px;
                      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
                      font-style: italic;">
-            <span style="color:#ffffff;">{{ cartel_vilches()?.display_config?.slogan || 'Donde la naturaleza te encuentra' }}</span>
+            <span style="color:#ffffff;">{{ cartel_vilches()?.display_config?.slogan }}</span>
           </h2>
 
           <!-- Descriptores -->
           <p class="text-white fw-bold mb-0"
             style="font-size: 1rem; letter-spacing: 2px; text-shadow: 0 2px 8px rgba(0,0,0,0.6); opacity: 0.85;">
-            {{ cartel_vilches()?.display_config?.main_activities || 'Bosques · Cascadas · Aventura · Cultura' }}
+            {{ cartel_vilches()?.display_config?.main_activities }}
           </p>
 
           @if (!user() && !tourist())
@@ -137,6 +137,61 @@
         style="max-width: 800px; font-size: clamp(1.1rem, 2.5vw, 1.4rem); line-height: 1.6;"
         [innerHTML]="presentacion()?.description || presentacion()?.text_1 || presentacion()?.descripcion || presentacion()?.content || 'Somos una comunidad enfocada en resaltar el valor turístico y fomentar el comercio local mediante una economía de puntos colaborativa. Explora nuestros hermosos rincones y sé parte de la experiencia.'">
       </p>
+    </div>
+    
+    <div class="card">
+      <div class="card-header d-flex justify-content-between">
+          <div class="header-title">
+            <h1 class="card-title text-dark"><i class="ri-user-line text-success"></i><b>TOP TURISTAS</b></h1>
+          </div>
+          <a type="button" class="text-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Texto Funcionamiento">
+            ¿Cómo funciona nuestro ranking?
+          </a>
+          <form (ngSubmit)="loadTouristRankingPoints()">
+              <div class="row">
+                  <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Buscar Usuario, Rango, etc">
+                    <button type="submit" class="btn btn-outline-light mb-1"><i type="submit" class="ri-search-line text-primary"></i></button>
+                  </div>
+                </div>
+          </form>
+      </div>
+      <div class="card-body">
+        <ul class="nav nav-tabs" id="myTab-1" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="bronce-tab" data-bs-toggle="tab" href="#bronce" role="tab" aria-controls="bronce" aria-selected="true">bronce</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="oro-tab" data-bs-toggle="tab" href="#oro" role="tab" aria-controls="oro" aria-selected="false">oro</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="diamante-tab" data-bs-toggle="tab" href="#diamante" role="tab" aria-controls="diamante" aria-selected="false">diamante</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="esmeralda-tab" data-bs-toggle="tab" href="#esmeralda" role="tab" aria-controls="esmeralda" aria-selected="false">esmeralda</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="leyenda-tab" data-bs-toggle="tab" href="#leyenda" role="tab" aria-controls="leyenda" aria-selected="false">leyenda</a>
+            </li>
+          </ul>
+          <div class="tab-content" id="myTabContent-2">
+            <div class="tab-pane fade active show" id="bronce" role="tabpanel" aria-labelledby="bronce-tab">
+                <p>Bronce</p>
+            </div>
+            <div class="tab-pane fade" id="oro" role="tabpanel" aria-labelledby="oro-tab">
+                <p>Oro</p>
+            </div>
+            <div class="tab-pane fade" id="diamante" role="tabpanel" aria-labelledby="diamante-tab">
+                <p>Diamante</p>
+            </div>
+            <div class="tab-pane fade" id="esmeralda" role="tabpanel" aria-labelledby="esmeralda-tab">
+                <p>Esmeralda</p>
+            </div>
+            <div class="tab-pane fade" id="leyenda" role="tabpanel" aria-labelledby="leyenda-tab">
+                <p>Leyenda</p>
+            </div>
+          </div>
+      </div>
     </div>
 
     <!-- ─── NEGOCIOS LOCALES ─── -->

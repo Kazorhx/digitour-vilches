@@ -68,9 +68,17 @@
                   {
                     {{ 'Ilimitados' }}
                   }
+                  @else if (capacity_event() === 0)
+                  {
+                    {{ 'NO quedan cupos!' }}
+                  }
+                  @else if (capacity_event() === 1)
+                  {
+                    {{ detalle_evento()?.capacity + ' persona' }}
+                  }
                   @else
                   {
-                    {{ capacity_event() + ' persona(s)' }}
+                    {{ detalle_evento()?.capacity + ' personas' }}
                   }
                 </span>
               </div>

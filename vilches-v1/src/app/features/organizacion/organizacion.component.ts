@@ -147,6 +147,9 @@ export class OrganizacionComponent implements OnInit {
     });
   }
 
+  loadTouristRankingPoints(): void
+  {}
+
   cargarDatosAsincronos() {
     this.organizacionService.getPromociones().subscribe(data => {
       this.listaPromociones = data;
