@@ -32,7 +32,10 @@
 .icon-digitour
 {
     width: 100px;
-    margin-right: -24px;
+    transform: scale(2.55);
+    position: relative;
+    margin-left: 70px;
+    margin-right: 55px;
 }
 
 /* --- Botón destacado en barra lateral --- */
