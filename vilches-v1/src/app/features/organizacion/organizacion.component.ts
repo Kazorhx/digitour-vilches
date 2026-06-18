@@ -8,13 +8,15 @@ import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 import { CartelVilchesService } from '../adminzone/services/cartel-vilches-service';
 import { CartelVilchesModel } from '../adminzone/models/cartel-vilches.model';
 import { PublicBusinessProfile } from './models/organizacion.model';
+import { TouristRankingModel, SearchTouristRankingModel } from './models/tourist-ranking.model';
 import { Auth } from '../../core/services/auth';
 import { inject } from '@angular/core';
+import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-organizacion',
   standalone: true,
-  imports: [CommonModule, RouterLink, BannerComponent, Breadcrumbs],
+  imports: [CommonModule, RouterLink, BannerComponent, Breadcrumbs, ReactiveFormsModule],
   templateUrl: './organizacion.component.html',
   styleUrls: ['./organizacion.component.css']
 })
@@ -51,11 +53,15 @@ export class OrganizacionComponent implements OnInit {
 
   private Cartel_Vilches_Service = inject(CartelVilchesService);
   private http = inject(HttpClient);
+  private Tourist_Ranking_Form_Builder = inject(FormBuilder);
 
   public Is_Mobile = signal(window.innerWidth < 768);
-  public cartel_vilches = signal<CartelVilchesModel|null>(null);
+  public cartel_vilches = signal<CartelVilchesModel | null>(null);
   public presentacion = signal<any>(null);
   public Public_Business_Profile = signal<PublicBusinessProfile[]>([]);
+  public Tourist_Ranking = signal<TouristRankingModel[]>([]);
+  public Tourist_Raking_Details = signal<SearchTouristRankingModel | null>(null);
+  public Error_Message = signal<string>('');
   public Show_View_More_Button = computed(() => {
 
     const limit = this.Is_Mobile() ? 6 : 8;
@@ -87,6 +93,7 @@ export class OrganizacionComponent implements OnInit {
 
   });
   
+  Form_Group_Tourist_Ranking!: FormGroup;
   message_expired: string = '';
 
   @HostListener('window:resize')
@@ -101,12 +108,17 @@ export class OrganizacionComponent implements OnInit {
     this.loadPresentacion();
     this.cargarSocios();
     this.loadPublicBusinessProfile();
+    this.loadTouristRankingPoints();
 
     this.message_expired = history.state.message;
 
     setTimeout(() => {
       this.message_expired = '';
     }, 3000);
+
+    this.Form_Group_Tourist_Ranking = this.Tourist_Ranking_Form_Builder.group({
+      tourist_nickname: ['', [Validators.required]]
+    });
   }
 
   loadPresentacion(): void {
@@ -141,14 +153,46 @@ export class OrganizacionComponent implements OnInit {
     this.organizacionService.getPublicBusinessProfile().subscribe({
       next: (get_public_business_profile) => {
         this.Public_Business_Profile.set(get_public_business_profile.data);
-        console.log(this.Public_Business_Profile());
+        // console.log(this.Public_Business_Profile());
       },
       error: (error_get_public_business_profile) => { console.log(error_get_public_business_profile); },
     });
   }
 
   loadTouristRankingPoints(): void
-  {}
+  {
+    this.organizacionService.getTouristRanking().subscribe({
+      next: (get_tourist_ranking) => {
+        this.Tourist_Ranking.set(get_tourist_ranking.data);
+        // console.log(this.Tourist_Ranking());
+      },
+      error: (error_get_tourist_ranking) => {console.log(error_get_tourist_ranking);},
+    });
+  }
+
+  loadTouristRankingPointsDetails(): void
+  {
+    this.organizacionService.getTouristRankingDetail(this.Form_Group_Tourist_Ranking.getRawValue()).subscribe({
+      next: (get_tourist_ranking_details) => {
+        this.Tourist_Raking_Details.set(get_tourist_ranking_details.data);
+        console.log(this.Tourist_Raking_Details());
+      },
+      error: (error_get_tourist_ranking_details) => {
+        this.Error_Message.set(error_get_tourist_ranking_details.error?.message);
+        setTimeout(() => {
+          this.Error_Message.set('');
+        }, 3000);
+
+        // console.log(error_get_tourist_ranking_details);
+      },
+    });
+  }
+
+  clearTouristRankingPointsDetails(): void
+  {
+    this.Tourist_Raking_Details.set(null);
+    this.Form_Group_Tourist_Ranking.reset();
+  }
 
   cargarDatosAsincronos() {
     this.organizacionService.getPromociones().subscribe(data => {

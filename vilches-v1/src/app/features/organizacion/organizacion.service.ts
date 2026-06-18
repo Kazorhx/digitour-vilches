@@ -4,11 +4,16 @@ import { delay } from 'rxjs/operators';
 import { ResponsesBase } from '../../core/responses/responses-base';
 import { ResponsesPublicBusinessProfile } from './responses/organizacion-responses';
 import { ResponsesBanner } from './responses/banner-responses';
+import { TouristRankingResponses } from './responses/tourist-ranking-responses';
+import { SearchTouristRankingResponses } from './responses/tourist-ranking-responses';
 import { map } from 'rxjs/operators';
 import { PublicBusinessProfileMappers } from './mappers/organizacion-mappers';
 import { BannerMappers } from './mappers/banner-mappers';
+import { TouristRakingMappers } from './mappers/tourist-ranking-mappers';
 import { PublicBusinessProfile } from './models/organizacion.model';
 import { BannerModel } from './models/banner.model';
+import { TouristRankingModel } from './models/tourist-ranking.model';
+import { SearchTouristRankingModel } from './models/tourist-ranking.model';
 import { Api } from '../../core/services/api';
 
 @Injectable({
@@ -19,6 +24,7 @@ export class OrganizacionService {
 
   private Base_Path = '/businesses/profiles';
   private Base_Path_Banner = '/organizations';
+  private Base_Path_Tourist_Ranking = '/tourists/ranks';
 
   constructor() { }
 
@@ -43,6 +49,30 @@ export class OrganizacionService {
     .pipe(
       map(get_banner => ({
           ...get_banner, data: BannerMappers.FromResponseToModelBanner(get_banner.data)
+        })
+      )
+    );
+  }
+  
+  getTouristRanking(): Observable<ResponsesBase<TouristRankingModel[]>>
+  {
+    return this.api.get<ResponsesBase<TouristRankingResponses[]>>(`${this.Base_Path_Tourist_Ranking}/by-rank`)
+    .pipe(
+      map(get_tourist_ranking => ({
+          ...get_tourist_ranking, data: TouristRakingMappers.FromResponseToModelTouristRakingList(get_tourist_ranking.data)
+        })
+      )
+    );
+  }
+
+  getTouristRankingDetail(model_search_tourist_ranking: SearchTouristRankingModel): Observable<ResponsesBase<SearchTouristRankingModel>>
+  {
+    const requets_search_tourist_ranking = TouristRakingMappers.FromModelToRequestTouristRankingDetails(model_search_tourist_ranking);
+    
+    return this.api.get<ResponsesBase<SearchTouristRankingResponses>>(`${this.Base_Path_Tourist_Ranking}/search-by-nickname?nickname=${requets_search_tourist_ranking.tourist_nickname}`)
+    .pipe(
+      map(get_search_tourist_ranking_details => ({
+          ...get_search_tourist_ranking_details, data: TouristRakingMappers.FromResponseToModelTouristRankingDetails(get_search_tourist_ranking_details.data)
         })
       )
     );
