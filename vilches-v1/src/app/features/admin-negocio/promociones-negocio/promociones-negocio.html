@@ -40,7 +40,11 @@
           <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
             <div class="card-body p-4">
               <div class="d-flex justify-content-between mb-2">
-                <span class="badge" style="background:#dcfce7;color:#15803d">Promoción</span>
+                @if (promo.promotion_type === 'gift') {
+                  <span class="badge" style="background:#f3e8ff;color:#6b21a8"><i class="ri-gift-line me-1"></i>Canje</span>
+                } @else {
+                  <span class="badge" style="background:#dcfce7;color:#15803d"><i class="ri-price-tag-3-line me-1"></i>Descuento</span>
+                }
                 <div class="d-flex gap-1">
                   <button class="btn btn-primary btn-sm" (click)="abrirModalEditar(promo)"><i class="ri-edit-line"></i></button>
                   <button class="btn btn-danger btn-sm" (click)="eliminarPromocion(promo.id)"><i class="ri-delete-bin-line"></i></button>
@@ -55,7 +59,23 @@
               </div>
 
               <h5 class="fw-bold mt-2 mb-1">{{ promo.titulo }}</h5>
-              <p class="text-secondary mb-3" style="font-size: 0.9rem; line-height: 1.5;">{{ promo.texto1 }}</p>
+              <p class="text-secondary mb-3 text-truncate" style="font-size: 0.9rem; line-height: 1.5; min-height: 40px;" title="{{ promo.texto1 }}">{{ promo.texto1 }}</p>
+
+              <!-- Detalles de precio (Solo para descuento) -->
+              <div class="p-3 mb-3 rounded-3 bg-light border-start border-primary border-3" *ngIf="promo.promotion_type === 'discount' || (!promo.promotion_type && promo.service_price)">
+                <div class="d-flex justify-content-between mb-1" style="font-size: 0.85rem;">
+                  <span class="text-muted">Precio original:</span>
+                  <span class="fw-bold">${{ promo.service_price | number:'1.0-0':'es-CL' }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-1" style="font-size: 0.85rem;">
+                  <span class="text-muted">Descuento ({{ promo.discount_percentage }}%):</span>
+                  <span class="fw-bold text-success">-${{ promo.discount_amount | number:'1.0-0':'es-CL' }}</span>
+                </div>
+                <div class="d-flex justify-content-between border-top pt-1 mt-1" style="font-size: 0.85rem;">
+                  <span class="text-dark fw-bold">Resta pagar:</span>
+                  <span class="fw-bold text-primary">${{ (promo.service_price || 0) - (promo.discount_amount || 0) | number:'1.0-0':'es-CL' }}</span>
+                </div>
+              </div>
 
               <div class="p-3 mb-2 rounded-3" style="background:#f8f9fa; border-left: 4px solid #10b981;" *ngIf="promo.texto2">
                 <p class="text-dark mb-0 fw-medium" style="font-size: 0.85rem;">{{ promo.texto2 }}</p>
@@ -88,39 +108,158 @@
       </div>
       <form class="needs-validation" id="formPromo" novalidate>
         <div class="modal-body p-4 modal-animated">
+          
+          <!-- Tipo de Promoción (Informativo y Estilizado) -->
+          <div class="mb-3 p-3 rounded-3" 
+               [style.background]="promotionType() === 'gift' ? '#faf5ff' : '#f0fdf4'" 
+               [style.border]="promotionType() === 'gift' ? '1px solid #e9d5ff' : '1px solid #bbf7d0'">
+            <div class="d-flex align-items-center gap-3">
+              <div class="rounded-circle d-flex align-items-center justify-content-center" 
+                   [style.background]="promotionType() === 'gift' ? '#f3e8ff' : '#dcfce7'" 
+                   style="width: 42px; height: 42px; min-width: 42px;">
+                <i class="ri-gift-line text-purple fs-4" *ngIf="promotionType() === 'gift'" style="color: #6b21a8;"></i>
+                <i class="ri-price-tag-3-line text-success fs-4" *ngIf="promotionType() === 'discount'" style="color: #15803d;"></i>
+              </div>
+              <div>
+                <span class="d-block fw-bold" [style.color]="promotionType() === 'gift' ? '#6b21a8' : '#15803d'">
+                  Modo: {{ promotionType() === 'gift' ? 'Promoción de Canje' : 'Promoción de Descuento de Servicio' }}
+                </span>
+                <span class="text-secondary small d-block" style="font-size: 0.78rem;">
+                  {{ promotionType() === 'gift' ? 'Permite al turista realizar un canje de un beneficio o producto por puntos.' : 'Aplica un descuento porcentual sobre el precio del servicio.' }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Título -->
           <div class="form-group mb-3">
-            <label class="control-label">Título de la promoción</label>
+            <label class="control-label fw-bold text-secondary mb-1">Título de la promoción</label>
             <input class="form-control" id="promoTituloInput" placeholder="Ej: Promo Piscinas" required #promoTitulo>
             <div class="invalid-feedback">Debes ingresar el título de la promoción.</div>
           </div>
+
+          <!-- Descripción -->
           <div class="form-group mb-3">
-            <label class="control-label">Descripción</label>
+            <label class="control-label fw-bold text-secondary mb-1">Descripción</label>
             <textarea class="form-control" id="promoDescripcionInput" rows="2" placeholder="Ej: Piscinas a mitad de precio" required #promoDescripcion></textarea>
             <div class="invalid-feedback">Debes ingresar una descripción.</div>
           </div>
-          <div class="form-group mb-3">
-            <label class="control-label">Texto Destacado (Highlight)</label>
-            <input class="form-control" id="promoHighlightInput" placeholder="Ej: Por tan solo 60 puntos, obtén un 10% de descuento." #promoHighlight>
+
+          <!-- Sección dinámica para DESCUENTO -->
+          <div [hidden]="promotionType() !== 'discount'" class="border rounded-3 p-3 bg-light mb-3">
+            <h6 class="fw-bold text-primary mb-2" style="font-size: 0.9rem;"><i class="ri-price-tag-3-line me-1"></i>Detalles de Descuento</h6>
+            
+            <div class="form-group mb-3">
+              <label class="control-label mb-1">Precio del Servicio ($)</label>
+              <input class="form-control" id="promoPrecioServicioInput" type="number" min="1" placeholder="Ej: 20000" #promoPrecioServicio>
+              <div class="invalid-feedback">Debes ingresar un precio de servicio válido.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="control-label mb-1">Porcentaje de Descuento (%)</label>
+              <input class="form-control" id="promoPorcentajeDescuentoInput" type="number" min="1" max="100" placeholder="Ej: 30" #promoPorcentajeDescuento>
+              <div class="invalid-feedback">Debes ingresar un porcentaje entre 1 y 100.</div>
+            </div>
           </div>
-          <div class="form-group mb-3">
-            <label class="control-label">Puntos Requeridos</label>
-            <input class="form-control" id="promoPuntosInput" type="text" inputmode="numeric" placeholder="Ej: 1000" #promoPuntos>
+
+          <!-- Sección dinámica para CANJE -->
+          <div [hidden]="promotionType() !== 'gift'" class="border rounded-3 p-3 bg-light mb-3">
+            <h6 class="fw-bold text-purple mb-2" style="font-size: 0.9rem;"><i class="ri-gift-line me-1"></i>Detalles de Canje</h6>
+
+            <div class="form-group mb-3">
+              <label class="control-label mb-1">Puntos Requeridos</label>
+              <input class="form-control" id="promoPuntosInput" type="number" min="0" placeholder="Ej: 120" #promoPuntos>
+              <div class="invalid-feedback">Debes ingresar los puntos requeridos.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="control-label mb-1">Texto Destacado (Highlight)</label>
+              <input class="form-control" id="promoHighlightInput" placeholder="Ej: Canjea un café de bienvenida por 100 puntos." #promoHighlight>
+              <div class="invalid-feedback">Debes ingresar un texto destacado llamativo.</div>
+              <small class="text-muted" style="font-size: 0.75rem;">Evita la palabra "descuento" o sus derivados.</small>
+            </div>
           </div>
+
+          <!-- Límite -->
           <div class="form-group mb-3">
-            <label class="control-label">Límite de canjes (0 o vacío para ilimitada)</label>
+            <label class="control-label fw-bold text-secondary mb-1">Límite de canjes (0 o vacío para ilimitada)</label>
             <input class="form-control" id="promoLimiteInput" type="number" min="0" placeholder="Ej: 0" #promoLimite (keydown)="preventNegativeInput($event)" (input)="validateNonNegative($event)">
             <div class="invalid-feedback">El límite no puede ser negativo.</div>
           </div>
+
+          <!-- Imagen -->
           <div class="form-group">
-            <label class="control-label">Imagen de la promoción (Opcional si es edición)</label>
+            <label class="control-label fw-bold text-secondary mb-1">Imagen de la promoción (Opcional)</label>
             <input class="form-control" id="promoImagenInput" type="file" accept="image/*" #promoImagen>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-primary" (click)="guardarPromocion(promoTitulo, promoDescripcion, promoHighlight, promoPuntos, promoLimite, promoImagen)"><i class="ri-save-line me-1"></i>Guardar</button>
+          <button type="button" class="btn btn-primary" (click)="guardarPromocion(promoTitulo, promoDescripcion, promoPrecioServicio, promoPorcentajeDescuento, promoHighlight, promoPuntos, promoLimite, promoImagen)"><i class="ri-save-line me-1"></i>Guardar</button>
         </div>
       </form>
     </div>
   </div>
 </div>
+
+<!-- Modal: Seleccionar Tipo de Promoción -->
+<div class="modal fade" id="modalSeleccionarTipoPromo" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 600px;">
+    <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+      <div class="modal-header bg-light border-0 py-3 px-4">
+        <h5 class="modal-title fw-bold text-dark"><i class="ri-add-line me-1 text-primary"></i>Selecciona el tipo de promoción</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4 bg-light">
+        <div class="row g-3">
+          
+          <!-- Card Descuento -->
+          <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-4 pointer hover-action-card border-hover-primary"
+                 (click)="seleccionarTipoYCrear('discount')"
+                 style="cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease; border: 2px solid transparent;">
+              <div class="mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center" 
+                   style="width: 68px; height: 68px; background: #dcfce7; color: #15803d;">
+                <i class="ri-price-tag-3-line fs-1"></i>
+              </div>
+              <h5 class="fw-bold text-dark mb-2">Descuento</h5>
+              <p class="text-secondary small mb-0" style="line-height: 1.4;">
+                Descuento monetario sobre el precio de un servicio. Los puntos y textos destacados se calculan automáticamente.
+              </p>
+            </div>
+          </div>
+          
+          <!-- Card Canje -->
+          <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-4 pointer hover-action-card border-hover-purple"
+                 (click)="seleccionarTipoYCrear('gift')"
+                 style="cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease; border: 2px solid transparent;">
+              <div class="mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center" 
+                   style="width: 68px; height: 68px; background: #f3e8ff; color: #6b21a8;">
+                <i class="ri-gift-line fs-1"></i>
+              </div>
+              <h5 class="fw-bold text-dark mb-2">Canje</h5>
+              <p class="text-secondary small mb-0" style="line-height: 1.4;">
+                Canje flexible de beneficios o productos que no depende de un precio. Los puntos requeridos se definen manualmente.
+              </p>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .hover-action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
+  }
+  .border-hover-primary:hover {
+    border-color: var(--bs-primary) !important;
+  }
+  .border-hover-purple:hover {
+    border-color: #8b5cf6 !important;
+  }
+</style>

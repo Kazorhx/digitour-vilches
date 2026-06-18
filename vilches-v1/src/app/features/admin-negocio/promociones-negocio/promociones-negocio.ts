@@ -1,10 +1,13 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, registerLocaleData } from '@angular/common';
+import localeEsCl from '@angular/common/locales/es-CL';
 
 import { PromocionesService } from './services/promociones.service';
 import { PromocionModel } from './models/promociones.model';
 import { Auth } from '../../../core/services/auth';
 import { PromocionesMapper } from './mappers/promociones.mapper';
+
+registerLocaleData(localeEsCl, 'es-CL');
 
 @Component({
   selector: 'app-promociones-negocio',
@@ -23,6 +26,7 @@ export class PromocionesNegocioComponent implements OnInit {
   private idNegocio: number = 1;
 
   public promoEditando: PromocionModel | null = null;
+  public promotionType = signal<'discount' | 'gift'>('discount');
 
   ngOnInit(): void {
     const user = this.auth.getUser()();
@@ -46,36 +50,69 @@ export class PromocionesNegocioComponent implements OnInit {
   }
 
   abrirModalCrear(): void {
-    this.promoEditando = null;
-    const form = document.getElementById('formPromo') as HTMLFormElement;
-    if (form) {
-      form.reset();
-      form.classList.remove('was-validated');
-    }
-    const modalTitle = document.getElementById('modalPromoTitle');
-    if (modalTitle) modalTitle.innerHTML = '<i class="ri-price-tag-3-line me-2"></i>Crear Promoción';
-
-    const modalEl = document.getElementById('modalPromocion');
+    const modalEl = document.getElementById('modalSeleccionarTipoPromo');
     if (modalEl) {
       const modal = new (window as any).bootstrap.Modal(modalEl);
       modal.show();
     }
   }
 
+  seleccionarTipoYCrear(type: 'discount' | 'gift'): void {
+    // 1. Ocultar el modal de selección
+    const selectModalEl = document.getElementById('modalSeleccionarTipoPromo');
+    if (selectModalEl) {
+      const selectModal = (window as any).bootstrap?.Modal?.getInstance(selectModalEl);
+      selectModal?.hide();
+    }
+
+    // 2. Preparar el modal de creación
+    this.promoEditando = null;
+    this.promotionType.set(type);
+
+    const form = document.getElementById('formPromo') as HTMLFormElement;
+    if (form) {
+      form.reset();
+      form.classList.remove('was-validated');
+    }
+    const modalTitle = document.getElementById('modalPromoTitle');
+    if (modalTitle) modalTitle.innerHTML = `<i class="ri-add-line me-2"></i>Crear Promoción (${type === 'discount' ? 'Descuento' : 'Canje'})`;
+
+    // 3. Mostrar el modal de creación con un leve delay de transición
+    setTimeout(() => {
+      const modalEl = document.getElementById('modalPromocion');
+      if (modalEl) {
+        const modal = new (window as any).bootstrap.Modal(modalEl);
+        modal.show();
+      }
+    }, 150);
+  }
+
   abrirModalEditar(promo: PromocionModel): void {
     this.promoEditando = promo;
+    const type = promo.promotion_type || 'discount';
+    this.promotionType.set(type);
 
     const titulo = document.getElementById('promoTituloInput') as HTMLInputElement;
     const descripcion = document.getElementById('promoDescripcionInput') as HTMLTextAreaElement;
-    const highlight = document.getElementById('promoHighlightInput') as HTMLInputElement;
-    const puntos = document.getElementById('promoPuntosInput') as HTMLInputElement;
     const limite = document.getElementById('promoLimiteInput') as HTMLInputElement;
 
     if (titulo) titulo.value = promo.titulo;
     if (descripcion) descripcion.value = promo.texto1;
-    if (highlight) highlight.value = promo.texto2 || '';
-    if (puntos) puntos.value = promo.texto3 || '';
     if (limite) limite.value = String(promo.available_promotions || 0);
+
+    setTimeout(() => {
+      if (type === 'discount') {
+        const precioServicio = document.getElementById('promoPrecioServicioInput') as HTMLInputElement;
+        const porcentajeDescuento = document.getElementById('promoPorcentajeDescuentoInput') as HTMLInputElement;
+        if (precioServicio) precioServicio.value = String(promo.service_price || '');
+        if (porcentajeDescuento) porcentajeDescuento.value = String(promo.discount_percentage || '');
+      } else {
+        const highlight = document.getElementById('promoHighlightInput') as HTMLInputElement;
+        const puntos = document.getElementById('promoPuntosInput') as HTMLInputElement;
+        if (highlight) highlight.value = promo.highlight_text || '';
+        if (puntos) puntos.value = String(promo.required_points || '');
+      }
+    }, 50);
 
     const modalTitle = document.getElementById('modalPromoTitle');
     if (modalTitle) modalTitle.innerHTML = '<i class="ri-edit-line me-2"></i>Editar Promoción';
@@ -103,8 +140,10 @@ export class PromocionesNegocioComponent implements OnInit {
   guardarPromocion(
     titulo: HTMLInputElement,
     descripcion: HTMLTextAreaElement,
-    highlight: HTMLInputElement,
-    puntos: HTMLInputElement,
+    precioServicio: HTMLInputElement | null,
+    porcentajeDescuento: HTMLInputElement | null,
+    highlight: HTMLInputElement | null,
+    puntos: HTMLInputElement | null,
     limite: HTMLInputElement,
     imagen: HTMLInputElement
   ): void {
@@ -122,12 +161,43 @@ export class PromocionesNegocioComponent implements OnInit {
     }
 
     const modelData: Partial<PromocionModel> = {
+      promotion_type: this.promotionType(),
       titulo: titulo.value.trim(),
       texto1: descripcion.value.trim(),
-      texto2: highlight.value.trim() || undefined,
-      texto3: puntos.value.trim() || undefined,
       available_promotions: limitVal
     };
+
+    if (this.promotionType() === 'discount') {
+      const priceVal = Number(precioServicio?.value || 0);
+      const pctVal = Number(porcentajeDescuento?.value || 0);
+      if (priceVal <= 0 || isNaN(priceVal)) {
+        alert('El precio del servicio debe ser mayor a 0.');
+        return;
+      }
+      if (pctVal <= 0 || pctVal > 100 || isNaN(pctVal)) {
+        alert('El porcentaje de descuento debe estar entre 1 y 100.');
+        return;
+      }
+      modelData.service_price = priceVal;
+      modelData.discount_percentage = pctVal;
+    } else {
+      const puntosVal = Number(puntos?.value || 0);
+      if (puntosVal < 0 || isNaN(puntosVal) || !puntos?.value.trim()) {
+        alert('Debe ingresar los puntos requeridos para el canje.');
+        return;
+      }
+      const highlightVal = highlight?.value.trim() || '';
+      if (!highlightVal) {
+        alert('Debe ingresar el texto destacado para el canje.');
+        return;
+      }
+      if (/descuento|discount|desc/i.test(highlightVal)) {
+        alert('El texto destacado para promociones de tipo canje no puede incluir la palabra "descuento" ni sus derivados.');
+        return;
+      }
+      modelData.required_points = puntosVal;
+      modelData.highlight_text = highlightVal;
+    }
 
     if (this.promoEditando) {
       // MODO EDICIÓN
@@ -140,15 +210,15 @@ export class PromocionesNegocioComponent implements OnInit {
             this.promocionesService.updateImagenPromocion(this.idNegocio, this.promoEditando!.id, imagen.files[0]).subscribe({
               next: () => {
                 console.log('✅ Imagen actualizada exitosamente');
-                this.finalizarGuardado(titulo, descripcion, highlight, puntos, limite, imagen);
+                this.finalizarGuardado(titulo, descripcion, precioServicio, porcentajeDescuento, highlight, puntos, limite, imagen);
               },
               error: (err) => {
                 console.error('Error al actualizar imagen:', err);
-                this.finalizarGuardado(titulo, descripcion, highlight, puntos, limite, imagen);
+                this.finalizarGuardado(titulo, descripcion, precioServicio, porcentajeDescuento, highlight, puntos, limite, imagen);
               }
             });
           } else {
-            this.finalizarGuardado(titulo, descripcion, highlight, puntos, limite, imagen);
+            this.finalizarGuardado(titulo, descripcion, precioServicio, porcentajeDescuento, highlight, puntos, limite, imagen);
           }
         },
         error: (err) => {
@@ -169,13 +239,19 @@ export class PromocionesNegocioComponent implements OnInit {
     } else {
       // MODO CREACIÓN
       this.isLoading.set(true);
-      const requestPayload = PromocionesMapper.FromModelToRequest(modelData);
       const formData = new FormData();
-      formData.append('title', requestPayload.title);
-      formData.append('description', requestPayload.description);
-      formData.append('service_price', String(requestPayload.service_price));
-      formData.append('discount_percentage', String(requestPayload.discount_percentage));
-      formData.append('available_promotions', String(requestPayload.available_promotions));
+      formData.append('promotion_type', modelData.promotion_type!);
+      formData.append('title', modelData.titulo!);
+      formData.append('description', modelData.texto1!);
+      formData.append('available_promotions', String(modelData.available_promotions || 0));
+
+      if (modelData.promotion_type === 'discount') {
+        formData.append('service_price', String(modelData.service_price || 0));
+        formData.append('discount_percentage', String(modelData.discount_percentage || 0));
+      } else {
+        formData.append('required_points', String(modelData.required_points || 0));
+        formData.append('highlight_text', modelData.highlight_text || '');
+      }
 
       if (imagen.files && imagen.files[0]) {
         formData.append('main_image', imagen.files[0]);
@@ -184,7 +260,7 @@ export class PromocionesNegocioComponent implements OnInit {
       this.promocionesService.createPromocion(this.idNegocio, formData).subscribe({
         next: (response) => {
           console.log('✅ Promoción creada exitosamente:', response);
-          this.finalizarGuardado(titulo, descripcion, highlight, puntos, limite, imagen);
+          this.finalizarGuardado(titulo, descripcion, precioServicio, porcentajeDescuento, highlight, puntos, limite, imagen);
         },
         error: (err) => {
           this.isLoading.set(false);
@@ -207,8 +283,10 @@ export class PromocionesNegocioComponent implements OnInit {
   finalizarGuardado(
     titulo: HTMLInputElement,
     descripcion: HTMLTextAreaElement,
-    highlight: HTMLInputElement,
-    puntos: HTMLInputElement,
+    precioServicio: HTMLInputElement | null,
+    porcentajeDescuento: HTMLInputElement | null,
+    highlight: HTMLInputElement | null,
+    puntos: HTMLInputElement | null,
     limite: HTMLInputElement,
     imagen: HTMLInputElement
   ) {
@@ -220,8 +298,10 @@ export class PromocionesNegocioComponent implements OnInit {
     }
     titulo.value = '';
     descripcion.value = '';
-    highlight.value = '';
-    puntos.value = '';
+    if (precioServicio) precioServicio.value = '';
+    if (porcentajeDescuento) porcentajeDescuento.value = '';
+    if (highlight) highlight.value = '';
+    if (puntos) puntos.value = '';
     if (limite) limite.value = '';
     imagen.value = '';
   }

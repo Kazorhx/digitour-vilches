@@ -23,6 +23,15 @@ export class PromocionesService {
     );
   }
 
+  getPromocionesDisponibles(businessId: number): Observable<ResponsesBase<PromocionModel[]>> {
+    return this.api.get<ResponsesBase<ResponsePromocionesList[]>>(`/businesses/${businessId}/promotions/available-for-redemption`).pipe(
+      map(response => ({
+        ...response,
+        data: response.data.map(item => PromocionesMapper.FromResponseToModel(item))
+      }))
+    );
+  }
+
   getPromocionDetail(businessId: number, promotionId: number): Observable<ResponsesBase<PromocionModel>> {
     return this.api.get<ResponsesBase<ResponsePromocionDetail>>(`/businesses/${businessId}/promotions/${promotionId}`).pipe(
       map(response => ({

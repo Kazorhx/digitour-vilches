@@ -175,8 +175,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
         this.colaboradoresSeleccionadosIds = detail.colaboradorIds || (detail.colaboradorId ? [detail.colaboradorId] : []);
 
         const titulo = document.getElementById('eventoTituloInput') as HTMLInputElement;
-        const eslogan = document.getElementById('eventoEsloganInput') as HTMLInputElement;
-        if (eslogan) eslogan.value = detail.encabezado || '';
+
         const direccion = document.getElementById('eventoDireccionInput') as HTMLInputElement;
         if (direccion) direccion.value = detail.texto2 || '';
         const fecha = document.getElementById('eventoFechaInput') as HTMLInputElement;
@@ -340,7 +339,6 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
 
   guardarEvento(
     titulo: HTMLInputElement,
-    eslogan: HTMLInputElement,
     direccion: HTMLInputElement,
     fecha: HTMLInputElement,
     hora: HTMLInputElement,
@@ -368,7 +366,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
 
     const modelData: Partial<EventoModel> = {
       titulo: titulo.value.trim(),
-      encabezado: eslogan.value.trim(),
+      encabezado: '',
       texto1: descripcion.value.trim(),
       texto2: direccion.value.trim() || undefined,
       texto3: `Puntos: ${pointsVal}`,
@@ -391,15 +389,15 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
             this.eventosService.updateImagenEvento(this.idNegocio, this.eventoEditando!.id, imagen.files[0]).subscribe({
               next: () => {
                 console.log('✅ Imagen actualizada exitosamente');
-                this.finalizarGuardado(titulo, eslogan, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
+                this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
               },
               error: (err) => {
                 console.error('Error al actualizar imagen:', err);
-                this.finalizarGuardado(titulo, eslogan, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
+                this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
               }
             });
           } else {
-            this.finalizarGuardado(titulo, eslogan, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
+            this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
           }
         },
         error: (err) => {
@@ -445,7 +443,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       this.eventosService.createEvento(this.idNegocio, formData).subscribe({
         next: (response) => {
           console.log('✅ Evento creado exitosamente:', response);
-          this.finalizarGuardado(titulo, eslogan, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
+          this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
         },
         error: (err) => {
           console.error('❌ Error al crear evento:', err);
@@ -464,7 +462,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     }
   }
 
-  finalizarGuardado(titulo: any, eslogan: any, direccion: any, fecha: any, hora: any, descripcion: any, cupo: any, puntos: any, imagen: any) {
+  finalizarGuardado(titulo: any, direccion: any, fecha: any, hora: any, descripcion: any, cupo: any, puntos: any, imagen: any) {
     this.cargarEventos();
     const modalEl = document.getElementById('modalEvento');
     if (modalEl) {
@@ -473,7 +471,6 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     }
     // Limpiar formulario
     titulo.value = '';
-    if (eslogan) eslogan.value = '';
     if (direccion) direccion.value = '';
     fecha.value = '';
     hora.value = '';

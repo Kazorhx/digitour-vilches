@@ -22,14 +22,14 @@
                 <label class="custom-label">Nombre oficial del negocio</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-store-3-line"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().nombre" name="nombre">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.nombre" name="nombre">
                 </div>
               </div>
               
               <!-- Categoría -->
               <div class="col-md-12">
                 <label class="custom-label">Categoría Principal</label>
-                <select class="form-select custom-input" style="cursor: pointer;" [(ngModel)]="infoNegocio().categoria" name="categoria">
+                <select class="form-select custom-input" style="cursor: pointer;" [(ngModel)]="formModel.categoria" name="categoria">
                   <option value="Hostales">Hostales</option>
                   <option value="Refugios">Refugios</option>
                   <option value="Cabañas">Cabañas</option>
@@ -44,20 +44,20 @@
               <!-- Eslogan -->
               <div class="col-md-12">
                 <label class="custom-label">Eslogan</label>
-                <input type="text" class="form-control custom-input" [(ngModel)]="infoNegocio().slogan" name="slogan" placeholder="Ej: Tu refugio en medio del bosque maulino...">
+                <input type="text" class="form-control custom-input" [(ngModel)]="formModel.slogan" name="slogan" placeholder="Ej: Tu refugio en medio del bosque maulino...">
                 <div class="form-text text-muted mt-2"><i class="ri-magic-line text-warning me-1"></i>Aparece justo bajo tu nombre para enamorar al turista.</div>
               </div>
 
               <!-- Descripción -->
               <div class="col-md-12">
                 <label class="custom-label">Descripción completa para el viajero</label>
-                <textarea class="form-control custom-input" rows="5" [(ngModel)]="infoNegocio().descripcion" name="descripcion" placeholder="Cuenta la historia de tu lugar y por qué elegirte..."></textarea>
+                <textarea class="form-control custom-input" rows="5" [(ngModel)]="formModel.descripcion" name="descripcion" placeholder="Cuenta la historia de tu lugar y por qué elegirte..."></textarea>
               </div>
 
               <!-- Otros Servicios (Texto 2) -->
               <div class="col-md-12">
                 <label class="custom-label">Otros servicios que ofrecen</label>
-                <textarea class="form-control custom-input" rows="4" [(ngModel)]="infoNegocio().otrosServicios" name="otrosServicios" placeholder="Detalla otros servicios que ofreces a tus clientes..."></textarea>
+                <textarea class="form-control custom-input" rows="4" [(ngModel)]="formModel.otrosServicios" name="otrosServicios" placeholder="Detalla otros servicios que ofreces a tus clientes..."></textarea>
               </div>
             </div>
           </div>
@@ -78,28 +78,28 @@
                 <label class="custom-label">Teléfono de contacto (Prefijo +56)</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-phone-line text-success"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().telefono" name="telefono" placeholder="+56912345678">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.telefono" name="telefono" placeholder="+56912345678">
                 </div>
               </div>
               <div class="col-md-12">
                 <label class="custom-label">Correo electrónico</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-mail-line text-primary"></i></span>
-                  <input type="email" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().correo" name="correo" placeholder="ejemplo@negocio.com">
+                  <input type="email" class="form-control custom-input with-addon" [(ngModel)]="formModel.correo" name="correo" placeholder="ejemplo@negocio.com">
                 </div>
               </div>
               <div class="col-md-12">
                 <label class="custom-label">Instagram (Opcional)</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-instagram-line text-danger"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().instagram" name="instagram" placeholder="@tuusuario">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.instagram" name="instagram" placeholder="@tuusuario">
                 </div>
               </div>
               <div class="col-md-12">
                 <label class="custom-label">Facebook (Opcional)</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-facebook-line text-primary"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().facebook" name="facebook" placeholder="https://facebook.com/tunegocio">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.facebook" name="facebook" placeholder="https://facebook.com/tunegocio">
                 </div>
               </div>
             </div>
@@ -118,14 +118,14 @@
                 <label class="custom-label">Horarios de atención</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-time-line text-warning"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().horariosAtencion" name="horariosAtencion" placeholder="Ej: Lunes a Viernes 09:00 a 18:00">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.horariosAtencion" name="horariosAtencion" placeholder="Ej: Lunes a Viernes 09:00 a 18:00">
                 </div>
               </div>
               <div class="col-md-12">
                 <label class="custom-label">Ubicación física escrita</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-map-pin-line text-danger"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="infoNegocio().ubicacionFisica" name="ubicacionFisica" placeholder="Ej: Camino a Vilches Alto Km 12">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.ubicacionFisica" name="ubicacionFisica" placeholder="Ej: Camino a Vilches Alto Km 12">
                 </div>
               </div>
               
@@ -134,7 +134,7 @@
                 <label class="custom-label">Referencias de geolocalización</label>
                 <div class="mb-3" id="geolocContainer">
                   <ul class="list-group list-group-flush border rounded-3 p-2 bg-light bg-opacity-50">
-                    @for (ref of infoNegocio().referenciasGeograficas; track ref; let idx = $index) {
+                    @for (ref of formModel.referenciasGeograficas; track ref; let idx = $index) {
                       <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent py-2 border-0">
                         <span class="text-dark"><i class="ri-map-pin-2-line text-success me-2 fw-bold"></i>{{ ref }}</span>
                         <button type="button" class="btn btn-sm text-danger p-0 border-0 fw-bold" style="font-size: 1.1rem; line-height: 1;" (click)="removeServicio(idx)">&times;</button>

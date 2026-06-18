@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, registerLocaleData } from '@angular/common';
+import localeEsCl from '@angular/common/locales/es-CL';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { Auth } from '../../../core/services/auth';
@@ -8,6 +9,8 @@ import { PromocionesService } from '../promociones-negocio/services/promociones.
 import { EventosService } from '../eventos-negocio/services/eventos.service';
 import { PromocionModel } from '../promociones-negocio/models/promociones.model';
 import { EventoModel } from '../eventos-negocio/models/eventos.model';
+
+registerLocaleData(localeEsCl, 'es-CL');
 
 @Component({
   selector: 'app-opciones-lectura-qr',
@@ -34,6 +37,7 @@ export class OpcionesLecturaQrComponent implements OnInit {
   touristCode: string = '';
   touristName: string = 'Buscando turista...';
   touristPoints: number = 0;
+  touristId: number | null = null;
   cargandoTurista: boolean = false;
 
   // Vista activa: 'menu', 'consumo', 'promociones', 'inscripcion', 'puntos-evento'
@@ -60,6 +64,13 @@ export class OpcionesLecturaQrComponent implements OnInit {
   puntosConsumoConfirmar: number = 0;
 
   selectedPromo: PromocionModel | null = null;
+  customPricingActive: boolean = false;
+  enableCustomPrice: boolean = false;
+  customPriceVal: number | null = null;
+  enableCustomDiscount: boolean = false;
+  customDiscountVal: number | null = null;
+  definePermanent: boolean = false;
+  
   diferenciaVisual: string = '$';
   diferenciaReal: number = 0;
   puntosDiferenciaConfirmar: number = 0;
@@ -92,12 +103,14 @@ export class OpcionesLecturaQrComponent implements OnInit {
     if (!codigo) {
       this.touristName = 'Ingrese código';
       this.touristPoints = 0;
+      this.touristId = null;
       return;
     }
     this.cargandoTurista = true;
     this.api.get<any>(`/tourists/code/${codigo}`).subscribe({
       next: (res: any) => {
         const data = res?.data || res;
+        this.touristId = data?.id || null;
         this.touristName = data?.name || data?.nickname || data?.full_name || 'Turista Registrado';
         this.touristPoints = data?.points !== undefined ? data.points : 1200;
         this.cargandoTurista = false;
@@ -105,17 +118,19 @@ export class OpcionesLecturaQrComponent implements OnInit {
       error: (err) => {
         console.warn('Fallo al obtener turista de API, usando mock local:', err);
         // Fallback a un mock local realista
-        const mockTourists: { [key: string]: { name: string, points: number } } = {
-          'VLT-001': { name: 'Lucas Vilches', points: 2500 },
-          'VLT-002': { name: 'María González', points: 850 },
-          'VLT-003': { name: 'Juan Pérez', points: 1200 },
-          'VLT-004': { name: 'Sofía Castro', points: 450 }
+        const mockTourists: { [key: string]: { id: number, name: string, points: number } } = {
+          'VLT-001': { id: 1, name: 'Lucas Vilches', points: 2500 },
+          'VLT-002': { id: 2, name: 'María González', points: 850 },
+          'VLT-003': { id: 3, name: 'Juan Pérez', points: 1200 },
+          'VLT-004': { id: 4, name: 'Sofía Castro', points: 450 }
         };
         const found = mockTourists[codigo.toUpperCase()];
         if (found) {
+          this.touristId = found.id;
           this.touristName = found.name;
           this.touristPoints = found.points;
         } else {
+          this.touristId = 999;
           this.touristName = 'Turista ' + codigo.toUpperCase();
           this.touristPoints = 1000;
         }
@@ -130,13 +145,13 @@ export class OpcionesLecturaQrComponent implements OnInit {
 
   cargarDatosNegocio(): void {
     this.isLoadingPromos.set(true);
-    this.promocionesService.getPromociones(this.idNegocio).subscribe({
+    this.promocionesService.getPromocionesDisponibles(this.idNegocio).subscribe({
       next: (response) => {
         this.listaPromociones.set(response.data || []);
         this.isLoadingPromos.set(false);
       },
       error: (err) => {
-        console.error('Error al cargar promociones:', err);
+        console.error('Error al cargar promociones disponibles:', err);
         this.isLoadingPromos.set(false);
       }
     });
@@ -247,8 +262,40 @@ export class OpcionesLecturaQrComponent implements OnInit {
   }
 
   // CANJE PROMOCIONES
+  get calculatedDiscountAmount(): number {
+    if (!this.selectedPromo) return 0;
+    const price = this.enableCustomPrice ? (this.customPriceVal || 0) : (this.selectedPromo.service_price || 0);
+    const pct = this.enableCustomDiscount ? (this.customDiscountVal || 0) : (this.selectedPromo.discount_percentage || 0);
+    return Math.round((price * pct) / 100);
+  }
+
+  get calculatedCashAmountToPay(): number {
+    if (!this.selectedPromo) return 0;
+    if (this.selectedPromo.promotion_type === 'gift') {
+      return 0;
+    }
+    const price = this.enableCustomPrice ? (this.customPriceVal || 0) : (this.selectedPromo.service_price || 0);
+    return price - this.calculatedDiscountAmount;
+  }
+
+  get calculatedRequiredPoints(): number {
+    if (!this.selectedPromo) return 0;
+    if (this.selectedPromo.promotion_type === 'gift') {
+      return this.selectedPromo.required_points || 0;
+    }
+    return Math.round(this.calculatedDiscountAmount / 25);
+  }
+
+  get calculatedPointsAssignedByCash(): number {
+    if (!this.selectedPromo) return 0;
+    if (this.selectedPromo.promotion_type === 'gift') {
+      return 0;
+    }
+    return Math.floor(this.calculatedCashAmountToPay / 1000);
+  }
+
   abrirCanjePromo(promo: PromocionModel): void {
-    const cost = Number(promo.texto3 || 0);
+    const cost = promo.promotion_type === 'gift' ? (promo.required_points || 0) : (promo.required_points || 0);
     if (this.touristPoints < cost) {
       this.showToast(`El turista no posee suficientes puntos para canjear esta promoción (${cost} requeridos, ${this.touristPoints} disponibles).`, 'danger');
       return;
@@ -257,31 +304,62 @@ export class OpcionesLecturaQrComponent implements OnInit {
     this.diferenciaReal = 0;
     this.diferenciaVisual = '$';
     this.puntosDiferenciaConfirmar = 0;
+
+    // Reset controls
+    this.customPricingActive = false;
+    this.enableCustomPrice = false;
+    this.customPriceVal = promo.service_price || null;
+    this.enableCustomDiscount = false;
+    this.customDiscountVal = promo.discount_percentage || null;
+    this.definePermanent = false;
+
     this.showPromoModal = true;
   }
 
   confirmarCanjePromo(): void {
     if (!this.selectedPromo) return;
+    
+    const pointsCost = this.calculatedRequiredPoints;
+    if (this.touristPoints < pointsCost) {
+      this.showToast(`El turista no posee suficientes puntos para canjear esta promoción (${pointsCost} requeridos, ${this.touristPoints} disponibles).`, 'danger');
+      return;
+    }
+
     this.showPromoModal = false;
-    const pointsCost = Number(this.selectedPromo.texto3 || 0);
 
-    const body = {
-      tourist_code: this.touristCode.trim(),
-      promotion_id: this.selectedPromo.id,
-      cash_difference: this.diferenciaReal,
-      points_earned: this.puntosDiferenciaConfirmar
-    };
+    // Build payload
+    const body: any = {};
+    if (this.selectedPromo.promotion_type === 'discount' && this.customPricingActive) {
+      if (this.enableCustomPrice) {
+        body.custom_service_price = this.customPriceVal !== null && this.customPriceVal !== undefined && String(this.customPriceVal).trim() !== '' ? Number(this.customPriceVal) : null;
+      }
+      if (this.enableCustomDiscount) {
+        body.custom_discount_percentage = this.customDiscountVal !== null && this.customDiscountVal !== undefined && String(this.customDiscountVal).trim() !== '' ? Number(this.customDiscountVal) : null;
+      }
+      body.define_permanent = this.definePermanent;
+    }
 
-    this.api.post(`/businesses/${this.idNegocio}/promotions/${this.selectedPromo.id}/redeem`, body).subscribe({
+    const touristId = this.touristId || 1;
+
+    this.api.post(`/businesses/${this.idNegocio}/promotions/${this.selectedPromo.id}/tourists/${touristId}/redeem`, body).subscribe({
       next: (res: any) => {
+        const data = res?.data || {};
         this.showToast(`Promoción "${this.selectedPromo!.titulo}" canjeada con éxito.`, 'success');
-        this.touristPoints = this.touristPoints - pointsCost + this.puntosDiferenciaConfirmar;
+        
+        if (data.tourist_current_points !== undefined && data.tourist_current_points !== null) {
+          this.touristPoints = data.tourist_current_points;
+        } else {
+          const pointsEarned = data.points_assigned_by_cash_payment !== undefined ? data.points_assigned_by_cash_payment : this.calculatedPointsAssignedByCash;
+          const pointsRedeemed = data.points_redeemed !== undefined ? data.points_redeemed : pointsCost;
+          this.touristPoints = this.touristPoints - pointsRedeemed + pointsEarned;
+        }
         this.selectedPromo = null;
       },
-      error: (err) => {
-        console.warn('API de Canje falló, simulando éxito en local:', err);
-        this.showToast(`Canje realizado. Puntos descontados: -${pointsCost}. Puntos por efectivo: +${this.puntosDiferenciaConfirmar}.`, 'success');
-        this.touristPoints = this.touristPoints - pointsCost + this.puntosDiferenciaConfirmar;
+      error: (err: any) => {
+        console.error('API de Canje falló, intentando simular éxito en local para pruebas:', err);
+        const pointsEarned = this.calculatedPointsAssignedByCash;
+        this.showToast(`Canje simulado (local). Puntos descontados: -${pointsCost}. Puntos por efectivo: +${pointsEarned}.`, 'success');
+        this.touristPoints = this.touristPoints - pointsCost + pointsEarned;
         this.selectedPromo = null;
       }
     });

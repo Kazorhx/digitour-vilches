@@ -167,10 +167,7 @@
           </div>
         </div>
 
-        <div class="mb-3" *ngIf="eventoSeleccionado.encabezado">
-          <small class="text-muted d-block mb-1">Encabezado</small>
-          <p class="fw-semibold text-dark mb-0">{{ eventoSeleccionado.encabezado }}</p>
-        </div>
+
 
         <div class="mb-3" *ngIf="eventoSeleccionado.texto2">
           <small class="text-muted d-block mb-1">Dirección / Ubicación</small>
@@ -232,10 +229,7 @@
             <input class="form-control" id="eventoTituloInput" placeholder="Ej: Noche de Guitarras" required #eventoTitulo>
             <div class="invalid-feedback">Debes ingresar el nombre del evento.</div>
           </div>
-          <div class="form-group mb-3">
-            <label class="control-label">Eslogan o subtítulo (Opcional)</label>
-            <input class="form-control" id="eventoEsloganInput" placeholder="Ej: Una velada mágica en el bosque" #eventoEslogan>
-          </div>
+
           <div class="form-group mb-3">
             <label class="control-label">Dirección del evento</label>
             <input class="form-control" id="eventoDireccionInput" placeholder="Ej: Av. Las Tres Tazas, Km 15, Vilches" required #eventoDireccion>
@@ -276,10 +270,10 @@
             </div>
             <div class="col-6">
               <div class="form-group mb-3">
-                <label class="control-label">Reward Points (Puntos)</label>
-                <input class="form-control" type="number" id="eventoPuntosInput" placeholder="Ej: 50" required #eventoPuntos>
-                <div class="invalid-feedback">Ingresa los puntos de recompensa.</div>
-              </div>
+              <label class="control-label">Puntos a asignar</label>
+              <input class="form-control" type="number" id="eventoPuntosInput" placeholder="Ej: 50" required #eventoPuntos>
+              <div class="invalid-feedback">Ingresa los puntos de recompensa.</div>
+            </div>
             </div>
           </div>
           <div class="form-group mb-3">
@@ -317,7 +311,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button type="button" class="btn btn-primary" (click)="guardarEvento(eventoTitulo, eventoEslogan, eventoDireccion, eventoFecha, eventoHora, eventoDescripcion, eventoCupo, eventoPuntos, eventoImagen)"><i class="ri-save-line me-1"></i>Guardar evento</button>
+          <button type="button" class="btn btn-primary" (click)="guardarEvento(eventoTitulo, eventoDireccion, eventoFecha, eventoHora, eventoDescripcion, eventoCupo, eventoPuntos, eventoImagen)"><i class="ri-save-line me-1"></i>Guardar evento</button>
         </div>
       </form>
     </div>
