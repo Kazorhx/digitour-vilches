@@ -75,7 +75,7 @@ export class PromocionesNegocioComponent implements OnInit {
       form.classList.remove('was-validated');
     }
     const modalTitle = document.getElementById('modalPromoTitle');
-    if (modalTitle) modalTitle.innerHTML = `<i class="ri-add-line me-2"></i>Crear Promoción (${type === 'discount' ? 'Descuento' : 'Canje'})`;
+    if (modalTitle) modalTitle.innerHTML = `<i class="ri-add-line me-2"></i>Crear Promoción (${type === 'discount' ? 'Descuento' : 'Flexible'})`;
 
     // 3. Mostrar el modal de creación con un leve delay de transición
     setTimeout(() => {
@@ -101,15 +101,16 @@ export class PromocionesNegocioComponent implements OnInit {
     if (limite) limite.value = String(promo.available_promotions || 0);
 
     setTimeout(() => {
+      const highlight = document.getElementById('promoHighlightInput') as HTMLInputElement;
+      if (highlight) highlight.value = promo.highlight_text || '';
+
       if (type === 'discount') {
         const precioServicio = document.getElementById('promoPrecioServicioInput') as HTMLInputElement;
         const porcentajeDescuento = document.getElementById('promoPorcentajeDescuentoInput') as HTMLInputElement;
-        if (precioServicio) precioServicio.value = String(promo.service_price || '');
+        if (precioServicio) precioServicio.value = promo.service_price ? new Intl.NumberFormat('es-CL').format(promo.service_price) : '';
         if (porcentajeDescuento) porcentajeDescuento.value = String(promo.discount_percentage || '');
       } else {
-        const highlight = document.getElementById('promoHighlightInput') as HTMLInputElement;
         const puntos = document.getElementById('promoPuntosInput') as HTMLInputElement;
-        if (highlight) highlight.value = promo.highlight_text || '';
         if (puntos) puntos.value = String(promo.required_points || '');
       }
     }, 50);
@@ -137,6 +138,17 @@ export class PromocionesNegocioComponent implements OnInit {
     }
   }
 
+  onPrecioServicioChange(event: any): void {
+    let valor = event.target.value;
+    let soloNumeros = valor.replace(/\D/g, '');
+    if (soloNumeros.length > 0) {
+      const parsed = parseInt(soloNumeros, 10);
+      event.target.value = new Intl.NumberFormat('es-CL').format(parsed);
+    } else {
+      event.target.value = '';
+    }
+  }
+
   guardarPromocion(
     titulo: HTMLInputElement,
     descripcion: HTMLTextAreaElement,
@@ -154,6 +166,15 @@ export class PromocionesNegocioComponent implements OnInit {
       if (!form.checkValidity()) return;
     }
 
+    // Validar que la fotografía sea obligatoria (si es nueva, o si se edita una sin foto previa)
+    if (!imagen.files || !imagen.files[0]) {
+      const hasImage = this.promoEditando && this.promoEditando.imagenPrincipalUrl;
+      if (!hasImage) {
+        alert('Debe seleccionar una imagen para la promoción.');
+        return;
+      }
+    }
+
     let limitVal = Number(limite?.value || 0);
     if (limitVal < 0 || isNaN(limitVal)) {
       alert('El límite de canjes no puede ser negativo.');
@@ -167,8 +188,20 @@ export class PromocionesNegocioComponent implements OnInit {
       available_promotions: limitVal
     };
 
+    const highlightVal = highlight?.value.trim() || '';
+    if (!highlightVal) {
+      alert('Debe ingresar el texto llamativo.');
+      return;
+    }
+    if (this.promotionType() === 'gift' && /descuento|discount|desc/i.test(highlightVal)) {
+      alert('El texto llamativo para promociones de tipo flexible no puede incluir la palabra "descuento" ni sus derivados.');
+      return;
+    }
+    modelData.highlight_text = highlightVal;
+
     if (this.promotionType() === 'discount') {
-      const priceVal = Number(precioServicio?.value || 0);
+      const rawPrice = precioServicio?.value || '';
+      const priceVal = Number(rawPrice.replace(/\D/g, ''));
       const pctVal = Number(porcentajeDescuento?.value || 0);
       if (priceVal <= 0 || isNaN(priceVal)) {
         alert('El precio del servicio debe ser mayor a 0.');
@@ -186,17 +219,7 @@ export class PromocionesNegocioComponent implements OnInit {
         alert('Debe ingresar los puntos requeridos para el canje.');
         return;
       }
-      const highlightVal = highlight?.value.trim() || '';
-      if (!highlightVal) {
-        alert('Debe ingresar el texto destacado para el canje.');
-        return;
-      }
-      if (/descuento|discount|desc/i.test(highlightVal)) {
-        alert('El texto destacado para promociones de tipo canje no puede incluir la palabra "descuento" ni sus derivados.');
-        return;
-      }
       modelData.required_points = puntosVal;
-      modelData.highlight_text = highlightVal;
     }
 
     if (this.promoEditando) {
@@ -250,8 +273,8 @@ export class PromocionesNegocioComponent implements OnInit {
         formData.append('discount_percentage', String(modelData.discount_percentage || 0));
       } else {
         formData.append('required_points', String(modelData.required_points || 0));
-        formData.append('highlight_text', modelData.highlight_text || '');
       }
+      formData.append('highlight_text', modelData.highlight_text || '');
 
       if (imagen.files && imagen.files[0]) {
         formData.append('main_image', imagen.files[0]);

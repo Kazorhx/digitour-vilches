@@ -181,7 +181,7 @@ export class OpcionesLecturaQrComponent implements OnInit {
   getTitle(view: string): string {
     switch(view) {
       case 'consumo': return 'Consumo de Negocio';
-      case 'promociones': return 'Canjear Promociones';
+      case 'promociones': return 'Promociones';
       case 'inscripcion': return 'Inscripción de Eventos';
       case 'puntos-evento': return 'Asignar Puntos de Eventos';
       default: return 'Opciones QR';
@@ -262,10 +262,27 @@ export class OpcionesLecturaQrComponent implements OnInit {
   }
 
   // CANJE PROMOCIONES
+  get formattedCustomPriceVal(): string {
+    if (this.customPriceVal === null || this.customPriceVal === undefined) return '';
+    return new Intl.NumberFormat('es-CL').format(this.customPriceVal);
+  }
+
+  onCustomPriceChange(event: any): void {
+    let valor = event.target.value;
+    let soloNumeros = valor.replace(/\D/g, '');
+    if (soloNumeros.length > 0) {
+      this.customPriceVal = parseInt(soloNumeros, 10);
+      event.target.value = new Intl.NumberFormat('es-CL').format(this.customPriceVal);
+    } else {
+      this.customPriceVal = null;
+      event.target.value = '';
+    }
+  }
+
   get calculatedDiscountAmount(): number {
     if (!this.selectedPromo) return 0;
-    const price = this.enableCustomPrice ? (this.customPriceVal || 0) : (this.selectedPromo.service_price || 0);
-    const pct = this.enableCustomDiscount ? (this.customDiscountVal || 0) : (this.selectedPromo.discount_percentage || 0);
+    const price = this.customPricingActive ? (this.customPriceVal || 0) : (this.selectedPromo.service_price || 0);
+    const pct = this.customPricingActive ? (this.customDiscountVal || 0) : (this.selectedPromo.discount_percentage || 0);
     return Math.round((price * pct) / 100);
   }
 
@@ -274,7 +291,7 @@ export class OpcionesLecturaQrComponent implements OnInit {
     if (this.selectedPromo.promotion_type === 'gift') {
       return 0;
     }
-    const price = this.enableCustomPrice ? (this.customPriceVal || 0) : (this.selectedPromo.service_price || 0);
+    const price = this.customPricingActive ? (this.customPriceVal || 0) : (this.selectedPromo.service_price || 0);
     return price - this.calculatedDiscountAmount;
   }
 
@@ -295,7 +312,17 @@ export class OpcionesLecturaQrComponent implements OnInit {
   }
 
   abrirCanjePromo(promo: PromocionModel): void {
-    const cost = promo.promotion_type === 'gift' ? (promo.required_points || 0) : (promo.required_points || 0);
+    // Calcular el costo en puntos de la promoción seleccionada
+    let cost = 0;
+    if (promo.promotion_type === 'gift') {
+      cost = promo.required_points || 0;
+    } else {
+      const price = promo.service_price || 0;
+      const pct = promo.discount_percentage || 0;
+      const discount = Math.round((price * pct) / 100);
+      cost = Math.round(discount / 25);
+    }
+
     if (this.touristPoints < cost) {
       this.showToast(`El turista no posee suficientes puntos para canjear esta promoción (${cost} requeridos, ${this.touristPoints} disponibles).`, 'danger');
       return;
@@ -330,12 +357,8 @@ export class OpcionesLecturaQrComponent implements OnInit {
     // Build payload
     const body: any = {};
     if (this.selectedPromo.promotion_type === 'discount' && this.customPricingActive) {
-      if (this.enableCustomPrice) {
-        body.custom_service_price = this.customPriceVal !== null && this.customPriceVal !== undefined && String(this.customPriceVal).trim() !== '' ? Number(this.customPriceVal) : null;
-      }
-      if (this.enableCustomDiscount) {
-        body.custom_discount_percentage = this.customDiscountVal !== null && this.customDiscountVal !== undefined && String(this.customDiscountVal).trim() !== '' ? Number(this.customDiscountVal) : null;
-      }
+      body.custom_service_price = this.customPriceVal !== null && this.customPriceVal !== undefined && String(this.customPriceVal).trim() !== '' ? Number(this.customPriceVal) : null;
+      body.custom_discount_percentage = this.customDiscountVal !== null && this.customDiscountVal !== undefined && String(this.customDiscountVal).trim() !== '' ? Number(this.customDiscountVal) : null;
       body.define_permanent = this.definePermanent;
     }
 

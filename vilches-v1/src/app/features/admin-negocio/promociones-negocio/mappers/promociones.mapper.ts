@@ -18,7 +18,7 @@ export class PromocionesMapper {
             slug: response.title ? response.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') : '',
             imagenPrincipalUrl: response.main_image_url || response.main_image || undefined,
             available_promotions: response.available_promotions !== null && response.available_promotions !== undefined ? response.available_promotions : 0,
-            promotion_type: response.promotion_type || 'discount',
+            promotion_type: response.promotion_type || (response.service_price ? 'discount' : 'gift'),
             service_price: response.service_price !== null && response.service_price !== undefined ? Number(response.service_price) : undefined,
             discount_percentage: response.discount_percentage !== null && response.discount_percentage !== undefined ? Number(response.discount_percentage) : undefined,
             discount_amount: response.discount_amount !== null && response.discount_amount !== undefined ? Number(response.discount_amount) : undefined,
@@ -45,6 +45,7 @@ export class PromocionesMapper {
                 description: model.texto1 || '',
                 service_price: model.service_price !== undefined ? Number(model.service_price) : 0,
                 discount_percentage: model.discount_percentage !== undefined ? Number(model.discount_percentage) : 0,
+                highlight_text: model.highlight_text || '',
                 available_promotions: model.available_promotions !== undefined ? model.available_promotions : 0
             };
         }
