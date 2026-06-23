@@ -138,59 +138,44 @@
 
   <div class="container-fluid py-2 px-lg-5">
     <div class="row g-4">
+      
       <div class="col-lg-3">
-        <h3 class="fw-bold mb-3">Conoce nuestros Rankings</h3>
+        <h3 class="fw-bold mb-3 fs-3">Conoce las Categorias de turista y participa para ser el más alto</h3>
         <div class="p-4 mb-4 shadow-sm" style="background: white; border-radius: 20px; border: 1px solid #e0e0e0;">
-          <h4 class="fw-bold mb-3" style="color: #0d6efd;"><i class="ri-history-line me-2"></i>TOP HISTÓRICO</h4>
-          <p class="text-secondary mb-3" style="font-size: 1.1rem;">Puntos totales gastados</p>
+          <h4 class="fw-bold mb-3 fs-4" style="color: #0d6efd;"><img src="assets/images/logo-digitour.png" alt="404" style="width: 60px; height: 35px;">Gana puntos y avanza en nuestras categorias</h4>
+          
           <div class="list-group list-group-flush">
             @for (user of topHistorico; track user.usuario) {
-            <div
-              class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 bg-transparent py-2">
+            <div class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 bg-transparent py-2">
               <div class="d-flex align-items-center">
-                <span class="fw-bold d-flex align-items-center justify-content-center me-2 shadow-sm" [ngStyle]="{
-                                              'background-color': user.rank === 1 ? '#FFD700' : '#f8f9fa', 
-                                              'color': user.rank === 1 ? '#000000' : '#333333',
-                                              'border': user.rank === 1 ? 'none' : '1px solid #dee2e6'
-                                            }"
-                  style="width: 28px; height: 28px; border-radius: 50%; font-size: 0.85rem;">
-                  {{ user.rank }}
+                
+                <div class="d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                  <img [src]="
+                    user.rank === 1 ? 'images/insignias128px/diamante128.png' :
+                    user.rank === 2 ? 'images/insignias128px/esmeralda128.png' :
+                    user.rank === 3 ? 'images/insignias128px/oro128.png' :
+                    user.rank === 4 ? 'images/insignias128px/plata128.png' :
+                    user.rank === 5 ? 'images/insignias128px/bronce128.png' : 'images/insignias128px/bronce128.png'
+                  " 
+                  [alt]="'Rango ' + user.rank"
+                  class="img-fluid object-fit-contain">
+                </div>
+
+                <span style="font-size: 1.1rem;" [ngClass]="user.rank <= 5 ? 'fw-bold text-dark' : 'text-secondary'">
+                  {{ user.usuario }}
                 </span>
-                <span [ngClass]="user.rank === 1 ? 'fw-bold text-dark' : 'text-secondary'">{{ user.usuario }}</span>
               </div>
-              <span class="fw-bold text-dark">{{ user.puntos }}</span>
+              
+              <span style="font-size: 1.1rem;" class="fw-bold text-dark">{{ user.puntos }}</span>
             </div>
             }
           </div>
         </div>
-
-        <div class="p-4 shadow-sm" style="background: white; border-radius: 20px; border: 1px solid #e0e0e0;">
-          <h4 class="fw-bold mb-3" style="color: #198754;"><i class="ri-calendar-event-line me-2"></i>TOP 2026</h4>
-          <p class="text-secondary mb-3" style="font-size: 1.1rem;">Gastos de este año</p>
-          <div class="list-group list-group-flush">
-            @for (user of topAnual; track user.usuario) {
-            <div
-              class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 bg-transparent py-2">
-              <div class="d-flex align-items-center">
-                <span class="fw-bold d-flex align-items-center justify-content-center me-2 shadow-sm" [ngStyle]="{
-                                              'background-color': user.rank === 1 ? '#FFD700' : '#f8f9fa', 
-                                              'color': user.rank === 1 ? '#000000' : '#333333',
-                                              'border': user.rank === 1 ? 'none' : '1px solid #dee2e6'
-                                            }"
-                  style="width: 28px; height: 28px; border-radius: 50%; font-size: 0.85rem;">
-                  {{ user.rank }}
-                </span>
-                <span [ngClass]="user.rank === 1 ? 'fw-bold text-dark' : 'text-secondary'">{{ user.usuario }}</span>
-              </div>
-              <span class="fw-bold text-dark">{{ user.puntos }}</span>
-            </div>
-            }
-          </div>
-        </div>
-      </div>
-
+      </div> 
+      
       <div class="col-lg-9">
         <div class="row g-4">
+          
           <div class="col-md-6">
             <h3 class="fw-bold mb-3">Descubre los Eventos que tenemos para ofrecer</h3>
             <div id="crEventos" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
@@ -203,8 +188,7 @@
                     <div class="card-img-overlay d-flex flex-column justify-content-end p-4"
                       style="background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
                       <h4 class="card-title text-white fw-bold fs-2">{{ ev.titulo }}</h4>
-                      <p class="card-text text-light" style="font-size: 1.2rem;">{{ ev.descripcion }}
-                      </p>
+                      <p class="card-text text-light" style="font-size: 1.2rem;">{{ ev.descripcion }}</p>
                     </div>
                   </div>
                 </div>
@@ -233,8 +217,8 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
+        </div> 
+      </div> 
+    </div> 
   </div>
 </div>

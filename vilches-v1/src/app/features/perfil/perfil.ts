@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, inject, effect } from '@angular/core';
+import { Component, OnInit, signal, inject, effect, AfterViewInit } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { QRCodeComponent } from 'angularx-qrcode';
 import { CommonModule } from '@angular/common';
@@ -8,6 +8,7 @@ import { PerfilModel } from './models/perfil.model';
 import { PerfilMovimientos } from './models/perfil-movimientos';
 import { PerfilComunas } from './models/perfil-comunas';
 import { PerfilUser } from './models/perfil.model';
+import { CategoriasPerfil } from './models/perfil-categorias';
 import { Auth } from '../../core/services/auth';
 import { finalize } from 'rxjs';
 import DataTable from 'datatables.net-bs5';
@@ -21,7 +22,7 @@ declare var bootstrap: any;
   templateUrl: './perfil.html',
   styleUrl: './perfil.css',
 })
-export class Perfil implements OnInit {
+export class Perfil implements OnInit, AfterViewInit {
 
   private fb = inject(FormBuilder);
   private authService = inject(Auth);
@@ -37,6 +38,7 @@ export class Perfil implements OnInit {
   public comunas = signal<PerfilComunas[] | null>(null);
   public eventos = signal<any[]>([]);
   public perfilModel = signal<PerfilModel | null>(null);
+  public categorias = signal<CategoriasPerfil | null>(null);
 
   public isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
@@ -93,9 +95,17 @@ export class Perfil implements OnInit {
       this.loadMovimientos(id);
       this.loadComunas();
       this.loadEventos(id);
+      this.loadCategorias(id);
     } else {
       this.errorMessage.set('Sesión no válida.');
     }
+  }
+
+  ngAfterViewInit(): void {
+    setTimeout(() => {
+      const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
+      const popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl));
+    }, 500);
   }
 
   loadUserProfile(id: number): void {
@@ -127,6 +137,23 @@ export class Perfil implements OnInit {
         console.error('Error cargando comunas:', err);
       }
     });
+  }
+
+  loadCategorias(id: number): void {
+    this.isLoading.set(true);
+    this.perfilService.getCategoriasPerfil(id)
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe({
+        next: (response) => {
+          if (response.success) {
+            this.categorias.set(response.data);
+          }
+        },
+        error: (err) => {
+          console.error("Error al cargar las categorías del perfil:", err);
+          this.errorMessage.set('Error al cargar datos de ranking/categorías.');
+        }
+      });
   }
 
   loadEventos(id: number): void {

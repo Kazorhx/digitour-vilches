@@ -44,3 +44,12 @@ export interface RequestPerfilEventos {
 export interface RequestCambioContrasena {
     email: string;
 }
+
+export interface RequestCategoriasPerfil {
+    tourist_id: number,
+    tourist_nickname: string,
+    tourist_code: string,
+    ranking_points: number,
+    rank: string | null,
+    rank_label: string | null
+}

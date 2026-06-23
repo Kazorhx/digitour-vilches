@@ -61,7 +61,7 @@
                   <p
                     style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Teléfono</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;"> +56 9 {{
                     perfilModel()?.user?.phone ||'No registrado' }}</p>
                 </div>
               </div>
@@ -142,52 +142,109 @@
       <div class="col-lg-5">
         <div class="card border-0 rounded-4 shadow-sm h-100"
           style="border-left: 6px solid #00B4D8 !important; background-color: #ffffff;">
-          <div class="card-body p-4 d-flex flex-column justify-content-between">
-            <div class="d-flex justify-content-between align-items-start">
-              <div>
-                <p class="text-secondary mb-4 fw-bold"
-                  style="font-size: 1rem; text-transform: uppercase; opacity: 0.8;">Puntos Acumulados</p>
-                <h2 class="fw-bold mb-0" style="color: #2d2d2d; font-size: 2.2rem;">
-                  {{ perfilModel()?.user?.points || 0 }} <span
-                    style="font-size: 1rem; color: #00B4D8; vertical-align: middle;">PTS</span>
+          <div class="card-body p-4 d-flex flex-column justify-content-between position-relative"> 
+            
+            <div class="d-flex justify-content-between align-items-start mb-4 position-relative w-100 flex-wrap gap-3 gap-md-0" style="min-height: 115px;">
+              
+              <div style="z-index: 2;">
+                <div class="text-secondary mb-1 fw-bold"
+                    style="font-size: 1rem; text-transform: uppercase; opacity: 0.8; line-height: 1.2; padding: 0; margin: 0;">
+                  Puntos De Ranking
+                </div>
+                <h2 class="fw-bold mb-0" style="color: #2d2d2d; font-size: 2.4rem;">
+                  {{ categorias()?.ranking_points || 0 }} 
+                  <span style="font-size: 1rem; color: #00B4D8; vertical-align: middle;">PTS</span>
                 </h2>
               </div>
-              <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                style="width: 50px; height: 50px;">
-                <i class="ri-copper-coin-line fs-2" style="color: #00B4D8;"></i>
+              
+              <div class="position-md-absolute start-md-50 translate-middle-x-md d-flex flex-column align-items-center text-center ms-auto ms-md-0" style="z-index: 1;">
+                <div class="text-secondary mb-1 fw-bold" 
+                    style="font-size: 1rem; text-transform: uppercase; opacity: 0.8; line-height: 1.2; padding: 0; margin: 0;">
+                  @if (categorias()?.rank_label) {
+                    <span class="fw-semibold">
+                      {{ categorias()?.rank_label }}
+                    </span>
+                  }
+                </div>
+
+                <div class="d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                  @if (categorias()?.rank?.toLowerCase() === 'bronce') {
+                    <img src="images/insignias128px/bronce128.png" alt="Bronce" class="img-fluid object-fit-contain">
+                  } @else if (categorias()?.rank?.toLowerCase() === 'plata') {
+                    <img src="images/insignias128px/plata128.png" alt="Plata" class="img-fluid object-fit-contain">
+                  } @else if (categorias()?.rank?.toLowerCase() === 'oro') {
+                    <img src="images/insignias128px/oro128.png" alt="Oro" class="img-fluid object-fit-contain">
+                  } @else if (categorias()?.rank?.toLowerCase() === 'esmeralda') {
+                    <img src="images/insignias128px/esmeralda128.png" alt="Esmeralda" class="img-fluid object-fit-contain">
+                  } @else if (categorias()?.rank?.toLowerCase() === 'diamante') {
+                    <img src="images/insignias128px/diamante128.png" alt="Diamante" class="img-fluid object-fit-contain">
+                  } @else {
+                    <img src="assets/images/ranks/default-rank.png" alt="Rango Inicial" class="img-fluid object-fit-contain">
+                  }
+                </div>
+              </div>
+
+              <div style="z-index: 2;">
+                <i class="ri-information-line text-primary fs-4 lh-1" 
+                  style="cursor: pointer;"
+                  data-bs-toggle="popover" 
+                  data-bs-placement="top"
+                  data-bs-trigger="hover focus"
+                  data-bs-html="true"
+                  data-bs-content="<span style='font-size: 1.5rem !important; display: block; line-height: 1.4; color: #333333;'>¡Explorar Vilches te da premios! Suma PTS escaneando códigos en puntos turísticos. Al acumular puntos subirás de categoría (Bronce a Diamante) automáticamente.</span>">
+                </i>
+              </div>
+
+            </div>
+
+            <div class="mt-auto">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <p class="text-secondary mb-4 fw-bold"
+                    style="font-size: 1rem; text-transform: uppercase; opacity: 0.8;">Puntos Canjeables</p>
+                  <h2 class="fw-bold mb-0" style="color: #2d2d2d; font-size: 2.2rem;">
+                    {{ perfilModel()?.user?.points || 0 }} <span
+                      style="font-size: 1rem; color: #00B4D8; vertical-align: middle;">PTS</span>
+                  </h2>
+                </div>
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
+                  style="width: 60px; height: 60px;">
+                  <i class="ri-copper-coin-line fs-1" style="color: #00B4D8;"></i>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-4 border-top" style="border-color: #f1f1f1 !important;">
+                <div class="row align-items-center">
+                  <div class="col-12 col-sm-6 mb-2 mb-sm-0">
+                    <p class="text-secondary mb-2 fw-bold"
+                      style="font-size: 1rem; text-transform: uppercase; opacity: 0.8;">Código Turista</p>
+                    <div class="d-flex align-items-center gap-1" style="font-family: monospace;">
+                      <div style="height: 45px; font-size: 1.6rem; font-weight: bold; color: #215347;">
+                        {{ perfilModel()?.user?.code }}
+                      </div>
+                      <i class="ri-file-copy-2-fill" style="font-size: 1.6rem; margin-left: 15px; cursor: pointer;"
+                        (click)="copiarCodigo()"></i>
+                    </div>
+                    @if (successMessage()) {
+                      <div class="fw-bold animate__animated animate__fadeIn" style="font-size: 0.9rem; color: #00B4D8;">
+                        <i class="ri-checkbox-circle-line"></i> {{ successMessage() }}
+                      </div>
+                    }
+                  </div>
+                  <div class="col-12 col-sm-6 d-flex flex-column gap-2">
+                    <button class="btn btn-outline-dark rounded-pill py-2 fw-bold w-100" data-bs-toggle="modal"
+                      data-bs-target="#qrModal">
+                      <i class="ri-qr-code-line me-2"></i> Ver QR
+                    </button>
+                    <button class="btn rounded-pill py-2 fw-bold text-white w-100 shadow-sm" (click)="descargarQR()"
+                      style="background-color: #00B4D8;">
+                      <i class="ri-download-line me-2"></i> Descarga
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="mt-4 pt-4 border-top" style="border-color: #f1f1f1 !important;">
-              <div class="row align-items-center">
-                <div class="col-12 col-sm-6 mb-2 mb-sm-0">
-                  <p class="text-secondary mb-2 fw-bold"
-                    style="font-size: 1rem; text-transform: uppercase; opacity: 0.8;">Código Turista</p>
-                  <div class="d-flex align-items-center gap-1" style="font-family: monospace;">
-                    <div style="height: 45px; font-size: 1.6rem; font-weight: bold; color: #215347;">{{
-                      perfilModel()?.user?.code }}
-                    </div>
-                    <i class="ri-file-copy-2-fill" style="font-size: 1.6rem; margin-left: 15px; cursor: pointer;"
-                      (click)="copiarCodigo()"></i>
-                  </div>
-                  @if (successMessage()) {
-                  <div class="fw-bold animate__animated animate__fadeIn" style="font-size: 0.9rem; color: #00B4D8;">
-                    <i class="ri-checkbox-circle-line"></i> {{ successMessage() }}
-                  </div>
-                  }
-                </div>
-                <div class="col-12 col-sm-6 d-flex flex-column gap-2">
-                  <button class="btn btn-outline-dark rounded-pill py-2 fw-bold w-100" data-bs-toggle="modal"
-                    data-bs-target="#qrModal">
-                    <i class="ri-qr-code-line me-2"></i> Ver QR
-                  </button>
-                  <button class="btn rounded-pill py-2 fw-bold text-white w-100 shadow-sm" (click)="descargarQR()"
-                    style="background-color: #00B4D8;">
-                    <i class="ri-download-line me-2"></i> Descarga
-                  </button>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -317,7 +374,10 @@
 
             <div class="mb-3">
               <label class="form-label fw-semibold">Teléfono</label>
-              <input type="tel" class="form-control rounded-3" formControlName="phone" placeholder="+56 9 0000 0000">
+              <div class="input-group">
+                <span class="input-group-text" id="inputGroupPrepend">+56 9</span>
+                <input type="tel" class="form-control rounded-end-3" formControlName="phone" placeholder="12365478">
+              </div>
             </div>
             <div class="mb-3">
               <label class="form-label fw-semibold">Año de Nacimiento</label>

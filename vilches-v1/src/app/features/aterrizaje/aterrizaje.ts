@@ -11,15 +11,11 @@ import { Component } from '@angular/core';
 export class Aterrizaje {
 
   topHistorico = [
-    { usuario: '@Legendary', puntos: '85k', rank: 1 },
-    { usuario: '@MasterKey', puntos: '72k', rank: 2 },
-    { usuario: '@PixelDev', puntos: '64k', rank: 3 }
-  ];
-
-  topAnual = [
-    { usuario: '@Racer24', puntos: '12k', rank: 1 },
-    { usuario: '@SunSet', puntos: '9.5k', rank: 2 },
-    { usuario: '@EcoLife', puntos: '8.2k', rank: 3 }
+    { usuario: '@Legendary', puntos: '+5000', rank: 1 },
+    { usuario: '@MasterKey', puntos: '1000-4999', rank: 2 },
+    { usuario: '@PixelDev', puntos: '500-999', rank: 3 },
+    { usuario: '@RomanPro', puntos: '100-499', rank: 4 },
+    { usuario: '@AxelTrips', puntos: '1-99', rank: 5 },
   ];
 
   eventos = [

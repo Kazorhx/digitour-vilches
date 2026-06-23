@@ -1,5 +1,6 @@
 export interface NegocioPromocion {
     id: number;
+    promotion_type: string;
     title: string;
     description: string;
     highlight_text: string;

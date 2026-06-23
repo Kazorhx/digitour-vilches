@@ -10,6 +10,7 @@ import { ResponsePerfil } from "../responses/responseperfil";
 import { map } from "rxjs/operators";
 import { PerfilEventos } from "../models/perfil-eventos";
 import { RequestCambioContrasena } from "../requests/requestperfil";
+import { CategoriasPerfil } from "../models/perfil-categorias";
 
 
 @Injectable({
@@ -77,4 +78,14 @@ export class PerfilService {
 
         return this.api.post<ResponsesBase<any>>(`${this.Path_contrasena}`, body);
     }
+
+    getCategoriasPerfil(id: number): Observable<ResponsesBase<CategoriasPerfil>> {
+    return this.api.get<ResponsesBase<any>>(`${this.Path_Toutist}/${id}/rank`)
+        .pipe(
+            map(get_categorias => ({
+                ...get_categorias, 
+                data: PerfilMappers.FromResponseToCategorias(get_categorias.data)
+            }))
+        );
+}
 }

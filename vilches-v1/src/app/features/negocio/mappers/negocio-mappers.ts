@@ -60,6 +60,7 @@ export class NegocioMappers {
     static FromResponseToPromociones(negocio_promociones: any[]): NegocioPromocion[] {
         return negocio_promociones.map((promocion: any) => ({
             id: promocion.id,
+            promotion_type: promocion.promotion_type,
             title: promocion.title,
             description: promocion.description,
             highlight_text: promocion.highlight_text || '',
