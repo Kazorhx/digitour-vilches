@@ -140,64 +140,51 @@
     </div>
     
     <div class="card">
-      <div class="card-header d-flex justify-content-between">
-          <div class="header-title">
+      <div class="card-header position-relative">
+          <div class="header-title text-center">
             <h1 class="card-title text-dark"><i class="ri-user-line text-success"></i><b>Ranking de turistas</b></h1>
           </div>
-          <a type="button" class="text-success" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Texto Funcionamiento">
+          <a type="button" class="text-success position-absolute end-0 top-50 translate-middle-y me-3" data-bs-toggle="tooltip" data-bs-placement="top" title="" data-bs-original-title="Texto Funcionamiento">
             ¿Cómo funciona nuestro ranking?
           </a>
-          <form [formGroup]="Form_Group_Tourist_Ranking" (ngSubmit)="loadTouristRankingPointsDetails()">
-            <div class="row">
+          
+        </div>
+        <br>
+        <form [formGroup]="Form_Group_Tourist_Ranking" (ngSubmit)="loadTouristRankingPointsDetails()">
+          <div class="row justify-content-end">
+            <div class="w-25">
               <div class="input-group">
                 <input type="text" formControlName="tourist_nickname" class="form-control" placeholder="Buscar Nombre de Usuario">
-                <button type="submit" class="btn btn-outline-light mb-1"><i type="submit" class="ri-search-line text-success"></i></button>
+                <button type="submit" class="btn btn-outline-light"><i type="submit" class="ri-search-line text-success"></i></button>
               </div>
+              @if (Error_Message())
+              {
+                <p class="text-danger mt-1 mb-0">{{ Error_Message() }}</p>
+              }
             </div>
-            @if (Error_Message())
-            {
-              <p class="text-danger">{{ Error_Message() }}</p>
-            }
-          </form>
-          
-      </div>
+          </div>
+        </form>
       @if (Tourist_Raking_Details() === null)
       {
         <div class="card-body">
           <ul class="nav nav-tabs" id="myTab-1" role="tablist">
                 <li class="nav-item">
-                  <a class="nav-link text-success" id="esmeralda-tab" data-bs-toggle="tab" href="#esmeralda" role="tab" aria-controls="esmeralda" aria-selected="false">esmeralda</a>
+                  <a class="nav-link text-success" id="diamante-tab" data-bs-toggle="tab" href="#diamante" role="tab" aria-controls="diamante" aria-selected="false">Diamante</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link text-success" id="diamante-tab" data-bs-toggle="tab" href="#diamante" role="tab" aria-controls="diamante" aria-selected="false">diamante</a>
+                  <a class="nav-link text-success" id="esmeralda-tab" data-bs-toggle="tab" href="#esmeralda" role="tab" aria-controls="esmeralda" aria-selected="false">Esmeralda</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link text-success" id="oro-tab" data-bs-toggle="tab" href="#oro" role="tab" aria-controls="oro" aria-selected="false">oro</a>
+                  <a class="nav-link text-success" id="oro-tab" data-bs-toggle="tab" href="#oro" role="tab" aria-controls="oro" aria-selected="false">Oro</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link text-success" id="plata-tab" data-bs-toggle="tab" href="#plata" role="tab" aria-controls="plata" aria-selected="false">plata</a>
+                  <a class="nav-link text-success" id="plata-tab" data-bs-toggle="tab" href="#plata" role="tab" aria-controls="plata" aria-selected="false">Plata</a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link text-success active" id="bronce-tab" data-bs-toggle="tab" href="#bronce" role="tab" aria-controls="bronce" aria-selected="true">bronce</a>
+                  <a class="nav-link text-success active" id="bronce-tab" data-bs-toggle="tab" href="#bronce" role="tab" aria-controls="bronce" aria-selected="true">Bronce</a>
                 </li>
             </ul>
             <div class="tab-content" id="myTabContent-2">
-              <div class="tab-pane fade" id="esmeralda" role="tabpanel" aria-labelledby="esmeralda-tab">
-                <ul>
-                  @for (tourist_ranking of Tourist_Ranking(); track $index)
-                  {
-                    @if (tourist_ranking.rank_label === 'Esmeralda')
-                    {
-                      @for (tourist of tourist_ranking.tourists; track $index)
-                      {
-                        <li>
-                          {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }}
-                        </li>
-                      }
-                    }
-                  }
-                </ul>
-              </div>
               <div class="tab-pane fade" id="diamante" role="tabpanel" aria-labelledby="diamante-tab">
                 <ul>
                   @for (tourist_ranking of Tourist_Ranking(); track $index)
@@ -206,8 +193,28 @@
                     {
                       @for (tourist of tourist_ranking.tourists; track $index)
                       {
-                        <li>
-                          {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }}
+                        <li class="nav-item">
+                          <h4>
+                            {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }} PTS
+                          </h4>
+                        </li>
+                      }
+                    }
+                  }
+                </ul>
+              </div>
+              <div class="tab-pane fade" id="esmeralda" role="tabpanel" aria-labelledby="esmeralda-tab">
+                <ul>
+                  @for (tourist_ranking of Tourist_Ranking(); track $index)
+                  {
+                    @if (tourist_ranking.rank_label === 'Esmeralda')
+                    {
+                      @for (tourist of tourist_ranking.tourists; track $index)
+                      {
+                        <li class="nav-item">
+                          <h4>
+                            {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }} PTS
+                          </h4>
                         </li>
                       }
                     }
@@ -222,8 +229,10 @@
                     {
                       @for (tourist of tourist_ranking.tourists; track $index)
                       {
-                        <li>
-                          {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }}
+                        <li class="nav-item">
+                          <h4>
+                            {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }} PTS
+                          </h4>
                         </li>
                       }
                     }
@@ -238,9 +247,11 @@
                     {
                       @for (tourist of tourist_ranking.tourists; track $index)
                       {
-                        <li>
-                          {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }}
-                        </li>
+                        <!-- <li class="nav-item"> -->
+                          <h4>
+                            <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                          </h4>
+                        <!-- </li> -->
                       }
                     }
                   }
@@ -254,9 +265,11 @@
                     {
                       @for (tourist of tourist_ranking.tourists; track $index)
                       {
-                        <li>
-                          {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }}
-                        </li>
+                        <!-- <li class="nav-item"> -->
+                          <h4 class="nav-item text-dark">
+                            <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                          </h4>
+                        <!-- </li> -->
                       }
                     }
                   }
@@ -269,9 +282,9 @@
       {
         <br><br>
         <h1 class="text-dark text-center"><b>
-          {{ Tourist_Raking_Details()?.position || 'Sin Posición' }}
+          <b class="text-success">{{ Tourist_Raking_Details()?.position }}</b>
           {{ Tourist_Raking_Details()?.tourist_nickname || 'Sin Nickname' }}
-          {{ Tourist_Raking_Details()?.ranking_points }} PTS
+          <b class="text-primary">{{ Tourist_Raking_Details()?.ranking_points }} PTS</b>
           @if (Tourist_Raking_Details()?.rank_label === 'Bronce')
           {
             <img src="images/insignias64px/bronce64.png" alt="">
@@ -284,21 +297,21 @@
           {
             <img src="images/insignias64px/oro64.png" alt="">
           }
-          @else if(Tourist_Raking_Details()?.rank_label === 'Diamante')
-          {
-            <img src="images/insignias64px/diamante64.png" alt="">
-          }
           @else if(Tourist_Raking_Details()?.rank_label === 'Esmeralda')
           {
             <img src="images/insignias64px/esmeralda64.png" alt="">
           }
+          @else if(Tourist_Raking_Details()?.rank_label === 'Diamante')
+          {
+            <img src="images/insignias64px/diamante64.png" alt="">
+          }
           @else
           {
-            {{ 'Sin Ranking' }}
+            {{ '(Sin Ranking)' }}
           }
         </b></h1>
         <br><br>
-        <a class="text-success text-center" (click)="clearTouristRankingPointsDetails()">Volver a ver los rankings</a>
+        <a class="" (click)="clearTouristRankingPointsDetails()"><h4 class="text-success text-center">Volver a ver los rankings</h4></a>
         <br>
       }
       

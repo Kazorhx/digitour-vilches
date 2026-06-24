@@ -52,7 +52,16 @@ export class RegisterAdmin {
 
         this.Register_Admin_Router.navigate(['']);
       },
-      error: (error_post_register_admin_business) => { console.log(error_post_register_admin_business); }
+      error: (error_post_register_admin_business) => {
+
+        this.Error_Message = error_post_register_admin_business.error?.message + '! Campos inválidos';
+
+        setTimeout(() => {
+          this.Error_Message = '';
+        }, 3000);
+
+        console.log(error_post_register_admin_business); 
+      }
     });
   }
 

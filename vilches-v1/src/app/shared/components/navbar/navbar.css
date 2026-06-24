@@ -1,10 +1,10 @@
 .icon-digitour
 {
-    width: 100px;
+    /* width: 100px; */
     transform: scale(2.55);
     position: relative;
     margin-left: 70px;
-    margin-right: 55px;
+    margin-right: 50px;
 }
 
 .nav-user-icon {
