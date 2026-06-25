@@ -285,6 +285,22 @@
 
         <!-- SUB-COMPONENTE: ASIGNAR PUNTOS EVENTO -->
         <div *ngIf="vistaActual === 'puntos-evento'" class="tab-animated">
+          
+          <!-- Sección de Referidos -->
+          <div class="card border border-primary bg-primary bg-opacity-5 rounded-4 p-4 mb-4 text-start shadow-sm" style="border-left: 5px solid var(--bs-primary) !important;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <h5 class="fw-bold text-dark mb-1 d-flex align-items-center">
+                  <i class="ri-user-shared-line text-primary me-2 fs-4"></i>Puntos por Referido
+                </h5>
+                <p class="text-secondary small mb-0">Asigne los puntos correspondientes a este turista ingresando su código de referido.</p>
+              </div>
+              <button class="btn btn-primary px-4 py-2.5 rounded-pill fw-bold shadow-sm d-flex align-items-center gap-2"
+                      (click)="abrirModalReferido()">
+                <i class="ri-user-shared-line"></i> Referido Enviado
+              </button>
+            </div>
+          </div>
           <div class="text-center py-4" *ngIf="isLoadingEventos()">
             <div class="spinner-border text-warning" role="status"></div>
             <p class="text-muted mt-2">Cargando eventos...</p>
@@ -572,6 +588,42 @@
     <div class="d-flex gap-2">
       <button class="btn btn-light border w-100 py-2.5 rounded-3 fw-bold" (click)="showAsignarPuntosModal = false">Cancelar</button>
       <button class="btn btn-warning w-100 py-2.5 rounded-3 fw-bold text-dark" (click)="confirmarAsignacionPuntosEvento()">Asignar Puntos</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 5: REFERIDO ENVIADO -->
+<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showReferidoModal">
+  <div class="modal-card bg-white rounded-4 shadow-lg p-4 mx-3" style="max-width: 420px; width: 100%;">
+    <div class="text-center mb-3">
+      <div class="icon-circle bg-primary bg-opacity-10 text-primary mx-auto mb-3">
+        <i class="ri-user-shared-line fs-1"></i>
+      </div>
+      <h4 class="fw-bold text-dark mb-1">Referido Enviado</h4>
+      <p class="text-secondary small">Asigne puntos por el envío de un referido.</p>
+    </div>
+
+    <!-- Info del Turista -->
+    <div class="p-3 bg-light rounded-3 mb-3 border text-start">
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-secondary small">Turista:</span>
+        <span class="fw-bold text-dark">{{ touristName }}</span>
+      </div>
+      <div class="d-flex justify-content-between">
+        <span class="text-secondary small">Código Turista:</span>
+        <span class="fw-semibold text-primary">{{ touristCode.toUpperCase() }}</span>
+      </div>
+    </div>
+
+    <!-- Advertencia de Confirmación -->
+    <div class="alert alert-warning border text-start d-flex align-items-center mb-4 py-2 px-3" style="font-size: 0.82rem;">
+      <i class="ri-error-warning-line fs-4 me-2 text-warning flex-shrink-0"></i>
+      <p class="mb-0 fw-semibold text-dark">¿Confirma que desea asignar los puntos por referido enviado a este turista?</p>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-light border w-100 py-2.5 rounded-3 fw-bold" (click)="showReferidoModal = false">Cancelar</button>
+      <button class="btn btn-primary w-100 py-2.5 rounded-3 fw-bold text-white" (click)="confirmarReferido()">Confirmar</button>
     </div>
   </div>
 </div>

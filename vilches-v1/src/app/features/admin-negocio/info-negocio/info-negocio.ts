@@ -138,6 +138,19 @@ export class InfoNegocioComponent implements OnInit {
             }
           }
 
+          // Estandarizar telefonoText quitando el prefijo +569, +56 o 569 para mostrar solo el número de 8 dígitos en el input
+          let cleanPhone = telefonoText.replace(/\s+/g, '');
+          if (cleanPhone.startsWith('+569')) {
+            cleanPhone = cleanPhone.substring(4);
+          } else if (cleanPhone.startsWith('+56')) {
+            cleanPhone = cleanPhone.substring(3);
+          } else if (cleanPhone.startsWith('569')) {
+            cleanPhone = cleanPhone.substring(3);
+          } else if (cleanPhone.startsWith('9') && cleanPhone.length === 9) {
+            cleanPhone = cleanPhone.substring(1);
+          }
+          telefonoText = cleanPhone;
+
           // Mapear social_media (instagram | facebook)
           let instagramText = '';
           let facebookText = '';
@@ -189,6 +202,13 @@ export class InfoNegocioComponent implements OnInit {
     this.infoNegocio.set({ ...this.formModel });
   }
 
+  onPhoneInput(event: any): void {
+    const val = event.target.value;
+    const clean = val.replace(/\D/g, '').substring(0, 8);
+    this.formModel.telefono = clean;
+    event.target.value = clean;
+  }
+
   guardarPerfil(): void {
     const info = this.formModel;
 
@@ -208,6 +228,12 @@ export class InfoNegocioComponent implements OnInit {
     // Unir referencias geográficas
     const geolocalizaciones = info.referenciasGeograficas.join(', ');
 
+    // Estandarizar el teléfono para enviarlo al backend siempre con +569 y 8 dígitos adicionales
+    let phoneVal = info.telefono ? info.telefono.replace(/\D/g, '') : '';
+    if (phoneVal.length > 0) {
+      phoneVal = '+569' + phoneVal;
+    }
+
     // Construir el payload del backend usando la estructura de objetos
     const payload = {
       category_id: catId,
@@ -221,7 +247,7 @@ export class InfoNegocioComponent implements OnInit {
         physical_address: info.ubicacionFisica || ''
       },
       contact_details: {
-        phone: info.telefono || '',
+        phone: phoneVal,
         email: info.correo || ''
       },
       social_media: {

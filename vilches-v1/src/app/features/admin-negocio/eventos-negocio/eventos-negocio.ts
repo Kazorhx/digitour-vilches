@@ -271,8 +271,24 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       next: (response: any) => {
         console.log('📋 Asistentes cargados:', response);
         const data = response?.data || response;
-        const columns = data?.columns || [];
-        const rows = data?.rows || [];
+        let columns = data?.columns || [];
+        let rows = data?.rows || [];
+        
+        // Robustez: si es un arreglo simple o no tiene columnas definidas, creamos columnas y normalizamos las filas
+        if (columns.length === 0) {
+          const list = Array.isArray(data) ? data : (Array.isArray(data?.data) ? data.data : (data ? [data] : []));
+          columns = [
+            { key: 'tourist_code', label: 'Código Turista' },
+            { key: 'name', label: 'Nombre' },
+            { key: 'email', label: 'Correo' }
+          ];
+          rows = list.map((item: any) => ({
+            ...item,
+            tourist_code: item.tourist_code || item.code || item.codigo || '',
+            name: item.name || item.nickname || item.full_name || 'Turista Registrado',
+            email: item.email || item.correo || ''
+          }));
+        }
         
         this.asistentesColumnas.set(columns);
         this.asistentesFilas.set(rows);

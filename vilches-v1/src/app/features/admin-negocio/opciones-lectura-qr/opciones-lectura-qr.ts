@@ -58,6 +58,8 @@ export class OpcionesLecturaQrComponent implements OnInit {
   showPromoModal: boolean = false;
   showInscribirModal: boolean = false;
   showAsignarPuntosModal: boolean = false;
+  showReferidoModal: boolean = false;
+  referralCodeVal: string = '';
 
   // Temp selections for verification modals
   montoConsumoConfirmar: number = 0;
@@ -87,8 +89,11 @@ export class OpcionesLecturaQrComponent implements OnInit {
 
     // Obtener código de turista desde la ruta /vilches/QR-turista/:codigo
     this.route.paramMap.subscribe(params => {
-      const codigo = params.get('codigo');
+      let codigo = params.get('codigo');
       if (codigo) {
+        if (codigo.startsWith(':')) {
+          codigo = codigo.substring(1);
+        }
         this.touristCode = codigo;
         this.cargarTurista(codigo);
       } else {
@@ -106,17 +111,34 @@ export class OpcionesLecturaQrComponent implements OnInit {
       this.touristId = null;
       return;
     }
+    let cleanCode = codigo.trim();
+    if (cleanCode.startsWith(':')) {
+      cleanCode = cleanCode.substring(1);
+    }
+    if (!cleanCode) {
+      this.touristName = 'Ingrese código';
+      this.touristPoints = 0;
+      this.touristId = null;
+      return;
+    }
     this.cargandoTurista = true;
-    this.api.get<any>(`/tourists/code/${codigo}`).subscribe({
+    this.api.get<any>(`/tourists/by-code/${cleanCode}`).subscribe({
       next: (res: any) => {
         const data = res?.data || res;
         this.touristId = data?.id || null;
         this.touristName = data?.name || data?.nickname || data?.full_name || 'Turista Registrado';
-        this.touristPoints = data?.points !== undefined ? data.points : 1200;
+        this.touristPoints = data?.points !== undefined ? Number(data.points) : 0;
+        
+        // Sincronizar el código con el código devuelto por el backend
+        const canonCode = data?.tourist_code || data?.code;
+        if (canonCode) {
+          this.touristCode = canonCode;
+        }
         this.cargandoTurista = false;
       },
       error: (err) => {
         console.warn('Fallo al obtener turista de API, usando mock local:', err);
+        this.showToast('Código de turista no encontrado. Usando simulación local.', 'info');
         // Fallback a un mock local realista
         const mockTourists: { [key: string]: { id: number, name: string, points: number } } = {
           'VLT-001': { id: 1, name: 'Lucas Vilches', points: 2500 },
@@ -129,10 +151,12 @@ export class OpcionesLecturaQrComponent implements OnInit {
           this.touristId = found.id;
           this.touristName = found.name;
           this.touristPoints = found.points;
+          this.touristCode = codigo.toUpperCase();
         } else {
           this.touristId = 999;
           this.touristName = 'Turista ' + codigo.toUpperCase();
           this.touristPoints = 1000;
+          this.touristCode = codigo;
         }
         this.cargandoTurista = false;
       }
@@ -232,15 +256,16 @@ export class OpcionesLecturaQrComponent implements OnInit {
   }
 
   confirmarConsumoPoints(): void {
+    if (!this.touristId) {
+      this.showToast('Debe buscar un turista válido por código antes de registrar consumo.', 'danger');
+      return;
+    }
     this.showConsumoModal = false;
     const body = {
-      tourist_code: this.touristCode.trim(),
-      amount: this.montoConsumoConfirmar,
-      points: this.puntosConsumoConfirmar,
-      type: 'general'
+      source_amount: this.montoConsumoConfirmar
     };
 
-    this.api.post(`/businesses/${this.idNegocio}/consumptions`, body).subscribe({
+    this.api.post(`/businesses/${this.idNegocio}/tourists/${this.touristId}/assignments/consumption`, body).subscribe({
       next: (res: any) => {
         this.showToast(`Consumo registrado. Se asignaron ${this.puntosConsumoConfirmar} puntos a ${this.touristName}.`, 'success');
         this.touristPoints += this.puntosConsumoConfirmar;
@@ -396,13 +421,13 @@ export class OpcionesLecturaQrComponent implements OnInit {
 
   confirmarInscripcion(): void {
     if (!this.selectedEvento) return;
+    if (!this.touristId) {
+      this.showToast('Debe buscar un turista válido por código antes de inscribirlo.', 'danger');
+      return;
+    }
     this.showInscribirModal = false;
 
-    const body = {
-      tourist_code: this.touristCode.trim()
-    };
-
-    this.api.post(`/businesses/${this.idNegocio}/events/${this.selectedEvento.id}/register-tourist`, body).subscribe({
+    this.api.post(`/businesses/${this.idNegocio}/events/${this.selectedEvento.id}/tourists/${this.touristId}/registrations`, {}).subscribe({
       next: (res: any) => {
         this.showToast(`Turista ${this.touristName} inscrito con éxito en "${this.selectedEvento!.titulo}".`, 'success');
         this.selectedEvento = null;
@@ -423,15 +448,14 @@ export class OpcionesLecturaQrComponent implements OnInit {
 
   confirmarAsignacionPuntosEvento(): void {
     if (!this.selectedEvento) return;
+    if (!this.touristId) {
+      this.showToast('Debe buscar un turista válido por código antes de asignar puntos.', 'danger');
+      return;
+    }
     this.showAsignarPuntosModal = false;
     const puntos = Number(this.selectedEvento.texto3 || 0);
 
-    const body = {
-      tourist_code: this.touristCode.trim(),
-      points: puntos
-    };
-
-    this.api.post(`/businesses/${this.idNegocio}/events/${this.selectedEvento.id}/assign-points`, body).subscribe({
+    this.api.post(`/businesses/${this.idNegocio}/events/${this.selectedEvento.id}/tourists/${this.touristId}/assignments/event-attendance`, {}).subscribe({
       next: (res: any) => {
         this.showToast(`Se asignaron ${puntos} puntos a ${this.touristName} por el evento.`, 'success');
         this.touristPoints += puntos;
@@ -442,6 +466,32 @@ export class OpcionesLecturaQrComponent implements OnInit {
         this.showToast(`Puntos asignados exitosamente a ${this.touristName}: +${puntos} Puntos.`, 'success');
         this.touristPoints += puntos;
         this.selectedEvento = null;
+      }
+    });
+  }
+
+  abrirModalReferido(): void {
+    if (!this.touristId) {
+      this.showToast('Debe buscar un turista válido por código antes de asignar referido.', 'danger');
+      return;
+    }
+    this.showReferidoModal = true;
+  }
+
+  confirmarReferido(): void {
+    this.showReferidoModal = false;
+
+    this.api.post(`/businesses/${this.idNegocio}/tourists/${this.touristId}/assignments/referral-sent`, {}).subscribe({
+      next: (res: any) => {
+        const data = res?.data || res;
+        const puntosAsignados = data?.points_assigned !== undefined ? Number(data.points_assigned) : 50;
+        this.showToast(`Puntos por referido asignados con éxito a ${this.touristName}.`, 'success');
+        this.touristPoints += puntosAsignados;
+      },
+      error: (err: any) => {
+        console.warn('API de Referido falló, simulando éxito en local:', err);
+        this.showToast('Puntos por referido asignados con éxito (local).', 'success');
+        this.touristPoints += 50;
       }
     });
   }
