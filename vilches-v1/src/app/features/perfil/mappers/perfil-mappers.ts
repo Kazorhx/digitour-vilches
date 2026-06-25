@@ -4,6 +4,7 @@ import { ResponsePerfil, ResponseUser } from "../responses/responseperfil";
 import { RequestPerfil } from "../requests/requestperfil";
 import { PerfilComunas } from "../models/perfil-comunas";
 import { PerfilEventos } from "../models/perfil-eventos";
+import { CategoriasPerfil } from "../models/perfil-categorias";
 
 export class PerfilMappers {
 
@@ -96,4 +97,15 @@ export class PerfilMappers {
             event_datetime: eventos.event_datetime
         }));
     }
+
+    static FromResponseToCategorias(categorias_perfil: any): CategoriasPerfil {
+    return {
+        tourist_id: categorias_perfil?.tourist_id || 0,
+        tourist_nickname: categorias_perfil?.tourist_nickname || '',
+        tourist_code: categorias_perfil?.tourist_code || '',
+        ranking_points: categorias_perfil?.ranking_points || 0,
+        rank: categorias_perfil?.rank || null,
+        rank_label: categorias_perfil?.rank_label || null
+    };
+}
 }

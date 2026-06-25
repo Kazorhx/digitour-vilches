@@ -123,7 +123,7 @@ export class NegocioComponent implements OnInit, OnDestroy {
               this.correo = profile.contact_details.email || '';
               
               this.correoUrl = this.correo ? `mailto:${this.correo}` : '';
-              this.telefonoUrl = this.telefono ? `tel:${this.telefono}` : '';
+              this.telefonoUrl = this.telefono ? `${this.telefono}` : '';
             }
 
             // 3. Redirecciones y links de redes sociales de forma directa

@@ -122,3 +122,8 @@
 
     transform: scale(0.98);
 }
+
+img
+{
+  width: 130px;
+}

@@ -94,8 +94,9 @@
                                 {
                                     <div class="modal-animated">
 
-                                        <div class="form-group">
-                                            <label class="form-label" for="exampleInputText1">Número de teléfono</label>
+                                        <label class="form-label" for="exampleInputText1">Número de teléfono</label>
+                                        <div class="form-group input-group">
+                                            <span class="input-group-text" id="basic-addon1">+569</span>
                                             <input type="text" formControlName="phone" class="form-control" [class.is-invalid]="Form_Login.get('phone')?.invalid && Form_Login.get('phone')?.touched" id="exampleInputText1" placeholder="Ingrese el número... ej: +56987654321" required="">
                                             
                                         </div>

@@ -72,13 +72,14 @@
                     <div class="position-relative">
                         <img [src]="promo.main_image_url" class="card-img-top" style="height: 220px; object-fit: cover;">
                         <div class="position-absolute top-0 end-0 p-3">
-                            <span class="badge bg-success px-2 py-1 bg-opacity-90 shadow-sm" style="font-size: 0.8rem;">Puntos necesarios: {{ promo.required_points }}</span>
+                            <span class="badge bg-success px-2 py-1 bg-opacity-90 shadow-sm" style="font-size: 0.8rem; margin-right: 15px;">{{ promo.promotion_type }}</span>
+                            <span class="badge bg-success px-2 py-1 bg-opacity-90 shadow-sm" style="font-size: 0.8rem;">PTS: {{ promo.required_points }}</span>
                         </div>
                     </div>
                     <div class="card-body d-flex flex-column p-3">
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ promo.title }}</h5>
-                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ promo.description | slice:0:200 }}...</p>
-                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ promo.highlight_text | slice:0:200 }}...</p>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ promo.description }}</p>
+                        <p class="card-text flex-grow-1 text-secondary p-3 mb-2 rounded-3" style="background:#f8f9fa; border-left: 4px solid #10b981; font-size: 1rem;">{{ promo.highlight_text }}</p>
                         <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">Cantidad de la promoción: 
                         @if (promo.available_promotions === 0) {
                             ilimitado
@@ -256,7 +257,7 @@
                             <a [href]="instagramUrl" target="_blank" class="text-secondary hover-success"><i class="ri-instagram-fill" style="color: #e1306c"></i></a>
                         }
                         @if (telefonoUrl) {
-                            <a [href]="telefonoUrl" class="text-secondary hover-success"><i class="ri-phone-fill" style="color: #198754;"></i></a>
+                            <a [href]="'https://wa.me/' + telefonoUrl" target="_blank" class="text-secondary hover-success"><i class="ri-whatsapp-fill" style="color: #198754;"></i></a>
                         }
                         @if (correoUrl) {
                             <a [href]="correoUrl" target="_blank" class="text-secondary hover-success"><i class="ri-mail-fill"></i></a>
@@ -269,7 +270,7 @@
         </div>
 
         @if (telefonoUrl) {
-        <a [href]="telefonoUrl" 
+        <a [href]="'https://wa.me/' + telefonoUrl" target="_blank"
         class="position-fixed bottom-0 end-0 mb-4 me-4 d-flex align-items-center justify-content-center rounded-circle shadow-lg text-white" 
         style="background-color: #198754; width: 60px; height: 60px; z-index: 9999; transition: transform 0.2s; font-size: 1.8rem;"
         onmouseover="this.style.transform='scale(1.1)'"
