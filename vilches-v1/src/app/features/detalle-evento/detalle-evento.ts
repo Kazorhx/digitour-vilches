@@ -1,9 +1,9 @@
-import { Component, OnInit, signal, inject } from '@angular/core';
+import { Component, OnInit, signal, inject, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Evento } from '../../core/models/evento.model';
-import { DetalleEventoModel, DetalleEventoOrganizersModel } from './models/detalle_evento.model';
+import { DetalleEventoModel, DetalleEventoOrganizersModel, InscripcionesEventosTuristaModel } from './models/detalle_evento.model';
 import { DetalleTuristaService } from '../organizacion/detalle-turista.service';
 import { DetalleEventoService } from './services/detalle-evento-service';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
@@ -51,7 +51,13 @@ export class DetalleEventoComponent implements OnInit {
   public Error_Message = signal<string>('');
   public capacity_event = signal<number | null>(null);
 
-  tourist = this.authService.getTourist();
+  public Inscripcion_Eventos_Turista = signal<InscripcionesEventosTuristaModel[]>([]);
+  public turistas_inscritos = computed(() =>
+    this.Inscripcion_Eventos_Turista().some(evento => evento.id === this.signal_id_event()
+    )
+  );
+
+  public tourist = this.authService.getTourist();
 
   ngOnInit(): void {
     if (history.state && history.state.source === 'negocio') {
@@ -73,6 +79,13 @@ export class DetalleEventoComponent implements OnInit {
         console.error('Error fetching business for detail view:', err);
       }
     });
+    
+    if (this.tourist())
+    {
+      this.getInscripcionEventosTurista(this.tourist()?.id);
+      console.log(this.tourist()?.id);
+    }
+    
 
     const id_business = Number(this.route.snapshot.paramMap.get('id1'));
     const id_event = Number(this.route.snapshot.paramMap.get('id'));
@@ -149,6 +162,17 @@ export class DetalleEventoComponent implements OnInit {
 
         // console.log(error_post_inscripcion);
       },
+    });
+  }
+  
+  getInscripcionEventosTurista(id_tourist: number): void
+  {
+    this.detalle_evento_service.getInscripcionEventsTourist(id_tourist).subscribe({
+      next: (get_inscripcion_eventos_turista) => {
+        this.Inscripcion_Eventos_Turista.set(get_inscripcion_eventos_turista.data);
+        console.log(this.Inscripcion_Eventos_Turista());
+      },
+      error: (error_get_inscripcion_eventos_turista) => {console.log(error_get_inscripcion_eventos_turista);},
     });
   }
 

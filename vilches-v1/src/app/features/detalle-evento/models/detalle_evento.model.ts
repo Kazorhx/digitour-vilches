@@ -22,3 +22,11 @@ export interface DetalleEventoOrganizersModel
     category_name: string;
     header_image_url: string;
 }
+
+export interface InscripcionesEventosTuristaModel
+{
+    id: number;
+    business_id: number;
+    title: string;
+    description: string;
+}

@@ -1,5 +1,5 @@
-import { DetalleEventoModel } from "../models/detalle_evento.model";
-import { DetalleEventoResponses } from "../responses/detalle-evento-responses";
+import { DetalleEventoModel, InscripcionesEventosTuristaModel } from "../models/detalle_evento.model";
+import { DetalleEventoResponses, ResponsesInscripcionesEventosTurista } from "../responses/detalle-evento-responses";
 
 export class DetalleEventoMappers
 {
@@ -18,5 +18,20 @@ export class DetalleEventoMappers
             capacity: detalle_evento_response.capacity,
             organizers: detalle_evento_response.organizers,
         };
+    }
+
+    static FromResponseToModelInscripcionEventosTurista(responses_inscripciones_eventos_turistas: ResponsesInscripcionesEventosTurista): InscripcionesEventosTuristaModel
+    {
+        return {
+            id: responses_inscripciones_eventos_turistas.id,
+            business_id: responses_inscripciones_eventos_turistas.business_id,
+            title: responses_inscripciones_eventos_turistas.title,
+            description: responses_inscripciones_eventos_turistas.description,
+        };
+    }
+    
+    static FromResponseToModelInscripcionEventosTuristaList(responses_inscripciones_eventos_turistas_list: ResponsesInscripcionesEventosTurista[]): InscripcionesEventosTuristaModel[]
+    {
+        return responses_inscripciones_eventos_turistas_list.map(this.FromResponseToModelInscripcionEventosTurista);
     }
 }

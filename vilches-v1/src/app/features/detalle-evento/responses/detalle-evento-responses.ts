@@ -25,3 +25,13 @@ export interface DetalleEventoOrganizersResponses
     category_name: string;
     header_image_url: string;
 }
+
+export interface ResponsesInscripcionesEventosTurista
+{
+    id: number;
+    business_id: number;
+    title: string;
+    description: string;
+    event_datetime: string;
+    main_image_url: string;
+}

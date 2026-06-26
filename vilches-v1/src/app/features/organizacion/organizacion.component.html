@@ -168,22 +168,22 @@
       {
         <div class="card-body">
           <ul class="nav nav-tabs" id="myTab-1" role="tablist">
-                <li class="nav-item">
-                  <a class="nav-link text-success" id="diamante-tab" data-bs-toggle="tab" href="#diamante" role="tab" aria-controls="diamante" aria-selected="false">Diamante</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link text-success" id="esmeralda-tab" data-bs-toggle="tab" href="#esmeralda" role="tab" aria-controls="esmeralda" aria-selected="false">Esmeralda</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link text-success" id="oro-tab" data-bs-toggle="tab" href="#oro" role="tab" aria-controls="oro" aria-selected="false">Oro</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link text-success" id="plata-tab" data-bs-toggle="tab" href="#plata" role="tab" aria-controls="plata" aria-selected="false">Plata</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link text-success active" id="bronce-tab" data-bs-toggle="tab" href="#bronce" role="tab" aria-controls="bronce" aria-selected="true">Bronce</a>
-                </li>
-            </ul>
+            <li class="nav-item">
+              <a class="nav-link text-success" id="diamante-tab" data-bs-toggle="tab" href="#diamante" role="tab" aria-controls="diamante" aria-selected="false">Diamante</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-success" id="esmeralda-tab" data-bs-toggle="tab" href="#esmeralda" role="tab" aria-controls="esmeralda" aria-selected="false">Esmeralda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-success" id="oro-tab" data-bs-toggle="tab" href="#oro" role="tab" aria-controls="oro" aria-selected="false">Oro</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-success" id="plata-tab" data-bs-toggle="tab" href="#plata" role="tab" aria-controls="plata" aria-selected="false">Plata</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-success active" id="bronce-tab" data-bs-toggle="tab" href="#bronce" role="tab" aria-controls="bronce" aria-selected="true">Bronce</a>
+            </li>
+          </ul>
             <div class="tab-content" id="myTabContent-2">
               <div class="tab-pane fade" id="diamante" role="tabpanel" aria-labelledby="diamante-tab">
                 <ul>
@@ -193,11 +193,11 @@
                     {
                       @for (tourist of tourist_ranking.tourists; track $index)
                       {
-                        <li class="nav-item">
+                        <!-- <li class="nav-item"> -->
                           <h4>
-                            {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }} PTS
+                            <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
                           </h4>
-                        </li>
+                        <!-- </li> -->
                       }
                     }
                   }
@@ -211,11 +211,11 @@
                     {
                       @for (tourist of tourist_ranking.tourists; track $index)
                       {
-                        <li class="nav-item">
+                        <!-- <li class="nav-item"> -->
                           <h4>
-                            {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }} PTS
+                            <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
                           </h4>
-                        </li>
+                        <!-- </li> -->
                       }
                     }
                   }
@@ -229,11 +229,11 @@
                     {
                       @for (tourist of tourist_ranking.tourists; track $index)
                       {
-                        <li class="nav-item">
+                        <!-- <li class="nav-item"> -->
                           <h4>
-                            {{ tourist.position }} {{ tourist.tourist_nickname }} {{ tourist.ranking_points }} PTS
+                            <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
                           </h4>
-                        </li>
+                        <!-- </li> -->
                       }
                     }
                   }
@@ -287,23 +287,23 @@
           <b class="text-primary">{{ Tourist_Raking_Details()?.ranking_points }} PTS</b>
           @if (Tourist_Raking_Details()?.rank_label === 'Bronce')
           {
-            <img src="images/insignias64px/bronce64.png" alt="">
+            <img class="ranking-icon" src="images/insignias64px/bronce64.png" alt="">
           }
           @else if(Tourist_Raking_Details()?.rank_label === 'Plata')
           {
-            <img src="images/insignias64px/plata64.png" alt="">
+            <img class="ranking-icon" src="images/insignias64px/plata64.png" alt="">
           }
           @else if(Tourist_Raking_Details()?.rank_label === 'Oro')
           {
-            <img src="images/insignias64px/oro64.png" alt="">
+            <img class="ranking-icon" src="images/insignias64px/oro64.png" alt="">
           }
           @else if(Tourist_Raking_Details()?.rank_label === 'Esmeralda')
           {
-            <img src="images/insignias64px/esmeralda64.png" alt="">
+            <img class="ranking-icon" src="images/insignias64px/esmeralda64.png" alt="">
           }
           @else if(Tourist_Raking_Details()?.rank_label === 'Diamante')
           {
-            <img src="images/insignias64px/diamante64.png" alt="">
+            <img class="ranking-icon" src="images/insignias64px/diamante64.png" alt="">
           }
           @else
           {
