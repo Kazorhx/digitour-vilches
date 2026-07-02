@@ -170,6 +170,14 @@ export class OrganizacionComponent implements OnInit {
     });
   }
 
+  hasTourists(rank: string): boolean {
+    return this.Tourist_Ranking().some(
+      ranking =>
+        ranking.rank_label === rank &&
+        ranking.tourists.length > 0
+    );
+  }
+
   loadTouristRankingPointsDetails(): void
   {
     this.organizacionService.getTouristRankingDetail(this.Form_Group_Tourist_Ranking.getRawValue()).subscribe({

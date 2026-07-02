@@ -168,112 +168,462 @@
       {
         <div class="card-body">
           <ul class="nav nav-tabs" id="myTab-1" role="tablist">
-            <li class="nav-item">
-              <a class="nav-link text-success" id="diamante-tab" data-bs-toggle="tab" href="#diamante" role="tab" aria-controls="diamante" aria-selected="false">Diamante</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-success" id="esmeralda-tab" data-bs-toggle="tab" href="#esmeralda" role="tab" aria-controls="esmeralda" aria-selected="false">Esmeralda</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-success" id="oro-tab" data-bs-toggle="tab" href="#oro" role="tab" aria-controls="oro" aria-selected="false">Oro</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-success" id="plata-tab" data-bs-toggle="tab" href="#plata" role="tab" aria-controls="plata" aria-selected="false">Plata</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link text-success active" id="bronce-tab" data-bs-toggle="tab" href="#bronce" role="tab" aria-controls="bronce" aria-selected="true">Bronce</a>
-            </li>
+            @if (hasTourists('Diamante') || hasTourists('Esmeralda') || hasTourists('Oro') || hasTourists('Plata'))
+            {
+              <li class="nav-item">
+                <a class="nav-link text-success" id="diamante-tab" data-bs-toggle="tab" href="#diamante" role="tab" aria-controls="diamante" aria-selected="false">Diamante</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-success" id="esmeralda-tab" data-bs-toggle="tab" href="#esmeralda" role="tab" aria-controls="esmeralda" aria-selected="false">Esmeralda</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-success" id="oro-tab" data-bs-toggle="tab" href="#oro" role="tab" aria-controls="oro" aria-selected="false">Oro</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-success" id="plata-tab" data-bs-toggle="tab" href="#plata" role="tab" aria-controls="plata" aria-selected="false">Plata</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-success active" id="bronce-tab" data-bs-toggle="tab" href="#bronce" role="tab" aria-controls="bronce" aria-selected="true">Bronce</a>
+              </li>
+            }
+            @else
+            {
+              <li class="nav-item">
+                <a class="nav-link text-success active" id="bronce-tab" data-bs-toggle="tab" href="#bronce" role="tab" aria-controls="bronce" aria-selected="true">Bronce</a>
+              </li>
+            }
           </ul>
             <div class="tab-content" id="myTabContent-2">
               <div class="tab-pane fade" id="diamante" role="tabpanel" aria-labelledby="diamante-tab">
-                <ul>
-                  @for (tourist_ranking of Tourist_Ranking(); track $index)
-                  {
-                    @if (tourist_ranking.rank_label === 'Diamante')
-                    {
-                      @for (tourist of tourist_ranking.tourists; track $index)
+                <div class="row">
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
-                        <!-- <li class="nav-item"> -->
-                          <h4>
-                            <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
-                          </h4>
-                        <!-- </li> -->
+                        @if (tourist_ranking.rank_label === 'Diamante')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 1 - 1 && $index <= 10 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
                       }
-                    }
-                  }
-                </ul>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
+                      {
+                        @if (tourist_ranking.rank_label === 'Diamante')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 11 - 1 && $index <= 20 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
+                      }
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
+                      {
+                        @if (tourist_ranking.rank_label === 'Diamante')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 21 - 1 && $index <= 30 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
+                      }
+                    </ul>
+                  </div>
+                </div>
+                
               </div>
               <div class="tab-pane fade" id="esmeralda" role="tabpanel" aria-labelledby="esmeralda-tab">
-                <ul>
-                  @for (tourist_ranking of Tourist_Ranking(); track $index)
-                  {
-                    @if (tourist_ranking.rank_label === 'Esmeralda')
-                    {
-                      @for (tourist of tourist_ranking.tourists; track $index)
+                <div class="row">
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
-                        <!-- <li class="nav-item"> -->
-                          <h4>
-                            <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
-                          </h4>
-                        <!-- </li> -->
+                        @if (tourist_ranking.rank_label === 'Esmeralda')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 1 - 1 && $index <= 10 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
                       }
-                    }
-                  }
-                </ul>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
+                      {
+                        @if (tourist_ranking.rank_label === 'Esmeralda')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 11 - 1 && $index <= 20 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
+                      }
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
+                      {
+                        @if (tourist_ranking.rank_label === 'Esmeralda')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 21 - 1 && $index <= 30 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
+                      }
+                    </ul>
+                  </div>
+                </div>
+                
               </div>
               <div class="tab-pane fade" id="oro" role="tabpanel" aria-labelledby="oro-tab">
-                <ul>
-                  @for (tourist_ranking of Tourist_Ranking(); track $index)
-                  {
-                    @if (tourist_ranking.rank_label === 'Oro')
-                    {
-                      @for (tourist of tourist_ranking.tourists; track $index)
+                <div class="row">
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
-                        <!-- <li class="nav-item"> -->
-                          <h4>
-                            <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
-                          </h4>
-                        <!-- </li> -->
+                        @if (tourist_ranking.rank_label === 'Oro')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 1 - 1 && $index <= 10 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
                       }
-                    }
-                  }
-                </ul>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
+                      {
+                        @if (tourist_ranking.rank_label === 'Oro')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 11 - 1 && $index <= 20 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
+                      }
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
+                      {
+                        @if (tourist_ranking.rank_label === 'Oro')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 21 - 1 && $index <= 30 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
+                      }
+                    </ul>
+                  </div>
+                </div>
+                
               </div>
               <div class="tab-pane fade" id="plata" role="tabpanel" aria-labelledby="plata-tab">
-                <ul>
-                  @for (tourist_ranking of Tourist_Ranking(); track $index)
-                  {
-                    @if (tourist_ranking.rank_label === 'Plata')
-                    {
-                      @for (tourist of tourist_ranking.tourists; track $index)
+                <div class="row">
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
-                        <!-- <li class="nav-item"> -->
-                          <h4>
-                            <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                        @if (tourist_ranking.rank_label === 'Plata')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 1 - 1 && $index <= 10 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
                           </h4>
-                        <!-- </li> -->
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                        }
                       }
-                    }
-                  }
-                </ul>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
+                      {
+                        @if (tourist_ranking.rank_label === 'Plata')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 11 - 1 && $index <= 20 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                        }
+                      }
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
+                      {
+                        @if (tourist_ranking.rank_label === 'Plata')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 21 - 1 && $index <= 30 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4>
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                          <h4 class="nav-item text-dark">
+                            tourist <b class="text-primary">30 PTS</b>
+                          </h4>
+                        }
+                      }
+                    </ul>
+                  </div>
+                </div>
+                
               </div>
               <div class="tab-pane fade active show" id="bronce" role="tabpanel" aria-labelledby="bronce-tab">
-                <ul>
-                  @for (tourist_ranking of Tourist_Ranking(); track $index)
-                  {
-                    @if (tourist_ranking.rank_label === 'Bronce')
-                    {
-                      @for (tourist of tourist_ranking.tourists; track $index)
+                <div class="row">
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
-                        <!-- <li class="nav-item"> -->
-                          <h4 class="nav-item text-dark">
-                            <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
-                          </h4>
-                        <!-- </li> -->
+                        @if (tourist_ranking.rank_label === 'Bronce')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 1 - 1 && $index <= 10 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4 class="nav-item text-dark">
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
                       }
-                    }
-                  }
-                </ul>
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
+                      {
+                        @if (tourist_ranking.rank_label === 'Bronce')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 11 - 1 && $index <= 20 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4 class="nav-item text-dark">
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
+                      }
+                    </ul>
+                  </div>
+                  <div class="col-md-4">
+                    <ul class="list-unstyled">
+                      @for (tourist_ranking of Tourist_Ranking(); track $index)
+                      {
+                        @if (tourist_ranking.rank_label === 'Bronce')
+                        {
+                          @for (tourist of tourist_ranking.tourists; track $index)
+                          {
+                            @if ($index >= 21 - 1 && $index <= 30 - 1)
+                            {
+                              <!-- <li class="nav-item"> -->
+                                <h4 class="nav-item text-dark">
+                                  <b class="text-success">{{ tourist.position }}</b> {{ tourist.tourist_nickname }} <b class="text-primary">{{ tourist.ranking_points }} PTS</b>
+                                </h4>
+                              <!-- </li> -->
+                            }
+                          }
+                        }
+                      }
+                    </ul>
+                  </div>
+                </div>
+                
+                
               </div>
             </div>
         </div>
