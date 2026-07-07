@@ -18,7 +18,10 @@
                   <span class="banner-badge badge-eventos">{{ first_event.label }}</span>
                   <h3 class="banner-title">{{ first_event.title }}</h3>
                   <p class="banner-date">{{ first_event.description }}</p>
-                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', first_event.business_id, 'evento', first_event.id]">Ver mas &rarr;</button>
+                  @if (first_event.id && first_event.business_id)
+                  {
+                    <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', first_event.business_id, 'evento', first_event.id]">Ver mas &rarr;</button>
+                  }
                 </div>
               </div>
             }
@@ -76,7 +79,10 @@
                   <span class="banner-badge badge-eventos">{{ events.label }}</span>
                   <h3 class="banner-title">{{ events.title }}</h3>
                   <p class="banner-date">{{ events.description }}</p>
-                  <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', events.business_id, 'evento', events.id]">Ver mas &rarr;</button>
+                  @if (events.id && events.business_id)
+                  {
+                    <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', events.business_id, 'evento', events.id]">Ver mas &rarr;</button>
+                  }
                 </div>
               </div>
             }
