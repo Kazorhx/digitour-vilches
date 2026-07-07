@@ -149,54 +149,63 @@
           </a>
           
         </div>
-        <br>
-        <form [formGroup]="Form_Group_Tourist_Ranking" (ngSubmit)="loadTouristRankingPointsDetails()">
-          <div class="row justify-content-end">
-            <div class="w-25">
-              <div class="input-group">
-                <input type="text" formControlName="tourist_nickname" class="form-control" placeholder="Buscar Nombre de Usuario">
-                <button type="submit" class="btn btn-outline-light"><i type="submit" class="ri-search-line text-success"></i></button>
+        @if (Tourist_Raking_Details() === null)
+        {
+          <div class="card-body border border-1 shadow p-3 mb-4 border-success rounded-3 m-4">
+            <form [formGroup]="Form_Group_Tourist_Ranking" (ngSubmit)="loadTouristRankingPointsDetails()">
+              <div class="row justify-content-end">
+                <div class="w-25">
+                  <div class="input-group">
+                    <input type="text" formControlName="tourist_nickname" class="form-control" placeholder="Buscar Nombre de Usuario">
+                    <button type="submit" class="btn btn-outline-light"><i type="submit" class="ri-search-line text-success"></i></button>
+                  </div>
+                  @if (Error_Message())
+                  {
+                    <p class="text-danger mt-1 mb-0">{{ Error_Message() }}</p>
+                  }
+                </div>
               </div>
-              @if (Error_Message())
-              {
-                <p class="text-danger mt-1 mb-0">{{ Error_Message() }}</p>
-              }
-            </div>
-          </div>
-        </form>
-      @if (Tourist_Raking_Details() === null)
-      {
-        <div class="card-body">
+            </form>
           <ul class="nav nav-tabs" id="myTab-1" role="tablist">
-            @if (hasTourists('Diamante') || hasTourists('Esmeralda') || hasTourists('Oro') || hasTourists('Plata'))
+            @if (hasTourists('Diamante'))
             {
               <li class="nav-item">
                 <a class="nav-link text-success" id="diamante-tab" data-bs-toggle="tab" href="#diamante" role="tab" aria-controls="diamante" aria-selected="false">Diamante</a>
               </li>
+            }
+            @if (hasTourists('Esmeralda'))
+            {
               <li class="nav-item">
                 <a class="nav-link text-success" id="esmeralda-tab" data-bs-toggle="tab" href="#esmeralda" role="tab" aria-controls="esmeralda" aria-selected="false">Esmeralda</a>
               </li>
+            }
+            @if (hasTourists('Oro'))
+            {
               <li class="nav-item">
                 <a class="nav-link text-success" id="oro-tab" data-bs-toggle="tab" href="#oro" role="tab" aria-controls="oro" aria-selected="false">Oro</a>
               </li>
+            }
+            @if (hasTourists('Plata'))
+            {
               <li class="nav-item">
                 <a class="nav-link text-success" id="plata-tab" data-bs-toggle="tab" href="#plata" role="tab" aria-controls="plata" aria-selected="false">Plata</a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link text-success active" id="bronce-tab" data-bs-toggle="tab" href="#bronce" role="tab" aria-controls="bronce" aria-selected="true">Bronce</a>
-              </li>
             }
-            @else
+            @if (hasTourists('Bronce'))
             {
               <li class="nav-item">
                 <a class="nav-link text-success active" id="bronce-tab" data-bs-toggle="tab" href="#bronce" role="tab" aria-controls="bronce" aria-selected="true">Bronce</a>
               </li>
             }
+            @if(!hasTourists('Diamante') && !hasTourists('Esmeralda') && !hasTourists('Oro') && !hasTourists('Plata') && !hasTourists('Bronce'))
+            {
+            }
           </ul>
             <div class="tab-content" id="myTabContent-2">
+              <br>
               <div class="tab-pane fade" id="diamante" role="tabpanel" aria-labelledby="diamante-tab">
                 <div class="row">
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -217,7 +226,7 @@
                       }
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -238,7 +247,7 @@
                       }
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -264,7 +273,7 @@
               </div>
               <div class="tab-pane fade" id="esmeralda" role="tabpanel" aria-labelledby="esmeralda-tab">
                 <div class="row">
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -285,7 +294,7 @@
                       }
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -306,7 +315,7 @@
                       }
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -332,7 +341,7 @@
               </div>
               <div class="tab-pane fade" id="oro" role="tabpanel" aria-labelledby="oro-tab">
                 <div class="row">
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -353,7 +362,7 @@
                       }
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -374,7 +383,7 @@
                       }
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -400,7 +409,7 @@
               </div>
               <div class="tab-pane fade" id="plata" role="tabpanel" aria-labelledby="plata-tab">
                 <div class="row">
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -417,41 +426,11 @@
                               <!-- </li> -->
                             }
                           }
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
                         }
                       }
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -468,41 +447,11 @@
                               <!-- </li> -->
                             }
                           }
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
                         }
                       }
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -519,36 +468,6 @@
                               <!-- </li> -->
                             }
                           }
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
-                          <h4 class="nav-item text-dark">
-                            tourist <b class="text-primary">30 PTS</b>
-                          </h4>
                         }
                       }
                     </ul>
@@ -558,7 +477,7 @@
               </div>
               <div class="tab-pane fade active show" id="bronce" role="tabpanel" aria-labelledby="bronce-tab">
                 <div class="row">
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -579,7 +498,7 @@
                       }
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
@@ -600,7 +519,7 @@
                       }
                     </ul>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-4 text-center">
                     <ul class="list-unstyled">
                       @for (tourist_ranking of Tourist_Ranking(); track $index)
                       {
