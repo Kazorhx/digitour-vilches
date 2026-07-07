@@ -91,21 +91,25 @@ export class PerfilMappers {
     static FromResponseToEventos(eventos_perfil: any): PerfilEventos[] {
         return eventos_perfil.map((eventos: any) => ({
             id: eventos.id,
+            business_id: eventos.business_id,
             title: eventos.title,
             header: eventos.header,
             main_image_url: eventos.main_image_url,
-            event_datetime: eventos.event_datetime
+            event_datetime: eventos.event_datetime,
+            reward_points: eventos.reward_points,
+            capacity: eventos.capacity,
+            is_unlimited_capacity: eventos.is_unlimited_capacity,
         }));
     }
 
     static FromResponseToCategorias(categorias_perfil: any): CategoriasPerfil {
-    return {
-        tourist_id: categorias_perfil?.tourist_id || 0,
-        tourist_nickname: categorias_perfil?.tourist_nickname || '',
-        tourist_code: categorias_perfil?.tourist_code || '',
-        ranking_points: categorias_perfil?.ranking_points || 0,
-        rank: categorias_perfil?.rank || null,
-        rank_label: categorias_perfil?.rank_label || null
-    };
-}
+        return {
+            tourist_id: categorias_perfil?.tourist_id || 0,
+            tourist_nickname: categorias_perfil?.tourist_nickname || '',
+            tourist_code: categorias_perfil?.tourist_code || '',
+            ranking_points: categorias_perfil?.ranking_points || 0,
+            rank: categorias_perfil?.rank || null,
+            rank_label: categorias_perfil?.rank_label || null
+        };
+    }
 }

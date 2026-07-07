@@ -73,13 +73,16 @@ export class NegocioMappers {
     }
 
     static FromResponseToEventos(negocio_eventos: any[]): NegocioEventos[] {
-        return negocio_eventos.map((evento: any) => ({
-            id: evento.id,
-            title: evento.title,
-            header: evento.header,
-            main_image_url: evento.main_image_url,
-            event_datetime: new Date(evento.event_datetime)
+        return negocio_eventos.map((eventos: any) => ({
+            id: eventos.id,
+            business_id: eventos.business_id,
+            title: eventos.title,
+            header: eventos.header,
+            main_image_url: eventos.main_image_url,
+            event_datetime: eventos.event_datetime,
+            reward_points: eventos.reward_points,
+            capacity: eventos.capacity,
+            is_unlimited_capacity: eventos.is_unlimited_capacity,
         }));
     }
-
 }

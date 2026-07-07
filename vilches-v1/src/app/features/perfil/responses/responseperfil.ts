@@ -19,3 +19,9 @@ export interface ResponseUser {
     created_at: string;
     updated_at: string;
 }
+
+export interface CancelarRegistracionResponse {
+  success: boolean;
+  message?: string;
+  code?: number;
+}

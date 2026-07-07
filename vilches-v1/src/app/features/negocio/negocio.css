@@ -2,26 +2,29 @@
     transform: translateY(-5px);
 }
 
-/* Transición horizontal suave para simular la entrada de la nueva foto por la derecha */
-.animate-slide {
-  animation: slideInCustom 0.4s ease-in-out;
-}
-
-@keyframes slideInCustom {
-  from {
-    opacity: 0.75;
-    transform: translateX(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 @media (min-width: 768px) {
   div {
     --title-width: 90%;
     --text-width: 75%; 
     --horario-width: 80%;
+  }
+}
+
+.animate-slide {
+  /* Aumentamos levemente el tiempo a 0.6s para que el ojo humano aprecie el flujo completo */
+  animation: desplazamientoGlobal 0.6s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes desplazamientoGlobal {
+  from {
+    opacity: 0.3;
+    /* Las tres imágenes nacen un poco más a la derecha */
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    /* Las tres se deslizan suavemente juntas hasta su posición original */
+    transform: translateX(0);
   }
 }

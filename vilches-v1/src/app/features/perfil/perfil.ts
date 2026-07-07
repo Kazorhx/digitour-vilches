@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, inject, effect, AfterViewInit } from '@angular/core';
+import { Component, OnInit, signal, inject, effect, AfterViewInit, computed } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { QRCodeComponent } from 'angularx-qrcode';
 import { CommonModule } from '@angular/common';
@@ -12,6 +12,7 @@ import { CategoriasPerfil } from './models/perfil-categorias';
 import { Auth } from '../../core/services/auth';
 import { finalize } from 'rxjs';
 import DataTable from 'datatables.net-bs5';
+import { PerfilEventos } from './models/perfil-eventos';
 
 declare var bootstrap: any;
 
@@ -32,11 +33,10 @@ export class Perfil implements OnInit, AfterViewInit {
 
   private dataTable: any;
 
-
   public perfilUsuario = signal<PerfilUser | null>(null);
   public movimientosTabla = signal<PerfilMovimientos | null>(null);
   public comunas = signal<PerfilComunas[] | null>(null);
-  public eventos = signal<any[]>([]);
+  public eventos = signal<PerfilEventos[]>([]);
   public perfilModel = signal<PerfilModel | null>(null);
   public categorias = signal<CategoriasPerfil | null>(null);
 
@@ -44,9 +44,14 @@ export class Perfil implements OnInit, AfterViewInit {
   public errorMessage = signal<string | null>(null);
   public successMessage = signal<string | null>(null);
 
+  public qrData = computed(() => {
+    const codigoTurista = this.perfilModel()?.user?.code;
 
-  public qrImagenUrl = 'assets/images/qr-default.png';
+    return codigoTurista ? `https://digitour.cl/vilches/QR-turista/${codigoTurista}` : '';
+  });
+
   public formPerfil!: FormGroup;
+  eventoIdSeleccionado: number | null = null;
 
   constructor() {
 
@@ -333,6 +338,66 @@ export class Perfil implements OnInit, AfterViewInit {
         paginate: {
           next: "Siguiente",
           previous: "Anterior"
+        }
+      }
+    });
+  }
+
+  prepararCancelacion(eventId: number): void {
+  this.eventoIdSeleccionado = eventId;
+}
+
+// 2. Método que se ejecuta al presionar "Sí, cancelar" dentro del Modal
+confirmarDesinscripcion(): void {
+  const eventId = this.eventoIdSeleccionado;
+  const touristId = this.perfilModel()?.user?.id;
+
+  if (!eventId) return;
+
+  if (!touristId) {
+    this.errorMessage.set('No se pudo identificar la sesión del usuario.');
+    return;
+  }
+
+  this.isLoading.set(true);
+  this.errorMessage.set(null);
+  this.successMessage.set(null);
+
+  const requestData = {
+    eventId: eventId,
+    touristId: touristId
+  };
+
+  this.perfilService.cancelarInscripcion(requestData)
+    .pipe(finalize(() => {
+      this.isLoading.set(false);
+      this.eventoIdSeleccionado = null; // Reseteamos la selección
+    }))
+    .subscribe({
+      next: (response) => {
+        if (response.success || response.code === 404) {
+          
+          this.eventos.update(eventosActuales => 
+            eventosActuales.filter(ev => ev.id !== eventId)
+          );
+          
+          this.successMessage.set('Inscripción cancelada con éxito.');
+          setTimeout(() => this.successMessage.set(null), 3000);
+          
+        } else {
+          this.errorMessage.set(response.message || 'No se pudo procesar la cancelación.');
+        }
+      },
+      error: (err) => {
+        if (err.status === 404 && err.error?.message?.includes('no está inscrito')) {
+          this.eventos.update(eventosActuales => 
+            eventosActuales.filter(ev => ev.id !== eventId)
+          );
+          this.successMessage.set('El evento ya había sido cancelado.');
+          setTimeout(() => this.successMessage.set(null), 3000);
+        } else {
+          console.error("Error al desinscribir:", err);
+          this.errorMessage.set('Ocurrió un problema al comunicar la cancelación.');
         }
       }
     });

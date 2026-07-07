@@ -8,15 +8,20 @@ import { PerfilComunas } from "../models/perfil-comunas";
 import { PerfilMappers } from "../mappers/perfil-mappers";
 import { ResponsePerfil } from "../responses/responseperfil";
 import { map } from "rxjs/operators";
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { PerfilEventos } from "../models/perfil-eventos";
 import { RequestCambioContrasena } from "../requests/requestperfil";
 import { CategoriasPerfil } from "../models/perfil-categorias";
+import { CancelarRegistracionRequest } from "../requests/requestregistro";
+import { CancelarRegistracionResponse } from "../responses/responseperfil";
+import { EventRegistrationMapper } from "../mappers/registro-mappers";
 
 
 @Injectable({
     providedIn: 'root',
 })
 export class PerfilService {
+    private http = inject(HttpClient);
     private api = inject(Api);
     private readonly Base_Path = '/me/tourist/';
     private readonly Path_Toutist = '/tourists';
@@ -80,12 +85,28 @@ export class PerfilService {
     }
 
     getCategoriasPerfil(id: number): Observable<ResponsesBase<CategoriasPerfil>> {
-    return this.api.get<ResponsesBase<any>>(`${this.Path_Toutist}/${id}/rank`)
-        .pipe(
-            map(get_categorias => ({
-                ...get_categorias, 
-                data: PerfilMappers.FromResponseToCategorias(get_categorias.data)
-            }))
+        return this.api.get<ResponsesBase<any>>(`${this.Path_Toutist}/${id}/rank`)
+            .pipe(
+                map(get_categorias => ({
+                    ...get_categorias, 
+                    data: PerfilMappers.FromResponseToCategorias(get_categorias.data)
+                }))
+            );
+    }
+
+    cancelarInscripcion(request: CancelarRegistracionRequest): Observable<CancelarRegistracionResponse> {
+        const url = `https://service.digitour.cl/obi/api/v1/events/${request.eventId}/tourists/${request.touristId}/registration`;
+
+        const token = localStorage.getItem('token');
+
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'Authorization': `Bearer ${token}`
+        });
+        
+        return this.http.delete<any>(url).pipe(
+            map(response => EventRegistrationMapper.fromResponse(response))
         );
-}
+    }
 }
