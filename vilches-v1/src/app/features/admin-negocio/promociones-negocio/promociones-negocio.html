@@ -1,16 +1,46 @@
 <div class="container pb-5" style="margin-top: 30px;">
-  <div class="row">
-    <!-- Cabecera transparente armónica -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <div>
-        <h3 class="fw-bold text-dark"><i class="ri-price-tag-3-line text-primary me-2"></i>Promociones Activas</h3>
-        <p class="text-secondary mb-0">Gestiona descuentos y beneficios para incentivar ventas en tu vitrina</p>
+  <!-- Cabecera transparente armónica -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold text-dark"><i class="ri-price-tag-3-line text-primary me-2"></i>Promociones Activas</h3>
+      <p class="text-secondary mb-0">Gestiona descuentos y beneficios para incentivar ventas en tu vitrina</p>
+    </div>
+    <div>
+      <button class="btn btn-primary px-4 py-2" (click)="abrirModalCrear()"><i class="ri-add-line me-1"></i>Crear promoción</button>
+    </div>
+  </div>
+
+  <!-- Nota explicativa sutil y elegante (alineación de tipos) -->
+  <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-white" style="border: 1px solid rgba(0,0,0,0.06) !important;">
+    <div class="d-flex gap-3 align-items-start" style="font-size: 0.88rem;">
+      <div class="text-primary mt-0.5">
+        <i class="ri-information-line fs-5"></i>
       </div>
-      <div>
-        <button class="btn btn-primary px-4 py-2" (click)="abrirModalCrear()"><i class="ri-add-line me-1"></i>Crear promoción</button>
+      <div class="w-100">
+        <!-- Flexible -->
+        <div class="d-flex align-items-center mb-2 flex-wrap flex-sm-nowrap">
+          <div style="min-width: 110px;" class="me-3">
+            <span class="badge rounded-pill d-inline-block text-center w-100" style="background:#f3e8ff;color:#6b21a8; font-size: 0.75rem; padding: 0.35em 0.75em;">
+              <i class="ri-gift-line me-1"></i>Flexible
+            </span>
+          </div>
+          <span class="text-secondary">Es directamente un regalo a cambio de los puntos.</span>
+        </div>
+        
+        <!-- Descuento -->
+        <div class="d-flex align-items-center flex-wrap flex-sm-nowrap">
+          <div style="min-width: 110px;" class="me-3">
+            <span class="badge rounded-pill d-inline-block text-center w-100" style="background:#dcfce7;color:#15803d; font-size: 0.75rem; padding: 0.35em 0.75em;">
+              <i class="ri-price-tag-3-line me-1"></i>Descuento
+            </span>
+          </div>
+          <span class="text-secondary">Es un descuento a cambio de los puntos requeridos.</span>
+        </div>
       </div>
     </div>
+  </div>
 
+  <div class="row">
     @if (isLoading() && listaPromociones().length === 0) {
       <div class="col-12 text-center py-5">
         <div class="spinner-border text-primary" role="status">
@@ -61,8 +91,6 @@
               <h5 class="fw-bold mt-2 mb-1">{{ promo.titulo }}</h5>
               <p class="text-secondary mb-3 text-truncate" style="font-size: 0.9rem; line-height: 1.5; min-height: 40px;" title="{{ promo.texto1 }}">{{ promo.texto1 }}</p>
 
-
-
               <div class="p-3 mb-2 rounded-3" style="background:#f8f9fa; border-left: 4px solid #10b981;" *ngIf="promo.texto2">
                 <p class="text-dark mb-0 fw-medium" style="font-size: 0.85rem;">{{ promo.texto2 }}</p>
               </div>
@@ -80,7 +108,6 @@
         </div>
       }
     }
-
   </div>
 </div>
 
