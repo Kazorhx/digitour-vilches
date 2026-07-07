@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { Router, NavigationStart } from '@angular/router';
 import { Api } from './api';
 import { Observable } from 'rxjs';
 import { APIAuthResponseBase, APIAuthTouristResponseBase, AdminAutenticated, ForgotPassword } from '../models/auth.model';
@@ -15,6 +16,24 @@ import { map } from 'rxjs/operators';
 export class Auth {
   
   private api = inject(Api);
+  private router = inject(Router);
+
+  constructor() {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) {
+        const redirectUrl = localStorage.getItem('redirectAfterLogin');
+        if (redirectUrl && (event.url.includes('admin-negocio/panel-control') || event.url.includes('admin-zona/home'))) {
+          const user = this.getUser()();
+          const token = this.getToken();
+          const isAdmin = !!(token && user && (user.role_id === 1 || user.role_id === 2));
+          if (isAdmin) {
+            localStorage.removeItem('redirectAfterLogin');
+            this.router.navigateByUrl(redirectUrl);
+          }
+        }
+      }
+    });
+  }
 
   private Base_Autenticated = '/me/user';
   private Base_Register = '/register-tourist';

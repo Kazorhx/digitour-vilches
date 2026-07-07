@@ -85,6 +85,17 @@ export class OpcionesLecturaQrComponent implements OnInit {
 
   ngOnInit(): void {
     const user = this.auth.getUser()();
+    const token = this.auth.getToken();
+    const isAdmin = !!(token && user && (user.role_id === 1 || user.role_id === 2));
+
+    if (!isAdmin) {
+      // Guardar la URL actual
+      localStorage.setItem('redirectAfterLogin', this.router.url);
+      // Redirigir al dashboard principal (donde está el modal de inicio de sesión)
+      this.router.navigate(['/vilches/organizacion']);
+      return;
+    }
+
     this.idNegocio = user?.business?.id || user?.business_id || 1;
 
     // Obtener código de turista desde la ruta /vilches/QR-turista/:codigo
