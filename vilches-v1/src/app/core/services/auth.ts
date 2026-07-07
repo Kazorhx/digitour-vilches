@@ -21,13 +21,13 @@ export class Auth {
   constructor() {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationStart) {
-        const redirectUrl = localStorage.getItem('redirectAfterLogin');
+        const redirectUrl = sessionStorage.getItem('redirectAfterLogin');
         if (redirectUrl && (event.url.includes('admin-negocio/panel-control') || event.url.includes('admin-zona/home'))) {
           const user = this.getUser()();
           const token = this.getToken();
           const isAdmin = !!(token && user && (user.role_id === 1 || user.role_id === 2));
           if (isAdmin) {
-            localStorage.removeItem('redirectAfterLogin');
+            sessionStorage.removeItem('redirectAfterLogin');
             this.router.navigateByUrl(redirectUrl);
           }
         }

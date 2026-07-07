@@ -51,6 +51,7 @@ export const routes: Routes = [
             { path: 'vilches/cambio-contrasena-turista', component: CambioContrasena },
             { path: 'vilches/cambio-contrasena-admin', component: CambioContrasenaAdminNegocio },
             { path: 'vilches/registro-admin-negocio', component: RegisterAdmin },
+            { path: 'vilches/qr-turista/:codigo', component: OpcionesLecturaQrComponent },
             { path: 'vilches/QR-turista/:codigo', component: OpcionesLecturaQrComponent },
         ]
     },
