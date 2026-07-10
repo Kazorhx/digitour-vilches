@@ -16,6 +16,14 @@ export class PerfilMappers {
             return String(val).trim();
         };
 
+        let phoneValue = limpiarCampo(userSource?.phone);
+        
+        if (phoneValue.startsWith('+569')) {
+            phoneValue = phoneValue.substring(4);
+        } else if (phoneValue.startsWith('569')) {
+            phoneValue = phoneValue.substring(3);
+        }
+
         const mappedUser: PerfilUser = {
             id: userSource?.id || 0,
             nickname: userSource?.nickname || '',
@@ -25,7 +33,7 @@ export class PerfilMappers {
             created_at: userSource?.created_at || '',
             updated_at: userSource?.updated_at || '',
             
-            phone: limpiarCampo(userSource?.phone),
+            phone: phoneValue,
             birth_year: limpiarCampo(userSource?.birth_year),
             gender: limpiarCampo(userSource?.gender),
             
@@ -48,6 +56,18 @@ export class PerfilMappers {
                             model.user.commune.id !== null && 
                             Number(model.user.commune.id) > 0;
 
+        let finalPhone = null;
+        if (model.user.phone && model.user.phone.trim() !== '') {
+            const phoneClean = model.user.phone.trim();
+            if (phoneClean.startsWith('569')) {
+                finalPhone = phoneClean;
+            } else if (phoneClean.startsWith('+569')) {
+                finalPhone = phoneClean.replace('+', '');
+            } else {
+                finalPhone = `569${phoneClean}`;
+            }
+        }
+
         const request: RequestPerfil = {
             id: model.user.id,
             nickname: model.user.nickname,
@@ -55,7 +75,7 @@ export class PerfilMappers {
             code: model.user.code,
             points: String(model.user.points || '0'),
             
-            phone: (model.user.phone && model.user.phone.trim() !== '') ? String(model.user.phone).trim() : null,
+            phone: finalPhone,
             birth_year: (model.user.birth_year && String(model.user.birth_year).trim() !== '') ? String(model.user.birth_year).trim() : null,
             gender: (model.user.gender && model.user.gender.trim() !== '') ? model.user.gender.trim() : null,
             
