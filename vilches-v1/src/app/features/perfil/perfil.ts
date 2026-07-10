@@ -47,7 +47,7 @@ export class Perfil implements OnInit, AfterViewInit {
   public qrData = computed(() => {
     const codigoTurista = this.perfilModel()?.user?.code;
 
-    return codigoTurista ? `https://digitour.cl/vilches/QR-turista/${codigoTurista}` : '';
+    return codigoTurista ? `https://digitour.cl/vilches/qr-turista/${codigoTurista}` : '';
   });
 
   public formPerfil!: FormGroup;

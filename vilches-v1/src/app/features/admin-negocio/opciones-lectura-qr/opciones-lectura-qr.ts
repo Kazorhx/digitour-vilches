@@ -84,13 +84,21 @@ export class OpcionesLecturaQrComponent implements OnInit {
   toastType: 'success' | 'danger' | 'info' = 'success';
 
   ngOnInit(): void {
+    // Redirigir a minúsculas si la URL viene con 'QR-turista' para estandarización
+    const currentUrl = this.router.url;
+    if (currentUrl.includes('/vilches/QR-turista/')) {
+      const lowerUrl = currentUrl.replace('/vilches/QR-turista/', '/vilches/qr-turista/');
+      this.router.navigateByUrl(lowerUrl, { replaceUrl: true });
+      return;
+    }
+
     const user = this.auth.getUser()();
     const token = this.auth.getToken();
     const isAdmin = !!(token && user && (user.role_id === 1 || user.role_id === 2));
 
     if (!isAdmin) {
-      // Guardar la URL actual
-      localStorage.setItem('redirectAfterLogin', this.router.url);
+      // Guardar la URL actual en el almacenamiento de sesión de la pestaña actual
+      sessionStorage.setItem('redirectAfterLogin', this.router.url);
       // Redirigir al dashboard principal (donde está el modal de inicio de sesión)
       this.router.navigate(['/vilches/organizacion']);
       return;
@@ -98,7 +106,7 @@ export class OpcionesLecturaQrComponent implements OnInit {
 
     this.idNegocio = user?.business?.id || user?.business_id || 1;
 
-    // Obtener código de turista desde la ruta /vilches/QR-turista/:codigo
+    // Obtener código de turista desde la ruta /vilches/qr-turista/:codigo
     this.route.paramMap.subscribe(params => {
       let codigo = params.get('codigo');
       if (codigo) {
