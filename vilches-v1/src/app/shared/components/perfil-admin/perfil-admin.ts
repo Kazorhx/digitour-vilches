@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 import { AdminZoneService } from '../../../features/adminzone/services/admin-zone-service';
 import { Auth } from '../../../core/services/auth';
 import { Inject, inject } from '@angular/core';
@@ -29,6 +29,7 @@ export class PerfilAdmin {
 
   public user_login = signal<AdminAutenticated | null>(null);
   public user_login_id = signal<number>(0);
+  public email_user = signal<string>('');
 
   Form_Group_Perfil_Admin!: FormGroup;
 
@@ -38,7 +39,6 @@ export class PerfilAdmin {
 
   ngOnInit(): void
   {
-    
     this.Form_Group_Perfil_Admin = this.Form_Builder_Admin_Zone.group({
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
@@ -53,6 +53,8 @@ export class PerfilAdmin {
       email: this.user_login()?.user.email,
       phone: this.user_login()?.user.phone,
     });
+
+    this.email_user.set(this.user_login()?.user.email!);
 
     // this.authService.getUserAutenticated(this.user.id).subscribe({
     //   next: (get_user_login) => {
@@ -116,6 +118,8 @@ export class PerfilAdmin {
             phone: put_perfil_admin.data.phone,
           };
 
+          this.email_user.set(put_perfil_admin.data.email);
+
           this.authService.setUser(updated_user);
 
           this.Form_Group_Perfil_Admin.get('name')?.disable();
@@ -158,31 +162,32 @@ export class PerfilAdmin {
   }
 
   enviarCorreoRecuperacion(): void {
-      const email = this.user_login()?.user.email;
-      
-      if (!email) {
-        this.Error_Message.set('No se encontró un correo electrónico válido.');
-        return;
-      }
-  
-      this.isLoading.set(false);
-      this.Error_Message.set('');
-      this.Success_Message.set('');
-  
-      this.Admin_Zone_Service.forgotPasswordAdmin({email : email}).subscribe({
-        next: (response) => {
-          console.log(response);
-          if (response.success) {
-            this.Success_Message.set(`¡Se ha enviado el correo de recuperación exitosamente a ${email}!`);
-            setTimeout(() => this.Success_Message.set(''), 4000);
-          } else {
-            this.Error_Message.set('Hubo un problema al procesar la solicitud en el servidor.');
-          }
-        },
-        error: (err) => {
-          console.error("Error al solicitar recuperación de contraseña:", err);
-          this.Error_Message.set('No se pudo enviar el correo. Por favor, inténtelo más tarde.');
-        }
-      });
+    // console.log(this.user_login()?.user.email)
+    // const email = this.user_login()?.user.email;
+    
+    if (!this.email_user()) {
+      this.Error_Message.set('No se encontró un correo electrónico válido.');
+      return;
     }
+
+    this.isLoading.set(false);
+    this.Error_Message.set('');
+    this.Success_Message.set('');
+
+    this.Admin_Zone_Service.forgotPasswordAdmin({email: this.email_user()}).subscribe({
+      next: (response) => {
+        console.log(response);
+        if (response.success) {
+          this.Success_Message.set(`¡Se ha enviado el correo de recuperación exitosamente a ${this.email_user()}!`);
+          setTimeout(() => this.Success_Message.set(''), 4000);
+        } else {
+          this.Error_Message.set('Hubo un problema al procesar la solicitud en el servidor.');
+        }
+      },
+      error: (err) => {
+        console.error("Error al solicitar recuperación de contraseña:", err);
+        this.Error_Message.set('No se pudo enviar el correo. Por favor, inténtelo más tarde.');
+      }
+    });
+  }
 }
