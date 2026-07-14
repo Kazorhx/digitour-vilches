@@ -5,6 +5,8 @@ import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { AdminAutenticated } from '../../../core/models/auth.model';
 import { ActivatedRoute } from '@angular/router';
+import { PerfilService } from '../../../features/perfil/services/perfil-services';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-perfil-admin',
@@ -20,6 +22,7 @@ export class PerfilAdmin {
   private Form_Builder_Admin_Zone = inject(FormBuilder);
   private authService = inject(Auth);
   private Activated_Route = inject(ActivatedRoute);
+  private perfilService = inject(PerfilService);
   
   // public user: any;
   public user = this.authService.getUser();
@@ -29,7 +32,8 @@ export class PerfilAdmin {
 
   Form_Group_Perfil_Admin!: FormGroup;
 
-  Success_Message = '';
+  public isLoading = signal<boolean>(true);
+  Success_Message = signal<string>('');
   Error_Message = signal<string>('');
 
   ngOnInit(): void
@@ -91,10 +95,10 @@ export class PerfilAdmin {
           console.log(put_perfil_admin);
           // console.log(this.user_login_id());
 
-          this.Success_Message = put_perfil_admin.message;
+          this.Success_Message.set(put_perfil_admin.message);
           
           setTimeout(() => {
-            this.Success_Message = '';
+            this.Success_Message.set('');
           }, 3000);
 
           this.Form_Group_Perfil_Admin.patchValue({
@@ -152,4 +156,33 @@ export class PerfilAdmin {
 
     this.ngOnInit();
   }
+
+  enviarCorreoRecuperacion(): void {
+      const email = this.user_login()?.user.email;
+      
+      if (!email) {
+        this.Error_Message.set('No se encontró un correo electrónico válido.');
+        return;
+      }
+  
+      this.isLoading.set(false);
+      this.Error_Message.set('');
+      this.Success_Message.set('');
+  
+      this.Admin_Zone_Service.forgotPasswordAdmin({email : email}).subscribe({
+        next: (response) => {
+          console.log(response);
+          if (response.success) {
+            this.Success_Message.set(`¡Se ha enviado el correo de recuperación exitosamente a ${email}!`);
+            setTimeout(() => this.Success_Message.set(''), 4000);
+          } else {
+            this.Error_Message.set('Hubo un problema al procesar la solicitud en el servidor.');
+          }
+        },
+        error: (err) => {
+          console.error("Error al solicitar recuperación de contraseña:", err);
+          this.Error_Message.set('No se pudo enviar el correo. Por favor, inténtelo más tarde.');
+        }
+      });
+    }
 }

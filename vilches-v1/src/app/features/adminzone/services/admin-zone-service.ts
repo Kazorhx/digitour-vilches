@@ -8,6 +8,7 @@ import { ResponsesBase } from '../../../core/responses/responses-base';
 import { ResponseAdminBusiness, ResponseRows, ResponsesRegisterAdminBusiness, ResponseRowsDetails, ResponsesStatuses } from '../responses/responseadminbusiness';
 import { ResponseUserAutenticated } from '../../../core/responses/auth-responses';
 import { RequestsRegisterAdminBusiness } from '../requests/requests-admin-business';
+import { RequestAdminZone } from '../requests/requestadminzone';
 import { map } from 'rxjs/operators';
 
 @Injectable({
@@ -96,6 +97,11 @@ export class AdminZoneService {
         })
       )
     );
+  }
+
+  forgotPasswordAdmin(admin_zone_perfil_request: RequestAdminZone): Observable<ResponsesBase<null>>
+  {
+    return this.api.post<ResponsesBase<null>>(`${this.Base_Path}/forgot-password`, admin_zone_perfil_request);
   }
 
 }
