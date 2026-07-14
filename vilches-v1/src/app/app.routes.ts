@@ -31,6 +31,7 @@ import { CambioContrasena } from './features/cambio-contrasena/cambio-contrasena
 import { CambioContrasenaAdminNegocio } from './features/admin-negocio/cambio-contrasena-admin-negocio/cambio-contrasena-admin-negocio';
 import { OpcionesLecturaQrComponent } from './features/admin-negocio/opciones-lectura-qr/opciones-lectura-qr';
 import { ConsumoQrComponent } from './features/admin-negocio/consumo-qr/consumo-qr';
+import { PerfilNegocioComponent } from './features/admin-negocio/perfil-negocio/perfil-negocio';
 
 export const routes: Routes = [
     {
@@ -85,6 +86,7 @@ export const routes: Routes = [
             { path: 'promociones', component: PromocionesNegocioComponent, data: { breadcrumb: 'Promociones' } },
             { path: 'packs', component: PacksNegocioComponent, data: { breadcrumb: 'Packs' } },
             { path: 'servicios', component: ServiciosNegocioComponent, data: { breadcrumb: 'Servicios' } },
+            { path: 'perfil', component: PerfilNegocioComponent, resolve: { userlogin: Perfil_Admin_Zone }, data: { breadcrumb: 'Perfil' } },
         ]
     },
 ];

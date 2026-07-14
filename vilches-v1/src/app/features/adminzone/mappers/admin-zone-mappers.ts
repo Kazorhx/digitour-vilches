@@ -58,13 +58,19 @@ export class AdminZoneMappers
         };
     }
     
-    static FromModelToRequestPerfilAdmin(model_perfil_admin_autenticated: Partial<UserDataAutenticated>): Partial<RequestPerfilAdminZona>
+    static FromModelToRequestPerfilAdmin(model_perfil_admin_autenticated: Partial<UserDataAutenticated> & { password?: string }): Partial<RequestPerfilAdminZona>
     {
-        return {
+        const request: Partial<RequestPerfilAdminZona> = {
             name: model_perfil_admin_autenticated.name,
             email: model_perfil_admin_autenticated.email,
             phone: model_perfil_admin_autenticated.phone,
         };
+
+        if (model_perfil_admin_autenticated.password) {
+            request.password = model_perfil_admin_autenticated.password;
+        }
+
+        return request;
     }
 
     static FromModelToRequestEditAdminBusiness(model_edit_admin_business: Partial<RowsDetails>): Partial<RequestsEditAdminBusiness>
