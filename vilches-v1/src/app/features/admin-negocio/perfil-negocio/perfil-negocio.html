@@ -101,21 +101,13 @@
                                 </div>
                             </div>
 
-                            <!-- Contraseña -->
-                            <div class="col-12">
-                                <label class="custom-label">Nueva Contraseña</label>
-                                <div class="input-group">
-                                    <span class="input-group-text custom-addon"><i class="ri-lock-line"></i></span>
-                                    <input type="password" formControlName="password" class="form-control custom-input with-addon"
-                                           [class.is-invalid]="Form_Group_Perfil.get('password')?.invalid && Form_Group_Perfil.get('password')?.touched"
-                                           placeholder="••••••••">
-                                </div>
-                                <div class="form-text text-muted mt-2">
-                                    <i class="ri-information-line me-1"></i>Dejar en blanco si no se desea modificar la contraseña actual.
-                                </div>
-                                <div *ngIf="Form_Group_Perfil.get('password')?.invalid && Form_Group_Perfil.get('password')?.touched" class="text-danger small mt-1">
-                                    La contraseña debe tener al menos 6 caracteres.
-                                </div>
+                            <!-- Cambiar contraseña (enlace) -->
+                            <div class="col-12 text-center mt-3" *ngIf="!modo_edit">
+                                <span class="text-secondary" style="font-size: 0.95rem;">
+                                    ¿Quieres cambiar tu contraseña? Has click
+                                    <a href="#" style="color: #00B4D8; text-decoration: none; font-weight: bold;" data-bs-toggle="modal"
+                                       data-bs-target="#changeModal">aquí</a>
+                                </span>
                             </div>
 
                             <!-- Botones de Acción de Envío (solo en modo edición) -->
@@ -130,6 +122,41 @@
                                 </button>
                             </div>
                         </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cambiar Contraseña -->
+    <div class="modal fade" id="changeModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered p-3">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header border-0 text-white p-4" style="background-color: #00B4D8;">
+                    <h5 class="modal-title fw-bold">
+                        <i class="ri-lock-password-line me-2"></i>Cambiar Contraseña
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" [disabled]="isLoading()"></button>
+                </div>
+                <div class="modal-body p-4 text-center">
+                    <p class="text-secondary mb-4" style="font-size: 1.1rem;">
+                        Para cambiar su contraseña, le enviaremos un correo electrónico con un pequeño formulario que deberá
+                        completar.
+                    </p>
+                    <form>
+                        <button type="button" class="btn w-100 py-2 rounded-pill fw-bold text-white shadow-sm d-flex align-items-center justify-content-center"
+                                style="background-color: #00B4D8; font-size: 1.2rem;" 
+                                (click)="enviarCorreoRecuperacion()"
+                                data-bs-dismiss="modal"
+                                [disabled]="isLoading()">
+                            
+                            @if (isLoading()) {
+                                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                Enviando...
+                            } @else {
+                                Enviar mail
+                            }
+                        </button>
                     </form>
                 </div>
             </div>

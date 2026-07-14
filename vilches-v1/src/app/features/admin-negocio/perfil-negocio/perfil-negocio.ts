@@ -5,6 +5,8 @@ import { ActivatedRoute } from '@angular/router';
 import { AdminZoneService } from '../../adminzone/services/admin-zone-service';
 import { Auth } from '../../../core/services/auth';
 import { AdminAutenticated, UserDataAutenticated } from '../../../core/models/auth.model';
+import { PerfilService } from '../../perfil/services/perfil-services';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-perfil-negocio',
@@ -20,9 +22,11 @@ export class PerfilNegocioComponent implements OnInit {
   private fb = inject(FormBuilder);
   private authService = inject(Auth);
   private route = inject(ActivatedRoute);
+  private perfilService = inject(PerfilService);
 
   public user = this.authService.getUser();
   public user_login = signal<AdminAutenticated | null>(null);
+  public isLoading = signal<boolean>(false);
 
   Form_Group_Perfil!: FormGroup;
 
@@ -33,8 +37,7 @@ export class PerfilNegocioComponent implements OnInit {
     this.Form_Group_Perfil = this.fb.group({
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      phone: ['', Validators.required],
-      password: ['', [Validators.minLength(6)]]
+      phone: ['', Validators.required]
     });
 
     const get_user_login = this.route.snapshot.data['userlogin'];
@@ -50,8 +53,7 @@ export class PerfilNegocioComponent implements OnInit {
     this.Form_Group_Perfil.patchValue({
       name: this.user_login()?.user.name,
       email: this.user_login()?.user.email,
-      phone: this.user_login()?.user.phone,
-      password: ''
+      phone: this.user_login()?.user.phone
     });
   }
 
@@ -59,14 +61,12 @@ export class PerfilNegocioComponent implements OnInit {
     this.Form_Group_Perfil.get('name')?.disable();
     this.Form_Group_Perfil.get('email')?.disable();
     this.Form_Group_Perfil.get('phone')?.disable();
-    this.Form_Group_Perfil.get('password')?.disable();
   }
 
   private enableFormFields(): void {
     this.Form_Group_Perfil.get('name')?.enable();
     this.Form_Group_Perfil.get('email')?.enable();
     this.Form_Group_Perfil.get('phone')?.enable();
-    this.Form_Group_Perfil.get('password')?.enable();
   }
 
   LoadForm(): void {
@@ -78,6 +78,41 @@ export class PerfilNegocioComponent implements OnInit {
     this.modo_edit = false;
     this.disableFormFields();
     this.resetFormValues();
+  }
+
+  enviarCorreoRecuperacion(): void {
+    const email = this.user_login()?.user.email;
+    
+    if (!email) {
+      this.Error_Message.set('No se encontró un correo electrónico válido.');
+      setTimeout(() => this.Error_Message.set(''), 3000);
+      return;
+    }
+
+    this.isLoading.set(true);
+    this.Error_Message.set('');
+    this.Success_Message.set('');
+
+    this.perfilService.CambioContrasena(email)
+      .pipe(
+        finalize(() => this.isLoading.set(false))
+      )
+      .subscribe({
+        next: (response) => {
+          if (response.success) {
+            this.Success_Message.set(`¡Se ha enviado el correo de recuperación exitosamente a ${email}!`);
+            setTimeout(() => this.Success_Message.set(''), 4000);
+          } else {
+            this.Error_Message.set('Hubo un problema al procesar la solicitud en el servidor.');
+            setTimeout(() => this.Error_Message.set(''), 3000);
+          }
+        },
+        error: (err) => {
+          console.error("Error al solicitar recuperación de contraseña:", err);
+          this.Error_Message.set('No se pudo enviar el correo. Por favor, inténtelo más tarde.');
+          setTimeout(() => this.Error_Message.set(''), 3000);
+        }
+      });
   }
 
   Edit(): void {
@@ -92,10 +127,6 @@ export class PerfilNegocioComponent implements OnInit {
       email: this.Form_Group_Perfil.value.email,
       phone: this.Form_Group_Perfil.value.phone
     };
-
-    if (this.Form_Group_Perfil.value.password && this.Form_Group_Perfil.value.password.trim() !== '') {
-      payload.password = this.Form_Group_Perfil.value.password;
-    }
 
     const userId = this.user()?.id;
 
