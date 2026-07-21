@@ -6,12 +6,13 @@ import { OrganizacionService } from './organizacion.service';
 import { BannerComponent } from './components/banner/banner';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 import { CartelVilchesService } from '../adminzone/services/cartel-vilches-service';
-import { CartelVilchesModel } from '../adminzone/models/cartel-vilches.model';
+import { CartelVilchesModel, Presentation } from '../adminzone/models/cartel-vilches.model';
 import { PublicBusinessProfile } from './models/organizacion.model';
 import { TouristRankingModel, SearchTouristRankingModel } from './models/tourist-ranking.model';
 import { Auth } from '../../core/services/auth';
 import { inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-organizacion',
@@ -54,9 +55,11 @@ export class OrganizacionComponent implements OnInit {
   private Cartel_Vilches_Service = inject(CartelVilchesService);
   private http = inject(HttpClient);
   private Tourist_Ranking_Form_Builder = inject(FormBuilder);
+  private dom_sanitizer = inject(DomSanitizer);
 
   public Is_Mobile = signal(window.innerWidth < 768);
   public cartel_vilches = signal<CartelVilchesModel | null>(null);
+  public presentation_vilches = signal<Presentation | null>(null);
   public presentacion = signal<any>(null);
   public Public_Business_Profile = signal<PublicBusinessProfile[]>([]);
   public Tourist_Ranking = signal<TouristRankingModel[]>([]);
@@ -95,6 +98,7 @@ export class OrganizacionComponent implements OnInit {
   
   Form_Group_Tourist_Ranking!: FormGroup;
   message_expired: string = '';
+  map_url!: SafeResourceUrl;
 
   @HostListener('window:resize')
   onResize(): void
@@ -106,6 +110,7 @@ export class OrganizacionComponent implements OnInit {
     this.cargarDatosAsincronos();
     this.loadCartelVilches();
     this.loadPresentacion();
+    this.loadPresentacionVilches();
     this.cargarSocios();
     this.loadPublicBusinessProfile();
     this.loadTouristRankingPoints();
@@ -132,6 +137,22 @@ export class OrganizacionComponent implements OnInit {
       error: (err) => {
         console.error('❌ Error al cargar presentación de la Organización:', err);
       }
+    });
+  }
+  
+  loadPresentacionVilches(): void
+  {
+    this.Cartel_Vilches_Service.getPresentation().subscribe({
+      next: (get_presentation) => {
+        this.presentation_vilches.set(get_presentation.data);
+        this.map_url = this.dom_sanitizer.bypassSecurityTrustResourceUrl(
+          this.presentation_vilches()!.url_address
+        );
+        // console.log(this.presentation_vilches());
+      },
+      error: (error_get_presentation) => {
+        console.log(error_get_presentation);
+      },
     });
   }
 

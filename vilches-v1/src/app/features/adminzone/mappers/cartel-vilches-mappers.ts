@@ -28,6 +28,7 @@ export class CartelVilchesMappers
         return {
             title: response_presentation.title,
             description: response_presentation.description,
+            url_address: response_presentation.url_address,
         };
     }
 
@@ -36,6 +37,7 @@ export class CartelVilchesMappers
         return {
             title: model_presentation?.title,
             description: model_presentation?.description,
+            url_address: model_presentation?.url_address,
         };
     }
 }

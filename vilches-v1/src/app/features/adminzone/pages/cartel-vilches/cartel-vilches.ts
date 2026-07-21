@@ -79,6 +79,7 @@ export class CartelVilches {
     this.Form_Group_Presentation = this.Form_Builder_Presentation.group({
       title: ['', Validators.required],
       description: ['', Validators.required],
+      url_address: ['', Validators.required],
     });
 
     const get_presentation = this.Activated_Route.snapshot.data['presentacion'];
@@ -87,6 +88,7 @@ export class CartelVilches {
     this.Form_Group_Presentation.patchValue({
       title: this.presentation()?.title,
       description: this.presentation()?.description,
+      url_address: this.presentation()?.url_address,
     });
     
     // this.Cartel_Vilches_Service.getPresentation().subscribe({
@@ -103,6 +105,7 @@ export class CartelVilches {
     {
       this.Form_Group_Presentation.get('title')?.disable();
       this.Form_Group_Presentation.get('description')?.disable();
+      this.Form_Group_Presentation.get('url_address')?.disable();
     }
   }
   
@@ -121,6 +124,7 @@ export class CartelVilches {
 
     this.Form_Group_Presentation.get('title')?.enable();
     this.Form_Group_Presentation.get('description')?.enable();
+    this.Form_Group_Presentation.get('url_address')?.enable();
   }
   
   Edit(): void
@@ -203,10 +207,12 @@ export class CartelVilches {
           this.Form_Group_Presentation.patchValue({
             title: put_presentacion.data.title,
             description: put_presentacion.data.description,
+            url_address: put_presentacion.data.url_address,
           });
 
           this.Form_Group_Presentation.get('title')?.disable();
           this.Form_Group_Presentation.get('description')?.disable();
+          this.Form_Group_Presentation.get('url_address')?.disable();
 
           // this.LoadPresentacion();
         }
@@ -249,6 +255,7 @@ export class CartelVilches {
 
     this.Form_Group_Presentation.get('title')?.disable();
     this.Form_Group_Presentation.get('description')?.disable();
+    this.Form_Group_Presentation.get('url_address')?.disable();
 
     this.LoadPresentacion();
   }

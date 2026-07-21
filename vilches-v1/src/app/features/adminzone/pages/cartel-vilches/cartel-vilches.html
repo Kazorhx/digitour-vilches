@@ -164,6 +164,10 @@
                                 <label class="form-label" for="exampleInputPlaceholder">Descripción</label>
                                 <input type="text" formControlName="description" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese una descripcion...">
                             </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputPlaceholder">Ubicación Vilches</label>
+                                <input type="text" formControlName="url_address" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese una descripcion...">
+                            </div>
                             <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancelPresentacion()" disabled="">Cancelar</button>
                             <button type="submit" class="btn btn-primary mb-1" disabled="">
                                 <i class="ri-save-line me-1"></i>Guardar
@@ -178,6 +182,10 @@
                             <div class="form-group">
                                 <label class="form-label" for="exampleInputPlaceholder">Descripción</label>
                                 <input type="text" formControlName="description" class="form-control" [class.is-invalid]="Form_Group_Presentation.get('description')?.invalid && Form_Group_Presentation.get('description')?.touched" id="exampleInputPlaceholder" placeholder="Ingrese una descripcion...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="exampleInputPlaceholder">Ubicación Vilches</label>
+                                <input type="text" formControlName="url_address" class="form-control" [class.is-invalid]="Form_Group_Presentation.get('url_address')?.invalid && Form_Group_Presentation.get('url_address')?.touched" id="exampleInputPlaceholder" placeholder="Ingrese un enlace de ubicación...">
                             </div>
                             <p id="error-login" class="text-danger text-center"> {{ Error_Message_Presentacion() }} </p>
                             <button type="button" id="btn-cancel" class="btn btn-outline-secondary mb-1" (click)="EditCancelPresentacion()">Cancelar</button>

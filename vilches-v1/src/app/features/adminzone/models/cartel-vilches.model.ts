@@ -14,4 +14,5 @@ export interface Presentation
 {
     title: string;
     description: string;
+    url_address: string;
 }
