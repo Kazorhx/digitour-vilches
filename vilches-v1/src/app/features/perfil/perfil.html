@@ -3,12 +3,21 @@
   <div class="container-fluid py-4 px-3 px-lg-5">
 
     <div class="row">
-      @if (errorMessage()) {
-      <div class="alert alert-danger">{{ errorMessage() }}</div>
-      }
+
+      <!-- ALERTA PRINCIPAL SUPERIOR -->
+      <div class="col-12 mt-3">
+        @if (alertMessage(); as alert) {
+          <div class="alert alert-{{ alert.type }} d-flex align-items-center alert-dismissible fade show shadow-sm rounded-3 mb-3" role="alert">
+            <i class="{{ alert.icon }} fs-4 me-2"></i>
+            <div class="fw-medium">
+              {{ alert.text }}
+            </div>
+          </div>
+        }
+      </div>
 
       <div class="col-12">
-        <h3 class="mt-4 mt-lg-5 mb-4 fw-bold text-dark">
+        <h3 class="mt-2 mt-lg-3 mb-4 fw-bold text-dark">
           <i class="ri-user-3-line text-success me-2"></i>Datos personales
         </h3>
       </div>
@@ -29,8 +38,7 @@
                 style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px; overflow: hidden;">
                 <i class="ri-at-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
-                  <p
-                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
+                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Nombre de usuario</p>
                   <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
                     perfilModel()?.user?.nickname || 'No registrado'
@@ -44,8 +52,7 @@
                 style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px; overflow: hidden;">
                 <i class="ri-mail-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
-                  <p
-                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
+                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Correo</p>
                   <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
                     perfilModel()?.user?.email || 'No registrado' }}</p>
@@ -58,8 +65,7 @@
                 style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
                 <i class="ri-phone-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
-                  <p
-                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
+                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Teléfono</p>
                   <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">
                     <ng-container *ngIf="perfilModel()?.user?.phone; else noPhone">
@@ -87,8 +93,7 @@
                 style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
                 <i class="ri-genderless-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
-                  <p
-                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
+                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Género</p>
                   <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
                     perfilModel()?.user?.gender || 'No registrado' }}
@@ -102,8 +107,7 @@
                 style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
                 <i class="ri-calendar-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
                 <div>
-                  <p
-                    style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
+                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
                     Año Nacimiento</p>
                   <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
                     perfilModel()?.user?.birth_year || 'No registrado' }}</p>
@@ -126,8 +130,7 @@
                   style="background-color: #00B4D8; font-size: 1rem;" data-bs-toggle="modal"
                   data-bs-target="#editModal">
                   <i class="ri-edit-2-line me-1"></i> {{ perfilModel()?.user?.commune ? 'Editar información' :
-                  'Completar
-                  ahora' }}
+                  'Completar ahora' }}
                 </button>
               </div>
             </div>
@@ -229,11 +232,6 @@
                       <i class="ri-file-copy-2-fill" style="font-size: 1.6rem; margin-left: 15px; cursor: pointer;"
                         (click)="copiarCodigo()"></i>
                     </div>
-                    @if (successMessage()) {
-                      <div class="fw-bold animate__animated animate__fadeIn" style="font-size: 0.9rem; color: #00B4D8;">
-                        <i class="ri-checkbox-circle-line"></i> {{ successMessage() }}
-                      </div>
-                    }
                   </div>
                   <div class="col-12 col-sm-6 d-flex flex-column gap-2">
                     <button class="btn btn-outline-dark rounded-pill py-2 fw-bold w-100" data-bs-toggle="modal"
@@ -254,6 +252,7 @@
       </div>
     </div>
 
+    <!-- TABLA MOVIMIENTOS -->
     <div class="row mt-5">
       <div class="col-12">
         <h3 class="mb-4 fw-bold text-dark">
@@ -302,6 +301,7 @@
       </div>
     </div>
 
+    <!-- EVENTOS -->
     <div class="row mt-5">
       <div class="col-12">
         <h3 class="mb-4 fw-bold text-dark">
@@ -347,6 +347,7 @@
     </div>
   </div>
 
+  <!-- MODAL QR -->
   <div class="modal fade" id="qrModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-sm">
       <div class="modal-content border-0 rounded-4 shadow-lg text-center">
@@ -362,6 +363,7 @@
     </div>
   </div>
 
+  <!-- MODAL EDITAR PERFIL -->
   <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered p-3">
       <div class="modal-content border-0 rounded-4 shadow-lg">
@@ -373,6 +375,18 @@
         </div>
 
         <div class="modal-body p-4">
+
+          <!-- ALERTA DENTRO DEL MODAL -->
+          @if (alertMessage(); as alert) {
+            <div class="alert alert-{{ alert.type }} d-flex align-items-center alert-dismissible fade show rounded-3 mb-3" role="alert">
+              <i class="{{ alert.icon }} fs-5 me-2"></i>
+              <div class="small fw-medium">
+                {{ alert.text }}
+              </div>
+              <button type="button" class="btn-close" (click)="alertMessage.set(null)" aria-label="Close"></button>
+            </div>
+          }
+
           <form [formGroup]="formPerfil" (ngSubmit)="guardarCambios()">
 
             <div class="mb-3">
@@ -390,12 +404,12 @@
               <label class="form-label fw-semibold">Teléfono</label>
               <div class="input-group">
                 <span class="input-group-text" id="inputGroupPrepend">+56 9</span>
-                <input type="tel" class="form-control rounded-end-3" formControlName="phone" placeholder="12365478">
+                <input type="tel" class="form-control rounded-end-3" formControlName="phone" placeholder="12365478" maxlength="8">
               </div>
             </div>
             <div class="mb-3">
               <label class="form-label fw-semibold">Año de Nacimiento</label>
-              <input type="number" class="form-control rounded-3" formControlName="birth_year" placeholder="Ej: 1995">
+              <input type="text" class="form-control rounded-3" formControlName="birth_year" placeholder="Ej: 1995" maxlength="4">
             </div>
             <div class="mb-3">
               <label class="form-label fw-semibold">Comuna</label>
@@ -441,6 +455,7 @@
     </div>
   </div>
 
+  <!-- MODAL CAMBIAR CONTRASEÑA -->
   <div class="modal fade" id="changeModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered p-3">
       <div class="modal-content border-0 rounded-4 shadow-lg">
@@ -475,6 +490,7 @@
     </div>
   </div>
 
+  <!-- MODAL CANCELAR EVENTO -->
   <div class="modal fade" id="cancelarEventoModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered p-3">
       <div class="modal-content border-0 rounded-4 shadow-lg">

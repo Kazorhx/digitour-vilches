@@ -41,12 +41,34 @@ export class Perfil implements OnInit, AfterViewInit {
   public categorias = signal<CategoriasPerfil | null>(null);
 
   public isLoading = signal<boolean>(true);
-  public errorMessage = signal<string | null>(null);
-  public successMessage = signal<string | null>(null);
+
+  alertMessage = signal<{ text: string; type: 'success' | 'danger' | 'warning' | 'info'; icon: string } | null>(null);
+
+  showAlert(text: string, type: 'success' | 'danger' | 'warning' | 'info', duration: number = 3000) {
+    const iconMap = {
+      success: 'ri-checkbox-circle-fill',
+      danger: 'ri-error-warning-fill',
+      warning: 'ri-alert-fill',
+      info: 'ri-information-fill'
+    };
+
+    this.alertMessage.set({
+      text,
+      type,
+      icon: iconMap[type] || 'ri-information-fill'
+    });
+
+    if (duration > 0) {
+      setTimeout(() => {
+        if (this.alertMessage()?.text === text) {
+          this.alertMessage.set(null);
+        }
+      }, duration);
+    }
+  }
 
   public qrData = computed(() => {
     const codigoTurista = this.perfilModel()?.user?.code;
-
     return codigoTurista ? `https://digitour.cl/vilches/qr-turista/${codigoTurista}` : '';
   });
 
@@ -58,13 +80,23 @@ export class Perfil implements OnInit, AfterViewInit {
     this.formPerfil = this.fb.group({
       nickname: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      phone: [''],
-      birth_year: [''],
+      phone: ['', [
+        Validators.pattern('^[0-9]*$'),
+        Validators.minLength(8),
+        Validators.maxLength(8)
+      ]],
+      birth_year: ['', [
+        Validators.pattern('^[0-9]*$'),
+        Validators.minLength(4),
+        Validators.maxLength(4),
+        Validators.min(1900),
+        Validators.max(new Date().getFullYear())
+      ]],
       commune_id: [''],
       gender: ['']
     });
 
-    // EFECTO: Cuando el usuario cargue, rellenamos el formulario automáticamente
+    // EFECTO: Cuando existan movimientos, inicializar DataTables
     effect(() => {
       const movimientos = this.movimientosTabla();
       if (movimientos && movimientos.rows.length > 0) {
@@ -74,6 +106,7 @@ export class Perfil implements OnInit, AfterViewInit {
       }
     });
 
+    // EFECTO: Rellenar formulario cuando se cargue el usuario
     effect(() => {
       const get_user = this.perfilModel()?.user;
       const listaComunas = this.comunas();
@@ -102,14 +135,14 @@ export class Perfil implements OnInit, AfterViewInit {
       this.loadEventos(id);
       this.loadCategorias(id);
     } else {
-      this.errorMessage.set('Sesión no válida.');
+      this.showAlert('Sesión no válida.', 'danger', 0);
     }
   }
 
   ngAfterViewInit(): void {
     setTimeout(() => {
       const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
-      const popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl));
+      [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl));
     }, 500);
   }
 
@@ -125,8 +158,8 @@ export class Perfil implements OnInit, AfterViewInit {
           }
         },
         error: (err) => {
-          console.error("Error al mapear o cargar el perfil:", err);
-          this.errorMessage.set('Error al cargar perfil.');
+          console.error("Error al cargar perfil:", err);
+          this.showAlert('Error al cargar la información del perfil.', 'danger', 0);
         }
       });
   }
@@ -156,7 +189,7 @@ export class Perfil implements OnInit, AfterViewInit {
         },
         error: (err) => {
           console.error("Error al cargar las categorías del perfil:", err);
-          this.errorMessage.set('Error al cargar datos de ranking/categorías.');
+          this.showAlert('Error al cargar datos de ranking.', 'danger');
         }
       });
   }
@@ -169,7 +202,7 @@ export class Perfil implements OnInit, AfterViewInit {
         next: (response) => {
           if (response.success) this.eventos.set(response.data);
         },
-        error: () => this.errorMessage.set('Error al cargar eventos.')
+        error: () => this.showAlert('Error al cargar eventos inscritos.', 'danger')
       });
   }
 
@@ -177,8 +210,7 @@ export class Perfil implements OnInit, AfterViewInit {
     const code = this.perfilModel()?.user?.code;
     if (code) {
       navigator.clipboard.writeText(code).then(() => {
-        this.successMessage.set('¡Código copiado al portapapeles!');
-        setTimeout(() => this.successMessage.set(null), 3000);
+        this.showAlert('¡Código copiado al portapapeles!', 'success');
       });
     }
   }
@@ -204,17 +236,13 @@ export class Perfil implements OnInit, AfterViewInit {
     if (this.formPerfil.invalid || !this.perfilModel()) return;
 
     this.isLoading.set(true);
-    this.errorMessage.set(null);
+    this.alertMessage.set(null);
 
     const formValues = this.formPerfil.value;
     const perfilActual = this.perfilModel()!;
-
     const idComunaSelected = formValues.commune_id;
     
-    let comunaObj: PerfilComunas = { 
-      id: null, 
-      name: null 
-    };
+    let comunaObj: PerfilComunas = { id: null, name: null };
 
     if (
       idComunaSelected !== null && 
@@ -228,6 +256,7 @@ export class Perfil implements OnInit, AfterViewInit {
         name: comunaEncontrada ? comunaEncontrada.name : null
       };
     }
+
     const modeloActualizado: PerfilModel = {
       ...perfilActual,
       user: {
@@ -253,13 +282,12 @@ export class Perfil implements OnInit, AfterViewInit {
         
         this.cerrarModal();
         this.isLoading.set(false);
-        this.successMessage.set('¡Perfil actualizado con éxito!');
-        setTimeout(() => this.successMessage.set(null), 3000);
+        this.showAlert('¡Perfil actualizado con éxito!', 'success');
       },
       error: (err) => {
-        console.error("Detalle del error final en la petición:", err);
-        this.errorMessage.set('No se pudieron guardar los cambios. Verifique los datos.');
+        console.error("Detalle del error al guardar perfil:", err);
         this.isLoading.set(false);
+        this.showAlert('No se pudieron guardar los cambios. Verifique los datos.', 'danger', 0);
       }
     });
   }
@@ -292,30 +320,26 @@ export class Perfil implements OnInit, AfterViewInit {
     const email = this.perfilModel()?.user?.email;
     
     if (!email) {
-      this.errorMessage.set('No se encontró un correo electrónico válido.');
+      this.showAlert('No se encontró un correo electrónico válido.', 'danger');
       return;
     }
 
     this.isLoading.set(true);
-    this.errorMessage.set(null);
-    this.successMessage.set(null);
+    this.alertMessage.set(null);
 
     this.perfilService.CambioContrasena(email)
-      .pipe(
-        finalize(() => this.isLoading.set(false))
-      )
+      .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
         next: (response) => {
           if (response.success) {
-            this.successMessage.set(`¡Se ha enviado el correo de recuperación exitosamente a ${email}!`);
-            setTimeout(() => this.successMessage.set(null), 4000);
+            this.showAlert(`¡Correo de cambio de contraseña enviado exitosamente a ${email}!`, 'success', 5000);
           } else {
-            this.errorMessage.set('Hubo un problema al procesar la solicitud en el servidor.');
+            this.showAlert('Hubo un problema al procesar la solicitud.', 'danger');
           }
         },
         error: (err) => {
-          console.error("Error al solicitar recuperación de contraseña:", err);
-          this.errorMessage.set('No se pudo enviar el correo. Por favor, inténtelo más tarde.');
+          console.error("Error al cambiar contraseña:", err);
+          this.showAlert('No se pudo enviar el correo. Inténtelo más tarde.', 'danger');
         }
       });
   }
@@ -344,62 +368,52 @@ export class Perfil implements OnInit, AfterViewInit {
   }
 
   prepararCancelacion(eventId: number): void {
-  this.eventoIdSeleccionado = eventId;
-}
-
-// 2. Método que se ejecuta al presionar "Sí, cancelar" dentro del Modal
-confirmarDesinscripcion(): void {
-  const eventId = this.eventoIdSeleccionado;
-  const touristId = this.perfilModel()?.user?.id;
-
-  if (!eventId) return;
-
-  if (!touristId) {
-    this.errorMessage.set('No se pudo identificar la sesión del usuario.');
-    return;
+    this.eventoIdSeleccionado = eventId;
   }
 
-  this.isLoading.set(true);
-  this.errorMessage.set(null);
-  this.successMessage.set(null);
+  confirmarDesinscripcion(): void {
+    const eventId = this.eventoIdSeleccionado;
+    const touristId = this.perfilModel()?.user?.id;
 
-  const requestData = {
-    eventId: eventId,
-    touristId: touristId
-  };
+    if (!eventId) return;
 
-  this.perfilService.cancelarInscripcion(requestData)
-    .pipe(finalize(() => {
-      this.isLoading.set(false);
-      this.eventoIdSeleccionado = null; // Reseteamos la selección
-    }))
-    .subscribe({
-      next: (response) => {
-        if (response.success || response.code === 404) {
-          
-          this.eventos.update(eventosActuales => 
-            eventosActuales.filter(ev => ev.id !== eventId)
-          );
-          
-          this.successMessage.set('Inscripción cancelada con éxito.');
-          setTimeout(() => this.successMessage.set(null), 3000);
-          
-        } else {
-          this.errorMessage.set(response.message || 'No se pudo procesar la cancelación.');
+    if (!touristId) {
+      this.showAlert('No se pudo identificar la sesión del usuario.', 'danger');
+      return;
+    }
+
+    this.isLoading.set(true);
+    this.alertMessage.set(null);
+
+    const requestData = { eventId, touristId };
+
+    this.perfilService.cancelarInscripcion(requestData)
+      .pipe(finalize(() => {
+        this.isLoading.set(false);
+        this.eventoIdSeleccionado = null;
+      }))
+      .subscribe({
+        next: (response) => {
+          if (response.success || response.code === 404) {
+            this.eventos.update(eventosActuales => 
+              eventosActuales.filter(ev => ev.id !== eventId)
+            );
+            this.showAlert('Inscripción cancelada con éxito.', 'success');
+          } else {
+            this.showAlert(response.message || 'No se pudo procesar la cancelación.', 'danger');
+          }
+        },
+        error: (err) => {
+          if (err.status === 404 && err.error?.message?.includes('no está inscrito')) {
+            this.eventos.update(eventosActuales => 
+              eventosActuales.filter(ev => ev.id !== eventId)
+            );
+            this.showAlert('El evento ya había sido cancelado.', 'warning');
+          } else {
+            console.error("Error al desinscribir:", err);
+            this.showAlert('Ocurrió un problema al procesar la cancelación.', 'danger');
+          }
         }
-      },
-      error: (err) => {
-        if (err.status === 404 && err.error?.message?.includes('no está inscrito')) {
-          this.eventos.update(eventosActuales => 
-            eventosActuales.filter(ev => ev.id !== eventId)
-          );
-          this.successMessage.set('El evento ya había sido cancelado.');
-          setTimeout(() => this.successMessage.set(null), 3000);
-        } else {
-          console.error("Error al desinscribir:", err);
-          this.errorMessage.set('Ocurrió un problema al comunicar la cancelación.');
-        }
-      }
-    });
+      });
   }
 }
