@@ -1,54 +1,35 @@
-.custom-label {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #4a5568;
-    margin-bottom: 0.4rem;
+.row.animate-change{
+    animation: slideCardContent 0.55s ease;
 }
 
-.custom-input {
-    background-color: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 0.75rem;
-    padding: 0.75rem 1rem;
-    color: #2d3748;
-    font-size: 0.95rem;
-    transition: all 0.2s ease-in-out;
-    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+.row{
+    transform: translateX(-60px);
+    opacity: 0;
 }
 
-.custom-input:focus {
-    background-color: #ffffff;
-    border-color: #10b981; /* Esmeralda */
-    box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.15); /* Foco verde suave */
-    outline: none;
+.row{
+    animation: slideCardContent 0.45s ease forwards;
 }
 
-.custom-input:disabled {
-    background-color: #f8fafc;
-    color: #64748b;
-    opacity: 0.8;
-    cursor: not-allowed;
+.btn-outline-secondary, .btn-primary {
+    margin-left: 250px;
+    margin-right: -245px;
 }
 
-.input-group-text.custom-addon {
-    background-color: #f7fafc;
-    border: 1px solid #e2e8f0;
-    border-right: none;
-    border-radius: 0.75rem 0 0 0.75rem;
-    color: #718096;
-    padding-left: 1.25rem;
+@keyframes slideCardContent{
+    from{
+        transform: translateX(-120px);
+        opacity: 0;
+    }
+    to{
+        transform: translateX(0);
+        opacity: 1;
+    }
 }
 
-.custom-input.with-addon {
-    border-left: none;
-    padding-left: 0.5rem;
-    background-color: #ffffff;
-}
-
-.hover-grow {
-    transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out;
-}
-
-.hover-grow:hover {
-    transform: scale(1.03);
+@media (max-width: 768px) {
+    .btn-outline-secondary, .btn-primary {
+        margin-left: 150px;
+        margin-right: -145px;
+    }
 }

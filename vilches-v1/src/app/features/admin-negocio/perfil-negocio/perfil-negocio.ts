@@ -5,7 +5,6 @@ import { ActivatedRoute } from '@angular/router';
 import { AdminZoneService } from '../../adminzone/services/admin-zone-service';
 import { Auth } from '../../../core/services/auth';
 import { AdminAutenticated, UserDataAutenticated } from '../../../core/models/auth.model';
-import { PerfilService } from '../../perfil/services/perfil-services';
 import { finalize } from 'rxjs';
 
 @Component({
@@ -22,7 +21,6 @@ export class PerfilNegocioComponent implements OnInit {
   private fb = inject(FormBuilder);
   private authService = inject(Auth);
   private route = inject(ActivatedRoute);
-  private perfilService = inject(PerfilService);
 
   public user = this.authService.getUser();
   public user_login = signal<AdminAutenticated | null>(null);
@@ -93,7 +91,7 @@ export class PerfilNegocioComponent implements OnInit {
     this.Error_Message.set('');
     this.Success_Message.set('');
 
-    this.perfilService.CambioContrasena(email)
+    this.adminZoneService.forgotPasswordAdmin({ email })
       .pipe(
         finalize(() => this.isLoading.set(false))
       )

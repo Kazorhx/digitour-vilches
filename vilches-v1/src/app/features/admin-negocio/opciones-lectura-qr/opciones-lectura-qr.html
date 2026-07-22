@@ -76,6 +76,12 @@
             <i class="ri-price-tag-3-fill fs-3"></i> PROMOCIONES
           </button>
 
+          <!-- Botón Referido Enviado -->
+          <button class="btn btn-lg btn-outline-success bg-white text-success w-100 rounded-4 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="font-size: 1.15rem;"
+                  (click)="abrirModalReferido()">
+            <i class="ri-user-shared-line fs-3"></i> REFERIDO ENVIADO
+          </button>
+
           <!-- Sección de Eventos -->
           <div class="eventos-section border rounded-4 p-3 bg-light bg-opacity-50 mt-1">
             <h5 class="fw-bold text-dark mb-3 text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">Eventos</h5>
@@ -148,8 +154,8 @@
           <h5 class="fw-bold text-dark mb-4 text-start"><i class="ri-restaurant-2-line text-primary me-2"></i>Registrar Consumo</h5>
           
           <div class="card border-0 bg-light rounded-4 p-4 p-sm-5 shadow-sm mx-auto border-top border-primary border-4" style="max-width: 480px; border-top-width: 5px !important;">
-            <div class="icon-circle bg-primary bg-opacity-10 text-primary mx-auto mb-3" style="width: 64px; height: 64px;">
-              <i class="ri-wallet-3-line fs-2"></i>
+            <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px;">
+              <span class="fw-bold text-white" style="font-size: 2.2rem; line-height: 1;">$</span>
             </div>
             <h5 class="fw-bold text-dark mb-1">Monto de Compra</h5>
             <p class="text-secondary small mb-4">Ingrese el valor total consumido por el turista</p>
@@ -285,22 +291,6 @@
 
         <!-- SUB-COMPONENTE: ASIGNAR PUNTOS EVENTO -->
         <div *ngIf="vistaActual === 'puntos-evento'" class="tab-animated">
-          
-          <!-- Sección de Referidos -->
-          <div class="card border border-primary bg-primary bg-opacity-5 rounded-4 p-4 mb-4 text-start shadow-sm" style="border-left: 5px solid var(--bs-primary) !important;">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-              <div>
-                <h5 class="fw-bold text-dark mb-1 d-flex align-items-center">
-                  <i class="ri-user-shared-line text-primary me-2 fs-4"></i>Puntos por Referido
-                </h5>
-                <p class="text-secondary small mb-0">Asigne los puntos correspondientes a este turista ingresando su código de referido.</p>
-              </div>
-              <button class="btn btn-primary px-4 py-2.5 rounded-pill fw-bold shadow-sm d-flex align-items-center gap-2"
-                      (click)="abrirModalReferido()">
-                <i class="ri-user-shared-line"></i> Referido Enviado
-              </button>
-            </div>
-          </div>
           <div class="text-center py-4" *ngIf="isLoadingEventos()">
             <div class="spinner-border text-warning" role="status"></div>
             <p class="text-muted mt-2">Cargando eventos...</p>
@@ -348,8 +338,8 @@
 <div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showConsumoModal">
   <div class="modal-card bg-white rounded-4 shadow-lg p-4 mx-3" style="max-width: 450px; width: 100%;">
     <div class="text-center mb-3">
-      <div class="icon-circle bg-primary bg-opacity-10 text-primary mx-auto mb-3">
-        <i class="ri-wallet-3-line fs-1"></i>
+      <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px;">
+        <span class="fw-bold text-white" style="font-size: 2.2rem; line-height: 1;">$</span>
       </div>
       <h4 class="fw-bold text-dark mb-1">Confirmar Consumo</h4>
       <p class="text-secondary small">Por favor, verifique el monto y el turista para evitar errores.</p>
@@ -471,8 +461,8 @@
             Definir cambios como permanentes
           </label>
         </div>
-        <small class="text-muted d-block text-start" style="font-size: 0.72rem; line-height: 1.2;">
-          Si está activo, los nuevos valores se guardarán permanentemente en la base de datos para futuras lecturas. Si está apagado, solo se aplicará al canje actual.
+        <small class="text-muted d-block text-start" style="font-size: 0.78rem; line-height: 1.3;">
+          Si lo marcas, este nuevo precio se guardará para siempre. Si lo dejas desmarcado, solo se aplicará a este canje.
         </small>
       </div>
     </div>
@@ -594,17 +584,22 @@
 
 <!-- MODAL 5: REFERIDO ENVIADO -->
 <div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showReferidoModal">
-  <div class="modal-card bg-white rounded-4 shadow-lg p-4 mx-3" style="max-width: 420px; width: 100%;">
+  <div class="modal-card bg-white rounded-4 shadow-lg p-4 mx-3" style="max-width: 440px; width: 100%;">
     <div class="text-center mb-3">
-      <div class="icon-circle bg-primary bg-opacity-10 text-primary mx-auto mb-3">
-        <i class="ri-user-shared-line fs-1"></i>
+      <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px;">
+        <i class="ri-user-shared-line text-white fs-1"></i>
       </div>
       <h4 class="fw-bold text-dark mb-1">Referido Enviado</h4>
-      <p class="text-secondary small">Asigne puntos por el envío de un referido.</p>
+    </div>
+
+    <!-- Recuadro explicativo azul -->
+    <div class="alert alert-primary border border-primary-subtle bg-primary bg-opacity-10 text-start d-flex align-items-center mb-3 py-2.5 px-3 rounded-3" style="font-size: 0.85rem;">
+      <i class="ri-information-line fs-4 me-2 text-primary flex-shrink-0"></i>
+      <p class="mb-0 fw-semibold text-dark">Asigne los puntos correspondientes a este turista ingresando su código de referido.</p>
     </div>
 
     <!-- Info del Turista -->
-    <div class="p-3 bg-light rounded-3 mb-3 border text-start">
+    <div class="p-3 bg-light rounded-3 mb-4 border text-start">
       <div class="d-flex justify-content-between mb-2">
         <span class="text-secondary small">Turista:</span>
         <span class="fw-bold text-dark">{{ touristName }}</span>
@@ -613,12 +608,6 @@
         <span class="text-secondary small">Código Turista:</span>
         <span class="fw-semibold text-primary">{{ touristCode.toUpperCase() }}</span>
       </div>
-    </div>
-
-    <!-- Advertencia de Confirmación -->
-    <div class="alert alert-warning border text-start d-flex align-items-center mb-4 py-2 px-3" style="font-size: 0.82rem;">
-      <i class="ri-error-warning-line fs-4 me-2 text-warning flex-shrink-0"></i>
-      <p class="mb-0 fw-semibold text-dark">¿Confirma que desea asignar los puntos por referido enviado a este turista?</p>
     </div>
 
     <div class="d-flex gap-2">
