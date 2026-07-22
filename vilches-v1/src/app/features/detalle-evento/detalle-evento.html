@@ -252,7 +252,7 @@
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
 <div class="modal-dialog" role="document">
     <div class="modal-content">
-        <div class="modal-header bg-success">
+        <div class="modal-header bg-primary">
             <h2 class="modal-title text-white" id="exampleModalLabel">Confirmación</h2>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
             
@@ -262,8 +262,8 @@
           <h4>¿Seguro que quieres inscribirte a este evento?</h4>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn btn-success" data-bs-dismiss="modal" (click)="enviarInscripcion(signal_id_business(),signal_id_event(),tourist()?.id)">Sí, Inscribirme</button>
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, Cancelar</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, Cancelar</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" (click)="enviarInscripcion(signal_id_business(),signal_id_event(),tourist()?.id)">Sí, Inscribirme</button>
         </div>
     </div>
 </div>
