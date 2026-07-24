@@ -11,6 +11,18 @@
     </div>
     </div>
 
+    @if (alertMessage(); as alert) {
+      <div class="col-12 mb-3">
+        <div class="alert alert-{{ alert.type }} d-flex align-items-center alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+          <i class="{{ alert.icon }} fs-4 me-2"></i>
+          <div class="fw-medium me-auto">
+            {{ alert.text }}
+          </div>
+          <button type="button" class="btn-close" (click)="alertMessage.set(null)" aria-label="Close"></button>
+        </div>
+      </div>
+    }
+
     @if (isLoading() && listaPacks().length === 0) {
       <div class="col-12 text-center py-5">
         <div class="spinner-border text-primary" role="status">

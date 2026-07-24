@@ -22,7 +22,23 @@ export class PacksNegocioComponent implements OnInit {
   
   public listaPacks = signal<PackModel[]>([]);
   public isLoading = signal<boolean>(false);
+  public alertMessage = signal<{ text: string; type: 'success' | 'danger' | 'warning' | 'info'; icon: string } | null>(null);
   private idNegocio: number = 1;
+
+  mostrarAlerta(text: string, type: 'success' | 'danger' | 'warning' | 'info' = 'success'): void {
+    const iconMap = {
+      success: 'ri-checkbox-circle-fill',
+      danger: 'ri-error-warning-fill',
+      warning: 'ri-alert-fill',
+      info: 'ri-information-fill'
+    };
+    this.alertMessage.set({
+      text,
+      type,
+      icon: iconMap[type]
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   // Collaboration picklist properties
   public otrosSocios = signal<any[]>([]);
@@ -191,20 +207,21 @@ export class PacksNegocioComponent implements OnInit {
             this.packsService.updateImagenPack(this.idNegocio, this.packEditando!.id, imagen.files[0]).subscribe({
               next: () => {
                 console.log('✅ Imagen actualizada exitosamente');
-                this.finalizarGuardado(titulo, descripcion, imagen);
+                this.finalizarGuardado(titulo, descripcion, imagen, 'Pack actualizado exitosamente.');
               },
               error: (err) => {
                 console.error('Error al actualizar imagen:', err);
-                this.finalizarGuardado(titulo, descripcion, imagen);
+                this.finalizarGuardado(titulo, descripcion, imagen, 'Pack actualizado exitosamente.');
               }
             });
           } else {
-            this.finalizarGuardado(titulo, descripcion, imagen);
+            this.finalizarGuardado(titulo, descripcion, imagen, 'Pack actualizado exitosamente.');
           }
         },
         error: (err) => {
           this.isLoading.set(false);
           console.error('Error al actualizar pack', err);
+          this.mostrarAlerta(err.error?.message || 'Error al actualizar el pack.', 'danger');
         }
       });
     } else {
@@ -230,19 +247,20 @@ export class PacksNegocioComponent implements OnInit {
       this.packsService.createPack(this.idNegocio, formData).subscribe({
         next: (response) => {
           console.log('✅ Pack creado exitosamente:', response);
-          this.finalizarGuardado(titulo, descripcion, imagen);
+          this.finalizarGuardado(titulo, descripcion, imagen, 'Pack creado exitosamente.');
         },
         error: (err) => {
           this.isLoading.set(false);
           console.error('❌ Error al crear pack:', err);
-          alert('Error al crear el pack. Revisa la consola para más detalles.');
+          this.mostrarAlerta(err.error?.message || 'Error al crear el pack.', 'danger');
         }
       });
     }
   }
 
-  finalizarGuardado(titulo: any, descripcion: any, imagen: any) {
+  finalizarGuardado(titulo: any, descripcion: any, imagen: any, mensajeExito: string = 'Pack guardado exitosamente.') {
     this.cargarPacks();
+    this.mostrarAlerta(mensajeExito, 'success');
     const modalEl = document.getElementById('modalPack');
     if (modalEl) {
       const modal = (window as any).bootstrap?.Modal?.getInstance(modalEl);
@@ -262,10 +280,12 @@ export class PacksNegocioComponent implements OnInit {
         next: () => {
           console.log('✅ Pack eliminado');
           this.cargarPacks();
+          this.mostrarAlerta('Pack eliminado exitosamente.', 'success');
         },
         error: (err) => {
           console.error('Error al eliminar pack', err);
           this.isLoading.set(false);
+          this.mostrarAlerta('Error al eliminar el pack.', 'danger');
         }
       });
     }

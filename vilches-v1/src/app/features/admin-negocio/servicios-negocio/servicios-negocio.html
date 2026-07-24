@@ -13,9 +13,10 @@
 
     @if (errorMessage()) {
       <div class="col-12 mb-3">
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-          <i class="ri-error-warning-line me-2"></i>{{ errorMessage() }}
-          <button type="button" class="btn-close" (click)="errorMessage.set(null)"></button>
+        <div class="alert alert-danger d-flex align-items-center alert-dismissible fade show rounded-3 shadow-sm" role="alert">
+          <i class="ri-error-warning-line fs-4 me-2"></i>
+          <div class="fw-medium me-auto">{{ errorMessage() }}</div>
+          <button type="button" class="btn-close" (click)="errorMessage.set(null)" aria-label="Close"></button>
         </div>
       </div>
     }
