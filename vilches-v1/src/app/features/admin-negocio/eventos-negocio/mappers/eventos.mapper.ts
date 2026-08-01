@@ -57,21 +57,22 @@ export class EventosMapper {
             formattedDate = `${year}-${month}-${day} ${hours}:${minutes}:00`;
         }
 
-        const firstColabId = model.colaboradorIds && model.colaboradorIds.length ? model.colaboradorIds[0] : (model.colaboradorId || null);
-
-        return {
+        const payload: any = {
             title: model.titulo || '',
-            header: model.encabezado || '',
             text_1: model.texto1 || '',
-            text_2: model.texto2 || null,
-            text_3: model.reward_points !== undefined ? `Puntos: ${model.reward_points}` : null,
+            text_2: model.texto2 || '',
             slug: model.slug || '',
-            event_datetime: formattedDate,
-            reward_points: model.reward_points || 0,
-            capacity: model.capacity !== undefined ? model.capacity : null,
-            collaborator_business_id: firstColabId,
-            collaborators: model.colaboradorIds || []
-        } as any;
+            event_datetime: formattedDate
+        };
+
+        if (model.reward_points !== undefined && model.reward_points !== null) {
+            payload.reward_points = Number(model.reward_points);
+        }
+        if (model.capacity !== undefined && model.capacity !== null) {
+            payload.capacity = Number(model.capacity);
+        }
+
+        return payload;
     }
 
     static parseDate(dateStr: string | null | undefined): Date {

@@ -1,4 +1,14 @@
 <div class="container pb-5" style="margin-top: 30px;">
+  
+  <!-- Alertas Estandarizadas de Feedback -->
+  @if (alertMessage(); as alert) {
+    <div class="alert alert-{{ alert.type }} d-flex align-items-center alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+      <i class="{{ alert.icon }} fs-4 me-2"></i>
+      <div>{{ alert.text }}</div>
+      <button type="button" class="btn-close" (click)="alertMessage.set(null)" aria-label="Close"></button>
+    </div>
+  }
+
   <div class="row">
     <!-- Cabecera -->
     <div class="d-flex justify-content-between align-items-center mb-4">

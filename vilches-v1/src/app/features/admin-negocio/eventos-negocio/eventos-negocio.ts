@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, OnInit, inject, signal } from '@angular/core';
+import { Component, AfterViewInit, OnInit, inject, signal, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataTable from 'datatables.net-bs5';
@@ -8,6 +8,8 @@ import { EventoModel } from './models/eventos.model';
 import { Auth } from '../../../core/services/auth';
 import { EventosMapper } from './mappers/eventos.mapper';
 import { SociosService } from '../../socios/services/socios-services';
+
+declare var Swal: any;
 
 @Component({
   selector: 'app-eventos-negocio',
@@ -21,6 +23,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
   private eventosService = inject(EventosService);
   private auth = inject(Auth);
   private sociosService = inject(SociosService);
+  private cdr = inject(ChangeDetectorRef);
   
   public listaEventos = signal<EventoModel[]>([]);
   public eventoSeleccionado: EventoModel | null = null;
@@ -33,12 +36,73 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
   public esColaboracion: boolean = false;
   public colaboradoresSeleccionadosIds: number[] = [];
 
+  public alertMessage = signal<{ text: string; type: 'success' | 'danger' | 'warning' | 'info'; icon: string } | null>(null);
+
+  mostrarAlerta(text: string, type: 'success' | 'danger' | 'warning' | 'info' = 'success'): void {
+    const icons = {
+      success: 'ri-checkbox-circle-fill',
+      danger: 'ri-error-warning-fill',
+      warning: 'ri-alert-fill',
+      info: 'ri-information-fill'
+    };
+    this.alertMessage.set({
+      text,
+      type,
+      icon: icons[type] || icons.info
+    });
+    setTimeout(() => {
+      this.alertMessage.set(null);
+    }, 6000);
+  }
+
   // Signals for registered assistants datatable
   public asistentesColumnas = signal<any[]>([]);
   public asistentesFilas = signal<any[]>([]);
   public cargandoAsistentes = signal<boolean>(false);
+  public mostrarTablaAsistentes = signal<boolean>(false);
   public eventoAsistentesSeleccionado = signal<EventoModel | null>(null);
   private dataTableAsistentesInstance: any = null;
+
+  // Signals for sharing event modal
+  public eventoCompartir = signal<EventoModel | null>(null);
+  public urlCompartir = signal<string>('');
+  public copiadoExito = signal<boolean>(false);
+
+  abrirModalCompartir(evento: EventoModel): void {
+    this.eventoCompartir.set(evento);
+    const baseUrl = window.location.origin;
+    const path = `/vilches/organizacion/negocio/${this.idNegocio}/evento/${evento.id}`;
+    this.urlCompartir.set(`${baseUrl}${path}`);
+    this.copiadoExito.set(false);
+
+    const modalEl = document.getElementById('modalCompartirEvento');
+    if (modalEl) {
+      const modal = new (window as any).bootstrap.Modal(modalEl);
+      modal.show();
+    }
+  }
+
+  copiarEnlace(): void {
+    if (!this.urlCompartir()) return;
+    navigator.clipboard.writeText(this.urlCompartir()).then(() => {
+      this.copiadoExito.set(true);
+      setTimeout(() => this.copiadoExito.set(false), 3000);
+    }).catch(err => {
+      console.error('Error al copiar al portapapeles:', err);
+    });
+  }
+
+  compartirWhatsApp(): void {
+    const title = this.eventoCompartir()?.titulo || 'Evento';
+    const texto = encodeURIComponent(`¡Te invito a inscribirte en este evento en Vilches!\n${title}\n👉 `);
+    const url = encodeURIComponent(this.urlCompartir());
+    window.open(`https://api.whatsapp.com/send?text=${texto}${url}`, '_blank');
+  }
+
+  compartirFacebook(): void {
+    const url = encodeURIComponent(this.urlCompartir());
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+  }
 
   ngOnInit(): void {
     const user = this.auth.getUser()();
@@ -65,11 +129,15 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     this.eventosService.getEventos(this.idNegocio).subscribe({
       next: (response: any) => {
         console.log('📋 Response RAW del backend:', JSON.stringify(response, null, 2));
-        this.listaEventos.set(response.data);
-        console.log('Eventos cargados (mapeados):', response.data);
+        this.listaEventos.set(response.data || []);
+        this.cdr.detectChanges();
         setTimeout(() => {
+          if (this.dataTableInstance) {
+            this.dataTableInstance.destroy();
+            this.dataTableInstance = null;
+          }
           this.dataTableInstance = this.initTable('#datatable', 4);
-        }, 300);
+        }, 100);
       },
       error: (err: any) => {
         console.error('Error al cargar eventos', err);
@@ -251,21 +319,23 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     }
 
     if (this.eventoAsistentesSeleccionado()?.id === evento.id) {
-      collapseInstance.hide();
-      this.eventoAsistentesSeleccionado.set(null);
+      this.cerrarAsistentes();
       return;
     }
 
+    if (this.dataTableAsistentesInstance) {
+      try { this.dataTableAsistentesInstance.destroy(); } catch (e) {}
+      this.dataTableAsistentesInstance = null;
+    }
+
+    this.mostrarTablaAsistentes.set(false);
     this.eventoAsistentesSeleccionado.set(evento);
+    this.asistentesColumnas.set([]);
+    this.asistentesFilas.set([]);
     this.cargandoAsistentes.set(true);
     
     // Show collapse
     collapseInstance.show();
-
-    if (this.dataTableAsistentesInstance) {
-      this.dataTableAsistentesInstance.destroy();
-      this.dataTableAsistentesInstance = null;
-    }
 
     this.eventosService.getRegisteredTourists(this.idNegocio, evento.id).subscribe({
       next: (response: any) => {
@@ -294,19 +364,39 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
         this.asistentesFilas.set(rows);
         this.cargandoAsistentes.set(false);
         
-        setTimeout(() => {
-          // Initialize table with filterable columns
-          this.dataTableAsistentesInstance = this.initTable('#tablaAsistentesDinamica', -1);
-        }, 150);
+        if (rows.length > 0) {
+          this.mostrarTablaAsistentes.set(true);
+          this.cdr.detectChanges();
+          setTimeout(() => {
+            if (this.dataTableAsistentesInstance) {
+              try { this.dataTableAsistentesInstance.destroy(); } catch (e) {}
+              this.dataTableAsistentesInstance = null;
+            }
+            try {
+              this.dataTableAsistentesInstance = this.initTable('#tablaAsistentesDinamica', -1);
+            } catch (err) {
+              console.error('Error al inicializar DataTables de asistentes:', err);
+            }
+          }, 100);
+        } else {
+          this.mostrarTablaAsistentes.set(false);
+          this.cdr.detectChanges();
+        }
       },
       error: (err: any) => {
         console.error('Error al cargar asistentes:', err);
         this.cargandoAsistentes.set(false);
+        this.mostrarTablaAsistentes.set(false);
+        this.mostrarAlerta('No se pudieron obtener los inscritos del evento.', 'danger');
       }
     });
   }
 
   cerrarAsistentes(): void {
+    if (this.dataTableAsistentesInstance) {
+      try { this.dataTableAsistentesInstance.destroy(); } catch (e) {}
+      this.dataTableAsistentesInstance = null;
+    }
     const collapseEl = document.getElementById('collapseAsistentes');
     if (collapseEl) {
       const bootstrap = (window as any).bootstrap;
@@ -315,7 +405,11 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
         collapseInstance.hide();
       }
     }
+    this.mostrarTablaAsistentes.set(false);
     this.eventoAsistentesSeleccionado.set(null);
+    this.asistentesFilas.set([]);
+    this.asistentesColumnas.set([]);
+    this.cdr.detectChanges();
   }
 
   isColaboradorSelected(id: any): boolean {
@@ -382,7 +476,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
 
     const modelData: Partial<EventoModel> = {
       titulo: titulo.value.trim(),
-      encabezado: '',
+      encabezado: this.eventoEditando?.encabezado || titulo.value.trim(),
       texto1: descripcion.value.trim(),
       texto2: direccion.value.trim() || undefined,
       texto3: `Puntos: ${pointsVal}`,
@@ -405,29 +499,33 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
             this.eventosService.updateImagenEvento(this.idNegocio, this.eventoEditando!.id, imagen.files[0]).subscribe({
               next: () => {
                 console.log('✅ Imagen actualizada exitosamente');
-                this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
+                this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen, 'Evento actualizado exitosamente.');
               },
               error: (err) => {
                 console.error('Error al actualizar imagen:', err);
-                this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
+                this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen, 'Evento actualizado pero hubo un problema con la imagen.');
               }
             });
           } else {
-            this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
+            this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen, 'Evento actualizado exitosamente.');
           }
         },
         error: (err) => {
           console.error('❌ Error al actualizar evento:', err);
-          console.error('❌ Cuerpo detallado del error:', err.error);
-          console.error('❌ Datos de validación (data):', err.error?.data);
-          
-          let errorMsg = 'Error al actualizar el evento.';
-          if (err.error && err.error.data) {
-            errorMsg += '\n' + JSON.stringify(err.error.data, null, 2);
-          } else if (err.error && err.error.errors) {
-            errorMsg += '\n' + JSON.stringify(err.error.errors, null, 2);
+          console.log('📋 Detalle completo del error backend:', JSON.stringify(err.error, null, 2));
+          let errorMsg = 'No se pudo actualizar el evento.';
+          if (err.error) {
+            const rawErrors = err.error.errors || err.error.data;
+            if (rawErrors && typeof rawErrors === 'object') {
+              const details = Object.entries(rawErrors)
+                .map(([field, msgs]) => `${field}: ${Array.isArray(msgs) ? msgs.join(', ') : msgs}`)
+                .join('\n');
+              if (details) errorMsg = details;
+            } else if (err.error.message) {
+              errorMsg = err.error.message;
+            }
           }
-          alert(errorMsg);
+          this.mostrarAlerta(errorMsg, 'danger');
         }
       });
     } else {
@@ -459,26 +557,30 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       this.eventosService.createEvento(this.idNegocio, formData).subscribe({
         next: (response) => {
           console.log('✅ Evento creado exitosamente:', response);
-          this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen);
+          this.finalizarGuardado(titulo, direccion, fecha, hora, descripcion, cupo, puntos, imagen, 'Evento creado con éxito.');
         },
         error: (err) => {
           console.error('❌ Error al crear evento:', err);
-          console.error('❌ Cuerpo detallado del error:', err.error);
-          console.error('❌ Datos de validación (data):', err.error?.data);
-          
-          let errorMsg = 'Error al crear el evento.';
-          if (err.error && err.error.data) {
-            errorMsg += '\n' + JSON.stringify(err.error.data, null, 2);
-          } else if (err.error && err.error.errors) {
-            errorMsg += '\n' + JSON.stringify(err.error.errors, null, 2);
+          let errorMsg = 'No se pudo crear el evento.';
+          if (err.error) {
+            if (typeof err.error.message === 'string') {
+              errorMsg = err.error.message;
+            }
+            if (err.error.data && typeof err.error.data === 'object') {
+              const details = Object.values(err.error.data).flat().join('\n');
+              if (details) errorMsg += '\n' + details;
+            } else if (err.error.errors && typeof err.error.errors === 'object') {
+              const details = Object.values(err.error.errors).flat().join('\n');
+              if (details) errorMsg += '\n' + details;
+            }
           }
-          alert(errorMsg);
+          this.mostrarAlerta(errorMsg, 'danger');
         }
       });
     }
   }
 
-  finalizarGuardado(titulo: any, direccion: any, fecha: any, hora: any, descripcion: any, cupo: any, puntos: any, imagen: any) {
+  finalizarGuardado(titulo: any, direccion: any, fecha: any, hora: any, descripcion: any, cupo: any, puntos: any, imagen: any, mensajeExito: string = 'Operación realizada con éxito.') {
     this.cargarEventos();
     const modalEl = document.getElementById('modalEvento');
     if (modalEl) {
@@ -497,6 +599,8 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     this.isCupoIlimitado = false;
     this.esColaboracion = false;
     this.colaboradoresSeleccionadosIds = [];
+
+    this.mostrarAlerta(mensajeExito, 'success');
   }
 
   eliminarEvento(id: number): void {
@@ -505,9 +609,11 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
         next: () => {
           console.log('✅ Evento eliminado');
           this.cargarEventos();
+          this.mostrarAlerta('Evento eliminado con éxito.', 'success');
         },
         error: (err) => {
           console.error('Error al eliminar evento', err);
+          this.mostrarAlerta('Error al eliminar el evento.', 'danger');
         }
       });
     }

@@ -7,6 +7,8 @@ import { PromocionModel } from './models/promociones.model';
 import { Auth } from '../../../core/services/auth';
 import { PromocionesMapper } from './mappers/promociones.mapper';
 
+declare var Swal: any;
+
 registerLocaleData(localeEsCl, 'es-CL');
 
 @Component({

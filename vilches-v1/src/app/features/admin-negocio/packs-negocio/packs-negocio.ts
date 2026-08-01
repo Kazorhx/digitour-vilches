@@ -7,6 +7,8 @@ import { PackModel } from './models/packs.model';
 import { Auth } from '../../../core/services/auth';
 import { SociosService } from '../../socios/services/socios-services';
 
+declare var Swal: any;
+
 @Component({
   selector: 'app-packs-negocio',
   standalone: true,

@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { InfoNegocioService } from './services/info-negocio.service';
 import { Auth } from '../../../core/services/auth';
 
+declare var Swal: any;
+
 export interface InfoNegocioModel {
   nombre: string;
   categoria: string;
@@ -16,7 +18,8 @@ export interface InfoNegocioModel {
   facebook: string;
   horariosAtencion: string;
   ubicacionFisica: string;
-  referenciasGeograficas: string[];
+  geolocalizacion: string;
+  referenciasGeograficas?: string[];
 }
 
 @Component({
@@ -32,6 +35,25 @@ export class InfoNegocioComponent implements OnInit {
   
   private idNegocio: number = 1;
 
+  public alertMessage = signal<{ text: string; type: 'success' | 'danger' | 'warning' | 'info'; icon: string } | null>(null);
+
+  mostrarAlerta(text: string, type: 'success' | 'danger' | 'warning' | 'info' = 'success'): void {
+    const icons = {
+      success: 'ri-checkbox-circle-fill',
+      danger: 'ri-error-warning-fill',
+      warning: 'ri-alert-fill',
+      info: 'ri-information-fill'
+    };
+    this.alertMessage.set({
+      text,
+      type,
+      icon: icons[type] || icons.info
+    });
+    setTimeout(() => {
+      this.alertMessage.set(null);
+    }, 6000);
+  }
+
   // Objeto mutable para el formulario
   public formModel: InfoNegocioModel = {
     nombre: '',
@@ -45,6 +67,7 @@ export class InfoNegocioComponent implements OnInit {
     facebook: '',
     horariosAtencion: '',
     ubicacionFisica: '',
+    geolocalizacion: '',
     referenciasGeograficas: []
   };
   
@@ -96,8 +119,8 @@ export class InfoNegocioComponent implements OnInit {
           // Mapear otros servicios (text_2) a string
           const otrosServiciosText = profile.text_2 || '';
 
-          // Mapear text_3 (referencias geográficas, horarios de atención, ubicación física escrita)
-          let referenciasGeograficasArray: string[] = [];
+          // Mapear text_3 (geolocalización, horarios de atención, ubicación física escrita)
+          let geolocString = '';
           let horariosText = '';
           let ubicacionText = '';
 
@@ -105,16 +128,10 @@ export class InfoNegocioComponent implements OnInit {
             if (typeof profile.text_3 === 'object') {
               horariosText = profile.text_3.opening_hours || '';
               ubicacionText = profile.text_3.physical_address || '';
-              const geolocPart = profile.text_3.geolocation_reference || '';
-              referenciasGeograficasArray = geolocPart
-                ? geolocPart.split(',').map((x: string) => x.trim()).filter((x: string) => x !== '')
-                : [];
+              geolocString = profile.text_3.geolocation_reference || '';
             } else if (typeof profile.text_3 === 'string') {
               const parts = profile.text_3.split(' | Horario: ');
-              const geolocPart = parts[0] || '';
-              referenciasGeograficasArray = geolocPart
-                ? geolocPart.split(',').map((x: string) => x.trim()).filter((x: string) => x !== '')
-                : [];
+              geolocString = parts[0] || '';
 
               if (parts[1]) {
                 const subParts = parts[1].split(' | Dirección: ');
@@ -177,7 +194,8 @@ export class InfoNegocioComponent implements OnInit {
             facebook: facebookText,
             horariosAtencion: horariosText,
             ubicacionFisica: ubicacionText,
-            referenciasGeograficas: referenciasGeograficasArray
+            geolocalizacion: geolocString,
+            referenciasGeograficas: geolocString ? [geolocString] : []
           };
           this.infoNegocio.set({ ...this.formModel });
           console.log('✅ Datos de vitrina cargados con éxito:', raw);
@@ -185,21 +203,6 @@ export class InfoNegocioComponent implements OnInit {
       },
       error: (err) => console.error('Error al cargar datos de vitrina', err)
     });
-  }
-
-  addServicio(input: HTMLInputElement): void {
-    const val = input.value.trim();
-    if (!val) return;
-    
-    this.formModel.referenciasGeograficas = [...this.formModel.referenciasGeograficas, val];
-    this.infoNegocio.set({ ...this.formModel });
-    
-    input.value = '';
-  }
-
-  removeServicio(index: number): void {
-    this.formModel.referenciasGeograficas = this.formModel.referenciasGeograficas.filter((_, i) => i !== index);
-    this.infoNegocio.set({ ...this.formModel });
   }
 
   onPhoneInput(event: any): void {
@@ -225,9 +228,6 @@ export class InfoNegocioComponent implements OnInit {
       case 'Viñedos': catId = 8; break;
     }
 
-    // Unir referencias geográficas
-    const geolocalizaciones = info.referenciasGeograficas.join(', ');
-
     // Estandarizar el teléfono para enviarlo al backend siempre con +569 y 8 dígitos adicionales
     let phoneVal = info.telefono ? info.telefono.replace(/\D/g, '') : '';
     if (phoneVal.length > 0) {
@@ -242,7 +242,7 @@ export class InfoNegocioComponent implements OnInit {
       text_1: info.descripcion || null,
       text_2: info.otrosServicios || null,
       text_3: {
-        geolocation_reference: geolocalizaciones,
+        geolocation_reference: info.geolocalizacion || '',
         opening_hours: info.horariosAtencion || '',
         physical_address: info.ubicacionFisica || ''
       },
@@ -259,20 +259,21 @@ export class InfoNegocioComponent implements OnInit {
     console.log('💾 Guardando perfil de vitrina:', payload);
     this.infoNegocioService.updateInfoNegocio(this.idNegocio, payload).subscribe({
       next: (response) => {
-        alert('✅ Perfil guardado e indexado con éxito.');
+        this.mostrarAlerta('Perfil guardado e indexado con éxito.', 'success');
         console.log('✅ Respuesta del servidor:', response);
       },
       error: (err) => {
         console.error('Error al guardar el perfil', err);
-        let errorMsg = '❌ Ocurrió un error al guardar los cambios.';
+        let errorMsg = 'Ocurrió un error al guardar los cambios.';
         if (err && err.error) {
           if (err.error.errors) {
-            errorMsg += '\nDetalles: ' + JSON.stringify(err.error.errors, null, 2);
+            const details = Object.values(err.error.errors).flat().join('\n');
+            if (details) errorMsg += '\n' + details;
           } else if (err.error.message) {
-            errorMsg += '\nDetalles: ' + err.error.message;
+            errorMsg += '\n' + err.error.message;
           }
         }
-        alert(errorMsg);
+        this.mostrarAlerta(errorMsg, 'danger');
       }
     });
   }
