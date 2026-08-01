@@ -198,8 +198,31 @@ export class ServiciosNegocioComponent implements OnInit {
     this.mostrarAlerta(mensajeExito, 'success');
   }
 
+  confirmarEliminacion(mensaje: string, callback: () => void): void {
+    Swal.fire({
+      title: '¿Estás seguro?',
+      text: mensaje,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar',
+      customClass: {
+        popup: 'rounded-4 border-0 shadow-lg p-4',
+        title: 'fw-bold text-dark fs-4 mb-2',
+        htmlContainer: 'text-secondary mb-3',
+        confirmButton: 'btn btn-danger px-4 py-2 rounded-3 me-2 fw-semibold shadow-sm',
+        cancelButton: 'btn btn-light px-4 py-2 rounded-3 fw-semibold border'
+      },
+      buttonsStyling: false
+    }).then((result: any) => {
+      if (result.isConfirmed) {
+        callback();
+      }
+    });
+  }
+
   eliminarServicio(id: number): void {
-    if (confirm('¿Estás seguro de que deseas eliminar este servicio?')) {
+    this.confirmarEliminacion('Esta acción eliminará el servicio seleccionado.', () => {
       this.isLoading.set(true);
       this.serviciosService.deleteServicio(this.idNegocio, id).subscribe({
         next: () => {
@@ -213,7 +236,7 @@ export class ServiciosNegocioComponent implements OnInit {
           this.isLoading.set(false);
         }
       });
-    }
+    });
   }
 
   restaurarServicio(id: number): void {

@@ -348,8 +348,31 @@ export class PromocionesNegocioComponent implements OnInit {
     imagen.value = '';
   }
 
+  confirmarEliminacion(mensaje: string, callback: () => void): void {
+    Swal.fire({
+      title: '¿Estás seguro?',
+      text: mensaje,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar',
+      customClass: {
+        popup: 'rounded-4 border-0 shadow-lg p-4',
+        title: 'fw-bold text-dark fs-4 mb-2',
+        htmlContainer: 'text-secondary mb-3',
+        confirmButton: 'btn btn-danger px-4 py-2 rounded-3 me-2 fw-semibold shadow-sm',
+        cancelButton: 'btn btn-light px-4 py-2 rounded-3 fw-semibold border'
+      },
+      buttonsStyling: false
+    }).then((result: any) => {
+      if (result.isConfirmed) {
+        callback();
+      }
+    });
+  }
+
   eliminarPromocion(id: number): void {
-    if (confirm('¿Estás seguro de que deseas eliminar esta promoción? Esta acción no se puede deshacer.')) {
+    this.confirmarEliminacion('Esta acción eliminará la promoción seleccionada y no se podrá deshacer.', () => {
       this.isLoading.set(true);
       this.promocionesService.deletePromocion(this.idNegocio, id).subscribe({
         next: () => {
@@ -363,6 +386,6 @@ export class PromocionesNegocioComponent implements OnInit {
           this.mostrarAlerta('Error al eliminar la promoción.', 'danger');
         }
       });
-    }
+    });
   }
 }

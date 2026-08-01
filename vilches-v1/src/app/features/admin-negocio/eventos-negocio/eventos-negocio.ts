@@ -603,8 +603,31 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     this.mostrarAlerta(mensajeExito, 'success');
   }
 
+  confirmarEliminacion(mensaje: string, callback: () => void): void {
+    Swal.fire({
+      title: '¿Estás seguro?',
+      text: mensaje,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar',
+      customClass: {
+        popup: 'rounded-4 border-0 shadow-lg p-4',
+        title: 'fw-bold text-dark fs-4 mb-2',
+        htmlContainer: 'text-secondary mb-3',
+        confirmButton: 'btn btn-danger px-4 py-2 rounded-3 me-2 fw-semibold shadow-sm',
+        cancelButton: 'btn btn-light px-4 py-2 rounded-3 fw-semibold border'
+      },
+      buttonsStyling: false
+    }).then((result: any) => {
+      if (result.isConfirmed) {
+        callback();
+      }
+    });
+  }
+
   eliminarEvento(id: number): void {
-    if (confirm('¿Estás seguro de que deseas eliminar este evento? Esta acción no se puede deshacer.')) {
+    this.confirmarEliminacion('Esta acción eliminará el evento seleccionado y no se podrá deshacer.', () => {
       this.eventosService.deleteEvento(this.idNegocio, id).subscribe({
         next: () => {
           console.log('✅ Evento eliminado');
@@ -616,6 +639,6 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
           this.mostrarAlerta('Error al eliminar el evento.', 'danger');
         }
       });
-    }
+    });
   }
 }
