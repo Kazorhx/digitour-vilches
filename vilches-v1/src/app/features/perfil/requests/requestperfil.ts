@@ -36,7 +36,7 @@ export interface RequestPerfilComunas {
 export interface RequestPerfilEventos {
     id: number;
     title: string;
-    header: string;
+    description: string;
     main_image_url: string;
     event_datetime: Date;
 }

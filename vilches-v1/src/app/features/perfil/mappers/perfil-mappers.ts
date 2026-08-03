@@ -113,7 +113,7 @@ export class PerfilMappers {
             id: eventos.id,
             business_id: eventos.business_id,
             title: eventos.title,
-            header: eventos.header,
+            description: eventos.description,
             main_image_url: eventos.main_image_url,
             event_datetime: eventos.event_datetime,
             reward_points: eventos.reward_points,

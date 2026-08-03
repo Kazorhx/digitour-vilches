@@ -316,7 +316,7 @@
                     <img [src]="ev.main_image_url" class="card-img-top" style="height: 220px; object-fit: cover;">
                     <div class="card-body d-flex flex-column p-3">
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ ev.title }}</h5>
-                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ ev.header | slice:0:200 }}...</p>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ ev.description | slice:0:95 }}</p>
                         <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ (ev.event_datetime && ev.event_datetime.toString() !== 'Invalid Date') ? (ev.event_datetime | date: 'HH:mm MM/dd/yyyy') : 'Fecha expirada' }}</p>
                         <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
                             [routerLink]="['/vilches/organizacion/negocio', ev.business_id, 'evento', ev.id]" [state]="{ source: 'negocio', businessId: ev.business_id }">Ver Evento
@@ -439,8 +439,8 @@
               </div>
             </div>
 
-            <button type="submit" class="btn w-100 py-3 rounded-pill fw-bold text-white shadow-sm"
-              style="background-color: #00B4D8;" [disabled]="formPerfil.invalid || isLoading()">
+            <button type="submit" class="btn w-100 py-2 rounded-pill fw-bold text-white shadow-sm"
+              style="background-color: #00B4D8; font-size: 1rem;" [disabled]="formPerfil.invalid || isLoading()">
 
               @if (isLoading()) {
               <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
