@@ -36,7 +36,7 @@ export interface Social_MediaNegocioModel {
 
 export interface RequestNegocioPacks {
     title: string;
-    header: string;
+    text_1: string;
     main_image_url: string;
 }
 
@@ -59,7 +59,7 @@ export interface RequestNegocioPromociones {
 
 export interface RequestNegocioEventos {
     title: string;
-    header: string;
+    text_1: string;
     main_image_url: string;
     event_datetime: Date;
 }

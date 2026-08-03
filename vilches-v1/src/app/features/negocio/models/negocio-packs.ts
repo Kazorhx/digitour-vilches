@@ -1,6 +1,6 @@
 export interface NegocioPacks {
     id: number;
     title: string;
-    header: string;
+    text_1: string;
     main_image_url: string;
 }

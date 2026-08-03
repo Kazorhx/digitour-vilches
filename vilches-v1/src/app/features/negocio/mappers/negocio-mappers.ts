@@ -43,7 +43,7 @@ export class NegocioMappers {
         return negocio_packs.map((pack: any) => ({
             id: pack.id,
             title: pack.title,
-            header: pack.header,
+            text_1: pack.text_1,
             main_image_url: pack.main_image_url
         }));
     }
@@ -77,7 +77,7 @@ export class NegocioMappers {
             id: eventos.id,
             business_id: eventos.business_id,
             title: eventos.title,
-            header: eventos.header,
+            text_1: eventos.text_1,
             main_image_url: eventos.main_image_url,
             event_datetime: eventos.event_datetime,
             reward_points: eventos.reward_points,
