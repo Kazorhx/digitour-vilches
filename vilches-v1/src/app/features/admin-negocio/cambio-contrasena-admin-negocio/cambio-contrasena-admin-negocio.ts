@@ -14,8 +14,7 @@ export class CambioContrasenaAdminNegocio implements OnInit {
   Form_Group_Cambio: FormGroup;
   token_seguro: string = '';
   mostrarAlert: boolean = false;
-
-  
+  errorMessage: string | null = null;
 
   constructor(
       private fb: FormBuilder,
@@ -32,19 +31,21 @@ export class CambioContrasenaAdminNegocio implements OnInit {
     this.token_seguro = this.route.snapshot.queryParamMap.get('token') || '';
 
     if (!this.token_seguro) {
-      alert('Error: El enlace de recuperación no incluye un token válido.');
+      this.errorMessage = 'Error: El enlace de recuperación no incluye un token válido.';
       console.error('No se encontró el query parameter "token" en la URL');
     }
   }
 
   cambiarContrasena(): void {
+    this.errorMessage = null;
+
     if (this.Form_Group_Cambio.invalid) {
-      alert('Por favor, ingresa una contraseña válida.');
+      this.errorMessage = 'Por favor, ingresa una contraseña válida (mínimo 6 caracteres).';
       return;
     }
 
     if (!this.token_seguro) {
-      alert('No se puede procesar la solicitud porque falta el token de seguridad.');
+      this.errorMessage = 'No se puede procesar la solicitud porque falta el token de seguridad.';
       return;
     }
 
@@ -62,7 +63,7 @@ export class CambioContrasenaAdminNegocio implements OnInit {
       },
       error: (err) => {
         console.error('Error en el servidor al cambiar contraseña', err);
-        alert('Ocurrió un error al actualizar la contraseña. Inténtalo de nuevo.');
+        this.errorMessage = 'Ocurrió un error al actualizar la contraseña. Inténtalo de nuevo.';
       }
     });
   }

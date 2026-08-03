@@ -1,5 +1,14 @@
 <div class="container pb-5" style="margin-top: 30px;">
     
+    <!-- Alertas Estandarizadas de Feedback -->
+    @if (alertMessage(); as alert) {
+      <div class="alert alert-{{ alert.type }} d-flex align-items-center alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+        <i class="{{ alert.icon }} fs-4 me-2"></i>
+        <div>{{ alert.text }}</div>
+        <button type="button" class="btn-close" (click)="alertMessage.set(null)" aria-label="Close"></button>
+      </div>
+    }
+
     <div class="row">
         <!-- Cabecera transparente armónica -->
         <div class="d-flex justify-content-between align-items-center mb-4">
@@ -53,7 +62,7 @@
                       </td>
                       <td class="text-center">
                         <button class="btn btn-sm btn-outline-primary me-1" title="Editar" (click)="abrirModalEditar(evento)"><i class="ri-edit-line m-0"></i></button>
-                        <button class="btn btn-sm btn-outline-secondary me-1" title="Compartir"><i class="ri-share-line m-0"></i></button>
+                        <button class="btn btn-sm btn-outline-secondary me-1" title="Compartir" (click)="abrirModalCompartir(evento)"><i class="ri-share-line m-0"></i></button>
                         <button class="btn btn-sm btn-outline-danger" title="Eliminar" (click)="eliminarEvento(evento.id)"><i class="ri-delete-bin-line m-0"></i></button>
                       </td>
                     </tr>
@@ -91,7 +100,7 @@
                       No hay turistas inscritos en este evento.
                     </div>
 
-                    <div [hidden]="cargandoAsistentes() || asistentesFilas().length === 0" class="table-responsive">
+                    <div *ngIf="!cargandoAsistentes() && mostrarTablaAsistentes()" class="table-responsive">
                       <table id="tablaAsistentesDinamica" class="table table-striped table-bordered mb-0 w-100">
                         <thead>
                           <tr class="bg-light">
@@ -372,4 +381,77 @@
 
 
 
-<!-- force reload 1775498984102 -->
+<!-- Modal: Compartir Evento -->
+<div class="modal fade" id="modalCompartirEvento" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+      <div class="modal-header border-0 bg-light pt-4 px-4 pb-2">
+        <div class="d-flex align-items-center">
+          <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3 text-primary d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+            <i class="ri-share-forward-line fs-3"></i>
+          </div>
+          <div>
+            <h5 class="modal-title fw-bold text-dark mb-0">Compartir Evento</h5>
+            <p class="text-muted small mb-0">Enlace directo para inscripción de turistas</p>
+          </div>
+        </div>
+        <button type="button" class="btn-close ms-auto align-self-start" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <!-- Event Card Preview -->
+        @if (eventoCompartir(); as evt) {
+          <div class="p-3 bg-light rounded-3 border mb-4 d-flex align-items-center gap-3">
+            @if (evt.imagenPrincipalUrl) {
+              <img [src]="evt.imagenPrincipalUrl" alt="Miniatura" class="rounded-3 shadow-sm" style="width: 60px; height: 60px; object-fit: cover;">
+            } @else {
+              <div class="rounded-3 bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center text-secondary" style="width: 60px; height: 60px;">
+                <i class="ri-calendar-event-line fs-3"></i>
+              </div>
+            }
+            <div class="overflow-hidden">
+              <h6 class="fw-bold text-dark text-truncate mb-1">{{ evt.titulo }}</h6>
+              <div class="text-muted small text-truncate">
+                <i class="ri-time-line me-1 text-primary"></i>{{ evt.fechaHoraEvento | date:'dd MMM yyyy, HH:mm' }}
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- URL Input & Copy Button -->
+        <label class="form-label fw-semibold text-secondary small text-uppercase tracking-wider">Enlace del evento</label>
+        <div class="input-group mb-3">
+          <input type="text" class="form-control bg-light border-end-0 text-dark fw-medium" [value]="urlCompartir()" readonly style="font-size: 0.88rem;">
+          <button class="btn px-3 fw-bold" [class.btn-success]="copiadoExito()" [class.btn-primary]="!copiadoExito()" (click)="copiarEnlace()">
+            <i [class.ri-check-line]="copiadoExito()" [class.ri-file-copy-line]="!copiadoExito()" class="me-1"></i>
+            {{ copiadoExito() ? '¡Copiado!' : 'Copiar' }}
+          </button>
+        </div>
+
+        @if (copiadoExito()) {
+          <div class="alert alert-success py-2 px-3 mb-3 d-flex align-items-center rounded-3 small">
+            <i class="ri-checkbox-circle-line me-2 fs-5"></i>
+            Enlace copiado al portapapeles. ¡Listo para compartir!
+          </div>
+        }
+
+        <!-- Botones de Acceso Rápido -->
+        <div class="mt-4">
+          <label class="form-label fw-semibold text-secondary small text-uppercase tracking-wider d-block mb-2">Compartir en Redes</label>
+          <div class="row g-2">
+            <div class="col-6">
+              <button class="btn btn-outline-success w-100 d-flex align-items-center justify-content-center gap-2 py-2 rounded-3 fw-medium" (click)="compartirWhatsApp()">
+                <i class="ri-whatsapp-line fs-5"></i> WhatsApp
+              </button>
+            </div>
+            <div class="col-6">
+              <button class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2 py-2 rounded-3 fw-medium" (click)="compartirFacebook()">
+                <i class="ri-facebook-circle-line fs-5"></i> Facebook
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

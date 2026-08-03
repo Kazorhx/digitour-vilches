@@ -4,6 +4,8 @@ import { ServiciosService } from './services/servicios.service';
 import { ServicioModel } from './models/servicios.model';
 import { Auth } from '../../../core/services/auth';
 
+declare var Swal: any;
+
 @Component({
   selector: 'app-servicios-negocio',
   standalone: true,
@@ -21,6 +23,25 @@ export class ServiciosNegocioComponent implements OnInit {
 
   public isLoading = signal<boolean>(false);
   public errorMessage = signal<string | null>(null);
+
+  public alertMessage = signal<{ text: string; type: 'success' | 'danger' | 'warning' | 'info'; icon: string } | null>(null);
+
+  mostrarAlerta(text: string, type: 'success' | 'danger' | 'warning' | 'info' = 'success'): void {
+    const icons = {
+      success: 'ri-checkbox-circle-fill',
+      danger: 'ri-error-warning-fill',
+      warning: 'ri-alert-fill',
+      info: 'ri-information-fill'
+    };
+    this.alertMessage.set({
+      text,
+      type,
+      icon: icons[type] || icons.info
+    });
+    setTimeout(() => {
+      this.alertMessage.set(null);
+    }, 6000);
+  }
 
   private idNegocio: number = 1; // ID de ejemplo, debe ser reemplazado por la lógica de sesión real
 
@@ -121,21 +142,20 @@ export class ServiciosNegocioComponent implements OnInit {
             this.serviciosService.updateImagenServicio(this.idNegocio, this.servicioEditando!.id, imagen.files[0]).subscribe({
               next: () => {
                 console.log('✅ Imagen del servicio actualizada exitosamente');
-                this.finalizarGuardado(titulo, descripcion, imagen);
+                this.finalizarGuardado(titulo, descripcion, imagen, 'Servicio actualizado con éxito.');
               },
               error: (err) => {
                 console.error('Error al actualizar imagen del servicio:', err);
-                this.errorMessage.set('Servicio guardado, pero falló la actualización de la imagen.');
-                this.finalizarGuardado(titulo, descripcion, imagen);
+                this.finalizarGuardado(titulo, descripcion, imagen, 'Servicio guardado, pero falló la actualización de la imagen.');
               }
             });
           } else {
-            this.finalizarGuardado(titulo, descripcion, imagen);
+            this.finalizarGuardado(titulo, descripcion, imagen, 'Servicio actualizado con éxito.');
           }
         },
         error: (err) => {
           console.error('Error al actualizar servicio:', err);
-          this.errorMessage.set('Error al actualizar el servicio.');
+          this.mostrarAlerta('Error al actualizar el servicio.', 'danger');
           this.isLoading.set(false);
         }
       });
@@ -152,18 +172,18 @@ export class ServiciosNegocioComponent implements OnInit {
       this.serviciosService.createServicio(this.idNegocio, formData).subscribe({
         next: (response) => {
           console.log('✅ Servicio creado exitosamente:', response);
-          this.finalizarGuardado(titulo, descripcion, imagen);
+          this.finalizarGuardado(titulo, descripcion, imagen, 'Servicio creado con éxito.');
         },
         error: (err) => {
           console.error('Error al crear servicio:', err);
-          this.errorMessage.set('Error al crear el servicio.');
+          this.mostrarAlerta('Error al crear el servicio.', 'danger');
           this.isLoading.set(false);
         }
       });
     }
   }
 
-  finalizarGuardado(titulo: HTMLInputElement, descripcion: HTMLTextAreaElement, imagen: HTMLInputElement): void {
+  finalizarGuardado(titulo: HTMLInputElement, descripcion: HTMLTextAreaElement, imagen: HTMLInputElement, mensajeExito: string = 'Servicio guardado con éxito.'): void {
     this.cargarServicios();
     const modalEl = document.getElementById('modalServicio');
     if (modalEl) {
@@ -175,23 +195,48 @@ export class ServiciosNegocioComponent implements OnInit {
     descripcion.value = '';
     imagen.value = '';
     this.servicioEditando = null;
+    this.mostrarAlerta(mensajeExito, 'success');
+  }
+
+  confirmarEliminacion(mensaje: string, callback: () => void): void {
+    Swal.fire({
+      title: '¿Estás seguro?',
+      text: mensaje,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar',
+      customClass: {
+        popup: 'rounded-4 border-0 shadow-lg p-4',
+        title: 'fw-bold text-dark fs-4 mb-2',
+        htmlContainer: 'text-secondary mb-3',
+        confirmButton: 'btn btn-danger px-4 py-2 rounded-3 me-2 fw-semibold shadow-sm',
+        cancelButton: 'btn btn-light px-4 py-2 rounded-3 fw-semibold border'
+      },
+      buttonsStyling: false
+    }).then((result: any) => {
+      if (result.isConfirmed) {
+        callback();
+      }
+    });
   }
 
   eliminarServicio(id: number): void {
-    if (confirm('¿Estás seguro de que deseas eliminar este servicio?')) {
+    this.confirmarEliminacion('Esta acción eliminará el servicio seleccionado.', () => {
       this.isLoading.set(true);
       this.serviciosService.deleteServicio(this.idNegocio, id).subscribe({
         next: () => {
           console.log('✅ Servicio eliminado');
+          this.mostrarAlerta('Servicio eliminado con éxito.', 'success');
           this.cargarServicios();
         },
         error: (err) => {
           console.error('Error al eliminar servicio:', err);
-          this.errorMessage.set('Error al eliminar el servicio.');
+          this.mostrarAlerta('Error al eliminar el servicio.', 'danger');
           this.isLoading.set(false);
         }
       });
-    }
+    });
   }
 
   restaurarServicio(id: number): void {

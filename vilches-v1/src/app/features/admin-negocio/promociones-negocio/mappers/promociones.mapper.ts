@@ -32,21 +32,23 @@ export class PromocionesMapper {
 
     static FromModelToRequest(model: Partial<PromocionModel>): any {
         if (model.promotion_type === 'gift') {
-            return {
+            const req: any = {
                 title: model.titulo || '',
                 description: model.texto1 || '',
                 required_points: model.required_points !== undefined ? Number(model.required_points) : 0,
-                highlight_text: model.highlight_text || '',
-                available_promotions: model.available_promotions !== undefined ? model.available_promotions : 0
+                available_promotions: model.available_promotions !== undefined ? Number(model.available_promotions) : 0
             };
+            if (model.highlight_text) {
+                req.highlight_text = model.highlight_text;
+            }
+            return req;
         } else {
             return {
                 title: model.titulo || '',
                 description: model.texto1 || '',
                 service_price: model.service_price !== undefined ? Number(model.service_price) : 0,
                 discount_percentage: model.discount_percentage !== undefined ? Number(model.discount_percentage) : 0,
-                highlight_text: model.highlight_text || '',
-                available_promotions: model.available_promotions !== undefined ? model.available_promotions : 0
+                available_promotions: model.available_promotions !== undefined ? Number(model.available_promotions) : 0
             };
         }
     }

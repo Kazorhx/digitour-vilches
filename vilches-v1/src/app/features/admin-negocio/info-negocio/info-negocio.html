@@ -1,5 +1,14 @@
 <div class="container pb-5" style="margin-top: 30px;">
     
+    <!-- Alertas Estandarizadas de Feedback -->
+    @if (alertMessage(); as alert) {
+      <div class="alert alert-{{ alert.type }} d-flex align-items-center alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+        <i class="{{ alert.icon }} fs-4 me-2"></i>
+        <div>{{ alert.text }}</div>
+        <button type="button" class="btn-close" (click)="alertMessage.set(null)" aria-label="Close"></button>
+      </div>
+    }
+
     <!-- Cabecera de Página (Sin margen negativo para no esconder) -->
     <div class="mb-4">
        <h3 class="fw-bold text-dark"><i class="ri-leaf-line text-success me-2"></i>Información de tu negocio</h3>
@@ -43,8 +52,13 @@
 
               <!-- Eslogan -->
               <div class="col-md-12">
-                <label class="custom-label">Eslogan</label>
-                <input type="text" class="form-control custom-input" [(ngModel)]="formModel.slogan" name="slogan" placeholder="Ej: Tu refugio en medio del bosque maulino...">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="custom-label mb-0">Eslogan</label>
+                  <span class="badge bg-light text-muted fw-normal" style="font-size: 0.75rem;">
+                    {{ formModel.slogan.length || 0 }}/80 caracteres
+                  </span>
+                </div>
+                <input type="text" class="form-control custom-input" [(ngModel)]="formModel.slogan" name="slogan" placeholder="Ej: Tu refugio en medio del bosque maulino..." maxlength="80">
                 <div class="form-text text-muted mt-2"><i class="ri-magic-line text-warning me-1"></i>Aparece justo bajo tu nombre para enamorar al turista.</div>
               </div>
 
@@ -115,42 +129,43 @@
           <div class="card-body p-4 pt-3">
             <div class="row g-3">
               <div class="col-md-12">
-                <label class="custom-label">Horarios de atención</label>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="custom-label mb-0">Horarios de atención</label>
+                  <span class="badge bg-light text-muted fw-normal" style="font-size: 0.75rem;">
+                    {{ formModel.horariosAtencion.length || 0 }}/80 caracteres
+                  </span>
+                </div>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-time-line text-warning"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.horariosAtencion" name="horariosAtencion" placeholder="Ej: Lunes a Viernes 09:00 a 18:00">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.horariosAtencion" name="horariosAtencion" placeholder="Ej: Lunes a Viernes 09:00 a 18:00" maxlength="80">
                 </div>
               </div>
               <div class="col-md-12">
-                <label class="custom-label">Ubicación física escrita</label>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="custom-label mb-0">Ubicación física escrita</label>
+                  <span class="badge bg-light text-muted fw-normal" style="font-size: 0.75rem;">
+                    {{ formModel.ubicacionFisica.length || 0 }}/100 caracteres
+                  </span>
+                </div>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-map-pin-line text-danger"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.ubicacionFisica" name="ubicacionFisica" placeholder="Ej: Camino a Vilches Alto Km 12">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.ubicacionFisica" name="ubicacionFisica" placeholder="Ej: Camino a Vilches Alto Km 12" maxlength="100">
                 </div>
               </div>
               
-              <!-- Referencias Geográficas (Texto 3 Array) -->
+              <!-- Referencia de Geolocalización (Única) -->
               <div class="col-md-12 mt-3">
-                <label class="custom-label">Referencias de geolocalización</label>
-                <div class="mb-3" id="geolocContainer">
-                  <ul class="list-group list-group-flush border rounded-3 p-2 bg-light bg-opacity-50">
-                    @for (ref of formModel.referenciasGeograficas; track ref; let idx = $index) {
-                      <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent py-2 border-0">
-                        <span class="text-dark"><i class="ri-map-pin-2-line text-success me-2 fw-bold"></i>{{ ref }}</span>
-                        <button type="button" class="btn btn-sm text-danger p-0 border-0 fw-bold" style="font-size: 1.1rem; line-height: 1;" (click)="removeServicio(idx)">&times;</button>
-                      </li>
-                    } @empty {
-                      <li class="list-group-item bg-transparent text-muted py-2 border-0 small">
-                        No se han agregado referencias geográficas aún.
-                      </li>
-                    }
-                  </ul>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="custom-label mb-0">Referencia de geolocalización</label>
+                  <span class="badge bg-light text-muted fw-normal" style="font-size: 0.75rem;">
+                    {{ formModel.geolocalizacion.length || 0 }}/100 caracteres
+                  </span>
                 </div>
-                <!-- Input moderno para agregar -->
                 <div class="input-group">
-                  <span class="input-group-text custom-addon bg-transparent border-end-0 pe-1"><i class="ri-add-line text-success fw-bold fs-5"></i></span>
-                  <input type="text" class="form-control custom-input border-start-0 ps-1 bg-transparent" placeholder="Ej: Cerca de la cascada (Enter)" id="geolocInput" #geolocInput (keydown.enter)="addServicio(geolocInput)">
+                  <span class="input-group-text custom-addon"><i class="ri-map-pin-2-line text-success"></i></span>
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.geolocalizacion" name="geolocalizacion" placeholder="Ej: Cerca de la Cascada o sector Los Coihues" maxlength="100">
                 </div>
+                <div class="form-text text-muted small mt-1">Punto de referencia claro para ayudar al turista a ubicar tu establecimiento.</div>
               </div>
             </div>
           </div>

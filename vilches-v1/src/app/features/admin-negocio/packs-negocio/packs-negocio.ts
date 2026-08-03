@@ -7,6 +7,8 @@ import { PackModel } from './models/packs.model';
 import { Auth } from '../../../core/services/auth';
 import { SociosService } from '../../socios/services/socios-services';
 
+declare var Swal: any;
+
 @Component({
   selector: 'app-packs-negocio',
   standalone: true,
@@ -22,7 +24,23 @@ export class PacksNegocioComponent implements OnInit {
   
   public listaPacks = signal<PackModel[]>([]);
   public isLoading = signal<boolean>(false);
+  public alertMessage = signal<{ text: string; type: 'success' | 'danger' | 'warning' | 'info'; icon: string } | null>(null);
   private idNegocio: number = 1;
+
+  mostrarAlerta(text: string, type: 'success' | 'danger' | 'warning' | 'info' = 'success'): void {
+    const iconMap = {
+      success: 'ri-checkbox-circle-fill',
+      danger: 'ri-error-warning-fill',
+      warning: 'ri-alert-fill',
+      info: 'ri-information-fill'
+    };
+    this.alertMessage.set({
+      text,
+      type,
+      icon: iconMap[type]
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
   // Collaboration picklist properties
   public otrosSocios = signal<any[]>([]);
@@ -191,20 +209,21 @@ export class PacksNegocioComponent implements OnInit {
             this.packsService.updateImagenPack(this.idNegocio, this.packEditando!.id, imagen.files[0]).subscribe({
               next: () => {
                 console.log('✅ Imagen actualizada exitosamente');
-                this.finalizarGuardado(titulo, descripcion, imagen);
+                this.finalizarGuardado(titulo, descripcion, imagen, 'Pack actualizado exitosamente.');
               },
               error: (err) => {
                 console.error('Error al actualizar imagen:', err);
-                this.finalizarGuardado(titulo, descripcion, imagen);
+                this.finalizarGuardado(titulo, descripcion, imagen, 'Pack actualizado exitosamente.');
               }
             });
           } else {
-            this.finalizarGuardado(titulo, descripcion, imagen);
+            this.finalizarGuardado(titulo, descripcion, imagen, 'Pack actualizado exitosamente.');
           }
         },
         error: (err) => {
           this.isLoading.set(false);
           console.error('Error al actualizar pack', err);
+          this.mostrarAlerta(err.error?.message || 'Error al actualizar el pack.', 'danger');
         }
       });
     } else {
@@ -230,19 +249,20 @@ export class PacksNegocioComponent implements OnInit {
       this.packsService.createPack(this.idNegocio, formData).subscribe({
         next: (response) => {
           console.log('✅ Pack creado exitosamente:', response);
-          this.finalizarGuardado(titulo, descripcion, imagen);
+          this.finalizarGuardado(titulo, descripcion, imagen, 'Pack creado exitosamente.');
         },
         error: (err) => {
           this.isLoading.set(false);
           console.error('❌ Error al crear pack:', err);
-          alert('Error al crear el pack. Revisa la consola para más detalles.');
+          this.mostrarAlerta(err.error?.message || 'Error al crear el pack.', 'danger');
         }
       });
     }
   }
 
-  finalizarGuardado(titulo: any, descripcion: any, imagen: any) {
+  finalizarGuardado(titulo: any, descripcion: any, imagen: any, mensajeExito: string = 'Pack guardado exitosamente.') {
     this.cargarPacks();
+    this.mostrarAlerta(mensajeExito, 'success');
     const modalEl = document.getElementById('modalPack');
     if (modalEl) {
       const modal = (window as any).bootstrap?.Modal?.getInstance(modalEl);
@@ -255,19 +275,44 @@ export class PacksNegocioComponent implements OnInit {
     this.colaboradoresSeleccionadosIds = [];
   }
 
+  confirmarEliminacion(mensaje: string, callback: () => void): void {
+    Swal.fire({
+      title: '¿Estás seguro?',
+      text: mensaje,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar',
+      customClass: {
+        popup: 'rounded-4 border-0 shadow-lg p-4',
+        title: 'fw-bold text-dark fs-4 mb-2',
+        htmlContainer: 'text-secondary mb-3',
+        confirmButton: 'btn btn-danger px-4 py-2 rounded-3 me-2 fw-semibold shadow-sm',
+        cancelButton: 'btn btn-light px-4 py-2 rounded-3 fw-semibold border'
+      },
+      buttonsStyling: false
+    }).then((result: any) => {
+      if (result.isConfirmed) {
+        callback();
+      }
+    });
+  }
+
   eliminarPack(id: number): void {
-    if (confirm('¿Estás seguro de que deseas eliminar este pack? Esta acción no se puede deshacer.')) {
+    this.confirmarEliminacion('Esta acción eliminará el pack seleccionado y no se podrá deshacer.', () => {
       this.isLoading.set(true);
       this.packsService.deletePack(this.idNegocio, id).subscribe({
         next: () => {
           console.log('✅ Pack eliminado');
           this.cargarPacks();
+          this.mostrarAlerta('Pack eliminado exitosamente.', 'success');
         },
         error: (err) => {
           console.error('Error al eliminar pack', err);
           this.isLoading.set(false);
+          this.mostrarAlerta('Error al eliminar el pack.', 'danger');
         }
       });
-    }
+    });
   }
 }

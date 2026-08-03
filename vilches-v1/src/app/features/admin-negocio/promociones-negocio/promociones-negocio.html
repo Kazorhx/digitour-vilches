@@ -1,4 +1,15 @@
 <div class="container pb-5" style="margin-top: 30px;">
+  <!-- Alertas Estandarizadas de Feedback -->
+  @if (alertMessage(); as alert) {
+    <div class="alert alert-{{ alert.type }} d-flex align-items-center alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+      <i class="{{ alert.icon }} fs-4 me-2"></i>
+      <div class="fw-medium me-auto">
+        {{ alert.text }}
+      </div>
+      <button type="button" class="btn-close" (click)="alertMessage.set(null)" aria-label="Close"></button>
+    </div>
+  }
+
   <!-- Cabecera transparente armónica -->
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -158,13 +169,13 @@
             <div class="invalid-feedback">Debes ingresar una descripción.</div>
           </div>
 
-          <!-- Texto Llamativo -->
-          <div class="form-group mb-3">
+          <!-- Texto Llamativo (solo para tipo flexible / gift) -->
+          <div class="form-group mb-3" [hidden]="promotionType() === 'discount'">
             <label class="control-label fw-bold text-secondary mb-1">Texto Llamativo</label>
-            <input class="form-control" id="promoHighlightInput" placeholder="Ej: Canjea un café de bienvenida por 100 puntos." required #promoHighlight>
+            <input class="form-control" id="promoHighlightInput" placeholder="Ej: Canjea un café de bienvenida por 100 puntos." [required]="promotionType() === 'gift'" #promoHighlight>
             <div class="invalid-feedback">Debes ingresar un texto llamativo.</div>
             <small class="text-muted" style="font-size: 0.75rem;">
-              {{ promotionType() === 'gift' ? 'Evita la palabra "descuento" o sus derivados.' : 'Describe de forma llamativa el descuento.' }}
+              Evita la palabra "descuento" o sus derivados.
             </small>
           </div>
 

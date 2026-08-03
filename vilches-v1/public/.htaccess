@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Si la peticion corresponde a un archivo o directorio real, servirlo directamente
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Para cualquier otra ruta virtual de Angular, redirigir a index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
