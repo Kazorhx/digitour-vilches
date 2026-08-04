@@ -147,6 +147,23 @@
       </div>
 
       <div class="col-lg-5">
+        <!-- Estilo responsivo forzado para pantallas de 396px o menos -->
+        <style>
+          @media (max-width: 396px) {
+            .rank-container-responsive {
+              position: static !important;
+              transform: none !important;
+              margin-left: 0 !important;
+              align-items: flex-start !important;
+              text-align: left !important;
+            }
+            .rank-group-wrapper {
+              align-items: flex-start !important;
+              text-align: left !important;
+            }
+          }
+        </style>
+
         <div class="card border-0 rounded-4 shadow-sm h-100"
           style="border-left: 6px solid #00B4D8 !important; background-color: #ffffff;">
           <div class="card-body p-4 d-flex flex-column justify-content-between position-relative"> 
@@ -164,31 +181,44 @@
                 </h2>
               </div>
               
-              <div class="position-md-absolute start-md-50 translate-middle-x-md d-flex flex-column align-items-center text-center ms-auto ms-md-0" style="z-index: 1;">
-                <div class="text-secondary mb-1 fw-bold" 
-                    style="font-size: 1rem; text-transform: uppercase; opacity: 0.8; line-height: 1.2; padding: 0; margin: 0;">
+              <!-- Contenedor central adaptable -->
+              <div class="position-md-absolute start-md-50 translate-middle-x-md d-flex flex-column align-items-center text-center ms-auto ms-md-0 rank-container-responsive" style="z-index: 1;">
+                
+                <!-- Sub-contenedor para asegurar alineación conjunta en mobile -->
+                <div class="d-flex flex-column align-items-center text-center rank-group-wrapper">
+                  <div class="text-secondary mb-1 fw-bold" 
+                      style="font-size: 1rem; text-transform: uppercase; opacity: 0.8; line-height: 1.2; padding: 0; margin: 0;">
+                    @if (categorias()?.rank_label) {
+                      <span class="fw-semibold">
+                        {{ categorias()?.rank_label }}
+                      </span>
+                    } @else {
+                      <span class="fw-semibold">
+                        Sin ranking
+                      </span>
+                    }
+                  </div>
+
+                  <!-- Mostramos la imagen solo si existe un rank_label (o puntos), evitando mostrar nada si no tiene -->
                   @if (categorias()?.rank_label) {
-                    <span class="fw-semibold">
-                      {{ categorias()?.rank_label }}
-                    </span>
+                    <div class="d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                      @if (categorias()?.rank?.toLowerCase() === 'bronce') {
+                        <img src="images/insignias128px/bronce128.png" alt="Bronce" class="img-fluid object-fit-contain">
+                      } @else if (categorias()?.rank?.toLowerCase() === 'plata') {
+                        <img src="images/insignias128px/plata128.png" alt="Plata" class="img-fluid object-fit-contain">
+                      } @else if (categorias()?.rank?.toLowerCase() === 'oro') {
+                        <img src="images/insignias128px/oro128.png" alt="Oro" class="img-fluid object-fit-contain">
+                      } @else if (categorias()?.rank?.toLowerCase() === 'esmeralda') {
+                        <img src="images/insignias128px/esmeralda128.png" alt="Esmeralda" class="img-fluid object-fit-contain">
+                      } @else if (categorias()?.rank?.toLowerCase() === 'diamante') {
+                        <img src="images/insignias128px/diamante128.png" alt="Diamante" class="img-fluid object-fit-contain">
+                      } @else {
+                        <img src="assets/images/ranks/default-rank.png" alt="Rango Inicial" class="img-fluid object-fit-contain">
+                      }
+                    </div>
                   }
                 </div>
 
-                <div class="d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
-                  @if (categorias()?.rank?.toLowerCase() === 'bronce') {
-                    <img src="images/insignias128px/bronce128.png" alt="Bronce" class="img-fluid object-fit-contain">
-                  } @else if (categorias()?.rank?.toLowerCase() === 'plata') {
-                    <img src="images/insignias128px/plata128.png" alt="Plata" class="img-fluid object-fit-contain">
-                  } @else if (categorias()?.rank?.toLowerCase() === 'oro') {
-                    <img src="images/insignias128px/oro128.png" alt="Oro" class="img-fluid object-fit-contain">
-                  } @else if (categorias()?.rank?.toLowerCase() === 'esmeralda') {
-                    <img src="images/insignias128px/esmeralda128.png" alt="Esmeralda" class="img-fluid object-fit-contain">
-                  } @else if (categorias()?.rank?.toLowerCase() === 'diamante') {
-                    <img src="images/insignias128px/diamante128.png" alt="Diamante" class="img-fluid object-fit-contain">
-                  } @else {
-                    <img src="assets/images/ranks/default-rank.png" alt="Rango Inicial" class="img-fluid object-fit-contain">
-                  }
-                </div>
               </div>
 
               <div style="z-index: 2;">
@@ -316,7 +346,7 @@
                     <img [src]="ev.main_image_url" class="card-img-top" style="height: 220px; object-fit: cover;">
                     <div class="card-body d-flex flex-column p-3">
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ ev.title }}</h5>
-                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ ev.description | slice:0:95 }}</p>
+                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ ev.description | slice:0:85 }}...</p>
                         <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ (ev.event_datetime && ev.event_datetime.toString() !== 'Invalid Date') ? (ev.event_datetime | date: 'HH:mm MM/dd/yyyy') : 'Fecha expirada' }}</p>
                         <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
                             [routerLink]="['/vilches/organizacion/negocio', ev.business_id, 'evento', ev.id]" [state]="{ source: 'negocio', businessId: ev.business_id }">Ver Evento
@@ -442,12 +472,8 @@
             <button type="submit" class="btn w-100 py-2 rounded-pill fw-bold text-white shadow-sm"
               style="background-color: #00B4D8; font-size: 1rem;" [disabled]="formPerfil.invalid || isLoading()">
 
-              @if (isLoading()) {
-              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-              Guardando...
-              } @else {
               Guardar Cambios
-              }
+
             </button>
           </form>
         </div>
@@ -476,13 +502,7 @@
               (click)="enviarCorreoRecuperacion()"
               data-bs-dismiss="modal"
               [disabled]="isLoading()">
-              
-              @if (isLoading()) {
-                <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-                Enviando...
-              } @else {
                 Enviar mail
-              }
             </button>
           </form>
         </div>
