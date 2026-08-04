@@ -140,22 +140,25 @@
     </div>
     
     <div class="card">
-      <div class="card-header position-relative">
-          <div class="header-title text-center">
-            <h1 class="card-title text-dark"><i class="ri-user-line text-success"></i><b>Ranking de turistas</b></h1>
+      <div class="card-header">
+        <div class="row align-items-center">
+          <div class="col-12 col-lg-8 text-center">
+            <h1 class="card-title text-dark mb-2 mb-lg-0"><i class="ri-user-line text-success me-2"></i><b>Ranking de turistas</b></h1>
           </div>
-          <a type="button" class="text-success position-absolute end-0 top-50 translate-middle-y me-3" data-bs-toggle="tooltip" data-bs-placement="top" title="" 
-          data-bs-original-title="Tu ranking considera los puntos obtenidos durante los últimos 5 años. Los más recientes tienen mayor valor, premiando tu participación y constancia en el tiempo.">
-            ¿Cómo funciona nuestro ranking?
-          </a>
-          
+          <div class="col-12 col-lg-4 text-center text-lg-end">
+            <a type="button" class="text-success" data-bs-toggle="tooltip" data-bs-placement="top" title="" 
+            data-bs-original-title="Tu ranking considera los puntos obtenidos durante los últimos 5 años. Los más recientes tienen mayor valor, premiando tu participación y constancia en el tiempo.">
+              ¿Cómo funciona nuestro ranking?
+            </a>
+          </div>
         </div>
+      </div>
         @if (Tourist_Raking_Details() === null)
         {
           <div class="card-body border border-1 shadow p-3 mb-4 border-success rounded-3 m-4">
             <form [formGroup]="Form_Group_Tourist_Ranking" (ngSubmit)="loadTouristRankingPointsDetails()">
               <div class="row justify-content-end">
-                <div class="w-25">
+                <div class="col-12 col-md-6 col-lg-4">
                   <div class="input-group">
                     <input type="text" formControlName="tourist_nickname" class="form-control" placeholder="Buscar Nombre de Usuario">
                     <button type="submit" class="btn btn-outline-light"><i type="submit" class="ri-search-line text-success"></i></button>
