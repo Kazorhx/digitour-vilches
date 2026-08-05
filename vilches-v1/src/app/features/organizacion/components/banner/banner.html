@@ -17,7 +17,7 @@
                 <div class="unified-overlay">
                   <span class="banner-badge badge-eventos">{{ first_event.label }}</span>
                   <h3 class="banner-title">{{ first_event.title }}</h3>
-                  <p class="banner-date">{{ first_event.description }}</p>
+                  <p class="banner-date">{{ first_event.description | slice:0:90 }}...</p>
                   @if (first_event.id && first_event.business_id)
                   {
                     <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', first_event.business_id, 'evento', first_event.id]">Ver mas &rarr;</button>
@@ -37,7 +37,7 @@
                 <div class="unified-overlay">
                   <span class="banner-badge badge-panoramas">{{ first_pack.label }}</span>
                   <h3 class="banner-title">{{ first_pack.title }}</h3>
-                  <p class="banner-date">{{ first_pack.description }}</p>
+                  <p class="banner-date">{{ first_pack.description | slice:0:90 }}...</p>
                   <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', first_pack.business_id, 'pack', first_pack.id]">Ver mas &rarr;</button>
                 </div>
               </div>
@@ -54,7 +54,7 @@
                 <div class="unified-overlay">
                   <span class="banner-badge badge-promociones">{{ first_promotion.label }}</span>
                   <h3 class="banner-title">{{ first_promotion.title }}</h3>
-                  <p class="banner-date">{{ first_promotion.description }}</p>
+                  <p class="banner-date">{{ first_promotion.description | slice:0:90 }}...</p>
                 </div>
               </div>
             }
@@ -78,7 +78,7 @@
                 <div class="unified-overlay">
                   <span class="banner-badge badge-eventos">{{ events.label }}</span>
                   <h3 class="banner-title">{{ events.title }}</h3>
-                  <p class="banner-date">{{ events.description }}</p>
+                  <p class="banner-date">{{ events.description | slice:0:90 }}...</p>
                   @if (events.id && events.business_id)
                   {
                     <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', events.business_id, 'evento', events.id]">Ver mas &rarr;</button>
@@ -98,7 +98,7 @@
                 <div class="unified-overlay">
                   <span class="banner-badge badge-panoramas">{{ packs.label }}</span>
                   <h3 class="banner-title">{{ packs.title }}</h3>
-                  <p class="banner-date">{{ packs.description }}</p>
+                  <p class="banner-date">{{ packs.description | slice:0:90 }}...</p>
                   <button class="banner-btn" [routerLink]="['/vilches/organizacion/negocio', packs.business_id,'pack', packs.id]">Ver mas &rarr;</button>
                 </div>
               </div>
@@ -115,7 +115,7 @@
                 <div class="unified-overlay">
                   <span class="banner-badge badge-promociones">{{ promotions.label }}</span>
                   <h3 class="banner-title">{{ promotions.title }}</h3>
-                  <p class="banner-date">{{ promotions.description }}</p>
+                  <p class="banner-date">{{ promotions.description | slice:0:90 }}...</p>
                 </div>
               </div>
             }
