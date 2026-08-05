@@ -243,6 +243,8 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
         this.colaboradoresSeleccionadosIds = detail.colaboradorIds || (detail.colaboradorId ? [detail.colaboradorId] : []);
 
         const titulo = document.getElementById('eventoTituloInput') as HTMLInputElement;
+        const eslogan = document.getElementById('eventoEsloganInput') as HTMLInputElement;
+        if (eslogan) eslogan.value = detail.encabezado || '';
 
         const direccion = document.getElementById('eventoDireccionInput') as HTMLInputElement;
         if (direccion) direccion.value = detail.texto2 || '';
@@ -455,7 +457,8 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
     descripcion: HTMLTextAreaElement,
     cupo: HTMLInputElement,
     puntos: HTMLInputElement,
-    imagen: HTMLInputElement
+    imagen: HTMLInputElement,
+    eslogan?: HTMLInputElement
   ): void {
     // Validar campos requeridos
     const form = titulo.closest('form');
@@ -471,12 +474,13 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
 
     const capacityVal = this.isCupoIlimitado ? null : (cupo.value ? Number(cupo.value) : null);
     const pointsVal = puntos.value ? Number(puntos.value) : 0;
+    const esloganVal = eslogan ? eslogan.value.trim() : '';
 
     const firstColabId = this.esColaboracion && this.colaboradoresSeleccionadosIds.length ? this.colaboradoresSeleccionadosIds[0] : null;
 
     const modelData: Partial<EventoModel> = {
       titulo: titulo.value.trim(),
-      encabezado: this.eventoEditando?.encabezado || titulo.value.trim(),
+      encabezado: esloganVal || this.eventoEditando?.encabezado || titulo.value.trim(),
       texto1: descripcion.value.trim(),
       texto2: direccion.value.trim() || undefined,
       texto3: `Puntos: ${pointsVal}`,
@@ -533,7 +537,11 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       const requestPayload = EventosMapper.FromModelToRequest(modelData);
       const formData = new FormData();
       formData.append('title', requestPayload.title);
-      formData.append('header', requestPayload.header);
+      if (modelData.encabezado) {
+        formData.append('header', modelData.encabezado);
+      } else {
+        formData.append('header', requestPayload.header);
+      }
       formData.append('text_1', requestPayload.text_1);
       if (requestPayload.text_2) formData.append('text_2', requestPayload.text_2);
       if (requestPayload.text_3) formData.append('text_3', requestPayload.text_3);

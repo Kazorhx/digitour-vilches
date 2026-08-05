@@ -35,17 +35,21 @@ export class PacksMapper {
 
     static FromModelToRequest(model: Partial<PackModel>): Partial<RequestUpdatePack> {
         const firstColabId = model.colaboradorIds && model.colaboradorIds.length ? model.colaboradorIds[0] : (model.colaboradorId || null);
-        const colabIdsStr = model.colaboradorIds && model.colaboradorIds.length ? model.colaboradorIds.join(',') : (model.colaboradorId ? String(model.colaboradorId) : null);
 
-        return {
+        const payload: any = {
             title: model.titulo,
-            header: null, // header is null
             text_1: model.texto1,
             text_2: model.texto2 || null,
             text_3: model.texto3 || null,
             slug: model.slug,
             collaborator_business_id: firstColabId,
             collaborators: model.colaboradorIds || []
-        } as any;
+        };
+
+        if (model.encabezado !== undefined && model.encabezado !== null && model.encabezado !== '') {
+            payload.header = model.encabezado;
+        }
+
+        return payload;
     }
 }

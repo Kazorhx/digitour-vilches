@@ -65,6 +65,10 @@ export class EventosMapper {
             event_datetime: formattedDate
         };
 
+        if (model.encabezado !== undefined && model.encabezado !== null && model.encabezado !== '') {
+            payload.header = model.encabezado;
+        }
+
         if (model.reward_points !== undefined && model.reward_points !== null) {
             payload.reward_points = Number(model.reward_points);
         }

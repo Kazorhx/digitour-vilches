@@ -113,10 +113,14 @@ export class OpcionesLecturaQrComponent implements OnInit {
         if (codigo.startsWith(':')) {
           codigo = codigo.substring(1);
         }
-        this.touristCode = codigo;
-        this.cargarTurista(codigo);
+        this.touristCode = codigo.slice(0, 4);
+        if (this.touristCode.length === 4) {
+          this.cargarTurista(this.touristCode);
+        } else {
+          this.touristName = 'Ingrese 4 caracteres';
+        }
       } else {
-        this.touristName = 'Ingrese código';
+        this.touristName = 'Ingrese 4 caracteres';
       }
     });
 
@@ -124,66 +128,67 @@ export class OpcionesLecturaQrComponent implements OnInit {
   }
 
   cargarTurista(codigo: string): void {
-    if (!codigo) {
-      this.touristName = 'Ingrese código';
-      this.touristPoints = 0;
-      this.touristId = null;
-      return;
-    }
-    let cleanCode = codigo.trim();
+    let cleanCode = (codigo || '').trim();
     if (cleanCode.startsWith(':')) {
-      cleanCode = cleanCode.substring(1);
+      cleanCode = cleanCode.substring(1).trim();
     }
-    if (!cleanCode) {
-      this.touristName = 'Ingrese código';
+    if (cleanCode.length > 4) {
+      cleanCode = cleanCode.substring(0, 4);
+    }
+    this.touristCode = cleanCode;
+
+    if (cleanCode.length !== 4) {
+      this.touristName = 'Ingrese 4 caracteres';
       this.touristPoints = 0;
       this.touristId = null;
       return;
     }
+
     this.cargandoTurista = true;
     this.api.get<any>(`/tourists/by-code/${cleanCode}`).subscribe({
       next: (res: any) => {
         const data = res?.data || res;
-        this.touristId = data?.id || null;
-        this.touristName = data?.name || data?.nickname || data?.full_name || 'Turista Registrado';
-        this.touristPoints = data?.points !== undefined ? Number(data.points) : 0;
-        
-        // Sincronizar el código con el código devuelto por el backend
-        const canonCode = data?.tourist_code || data?.code;
-        if (canonCode) {
-          this.touristCode = canonCode;
+        if (data && (data.id || data.name || data.nickname || data.full_name)) {
+          this.touristId = data?.id || null;
+          this.touristName = data?.name || data?.nickname || data?.full_name || 'Turista Registrado';
+          this.touristPoints = data?.points !== undefined ? Number(data.points) : 0;
+          
+          const canonCode = data?.tourist_code || data?.code;
+          if (canonCode) {
+            this.touristCode = canonCode.slice(0, 4);
+          }
+        } else {
+          this.touristId = null;
+          this.touristName = 'Turista no encontrado';
+          this.touristPoints = 0;
+          this.showToast('Código de turista no encontrado.', 'danger');
         }
         this.cargandoTurista = false;
       },
       error: (err) => {
-        console.warn('Fallo al obtener turista de API, usando mock local:', err);
-        this.showToast('Código de turista no encontrado. Usando simulación local.', 'info');
-        // Fallback a un mock local realista
-        const mockTourists: { [key: string]: { id: number, name: string, points: number } } = {
-          'VLT-001': { id: 1, name: 'Lucas Vilches', points: 2500 },
-          'VLT-002': { id: 2, name: 'María González', points: 850 },
-          'VLT-003': { id: 3, name: 'Juan Pérez', points: 1200 },
-          'VLT-004': { id: 4, name: 'Sofía Castro', points: 450 }
-        };
-        const found = mockTourists[codigo.toUpperCase()];
-        if (found) {
-          this.touristId = found.id;
-          this.touristName = found.name;
-          this.touristPoints = found.points;
-          this.touristCode = codigo.toUpperCase();
-        } else {
-          this.touristId = 999;
-          this.touristName = 'Turista ' + codigo.toUpperCase();
-          this.touristPoints = 1000;
-          this.touristCode = codigo;
-        }
+        console.warn('Error al buscar turista en la API:', err);
+        this.touristId = null;
+        this.touristName = 'Turista no encontrado';
+        this.touristPoints = 0;
         this.cargandoTurista = false;
+        this.showToast('Código de turista no encontrado.', 'danger');
       }
     });
   }
 
   onTouristCodeChange(): void {
-    this.cargarTurista(this.touristCode.trim());
+    let clean = (this.touristCode || '').trim();
+    if (clean.length > 4) {
+      clean = clean.substring(0, 4);
+      this.touristCode = clean;
+    }
+    if (clean.length === 4) {
+      this.cargarTurista(clean);
+    } else {
+      this.touristName = 'Ingrese 4 caracteres';
+      this.touristPoints = 0;
+      this.touristId = null;
+    }
   }
 
   cargarDatosNegocio(): void {

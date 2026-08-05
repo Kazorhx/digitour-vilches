@@ -111,9 +111,11 @@ export class PacksNegocioComponent implements OnInit {
         this.colaboradoresSeleccionadosIds = detail.colaboradorIds || (detail.colaboradorId ? [detail.colaboradorId] : []);
 
         const titulo = document.getElementById('packTituloInput') as HTMLInputElement;
+        const eslogan = document.getElementById('packEsloganInput') as HTMLInputElement;
         const descripcion = document.getElementById('packDescripcionInput') as HTMLTextAreaElement;
         
         if (titulo) titulo.value = detail.titulo;
+        if (eslogan) eslogan.value = detail.encabezado || '';
         if (descripcion) descripcion.value = detail.texto1;
 
         const modalTitle = document.getElementById('modalPackTitle');
@@ -169,7 +171,8 @@ export class PacksNegocioComponent implements OnInit {
   guardarPack(
     titulo: HTMLInputElement,
     descripcion: HTMLTextAreaElement,
-    imagen: HTMLInputElement
+    imagen: HTMLInputElement,
+    eslogan?: HTMLInputElement
   ): void {
     // Validar campos requeridos
     const form = titulo.closest('form');
@@ -186,10 +189,11 @@ export class PacksNegocioComponent implements OnInit {
 
     const firstColabId = this.esColaboracion && this.colaboradoresSeleccionadosIds.length ? this.colaboradoresSeleccionadosIds[0] : null;
     const colabIdsStr = this.esColaboracion && this.colaboradoresSeleccionadosIds.length ? this.colaboradoresSeleccionadosIds.join(',') : null;
+    const esloganVal = eslogan ? eslogan.value.trim() : '';
 
     const modelData: Partial<PackModel> = {
       titulo: titulo.value.trim(),
-      encabezado: null,
+      encabezado: esloganVal || null,
       texto1: descripcion.value.trim(),
       texto2: null,
       texto3: null,
@@ -231,6 +235,9 @@ export class PacksNegocioComponent implements OnInit {
       this.isLoading.set(true);
       const formData = new FormData();
       formData.append('title', modelData.titulo!);
+      if (modelData.encabezado) {
+        formData.append('header', modelData.encabezado);
+      }
       formData.append('text_1', modelData.texto1!);
       if (modelData.texto2) formData.append('text_2', modelData.texto2);
       if (modelData.texto3) formData.append('text_3', modelData.texto3);
