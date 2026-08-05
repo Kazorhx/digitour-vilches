@@ -18,18 +18,22 @@
           
           <div class="card-body p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between position-relative" style="z-index: 2;">
             <div class="d-flex align-items-center gap-4">
-              <img [src]="negocioData()?.profile?.header_image_url || 'assets/images/page-img/profile-bg1.jpg'" 
+              <img [src]="negocioData()?.profile?.header_image_url || negocioData()?.profile?.logo || 'assets/images/page-img/profile-bg1.jpg'" 
                    class="rounded-circle border border-3 border-success shadow" 
                    style="width: 80px; height: 80px; object-fit: cover; background: #fff;" 
                    alt="Logo Negocio">
               <div>
-                <span class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill fw-semibold mb-2" style="font-size: 0.8rem;">
-                  <i class="ri-store-2-line me-1"></i>Negocio Activo: {{ negocioData()?.category || 'Alojamiento' }}
-                </span>
-                <h2 class="fw-black text-white mb-1">¡Bienvenido, {{ negocioData()?.profile?.title || 'Cabañas del Bosque' }}!</h2>
-                <p class="text-white-50 mb-0 d-none d-md-block" style="font-size: 0.95rem; max-width: 600px;">
-                  "{{ negocioData()?.profile?.header || 'Tu refugio en medio de la naturaleza en Vilches Alto.' }}"
-                </p>
+                @if (negocioData()?.category) {
+                  <span class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill fw-semibold mb-2" style="font-size: 0.8rem;">
+                    <i class="ri-store-2-line me-1"></i>Negocio Activo: {{ negocioData()?.category }}
+                  </span>
+                }
+                <h2 class="fw-black text-white mb-1">¡Bienvenido{{ negocioData()?.profile?.title ? ', ' + negocioData()?.profile?.title : '' }}!</h2>
+                @if (negocioData()?.profile?.header) {
+                  <p class="text-white-50 mb-0 d-none d-md-block" style="font-size: 0.95rem; max-width: 600px;">
+                    "{{ negocioData()?.profile?.header }}"
+                  </p>
+                }
               </div>
             </div>
             
