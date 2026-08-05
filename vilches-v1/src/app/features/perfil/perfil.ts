@@ -200,7 +200,23 @@ export class Perfil implements OnInit, AfterViewInit {
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
         next: (response) => {
-          if (response.success) this.eventos.set(response.data);
+          if (response.success && response.data) {
+            // Transformamos cada evento para corregir el formato de la fecha
+            const eventosMapeados = response.data.map((evento: any) => {
+              if (evento.event_datetime && typeof evento.event_datetime === 'string') {
+                const [datePart, timePart] = evento.event_datetime.split(' ');
+                const [day, month, year] = datePart.split('/');
+                
+                // Convertimos a formato ISO estándar YYYY-MM-DDTHH:mm:ss
+                evento.event_datetime = new Date(`${year}-${month}-${day}T${timePart}`);
+              }
+              return evento;
+            });
+
+            this.eventos.set(eventosMapeados);
+          } else {
+            this.eventos.set([]);
+          }
         },
         error: () => this.showAlert('Error al cargar eventos inscritos.', 'danger')
       });
