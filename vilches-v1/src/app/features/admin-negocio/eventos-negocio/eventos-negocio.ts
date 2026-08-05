@@ -1,7 +1,8 @@
-import { Component, AfterViewInit, OnInit, inject, signal, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, OnInit, inject, signal, ChangeDetectorRef, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataTable from 'datatables.net-bs5';
+import DataTablesCore from 'datatables.net';
 
 import { EventosService } from './services/eventos.service';
 import { EventoModel } from './models/eventos.model';
@@ -26,6 +27,7 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
   private cdr = inject(ChangeDetectorRef);
   
   public listaEventos = signal<EventoModel[]>([]);
+  public mostrarTablaEventos = signal<boolean>(true);
   public eventoSeleccionado: EventoModel | null = null;
   public isCupoIlimitado: boolean = false;
   private idNegocio: number = 1;
@@ -123,24 +125,39 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
 
   cargarEventos(): void {
     if (this.dataTableInstance) {
-      this.dataTableInstance.destroy();
+      try { this.dataTableInstance.destroy(); } catch (e) {}
       this.dataTableInstance = null;
     }
+    if (DataTablesCore.isDataTable('#datatable')) {
+      try { (DataTablesCore as any).DataTable('#datatable').destroy(); } catch (e) {}
+    }
+    this.mostrarTablaEventos.set(false);
+
     this.eventosService.getEventos(this.idNegocio).subscribe({
       next: (response: any) => {
-        console.log('📋 Response RAW del backend:', JSON.stringify(response, null, 2));
-        this.listaEventos.set(response.data || []);
+        console.log('📋 Eventos cargados del backend:', response.data);
+        const eventos = response.data || [];
+        this.listaEventos.set(eventos);
+        this.mostrarTablaEventos.set(true);
         this.cdr.detectChanges();
+
         setTimeout(() => {
-          if (this.dataTableInstance) {
-            this.dataTableInstance.destroy();
-            this.dataTableInstance = null;
+          if (DataTablesCore.isDataTable('#datatable')) {
+            try { (DataTablesCore as any).DataTable('#datatable').destroy(); } catch (e) {}
           }
-          this.dataTableInstance = this.initTable('#datatable', 4);
+          const tableEl = document.querySelector('#datatable');
+          if (tableEl && this.listaEventos().length > 0) {
+            try {
+              this.dataTableInstance = this.initTable('#datatable', 4);
+            } catch (err) {
+              console.error('Error al inicializar DataTables de eventos:', err);
+            }
+          }
         }, 100);
       },
       error: (err: any) => {
         console.error('Error al cargar eventos', err);
+        this.mostrarTablaEventos.set(true);
       }
     });
   }
@@ -362,27 +379,30 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
           }));
         }
         
+        if (this.dataTableAsistentesInstance) {
+          try { this.dataTableAsistentesInstance.destroy(); } catch (e) {}
+          this.dataTableAsistentesInstance = null;
+        }
+        if (DataTablesCore.isDataTable('#tablaAsistentesDinamica')) {
+          try { (DataTablesCore as any).DataTable('#tablaAsistentesDinamica').destroy(); } catch (e) {}
+        }
+
         this.asistentesColumnas.set(columns);
         this.asistentesFilas.set(rows);
         this.cargandoAsistentes.set(false);
-        
+        this.mostrarTablaAsistentes.set(rows.length > 0);
+        this.cdr.detectChanges();
+
         if (rows.length > 0) {
-          this.mostrarTablaAsistentes.set(true);
-          this.cdr.detectChanges();
           setTimeout(() => {
-            if (this.dataTableAsistentesInstance) {
-              try { this.dataTableAsistentesInstance.destroy(); } catch (e) {}
-              this.dataTableAsistentesInstance = null;
+            if (DataTablesCore.isDataTable('#tablaAsistentesDinamica')) {
+              try { (DataTablesCore as any).DataTable('#tablaAsistentesDinamica').destroy(); } catch (e) {}
             }
-            try {
+            const tableEl = document.querySelector('#tablaAsistentesDinamica');
+            if (tableEl) {
               this.dataTableAsistentesInstance = this.initTable('#tablaAsistentesDinamica', -1);
-            } catch (err) {
-              console.error('Error al inicializar DataTables de asistentes:', err);
             }
-          }, 100);
-        } else {
-          this.mostrarTablaAsistentes.set(false);
-          this.cdr.detectChanges();
+          }, 150);
         }
       },
       error: (err: any) => {
@@ -537,11 +557,8 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       const requestPayload = EventosMapper.FromModelToRequest(modelData);
       const formData = new FormData();
       formData.append('title', requestPayload.title);
-      if (modelData.encabezado) {
-        formData.append('header', modelData.encabezado);
-      } else {
-        formData.append('header', requestPayload.header);
-      }
+      const headerVal = esloganVal || titulo.value.trim();
+      formData.append('header', headerVal);
       formData.append('text_1', requestPayload.text_1);
       if (requestPayload.text_2) formData.append('text_2', requestPayload.text_2);
       if (requestPayload.text_3) formData.append('text_3', requestPayload.text_3);

@@ -29,46 +29,48 @@
                         <div class="d-flex justify-content-end mb-3 gap-2">
                              <button class="btn btn-primary" (click)="abrirModalCrear()"><i class="ri-add-line me-1"></i>Crear evento</button>
                         </div>
-                        <table id="datatable" class="table table-striped table-bordered">
-                <thead>
-                  <tr class="bg-light">
-                    <th>Evento</th>
-                    <th>Fecha y Hora</th>
-                    <th>Estado</th>
-                    <th>Inscritos</th>
-                    <th>Acciones</th>
-                  </tr>
-                  <tr class="bg-light filter-row">
-                    <th><input class="form-control form-control-sm" placeholder="Filtrar Evento"></th>
-                    <th><input class="form-control form-control-sm" placeholder="Filtrar Fecha"></th>
-                    <th><input class="form-control form-control-sm" placeholder="Filtrar Estado"></th>
-                    <th><input class="form-control form-control-sm" placeholder="Filtrar Inscritos"></th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  @for (evento of listaEventos(); track evento.id) {
-                    <tr>
-                      <td>{{ evento.titulo }}</td>
-                      <td>{{ evento.fechaHoraEvento | date:'dd MMM yyyy, HH:mm' }}</td>
-                      <td><span class="badge bg-success">Activo</span></td>
-                      <td>
-                        <button class="btn btn-sm btn-info text-white me-2 shadow-sm" (click)="toggleAsistentes(evento)" [class.active]="eventoAsistentesSeleccionado()?.id === evento.id">
-                          <i class="ri-group-line me-1"></i>Ver Inscritos
-                        </button>
-                        <button class="btn btn-sm btn-outline-primary" (click)="verDetalleEvento(evento)">
-                          <i class="ri-eye-line me-1"></i>Ver Info
-                        </button>
-                      </td>
-                      <td class="text-center">
-                        <button class="btn btn-sm btn-outline-primary me-1" title="Editar" (click)="abrirModalEditar(evento)"><i class="ri-edit-line m-0"></i></button>
-                        <button class="btn btn-sm btn-outline-secondary me-1" title="Compartir" (click)="abrirModalCompartir(evento)"><i class="ri-share-line m-0"></i></button>
-                        <button class="btn btn-sm btn-outline-danger" title="Eliminar" (click)="eliminarEvento(evento.id)"><i class="ri-delete-bin-line m-0"></i></button>
-                      </td>
-                    </tr>
-                  }
-                </tbody>
-              </table>
+                        @if (mostrarTablaEventos()) {
+                          <table id="datatable" class="table table-striped table-bordered">
+                            <thead>
+                              <tr class="bg-light">
+                                <th>Evento</th>
+                                <th>Fecha y Hora</th>
+                                <th>Estado</th>
+                                <th>Inscritos</th>
+                                <th>Acciones</th>
+                              </tr>
+                              <tr class="bg-light filter-row">
+                                <th><input class="form-control form-control-sm" placeholder="Filtrar Evento"></th>
+                                <th><input class="form-control form-control-sm" placeholder="Filtrar Fecha"></th>
+                                <th><input class="form-control form-control-sm" placeholder="Filtrar Estado"></th>
+                                <th><input class="form-control form-control-sm" placeholder="Filtrar Inscritos"></th>
+                                <th></th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              @for (evento of listaEventos(); track evento.id) {
+                                <tr>
+                                  <td>{{ evento.titulo }}</td>
+                                  <td>{{ evento.fechaHoraEvento | date:'dd MMM yyyy, HH:mm' }}</td>
+                                  <td><span class="badge bg-success">Activo</span></td>
+                                  <td>
+                                    <button class="btn btn-sm btn-info text-white me-2 shadow-sm" (click)="toggleAsistentes(evento)" [class.active]="eventoAsistentesSeleccionado()?.id === evento.id">
+                                      <i class="ri-group-line me-1"></i>Ver Inscritos
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary" (click)="verDetalleEvento(evento)">
+                                      <i class="ri-eye-line me-1"></i>Ver Info
+                                    </button>
+                                  </td>
+                                  <td class="text-center">
+                                    <button class="btn btn-sm btn-outline-primary me-1" title="Editar" (click)="abrirModalEditar(evento)"><i class="ri-edit-line m-0"></i></button>
+                                    <button class="btn btn-sm btn-outline-secondary me-1" title="Compartir" (click)="abrirModalCompartir(evento)"><i class="ri-share-line m-0"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" title="Eliminar" (click)="eliminarEvento(evento.id)"><i class="ri-delete-bin-line m-0"></i></button>
+                                  </td>
+                                </tr>
+                              }
+                            </tbody>
+                          </table>
+                        }
             </div>
           </div>
         </div>
