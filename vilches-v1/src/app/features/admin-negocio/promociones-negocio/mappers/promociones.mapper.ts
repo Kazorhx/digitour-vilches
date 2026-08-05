@@ -8,6 +8,12 @@ export class PromocionesMapper {
                           ((response as any).price !== null && (response as any).price !== undefined ? (response as any).price : 
                           ((response as any).service_price !== null && (response as any).service_price !== undefined ? (response as any).service_price : undefined));
 
+        const timestamp = new Date().getTime();
+        let rawImgUrl = response.main_image_url || response.main_image || undefined;
+        if (rawImgUrl && !rawImgUrl.includes('?v=')) {
+            rawImgUrl = `${rawImgUrl}?v=${timestamp}`;
+        }
+
         return {
             id: response.id,
             titulo: response.title,
@@ -16,7 +22,7 @@ export class PromocionesMapper {
             texto2: response.highlight_text || undefined,
             texto3: rawPoints !== undefined ? String(rawPoints) : undefined,
             slug: response.title ? response.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') : '',
-            imagenPrincipalUrl: response.main_image_url || response.main_image || undefined,
+            imagenPrincipalUrl: rawImgUrl,
             available_promotions: response.available_promotions !== null && response.available_promotions !== undefined ? response.available_promotions : 0,
             promotion_type: response.promotion_type || (response.service_price ? 'discount' : 'gift'),
             service_price: response.service_price !== null && response.service_price !== undefined ? Number(response.service_price) : undefined,

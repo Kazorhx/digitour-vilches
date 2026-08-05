@@ -19,6 +19,12 @@ export class PacksMapper {
             }
         }
 
+        const timestamp = new Date().getTime();
+        let rawImgUrl = (response as any).main_image_url || response.main_image || undefined;
+        if (rawImgUrl && !rawImgUrl.includes('?v=')) {
+            rawImgUrl = `${rawImgUrl}?v=${timestamp}`;
+        }
+
         return {
             id: response.id,
             titulo: response.title,
@@ -27,7 +33,7 @@ export class PacksMapper {
             texto2: response.text_2 || undefined,
             texto3: response.text_3 || undefined,
             slug: response.slug || '',
-            imagenPrincipalUrl: (response as any).main_image_url || response.main_image || undefined,
+            imagenPrincipalUrl: rawImgUrl,
             colaboradorId: colabIds.length ? colabIds[0] : null,
             colaboradorIds: colabIds
         };

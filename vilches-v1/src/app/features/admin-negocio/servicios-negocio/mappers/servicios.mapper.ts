@@ -4,20 +4,32 @@ import { RequestServicioUpdate } from '../requests/servicios.request';
 
 export class ServiciosMapper {
     static fromResponseToModelList(responses: ResponseServiciosList[]): ServicioModel[] {
-        return responses.map(response => ({
-            id: response.id,
-            titulo: response.title,
-            descripcion: response.description,
-            imagenPrincipalUrl: response.main_image_url || response.main_image || undefined
-        }));
+        const timestamp = new Date().getTime();
+        return responses.map(response => {
+            let rawUrl = (response as any).main_image_url || response.main_image || undefined;
+            if (rawUrl && !rawUrl.includes('?v=')) {
+                rawUrl = `${rawUrl}?v=${timestamp}`;
+            }
+            return {
+                id: response.id,
+                titulo: response.title,
+                descripcion: response.description,
+                imagenPrincipalUrl: rawUrl
+            };
+        });
     }
 
     static fromResponseToModelDetail(response: ResponseServicioDetail): ServicioModel {
+        const timestamp = new Date().getTime();
+        let rawUrl = (response as any).main_image_url || response.main_image || undefined;
+        if (rawUrl && !rawUrl.includes('?v=')) {
+            rawUrl = `${rawUrl}?v=${timestamp}`;
+        }
         return {
             id: response.id,
             titulo: response.title,
             descripcion: response.description,
-            imagenPrincipalUrl: response.main_image || undefined
+            imagenPrincipalUrl: rawUrl
         };
     }
 

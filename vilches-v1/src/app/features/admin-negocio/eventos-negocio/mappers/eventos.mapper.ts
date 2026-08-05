@@ -28,6 +28,12 @@ export class EventosMapper {
             }
         }
 
+        const timestamp = new Date().getTime();
+        let rawImgUrl = (response as any).main_image_url || response.main_image || undefined;
+        if (rawImgUrl && !rawImgUrl.includes('?v=')) {
+            rawImgUrl = `${rawImgUrl}?v=${timestamp}`;
+        }
+
         return {
             id: response.id,
             titulo: response.title,
@@ -37,7 +43,7 @@ export class EventosMapper {
             texto3: rawPointsVal || undefined,
             slug: response.slug || '',
             fechaHoraEvento: EventosMapper.parseDate(response.event_datetime),
-            imagenPrincipalUrl: (response as any).main_image_url || response.main_image || undefined,
+            imagenPrincipalUrl: rawImgUrl,
             capacity: parsedCapacity,
             reward_points: parsedRewardPoints,
             colaboradorId: colabIds.length ? colabIds[0] : null,
