@@ -209,7 +209,24 @@ export class NegocioComponent implements OnInit, OnDestroy {
       .pipe(finalize(() => this.checkLoadingStatus()))
       .subscribe({
         next: (response) => {
-          if (response.success) this.negocioevento.set(response.data || []);
+          if (response.success && response.data) {
+            // Transformamos cada evento para corregir el formato de la fecha
+            const eventosMapeados = response.data.map((evento: any) => {
+              if (evento.event_datetime && typeof evento.event_datetime === 'string') {
+                // El formato que llega es "13/08/2026 18:10:00"
+                const [datePart, timePart] = evento.event_datetime.split(' ');
+                const [day, month, year] = datePart.split('/');
+                
+                // Lo convertimos a un formato estándar YYYY-MM-DDTHH:mm:ss que JavaScript sí acepta
+                evento.event_datetime = new Date(`${year}-${month}-${day}T${timePart}`);
+              }
+              return evento;
+            });
+
+            this.negocioevento.set(eventosMapeados);
+          } else {
+            this.negocioevento.set([]);
+          }
         },
         error: () => this.errorMessage.set('Error al cargar los eventos.')
       });
