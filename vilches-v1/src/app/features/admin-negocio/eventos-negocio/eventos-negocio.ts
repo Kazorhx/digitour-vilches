@@ -40,6 +40,21 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
 
   public alertMessage = signal<{ text: string; type: 'success' | 'danger' | 'warning' | 'info'; icon: string } | null>(null);
 
+  formatFechaSpanish(dateInput: any): string {
+    if (!dateInput) return '';
+    const d = new Date(dateInput);
+    if (isNaN(d.getTime())) return '';
+
+    const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const dia = String(d.getDate()).padStart(2, '0');
+    const mes = meses[d.getMonth()];
+    const anio = d.getFullYear();
+    const horas = String(d.getHours()).padStart(2, '0');
+    const mins = String(d.getMinutes()).padStart(2, '0');
+
+    return `${dia} ${mes} ${anio}, ${horas}:${mins}`;
+  }
+
   mostrarAlerta(text: string, type: 'success' | 'danger' | 'warning' | 'info' = 'success'): void {
     const icons = {
       success: 'ri-checkbox-circle-fill',
@@ -557,8 +572,9 @@ export class EventosNegocioComponent implements OnInit, AfterViewInit {
       const requestPayload = EventosMapper.FromModelToRequest(modelData);
       const formData = new FormData();
       formData.append('title', requestPayload.title);
-      const headerVal = esloganVal || titulo.value.trim();
-      formData.append('header', headerVal);
+      if (esloganVal && esloganVal.trim() !== '') {
+        formData.append('header', esloganVal.trim());
+      }
       formData.append('text_1', requestPayload.text_1);
       if (requestPayload.text_2) formData.append('text_2', requestPayload.text_2);
       if (requestPayload.text_3) formData.append('text_3', requestPayload.text_3);
