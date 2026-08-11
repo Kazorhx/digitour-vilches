@@ -1,5 +1,4 @@
 @keyframes bounce {
-
   0%,
   20%,
   50%,
@@ -7,11 +6,9 @@
   100% {
     transform: translateY(0);
   }
-
   40% {
     transform: translateY(-10px);
   }
-
   60% {
     transform: translateY(-5px);
   }
@@ -79,4 +76,48 @@
 
 .navbar-mobile-fix {
   gap: 10px;
+}
+
+@media (max-width: 450px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    position: relative;
+  }
+
+  #heroCarousel {
+    margin-inline: 0.25rem !important;
+  }
+
+  .mb-4.mt-3.w-100.d-grid {
+    grid-template-columns: 30px 1fr 30px !important;
+    gap: 2px !important;
+    padding-inline: 0.25rem !important;
+    margin-inline: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .scroll-svg {
+    width: 35px !important;
+    height: 35px !important;
+  }
+
+  .mb-4.mt-3.w-100.d-grid p {
+    font-size: 1.3rem !important;
+    letter-spacing: 0.5px !important;
+    white-space: normal !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .container-fluid, .row {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
 }
