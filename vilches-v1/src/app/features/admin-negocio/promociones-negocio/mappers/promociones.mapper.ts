@@ -37,25 +37,28 @@ export class PromocionesMapper {
     }
 
     static FromModelToRequest(model: Partial<PromocionModel>): any {
-        if (model.promotion_type === 'gift') {
-            const req: any = {
-                title: model.titulo || '',
-                description: model.texto1 || '',
-                required_points: model.required_points !== undefined ? Number(model.required_points) : 0,
-                available_promotions: model.available_promotions !== undefined ? Number(model.available_promotions) : 0
-            };
+        const typeVal = model.promotion_type || 'gift';
+        const rawAvail = Number(model.available_promotions || 0);
+        const avail = rawAvail > 0 ? rawAvail : (typeVal === 'gift' ? 30 : 10);
+
+        const req: any = {
+            promotion_type: typeVal,
+            title: model.titulo || '',
+            description: model.texto1 || '',
+            available_promotions: avail,
+            is_unlimited: rawAvail > 0 ? 0 : 1
+        };
+
+        if (typeVal === 'gift') {
+            req.required_points = model.required_points !== undefined ? Number(model.required_points) : 0;
             if (model.highlight_text) {
                 req.highlight_text = model.highlight_text;
             }
-            return req;
         } else {
-            return {
-                title: model.titulo || '',
-                description: model.texto1 || '',
-                service_price: model.service_price !== undefined ? Number(model.service_price) : 0,
-                discount_percentage: model.discount_percentage !== undefined ? Number(model.discount_percentage) : 0,
-                available_promotions: model.available_promotions !== undefined ? Number(model.available_promotions) : 0
-            };
+            req.service_price = model.service_price !== undefined ? Number(model.service_price) : 0;
+            req.discount_percentage = model.discount_percentage !== undefined ? Number(model.discount_percentage) : 0;
         }
+
+        return req;
     }
 }

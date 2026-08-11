@@ -277,15 +277,21 @@ export class PromocionesNegocioComponent implements OnInit {
         }
       });
     } else {
-      // MODO CREACIÓN
+      // MODO CREACIÓN: FormData estricto según la especificación oficial
       this.isLoading.set(true);
+      const typeVal = modelData.promotion_type || 'gift';
       const formData = new FormData();
-      formData.append('promotion_type', modelData.promotion_type!);
+      
+      formData.append('promotion_type', typeVal);
       formData.append('title', modelData.titulo!);
       formData.append('description', modelData.texto1!);
-      formData.append('available_promotions', String(modelData.available_promotions || 0));
 
-      if (modelData.promotion_type === 'discount') {
+      const avail = (modelData.available_promotions && modelData.available_promotions > 0) 
+        ? modelData.available_promotions 
+        : (typeVal === 'gift' ? 30 : 10);
+      formData.append('available_promotions', String(avail));
+
+      if (typeVal === 'discount') {
         formData.append('service_price', String(modelData.service_price || 0));
         formData.append('discount_percentage', String(modelData.discount_percentage || 0));
       } else {
@@ -307,13 +313,7 @@ export class PromocionesNegocioComponent implements OnInit {
         error: (err) => {
           this.isLoading.set(false);
           console.error('❌ Error al crear promoción:', err);
-          
           let errorMsg = err.error?.message || 'Error al crear la promoción.';
-          if (err.error && err.error.data) {
-            errorMsg += '\n' + JSON.stringify(err.error.data, null, 2);
-          } else if (err.error && err.error.errors) {
-            errorMsg += '\n' + JSON.stringify(err.error.errors, null, 2);
-          }
           this.mostrarAlerta(errorMsg, 'danger');
         }
       });
