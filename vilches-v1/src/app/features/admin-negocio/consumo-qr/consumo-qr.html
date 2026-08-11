@@ -1,7 +1,7 @@
 <div class="container pb-5" style="margin-top: 30px;">
   <div class="row justify-content-center">
     <div class="col-md-8 col-lg-6">
-      <div class="card bg-white border-0 shadow-sm rounded-4 px-4 py-5 text-center qr-card">
+      <div class="card bg-white border-0 shadow-sm rounded-4 px-3 px-sm-4 py-4 py-sm-5 text-center qr-card">
         
         <div class="mb-4 text-center">
           <label for="montoInput" class="form-label fw-bold text-muted text-uppercase mb-3" style="letter-spacing: 1px; font-size: 0.9rem;">Ingrese Monto</label>
@@ -10,7 +10,7 @@
               id="montoInput" 
               type="text" 
               class="form-control form-control-lg text-center fw-bold rounded-4 shadow-sm" 
-              style="max-width: 280px; font-size: 2.5rem; height: 80px; color: var(--bs-primary); border: 2px solid var(--bs-primary-border-subtle);"
+              style="max-width: 280px; font-size: clamp(1.8rem, 6vw, 2.5rem); height: 80px; color: var(--bs-primary); border: 2px solid var(--bs-primary-border-subtle);"
               [value]="montoVisual" 
               (input)="onMontoChange($event)"
               placeholder="$0"
@@ -31,7 +31,7 @@
           <hr class="w-100 text-muted m-0">
         </div>
 
-        <div class="d-flex gap-3 justify-content-center mb-4">
+        <div class="d-flex flex-wrap gap-2 gap-sm-3 justify-content-center mb-4">
           <button class="btn btn-white border shadow-sm w-100 rounded-4 py-4 fw-bold text-dark action-btn" (click)="abrirPromo(1)">
             <i class="ri-price-tag-3-fill mb-2 d-block fs-2 text-info"></i>
             PROMO 1

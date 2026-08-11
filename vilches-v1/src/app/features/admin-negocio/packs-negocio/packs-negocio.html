@@ -1,13 +1,13 @@
 <div class="container pb-5" style="margin-top: 30px;">
   <div class="row">
     <!-- Cabecera transparente armónica -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
        <div>
-         <h3 class="fw-bold text-dark"><i class="ri-suitcase-line text-primary me-2"></i>Packs Turísticos</h3>
+         <h3 class="fw-bold text-dark m-0"><i class="ri-suitcase-line text-primary me-2"></i>Packs Turísticos</h3>
          <p class="text-secondary mb-0">Agrupa experiencias y ofrécelas de forma consolidada</p>
        </div>
-       <div class="d-flex justify-content-end mb-3 gap-2">
-      <button class="btn btn-primary" (click)="abrirModalCrear()"><i class="ri-add-line me-1"></i>Crear pack</button>
+       <div class="d-flex justify-content-end gap-2">
+      <button class="btn btn-primary px-4 py-2" (click)="abrirModalCrear()"><i class="ri-add-line me-1"></i>Crear pack</button>
     </div>
     </div>
 
@@ -48,7 +48,7 @@
     } @else {
       <!-- CARDS DE PACKS -->
       @for (pack of listaPacks(); track pack.id) {
-        <div class="col-md-4">
+        <div class="col-12 col-md-6 col-lg-4">
           <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
             <div class="card-body p-4">
               <div class="d-flex justify-content-between mb-2">

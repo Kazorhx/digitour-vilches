@@ -151,9 +151,9 @@
       <!-- Galería de Imágenes -->
       <div class="col-12 mt-2">
         <div class="card bg-white border-0 shadow-sm mb-4 rounded-4">
-          <div class="card-header bg-white d-flex justify-content-between align-items-center border-0 pt-4 pb-2">
+          <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center border-0 pt-4 pb-2 gap-2">
             <div class="iq-header-title">
-              <h5 class="card-title fw-bold">
+              <h5 class="card-title fw-bold m-0">
                 <i class="ri-gallery-line text-primary me-2"></i>Galería de imágenes
                 @if (galleryImages().length > 0) {
                   <span class="badge bg-primary-subtle text-primary ms-2" style="font-size: 0.7rem;">
@@ -162,7 +162,7 @@
                 }
               </h5>
             </div>
-            <button type="button" class="btn btn-outline-primary btn-sm" 
+            <button type="button" class="btn btn-outline-primary btn-sm px-3" 
                     (click)="triggerGaleriaInput()"
                     [disabled]="isUploadingGallery()">
               @if (isUploadingGallery()) {
@@ -202,7 +202,7 @@
                    (drop)="onDrop($event, 'gallery')">
                 
                 @for (imgUrl of galleryImages(); track imgUrl) {
-                  <div class="col-md-2 col-4">
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-6">
                     <div class="admin-gallery-thumb" [class.admin-gallery-deleting]="deletingImageUrl() === imgUrl">
                       <img [src]="imgUrl" [alt]="'Imagen de galería'">
                       <div class="admin-gallery-overlay">
@@ -222,7 +222,7 @@
                 }
                 
                 <!-- Slot para agregar nueva imagen -->
-                <div class="col-md-2 col-4">
+                <div class="col-lg-2 col-md-3 col-sm-4 col-6">
                   <div class="admin-gallery-thumb admin-gallery-add" 
                        (click)="triggerGaleriaInput()"
                        [class.admin-upload-zone-active]="isDraggingGallery()">

@@ -11,9 +11,9 @@
 
   <div class="row">
     <!-- Cabecera -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
       <div>
-        <h3 class="fw-bold text-dark"><i class="las la-concierge-bell text-primary me-2"></i>Servicios del Negocio</h3>
+        <h3 class="fw-bold text-dark m-0"><i class="las la-concierge-bell text-primary me-2"></i>Servicios del Negocio</h3>
         <p class="text-secondary mb-0">Gestiona los servicios que ofrece tu negocio a los visitantes</p>
       </div>
       <div>
@@ -56,7 +56,7 @@
     } @else {
       <!-- Grilla de Servicios (Cards) -->
       @for (servicio of listaServicios(); track servicio.id) {
-        <div class="col-md-4">
+        <div class="col-12 col-md-6 col-lg-4">
           <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
             <div class="card-body p-4">
               <div class="d-flex justify-content-between mb-2">
