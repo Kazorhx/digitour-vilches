@@ -17,18 +17,18 @@
           <div class="position-absolute end-0 bottom-0 top-0 w-50 d-none d-lg-block" style="opacity: 0.15; background: url('assets/images/page-img/profile-bg1.jpg') no-repeat center center; background-size: cover; pointer-events: none;"></div>
           
           <div class="card-body p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between position-relative" style="z-index: 2;">
-            <div class="d-flex align-items-center gap-4">
+            <div class="d-flex align-items-center gap-3 gap-md-4 w-100 me-md-3" style="min-width: 0;">
               <img [src]="negocioData()?.profile?.header_image_url || negocioData()?.profile?.logo || 'assets/images/page-img/profile-bg1.jpg'" 
-                   class="rounded-circle border border-3 border-success shadow" 
+                   class="rounded-circle border border-3 border-success shadow flex-shrink-0" 
                    style="width: 80px; height: 80px; object-fit: cover; background: #fff;" 
                    alt="Logo Negocio">
-              <div>
+              <div class="flex-grow-1" style="min-width: 0;">
                 @if (negocioData()?.category) {
-                  <span class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill fw-semibold mb-2" style="font-size: 0.8rem;">
+                  <span class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill fw-semibold mb-2 d-inline-block" style="font-size: 0.8rem; max-width: 100%; white-space: normal;">
                     <i class="ri-store-2-line me-1"></i>Negocio Activo: {{ negocioData()?.category }}
                   </span>
                 }
-                <h2 class="fw-black text-white mb-1">¡Bienvenido{{ negocioData()?.profile?.title ? ', ' + negocioData()?.profile?.title : '' }}!</h2>
+                <h2 class="welcome-title fw-black text-white mb-1">¡Bienvenido{{ negocioData()?.profile?.title ? ', ' + negocioData()?.profile?.title : '' }}!</h2>
                 @if (negocioData()?.profile?.header) {
                   <p class="text-white-50 mb-0 d-none d-md-block" style="font-size: 0.95rem; max-width: 600px;">
                     "{{ negocioData()?.profile?.header }}"
@@ -37,7 +37,7 @@
               </div>
             </div>
             
-            <div class="mt-4 mt-md-0">
+            <div class="mt-4 mt-md-0 flex-shrink-0">
               <a [routerLink]="['/vilches/negocio', businessId]" 
                  target="_blank"
                  class="btn btn-success px-4 py-2.5 rounded-pill fw-bold text-white shadow-lg hover-grow d-inline-flex align-items-center gap-2" 

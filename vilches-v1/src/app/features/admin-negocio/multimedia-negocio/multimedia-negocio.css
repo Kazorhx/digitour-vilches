@@ -2,11 +2,32 @@
 .admin-upload-zone {
   border: 2px dashed #dee2e6;
   border-radius: 0.75rem;
-  padding: 1.5rem;
+  padding: 1.5rem 1rem;
   text-align: center;
   cursor: pointer;
   transition: all 0.3s ease;
   background: #f8f9fa;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Badge de formato responsivo que no se desborda */
+.admin-upload-badge {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal !important;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  border-radius: 50rem;
+  background-color: #f8f9fa;
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+  padding: 0.4rem 0.85rem;
+  margin: 0 auto;
+  text-align: center;
 }
 .admin-upload-zone:hover {
   border-color: var(--iq-primary, #4788ff);

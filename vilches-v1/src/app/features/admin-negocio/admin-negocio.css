@@ -9,6 +9,15 @@
   cursor: pointer;
 }
 
+/* Titulo de bienvenida responsivo en movil */
+.welcome-title {
+  font-size: clamp(1.2rem, 4vw, 1.95rem);
+  line-height: 1.25;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
 .quick-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 20px rgba(0,0,0,0.08);
