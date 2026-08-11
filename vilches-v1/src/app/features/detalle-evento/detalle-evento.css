@@ -262,3 +262,31 @@
   from { opacity: 0; transform: scale(0.97); }
   to   { opacity: 1; transform: scale(1); }
 }
+
+
+@media (max-width: 400px) {
+
+  .de-hero {
+    height: 350px;
+    margin-left: 6px;
+    margin-right: 6px;
+    border-radius: 1rem;
+  }
+
+  .de-hero-overlay {
+    padding: 1rem;
+  }
+
+  .de-hero-overlay h1,
+  .de-hero-overlay h3 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .de-tab-btn {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+}

@@ -6,12 +6,10 @@
   position: relative;
   height: 420px;
   overflow: hidden;
-  border-radius: 1.5rem 1.5rem 1.5rem 1.5rem;
-
+  border-radius: 1.5rem;
   margin-left: 12px;
   margin-right: 12px;
-
-  /* margin-inline: 12px; */
+  box-sizing: border-box;
 }
 
 .dp-hero img {
@@ -23,13 +21,57 @@
 .dp-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(160deg, rgba(4,20,10,0.7) 0%, rgba(10,40,20,0.45) 100%);
+  background: linear-gradient(
+    160deg,
+    rgba(4, 20, 10, 0.7) 0%,
+    rgba(10, 40, 20, 0.45) 100%
+  );
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 2rem;
+  box-sizing: border-box;
 }
 
+.dp-tab-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid #e9ecef;
+  margin-bottom: 1.5rem;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.dp-tab-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+
+  .dp-hero {
+    height: 350px;
+    margin-left: 6px;
+    margin-right: 6px;
+    max-width: calc(100% - 12px);
+  }
+
+  .dp-hero-overlay {
+    padding: 1rem;
+  }
+
+  .dp-tab-btn {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .dp-tab-btn {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+}
 /* ── TABS ──────────────────────────────────────────────────── */
 .dp-tab-nav {
   display: flex;
