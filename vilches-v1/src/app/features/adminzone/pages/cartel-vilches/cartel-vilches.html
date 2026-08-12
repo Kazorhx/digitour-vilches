@@ -72,8 +72,8 @@
                                 <label class="form-label" for="exampleInputPlaceholder">Atractivos</label>
                                 <input type="text" formControlName="main_activities" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese lugares de vilches... ej: Bosques, Lagunas">
                             </div>
-                            <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancel()" disabled="">Cancelar</button>
-                            <button type="submit" class="btn btn-primary mb-1" disabled="">
+                            <button type="button" id="btn-cancel" class="btn btn-outline-secondary mb-1" (click)="EditCancel()" disabled="">Cancelar</button>
+                            <button type="submit" id="btn-submit" class="btn btn-primary mb-1" disabled="">
                                 <i class="ri-save-line me-1"></i>Guardar
                             </button>
                         }
@@ -168,8 +168,8 @@
                                 <label class="form-label" for="exampleInputPlaceholder">Ubicación Vilches</label>
                                 <input type="text" formControlName="url_address" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese una descripcion...">
                             </div>
-                            <button type="button" class="btn btn-outline-secondary mb-1" (click)="EditCancelPresentacion()" disabled="">Cancelar</button>
-                            <button type="submit" class="btn btn-primary mb-1" disabled="">
+                            <button type="button" id="btn-cancel" class="btn btn-outline-secondary mb-1" (click)="EditCancelPresentacion()" disabled="">Cancelar</button>
+                            <button type="submit" id="btn-submit" class="btn btn-primary mb-1" disabled="">
                                 <i class="ri-save-line me-1"></i>Guardar
                             </button>
                         }
