@@ -85,7 +85,18 @@
                                         <td class="text-center"> {{ user.name || '-' }} </td>
                                         <td class="text-center"> {{ user.phone || '-' }} </td>
                                         <td class="text-center"> {{ user.email }} </td>
-                                        <td class="text-center"> {{ user.business_status }} </td>
+                                        @if (user.business_status === "activo")
+                                        {
+                                            <td class="text-center text-success"> {{ user.business_status }} </td>
+                                        }
+                                        @else if (user.business_status === "inactivo")
+                                        {
+                                            <td class="text-center text-warning"> {{ user.business_status }} </td>
+                                        }
+                                        @else if (user.business_status === "deshabilitado")
+                                        {
+                                            <td class="text-center text-danger"> {{ user.business_status }} </td>
+                                        }
                                         <td>
                                             <div class="d-flex justify-content-center gap-2">
                                                 <button class="btn btn-outline-success mb-1" (click)="loadFormAdminBusiness(user.id)" data-bs-toggle="modal" data-bs-target="#exampleModalScrollableEdit">

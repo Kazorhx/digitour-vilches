@@ -28,8 +28,29 @@
 }
 
 @media (max-width: 768px) {
-    .btn-outline-secondary, .btn-primary {
-        margin-left: 210px;
-        margin-right: -205px;
+
+    .card-body > form {
+        width: 100%;
+        text-align: left;
     }
+
+    .card-body > form > button {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .card-body > form > button + button {
+        margin-left: 0.5rem;
+    }
+
+    /* Contenedor virtual para llevar los botones a la derecha */
+    .card-body > form {
+        text-align: right;
+    }
+
+    .card-body > form > .form-group,
+    .card-body > form > p {
+        text-align: left;
+    }
+
 }

@@ -153,3 +153,38 @@
 {
   width: 130px;
 }
+
+.ranking-position {
+  display: inline-block;
+  width: 35px;
+  text-align: right;
+  margin-right: 5px;
+}
+
+.ranking-nickname {
+  display: inline-block;
+  width: 130px;
+}
+
+.ranking-points {
+  display: inline-block;
+  width: 120px;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+
+    .ranking-position {
+      width: 30px;
+      margin-right: 5px;
+    }
+
+    .ranking-nickname {
+      width: 70px;
+    }
+
+    .ranking-points {
+        width: 120px;
+    }
+
+}
