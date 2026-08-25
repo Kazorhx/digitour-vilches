@@ -1,9 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ElementRef, AfterViewInit, OnInit } from '@angular/core';
 import { CartelVilchesService } from '../../services/cartel-vilches-service';
 import { CartelVilchesModel, Presentation } from '../../models/cartel-vilches.model';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
+
+declare var bootstrap: any;
 
 @Component({
   selector: 'app-cartel-vilches',
@@ -11,7 +13,7 @@ import { Router, ActivatedRoute } from '@angular/router';
   templateUrl: './cartel-vilches.html',
   styleUrl: './cartel-vilches.css',
 })
-export class CartelVilches {
+export class CartelVilches implements OnInit, AfterViewInit {
 
   modo_edit_cartel_vilches = false;
   modo_edit_presentation = false;
@@ -21,6 +23,7 @@ export class CartelVilches {
   private Form_Builder_Cartel_Vilches = inject(FormBuilder);
   private Form_Builder_Presentation = inject(FormBuilder);
   private Activated_Route = inject(ActivatedRoute);
+  private elementRef = inject(ElementRef);
 
   public cartel_vilches = signal<CartelVilchesModel | null>(null);
   public presentation = signal<Presentation | null>(null);
@@ -38,6 +41,16 @@ export class CartelVilches {
   {
     this.LoadDisplay();
     this.LoadPresentacion();
+  }
+
+  ngAfterViewInit(): void {
+    const tooltipTriggerList = this.elementRef.nativeElement.querySelectorAll(
+      '[data-bs-toggle="tooltip"]'
+    );
+
+    tooltipTriggerList.forEach((tooltipTriggerEl: HTMLElement) => {
+      new bootstrap.Tooltip(tooltipTriggerEl);
+    });
   }
   
   LoadDisplay(): void

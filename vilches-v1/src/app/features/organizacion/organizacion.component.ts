@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, computed, HostListener } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ElementRef, signal, computed, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
@@ -14,6 +14,8 @@ import { inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
+declare var bootstrap: any;
+
 @Component({
   selector: 'app-organizacion',
   standalone: true,
@@ -21,7 +23,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
   templateUrl: './organizacion.component.html',
   styleUrls: ['./organizacion.component.css']
 })
-export class OrganizacionComponent implements OnInit {
+export class OrganizacionComponent implements OnInit, AfterViewInit {
 
   listaPromociones: any[] = [];
   listaPanoramasCarrusel: any[] = [];
@@ -46,6 +48,7 @@ export class OrganizacionComponent implements OnInit {
   public categoriaSocioSeleccionada = signal('Todos');
 
   private authService = inject(Auth);
+  private elementRef = inject(ElementRef);
   
   tourist = this.authService.getTourist();
   user = this.authService.getUser();
@@ -123,6 +126,16 @@ export class OrganizacionComponent implements OnInit {
 
     this.Form_Group_Tourist_Ranking = this.Tourist_Ranking_Form_Builder.group({
       tourist_nickname: ['', [Validators.required]]
+    });
+  }
+
+  ngAfterViewInit(): void {
+    const tooltipTriggerList = this.elementRef.nativeElement.querySelectorAll(
+      '[data-bs-toggle="tooltip"]'
+    );
+
+    tooltipTriggerList.forEach((tooltipTriggerEl: HTMLElement) => {
+      new bootstrap.Tooltip(tooltipTriggerEl);
     });
   }
 
