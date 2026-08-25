@@ -26,6 +26,7 @@ export class NegocioMappers {
                 } : null,
                 contact_details: {
                     phone: profile.contact_details?.phone || '',
+                    call_phone: profile.contact_details?.call_phone || '',
                     email: profile.contact_details?.email || ''
                 },
                 social_media: profile.social_media ? {

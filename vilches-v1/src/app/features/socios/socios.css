@@ -1,0 +1,66 @@
+/* Contenedor principal: elimina espacios y márgenes superiores no deseados respecto al layout */
+.panoramas-wrapper {
+  background-color: #ffffff;
+  min-height: 100vh;
+  color: #333333;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Colores personalizados */
+.highlight-blue {
+  color: #1877F2;
+}
+
+.highlight-success {
+  color: #198754;
+}
+
+/* Pestañas (Tabs) */
+.custom-nav-tabs {
+  border-bottom: 2px solid #e9ecef;
+  gap: 0.3rem;
+}
+
+.custom-tab-btn {
+  border: none !important;
+  border-bottom: 3px solid transparent !important;
+  transition: all 0.3s ease;
+  padding: 0.8rem 1.6rem;
+  border-radius: 0 !important;
+  font-size: 1.1rem;
+}
+
+/* Estado activo: cuando la pestaña está seleccionada */
+.custom-tab-btn.active, 
+.custom-tab-btn:active, 
+.custom-tab-btn.show {
+  border-bottom: 3px solid #198754 !important;
+  color: #198754 !important;
+  background-color: transparent !important;
+}
+
+/* Tarjetas (Cards) */
+.custom-card {
+  border-bottom: 3px solid #198754 !important;
+  border-radius: 13px;
+}
+
+.custom-card-img {
+  height: 220px;
+  object-fit: cover;
+}
+
+.custom-card-text {
+  font-size: 0.9rem;
+}
+
+.custom-badge {
+  font-size: 0.95rem;
+  border-radius: 8px;
+}
+
+.card-img {
+    border-radius: 13px;
+    overflow: hidden;
+}

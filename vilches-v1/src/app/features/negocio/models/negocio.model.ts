@@ -27,6 +27,7 @@ export interface Text_3NegocioModel {
 
 export interface Contact_DetailsNegocioModel {
     phone: string;
+    call_phone: string;
     email: string;
 }
 

@@ -1,30 +1,321 @@
+/* Contenedor principal */
+.main-wrapper {
+    background-color: #ffffff;
+    min-height: 100vh;
+    color: #333333;
+}
+
+/* Hero Section */
+.hero-card {
+    border-radius: 1.5rem;
+    overflow: hidden;
+    margin-top: 1rem;
+    margin-inline: 1rem;
+}
+
+.hero-img {
+    object-fit: cover;
+    height: 480px;
+}
+
+.hero-overlay {
+    top: 0;
+    left: 0;
+    background: linear-gradient(135deg, rgba(6,26,15,0.6) 0%, rgba(10,40,20,0.4) 100%);
+}
+
+.hero-subtitle {
+    color: #a8f0c0;
+    letter-spacing: 6px;
+    font-size: 0.85rem;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.hero-title {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    -webkit-text-stroke: 2px #8cf0a8;
+    color: transparent;
+    letter-spacing: 4px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    text-shadow: 0 6px 30px rgba(140,249,168,0.2);
+}
+
+.hero-heading {
+    font-size: clamp(1.1rem, 3vw, 2rem);
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    font-style: italic;
+}
+
+.register-btn-container {
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 10;
+}
+
+.register-btn {
+    background-color: #FFEA00;
+    color: #000000;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 234, 0, 0.4);
+}
+
+/* Efecto hover general de tarjetas */
 .card-hover:hover {
     transform: translateY(-5px);
+}
+
+/* Tarjeta general con border-radius de ~13px */
+.card {
+    border-radius: 13px !important;
+    overflow: hidden;
+}
+
+.standard-card, .promo-card, .pack-card, .evento-card, .servicio-card {
+    border-radius: 13px !important;
+    overflow: hidden;
+}
+
+.card-img-top, 
+.standard-img, 
+.promo-img, 
+.pack-img, 
+.evento-img, 
+.servicio-img {
+    border-radius: 13px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.standard-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.servicio-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Estilos específicos y apartados para Tarjetas de Promociones */
+.promo-card {
+    border-bottom: 3px solid #198754 !important;
+}
+
+.promo-img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.badge-flexible {
+    background: #f3e8ff;
+    color: #2547b8;
+}
+
+.badge-discount {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.fs-pts {
+    font-size: 0.8rem;
+}
+
+.text-base {
+    font-size: 1rem;
+}
+
+.highlight-box {
+    background: #f8f9fa;
+    border-left: 4px solid #10b981;
+}
+
+.text-flexible {
+    color: #2547b8;
+}
+
+.text-discount {
+    color: #15803d;
+}
+
+/* Bloques de sección estáticos */
+.about-box, .custom-box-green {
+    background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%);
+    border: 1px solid rgba(25, 135, 84, 0.15);
+}
+
+.about-title {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    text-align: center;
+}
+
+.custom-title-width {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    width: var(--title-width, 100%);
+}
+
+.about-text, .custom-text-width, .custom-horario-width {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    line-height: 1.6;
+}
+
+.about-text {
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.custom-text-width {
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.custom-horario-width {
+    width: var(--horario-width, 100%);
+}
+
+/* Nueva Galería de Imágenes en Cuadrícula (Reemplaza al Carrusel) */
+.custom-image-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px; /* Espacio intermedio exacto de 5px */
+}
+
+.gallery-thumb-container {
+    flex: 1 1 calc(25% - 5px); /* Se acomodan en filas adaptables */
+    min-width: 200px;
+    height: 200px; /* Alto específico de 200px */
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 12px; /* Esquinas redondeadas / curvitas */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-thumb-container:hover {
+    transform: scale(1.01);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Evita deformaciones manteniendo los 200px de alto */
+    border-radius: 12px;
+}
+
+/* Mapa */
+.map-container {
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.map-iframe {
+    border: 0;
+}
+
+/* Banner de Contacto inferior */
+.contact-banner {
+    background: #FFFFFF;
+    border: 1px solid rgba(25, 135, 84, 0.15);
+}
+
+.contact-inner {
+    max-width: 1140px;
+    width: 100%;
+}
+
+.contact-col-1 {
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    line-height: 1.6;
+    flex: 1;
+}
+
+.contact-icon-lg {
+    font-size: 2rem;
+}
+
+.contact-col-2 {
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    line-height: 1.6;
+    flex: 1.5;
+}
+
+.text-contact-title {
+    color: black;
+}
+
+.social-icons-wrap {
+    font-size: 1.8rem;
+}
+
+.social-fb {
+    color: blue;
+    font-size: 2.3rem;
+}
+
+.social-ig {
+    color: #e1306c;
+    font-size: 2.3rem;
+}
+
+.social-wa {
+    color: #198754;
+    font-size: 2.3rem;
+}
+
+.contact-col-spacer {
+    flex: 0.5;
+}
+
+/* Botón flotante de WhatsApp */
+.floating-whatsapp {
+    background-color: #198754;
+    width: 60px;
+    height: 60px;
+    z-index: 9999;
+    transition: transform 0.2s;
+    font-size: 2rem;
+}
+
+.floating-whatsapp:hover {
+    transform: scale(1.1);
+}
+
+/* Animaciones y Media Queries */
+.animate-slide {
+    animation: desplazamientoGlobal 0.6s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes desplazamientoGlobal {
+    from {
+        opacity: 0.3;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 @media (min-width: 768px) {
   div {
     --title-width: 90%;
-    --text-width: 75%; 
     --horario-width: 80%;
-  }
-}
-
-.animate-slide {
-  /* Aumentamos levemente el tiempo a 0.6s para que el ojo humano aprecie el flujo completo */
-  animation: desplazamientoGlobal 0.6s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
-  will-change: transform, opacity;
-}
-
-@keyframes desplazamientoGlobal {
-  from {
-    opacity: 0.3;
-    /* Las tres imágenes nacen un poco más a la derecha */
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    /* Las tres se deslizan suavemente juntas hasta su posición original */
-    transform: translateX(0);
   }
 }

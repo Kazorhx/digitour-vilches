@@ -1,4 +1,4 @@
-<div style="background-color: #ffffff; min-height: 100vh; color: #333333;" class="w-100 pb-5">
+<div class="profile-wrapper w-100 pb-5">
 
   <div class="container-fluid py-4 px-3 px-lg-5">
 
@@ -23,8 +23,7 @@
       </div>
 
       <div class="col-lg-7 mb-4 mb-lg-0">
-        <div class="p-4 rounded-4 border h-100 shadow-sm"
-          style="background-color: #fcfcfc; border-color: #efefef !important;">
+        <div class="profile-card-container p-4 rounded-4 border h-100 shadow-sm">
 
           @if (isLoading()) {
           <div class="text-center p-5">
@@ -34,13 +33,12 @@
           } @else {
           <div class="row g-3">
             <div class="col-md-6">
-              <div class="d-flex align-items-center"
-                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px; overflow: hidden;">
-                <i class="ri-at-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
+              <div class="profile-info-box d-flex align-items-center">
+                <i class="ri-at-line profile-info-icon me-3"></i>
                 <div>
-                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
+                  <p class="profile-info-label">
                     Nombre de usuario</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                  <p class="profile-info-value">{{
                     perfilModel()?.user?.nickname || 'No registrado'
                     }}</p>
                 </div>
@@ -48,26 +46,24 @@
             </div>
 
             <div class="col-md-6">
-              <div class="d-flex align-items-center"
-                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px; overflow: hidden;">
-                <i class="ri-mail-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
+              <div class="profile-info-box d-flex align-items-center">
+                <i class="ri-mail-line profile-info-icon me-3"></i>
                 <div>
-                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
+                  <p class="profile-info-label">
                     Correo</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                  <p class="profile-info-value">{{
                     perfilModel()?.user?.email || 'No registrado' }}</p>
                 </div>
               </div>
             </div>
 
             <div class="col-md-6">
-              <div class="d-flex align-items-center"
-                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
-                <i class="ri-phone-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
+              <div class="profile-info-box d-flex align-items-center">
+                <i class="ri-phone-line profile-info-icon me-3"></i>
                 <div>
-                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
+                  <p class="profile-info-label">
                     Teléfono</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">
+                  <p class="profile-info-value">
                     <ng-container *ngIf="perfilModel()?.user?.phone; else noPhone">
                       +56 9 {{ perfilModel()?.user?.phone }}
                     </ng-container>
@@ -78,24 +74,22 @@
             </div>
 
             <div class="col-md-6">
-              <div class="d-flex align-items-center"
-                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
-                <i class="ri-map-pin-2-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
+              <div class="profile-info-box d-flex align-items-center">
+                <i class="ri-map-pin-2-line profile-info-icon me-3"></i>
                 <div>
-                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;"> Comuna </p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{ perfilModel()?.user?.commune?.name || 'No registrado' }}</p>
+                  <p class="profile-info-label"> Comuna </p>
+                  <p class="profile-info-value">{{ perfilModel()?.user?.commune?.name || 'No registrado' }}</p>
                 </div>
               </div>
             </div>
 
             <div class="col-md-6">
-              <div class="d-flex align-items-center"
-                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
-                <i class="ri-genderless-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
+              <div class="profile-info-box d-flex align-items-center">
+                <i class="ri-genderless-line profile-info-icon me-3"></i>
                 <div>
-                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
+                  <p class="profile-info-label">
                     Género</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                  <p class="profile-info-value">{{
                     perfilModel()?.user?.gender || 'No registrado' }}
                   </p>
                 </div>
@@ -103,31 +97,28 @@
             </div>
 
             <div class="col-md-6">
-              <div class="d-flex align-items-center"
-                style="background: #ffffff; border: 1px solid #f0f0f0; padding: 12px 16px; border-radius: 12px;">
-                <i class="ri-calendar-line me-3" style="color: #00B4D8; font-size: 1.2rem; opacity: 0.7;"></i>
+              <div class="profile-info-box d-flex align-items-center">
+                <i class="ri-calendar-line profile-info-icon me-3"></i>
                 <div>
-                  <p style="font-size: 0.75rem; text-transform: uppercase; color: #888; font-weight: 700; margin-bottom: 2px;">
+                  <p class="profile-info-label">
                     Año Nacimiento</p>
-                  <p style="font-size: 1.1rem; color: #2d2d2d; font-weight: 600; margin-bottom: 0;">{{
+                  <p class="profile-info-value">{{
                     perfilModel()?.user?.birth_year || 'No registrado' }}</p>
                 </div>
               </div>
             </div>
 
             <div class="col-12 mt-2">
-              <div class="alert alert-left p-3 rounded-4 bg-light border-0 border-start border-4 shadow-sm"
-                style="border-color: #00B4D8 !important;">
-                <p class="mb-2 text-secondary" style="font-size: 1.4rem; line-height: 1.2;">
+              <div class="alert alert-left p-3 rounded-4 bg-light border-0 border-start border-4 shadow-sm custom-alert-cyan">
+                <p class="mb-2 text-secondary profile-action-text">
                   @if (perfilModel()?.user?.commune) {
                   Si deseas cambiar tu información, puedes hacerlo aquí.
                   } @else {
                   ¡Queremos conocerte mejor! Completa tu perfil para desbloquear <span
-                    style="color: #00B4D8; font-weight: bold;">beneficios</span>.
+                    class="text-cyan fw-bold">beneficios</span>.
                   }
                 </p>
-                <button class="btn btn-sm rounded-pill px-4 fw-bold text-white shadow-sm"
-                  style="background-color: #00B4D8; font-size: 1rem;" data-bs-toggle="modal"
+                <button class="btn btn-sm rounded-pill px-4 fw-bold text-white shadow-sm btn-cyan btn-size" data-bs-toggle="modal"
                   data-bs-target="#editModal">
                   <i class="ri-edit-2-line me-1"></i> {{ perfilModel()?.user?.commune ? 'Editar información' :
                   'Completar ahora' }}
@@ -136,9 +127,9 @@
             </div>
           </div>
           <div class="col-12 mt-3 text-center">
-            <span class="text-secondary" style="font-size: 0.95rem;">
+            <span class="text-secondary profile-password-hint">
               ¿Quieres cambiar tu contraseña? Has click
-              <a href="#" style="color: #00B4D8; text-decoration: none; font-weight: bold;" data-bs-toggle="modal"
+              <a href="#" class="text-cyan text-decoration-none fw-bold" data-bs-toggle="modal"
                 data-bs-target="#changeModal">aquí</a>
             </span>
           </div>
@@ -147,47 +138,27 @@
       </div>
 
       <div class="col-lg-5">
-        <!-- Estilo responsivo forzado para pantallas de 396px o menos -->
-        <style>
-          @media (max-width: 396px) {
-            .rank-container-responsive {
-              position: static !important;
-              transform: none !important;
-              margin-left: 0 !important;
-              align-items: flex-start !important;
-              text-align: left !important;
-            }
-            .rank-group-wrapper {
-              align-items: flex-start !important;
-              text-align: left !important;
-            }
-          }
-        </style>
-
-        <div class="card border-0 rounded-4 shadow-sm h-100"
-          style="border-left: 6px solid #00B4D8 !important; background-color: #ffffff;">
+        <div class="card border-0 rounded-4 shadow-sm h-100 card-ranking-border">
           <div class="card-body p-4 d-flex flex-column justify-content-between position-relative"> 
             
-            <div class="d-flex justify-content-between align-items-start mb-4 position-relative w-100 flex-wrap gap-3 gap-md-0" style="min-height: 115px;">
+            <div class="d-flex justify-content-between align-items-start mb-4 position-relative w-100 flex-wrap gap-3 gap-md-0 ranking-header-container">
               
-              <div style="z-index: 2;">
-                <div class="text-secondary mb-1 fw-bold"
-                    style="font-size: 1rem; text-transform: uppercase; opacity: 0.8; line-height: 1.2; padding: 0; margin: 0;">
+              <div class="z-index-2">
+                <div class="text-secondary mb-1 fw-bold ranking-title">
                   Puntos De Ranking
                 </div>
-                <h2 class="fw-bold mb-0" style="color: #2d2d2d; font-size: 2.4rem;">
+                <h2 class="fw-bold mb-0 text-dark-custom ranking-main-value">
                   {{ categorias()?.ranking_points || 0 }} 
-                  <span style="font-size: 1rem; color: #00B4D8; vertical-align: middle;">PTS</span>
+                  <span class="text-cyan ranking-pts-label">PTS</span>
                 </h2>
               </div>
               
               <!-- Contenedor central adaptable -->
-              <div class="position-md-absolute start-md-50 translate-middle-x-md d-flex flex-column align-items-center text-center ms-auto ms-md-0 rank-container-responsive" style="z-index: 1;">
+              <div class="position-md-absolute start-md-50 translate-middle-x-md d-flex flex-column align-items-center text-center ms-auto ms-md-0 rank-container-responsive z-index-1">
                 
                 <!-- Sub-contenedor para asegurar alineación conjunta en mobile -->
                 <div class="d-flex flex-column align-items-center text-center rank-group-wrapper">
-                  <div class="text-secondary mb-1 fw-bold" 
-                      style="font-size: 1rem; text-transform: uppercase; opacity: 0.8; line-height: 1.2; padding: 0; margin: 0;">
+                  <div class="text-secondary mb-1 fw-bold ranking-title">
                     @if (categorias()?.rank_label) {
                       <span class="fw-semibold">
                         {{ categorias()?.rank_label }}
@@ -199,9 +170,9 @@
                     }
                   </div>
 
-                  <!-- Mostramos la imagen solo si existe un rank_label (o puntos), evitando mostrar nada si no tiene -->
+                  <!-- Mostramos la imagen solo si existe un rank_label (o puntos) -->
                   @if (categorias()?.rank_label) {
-                    <div class="d-flex align-items-center justify-content-center" style="width: 100px; height: 100px;">
+                    <div class="d-flex align-items-center justify-content-center rank-img-box">
                       @if (categorias()?.rank?.toLowerCase() === 'bronce') {
                         <img src="images/insignias128px/bronce128.png" alt="Bronce" class="img-fluid object-fit-contain">
                       } @else if (categorias()?.rank?.toLowerCase() === 'plata') {
@@ -221,9 +192,8 @@
 
               </div>
 
-              <div style="z-index: 2;">
-                <i class="ri-information-line text-primary fs-4 lh-1" 
-                  style="cursor: pointer;"
+              <div class="z-index-2">
+                <i class="ri-information-line text-primary fs-4 lh-1 ranking-info-icon" 
                   data-bs-toggle="popover" 
                   data-bs-placement="top"
                   data-bs-trigger="hover focus"
@@ -237,39 +207,34 @@
             <div class="mt-auto">
               <div class="d-flex justify-content-between align-items-start mb-3">
                 <div>
-                  <p class="text-secondary mb-4 fw-bold"
-                    style="font-size: 1rem; text-transform: uppercase; opacity: 0.8;">Puntos Canjeables</p>
-                  <h2 class="fw-bold mb-0" style="color: #2d2d2d; font-size: 2.2rem;">
+                  <p class="text-secondary mb-4 fw-bold ranking-title">Puntos Canjeables</p>
+                  <h2 class="fw-bold mb-0 text-dark-custom ranking-secondary-value">
                     {{ perfilModel()?.user?.points || 0 }} <span
-                      style="font-size: 1rem; color: #00B4D8; vertical-align: middle;">PTS</span>
+                      class="text-cyan ranking-pts-label">PTS</span>
                   </h2>
                 </div>
-                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center"
-                  style="width: 60px; height: 60px;">
-                  <i class="ri-copper-coin-line fs-1" style="color: #00B4D8;"></i>
+                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center ranking-coin-box">
+                  <i class="ri-copper-coin-line fs-1 text-cyan"></i>
                 </div>
               </div>
 
-              <div class="mt-4 pt-4 border-top" style="border-color: #f1f1f1 !important;">
+              <div class="mt-4 pt-4 border-top custom-border-top">
                 <div class="row align-items-center">
                   <div class="col-12 col-sm-6 mb-2 mb-sm-0">
-                    <p class="text-secondary mb-2 fw-bold"
-                      style="font-size: 1rem; text-transform: uppercase; opacity: 0.8;">Código Turista</p>
-                    <div class="d-flex align-items-center gap-1" style="font-family: monospace;">
-                      <div style="height: 45px; font-size: 1.6rem; font-weight: bold; color: #215347;">
+                    <p class="text-secondary mb-2 fw-bold ranking-title">Código Turista</p>
+                    <div class="d-flex align-items-center gap-1 font-monospace">
+                      <div class="tourist-code-text">
                         {{ perfilModel()?.user?.code }}
                       </div>
-                      <i class="ri-file-copy-2-fill" style="font-size: 1.6rem; margin-left: 15px; cursor: pointer;"
-                        (click)="copiarCodigo()"></i>
+                      <i class="ri-file-copy-2-fill tourist-copy-icon" (click)="copiarCodigo()"></i>
                     </div>
                   </div>
                   <div class="col-12 col-sm-6 d-flex flex-column gap-2">
-                    <button class="btn btn-outline-dark rounded-pill py-1 fw-bold w-100" data-bs-toggle="modal"
-                      data-bs-target="#qrModal" style="font-size: 1rem;">
+                    <button class="btn btn-outline-dark rounded-pill py-1 fw-bold w-100 qr-btn-text" data-bs-toggle="modal"
+                      data-bs-target="#qrModal">
                       <i class="ri-qr-code-line me-2"></i> Ver QR
                     </button>
-                    <button class="btn rounded-pill py-1 fw-bold text-white w-100 shadow-sm" (click)="descargarQR()"
-                      style="background-color: #00B4D8; font-size: 1rem;">
+                    <button class="btn rounded-pill py-1 fw-bold text-white w-100 shadow-sm btn-cyan qr-btn-text" (click)="descargarQR()">
                       <i class="ri-download-line me-2"></i> Descarga
                     </button>
                   </div>
@@ -322,10 +287,9 @@
           </table>
         </div>
         } @else {
-        <div class="text-center py-5 bg-light rounded-4 border border-dashed border-2"
-          style="border-color: #8CB79B !important;">
-          <i class="ri-medal-line display-4 mb-3 d-block" style="color: #00B4D8;"></i>
-          <p class="text-secondary px-4" style="font-size: 1.5rem;">¡Tu aventura está comenzando!</p>
+        <div class="text-center py-5 bg-light rounded-4 border border-dashed border-2 custom-dashed-border">
+          <i class="ri-medal-line display-4 mb-3 d-block text-cyan"></i>
+          <p class="text-secondary px-4 empty-state-text">¡Tu aventura está comenzando!</p>
         </div>
         }
       </div>
@@ -341,13 +305,12 @@
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mb-5">
             @for (ev of eventos(); track $index) {
             <div class="col">
-                <div class="card card-hover shadow-sm border-0 h-100 rounded-4 overflow-hidden"
-                    style="border-bottom: 3px solid #198754 !important;">
-                    <img [src]="ev.main_image_url" class="card-img-top" style="height: 220px; object-fit: cover;">
+                <div class="card card-hover shadow-sm border-0 h-100 rounded-4 overflow-hidden card-event-border">
+                    <img [src]="ev.main_image_url" class="card-img-top event-card-img card-img">
                     <div class="card-body d-flex flex-column p-3">
                         <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ ev.title }}</h5>
-                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ ev.description | slice:0:85 }}...</p>
-                        <p class="card-text flex-grow-1 text-secondary" style="font-size: 1rem;">{{ (ev.event_datetime && ev.event_datetime.toString() !== 'Invalid Date') ? (ev.event_datetime | date: 'HH:mm MM/dd/yyyy') : 'Fecha expirada' }}</p>
+                        <p class="card-text flex-grow-1 text-secondary event-card-text">{{ ev.description | slice:0:85 }}...</p>
+                        <p class="card-text flex-grow-1 text-secondary event-card-text">{{ (ev.event_datetime && ev.event_datetime.toString() !== 'Invalid Date') ? (ev.event_datetime | date: 'HH:mm MM/dd/yyyy') : 'Fecha expirada' }}</p>
                         <button class="btn btn-outline-success w-100 mt-3 rounded-pill fw-bold border-2 btn-sm"
                             [routerLink]="['/vilches/organizacion/negocio', ev.business_id, 'evento', ev.id]" [state]="{ source: 'negocio', businessId: ev.business_id }">Ver Evento
                         </button>
@@ -364,12 +327,11 @@
             }
         </div>
         } @else {
-        <div class="text-center py-5 bg-light rounded-4 border border-dashed border-2"
-          style="border-color: #8CB79B !important;">
-          <i class="ri-map-pin-user-line display-4 mb-3 d-block" style="color: #00B4D8;"></i>
-          <p class="text-secondary px-4" style="font-size: 1.5rem;">
-            ¿Aún no tienes planes? ¡Únete a un <span style="color: #00B4D8; font-weight: bold;">evento</span>!<br>
-            Participa y gana increibles <span style="color: #00B4D8; font-weight: bold;">recompensas</span>.
+        <div class="text-center py-5 bg-light rounded-4 border border-dashed border-2 custom-dashed-border">
+          <i class="ri-map-pin-user-line display-4 mb-3 d-block text-cyan"></i>
+          <p class="text-secondary px-4 empty-state-text">
+            ¿Aún no tienes planes? ¡Únete a un <span class="text-cyan fw-bold">evento</span>!<br>
+            Participa y gana increibles <span class="text-cyan fw-bold">recompensas</span>.
           </p>
         </div>
         }
@@ -387,7 +349,7 @@
             <qrcode [qrdata]="qrData()" [width]="200" [elementType]="'canvas'">
             </qrcode>
           </div>
-          <h4 class="fw-bold mb-0" style="color: #00B4D8; letter-spacing: 2px;">{{ perfilModel()?.user?.code }}</h4>
+          <h4 class="fw-bold mb-0 text-cyan qr-code-spacing">{{ perfilModel()?.user?.code }}</h4>
         </div>
       </div>
     </div>
@@ -397,7 +359,7 @@
   <div class="modal fade" id="editModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered p-3">
       <div class="modal-content border-0 rounded-4 shadow-lg">
-        <div class="modal-header border-0 text-white p-4" style="background-color: #00B4D8;">
+        <div class="modal-header border-0 text-white p-4 modal-header-cyan">
           <h5 class="modal-title fw-bold">
             <i class="ri-edit-2-line me-2"></i>Editar Información
           </h5>
@@ -469,11 +431,9 @@
               </div>
             </div>
 
-            <button type="submit" class="btn w-100 py-2 rounded-pill fw-bold text-white shadow-sm"
-              style="background-color: #00B4D8; font-size: 1rem;" [disabled]="formPerfil.invalid || isLoading()">
-
+            <button type="submit" class="btn w-100 py-2 rounded-pill fw-bold text-white shadow-sm btn-cyan submit-btn-text"
+              [disabled]="formPerfil.invalid || isLoading()">
               Guardar Cambios
-
             </button>
           </form>
         </div>
@@ -485,20 +445,19 @@
   <div class="modal fade" id="changeModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered p-3">
       <div class="modal-content border-0 rounded-4 shadow-lg">
-        <div class="modal-header border-0 text-white p-4" style="background-color: #00B4D8;">
+        <div class="modal-header border-0 text-white p-4 modal-header-cyan">
           <h5 class="modal-title fw-bold">
             <i class="ri-lock-password-line me-2"></i>Cambiar Contraseña
           </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" [disabled]="isLoading()"></button>
         </div>
         <div class="modal-body p-4 text-center">
-          <p class="text-secondary mb-4" style="font-size: 1.1rem;">
+          <p class="text-secondary mb-4 modal-desc-text">
             Para cambiar su contraseña, le enviaremos un correo electrónico con un pequeño formulario que deberá
             completar.
           </p>
           <form>
-            <button type="button" class="btn w-100 py-2 rounded-pill fw-bold text-white shadow-sm d-flex align-items-center justify-content-center"
-              style="background-color: #00B4D8; font-size: 1.2rem;" 
+            <button type="button" class="btn w-100 py-2 rounded-pill fw-bold text-white shadow-sm d-flex align-items-center justify-content-center btn-cyan change-pass-btn" 
               (click)="enviarCorreoRecuperacion()"
               data-bs-dismiss="modal"
               [disabled]="isLoading()">
@@ -514,14 +473,14 @@
   <div class="modal fade" id="cancelarEventoModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered p-3">
       <div class="modal-content border-0 rounded-4 shadow-lg">
-        <div class="modal-header border-0 text-white p-4" style="background-color: #ec172d;">
+        <div class="modal-header border-0 text-white p-4 modal-header-danger">
           <h5 class="modal-title fw-bold">
             <i class="ri-calendar-close-line me-2"></i>Cancelar Inscripción
           </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4 text-center">
-          <p class="text-secondary mb-4" style="font-size: 1.1rem;">
+          <p class="text-secondary mb-4 modal-desc-text">
             ¿Estás seguro de que deseas cancelar tu inscripción a este evento? Esta acción no se puede deshacer.
           </p>
           <div class="d-flex gap-3">
