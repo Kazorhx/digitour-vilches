@@ -626,10 +626,10 @@
       @for (public_business_profile of Visible_Business_Profile(); track public_business_profile.id)
       {
         <div class="col">
-        <div class="card shadow-sm border-0 h-100 rounded-3 overflow-hidden"
+        <div id="card-business" class="card shadow-sm border-0 h-100 overflow-hidden"
           style="border-bottom: 3px solid #198754 !important;">
           <div class="position-relative">
-            <img [src]="public_business_profile.main_image_url" class="rounded-3 card-img-top" style="height: 220px; object-fit: cover;" alt="Negocio">
+            <img [src]="public_business_profile.main_image_url" id="img-url-business" class="card-img-top" style="height: 220px; object-fit: cover;" alt="Negocio">
           </div>
           <div class="card-body d-flex flex-column p-3">
             <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ public_business_profile.business_name || 'Sin negocio' }}</h5>

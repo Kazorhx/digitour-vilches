@@ -172,6 +172,10 @@
   text-align: right;
 }
 
+#card-business, #img-url-business {
+  border-radius: 13px;
+}
+
 @media (max-width: 768px) {
 
     .ranking-position {

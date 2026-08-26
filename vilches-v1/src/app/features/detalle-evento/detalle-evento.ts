@@ -83,7 +83,7 @@ export class DetalleEventoComponent implements OnInit {
     if (this.tourist())
     {
       this.getInscripcionEventosTurista(this.tourist()?.id);
-      console.log(this.tourist()?.id);
+      // console.log(this.tourist()?.id);
     }
     
 
@@ -153,6 +153,8 @@ export class DetalleEventoComponent implements OnInit {
         setTimeout(() => {
           this.Success_Message.set('');
         }, 3000);
+        
+        this.getInscripcionEventosTurista(this.tourist()?.id);
       },
       error: (error_post_inscripcion) => {
         this.Error_Message.set(error_post_inscripcion.error?.message);
@@ -170,7 +172,7 @@ export class DetalleEventoComponent implements OnInit {
     this.detalle_evento_service.getInscripcionEventsTourist(id_tourist).subscribe({
       next: (get_inscripcion_eventos_turista) => {
         this.Inscripcion_Eventos_Turista.set(get_inscripcion_eventos_turista.data);
-        console.log(this.Inscripcion_Eventos_Turista());
+        // console.log(this.Inscripcion_Eventos_Turista());
       },
       error: (error_get_inscripcion_eventos_turista) => {console.log(error_get_inscripcion_eventos_turista);},
     });
