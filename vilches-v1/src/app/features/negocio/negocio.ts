@@ -1,7 +1,5 @@
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { Gallery, GalleryModule, ImageItem } from 'ng-gallery';
-import { Lightbox, LightboxModule } from 'ng-gallery/lightbox';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { finalize } from 'rxjs';
@@ -17,7 +15,7 @@ import { NegocioServicios } from './models/negocio-servicios';
 @Component({
   selector: 'app-negocio',
   standalone: true,
-  imports: [CommonModule, Breadcrumbs, RouterLink, DatePipe, GalleryModule, LightboxModule],
+  imports: [CommonModule, Breadcrumbs, RouterLink, DatePipe],
   templateUrl: './negocio.html',
   styleUrl: './negocio.css',
 })
@@ -27,8 +25,6 @@ export class NegocioComponent implements OnInit, OnDestroy {
   private negocioServices = inject(NegocioService);
   private sanitizer = inject(DomSanitizer);
   private route = inject(ActivatedRoute);
-  private gallery = inject(Gallery);
-  private lightbox = inject(Lightbox);
 
   user = this.authService.getUser();
   tourist = this.authService.getTourist();
@@ -42,7 +38,9 @@ export class NegocioComponent implements OnInit, OnDestroy {
   public mapaSeguroUrl: SafeResourceUrl = '';
   public galeriaFotos: { url_imagen: string }[] = [];
 
-  // New parsed properties for Vitrina
+  // Estado para el Lightbox con navegación por índice
+  public indiceFotoSeleccionada = signal<number | null>(null);
+
   public telefono: string = '';
   public correo: string = '';
   public instagramUrl: string = '';
@@ -78,8 +76,32 @@ export class NegocioComponent implements OnInit, OnDestroy {
     });
   }
 
-  ngOnDestroy(): void {
-    // Ya no es necesario limpiar el intervalo del carrusel antiguo
+  ngOnDestroy(): void {}
+
+  abrirLightbox(index: number): void {
+    this.indiceFotoSeleccionada.set(index);
+  }
+
+  cerrarLightbox(): void {
+    this.indiceFotoSeleccionada.set(null);
+  }
+
+  siguienteFoto(event: Event): void {
+    event.stopPropagation();
+    const current = this.indiceFotoSeleccionada();
+    if (current !== null && this.galeriaFotos.length > 0) {
+      const nextIndex = (current + 1) % this.galeriaFotos.length;
+      this.indiceFotoSeleccionada.set(nextIndex);
+    }
+  }
+
+  anteriorFoto(event: Event): void {
+    event.stopPropagation();
+    const current = this.indiceFotoSeleccionada();
+    if (current !== null && this.galeriaFotos.length > 0) {
+      const prevIndex = (current - 1 + this.galeriaFotos.length) % this.galeriaFotos.length;
+      this.indiceFotoSeleccionada.set(prevIndex);
+    }
   }
 
   cargarNegocio(id: number): void {
@@ -91,7 +113,6 @@ export class NegocioComponent implements OnInit, OnDestroy {
             
             const profile = response.data.profile;
 
-            // ======= CONFIGURACIÓN REAL DEL MAPA =======
             let urlMapa = 'https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d50000!2d0!3d0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2s';
 
             if (profile.text_3) {
@@ -108,7 +129,6 @@ export class NegocioComponent implements OnInit, OnDestroy {
 
             this.mapaSeguroUrl = this.sanitizer.bypassSecurityTrustResourceUrl(urlMapa);
 
-            // Contacto
             if (profile.contact_details) {
               this.telefono = profile.contact_details.phone || '';
               this.correo = profile.contact_details.email || '';
@@ -116,7 +136,6 @@ export class NegocioComponent implements OnInit, OnDestroy {
               this.telefonoUrl = this.telefono ? `${this.telefono}` : '';
             }
 
-            // Redes Sociales
             if (profile.social_media) {
               const insta = profile.social_media.instagram || '';
               const fb = profile.social_media.facebook || '';
@@ -124,15 +143,8 @@ export class NegocioComponent implements OnInit, OnDestroy {
               this.facebookUrl = fb ? (fb.startsWith('http') ? fb : `https://facebook.com/${fb}`) : '';
             }
 
-            // Galería de fotos (limitada a un máximo de 20 imágenes)
             const imagenes = profile.gallery_images || [];
             this.galeriaFotos = imagenes.slice(0, 20).map((url: string) => ({ url_imagen: url }));
-
-            // Cargar las imágenes en el servicio ng-gallery para el Lightbox con flechitas
-            const galleryRef = this.gallery.ref('galeriaNegocio');
-            galleryRef.load(
-              this.galeriaFotos.map(foto => new ImageItem({ src: foto.url_imagen, thumb: foto.url_imagen }))
-            );
           }
           this.checkLoadingStatus();
         },
@@ -188,15 +200,19 @@ export class NegocioComponent implements OnInit, OnDestroy {
       });
   }
 
-  cargarServicios(id: number): void {
+  cargarServicios(id: number):void {
     this.negocioServices.getServicios(id)
       .pipe(finalize(() => this.checkLoadingStatus()))
       .subscribe({
         next: (response) => {
-          if (response.success) this.negocioservicio.set(response.data || []);
+          if (response.success) this.negoservicioLocalSet(response.data || []);
         },
         error: () => this.errorMessage.set('Error al cargar los servicios.')
       });
+  }
+
+  negoservicioLocalSet(data: NegocioServicios[]) {
+    this.negocioservicio.set(data);
   }
 
   private checkLoadingStatus(): void {
