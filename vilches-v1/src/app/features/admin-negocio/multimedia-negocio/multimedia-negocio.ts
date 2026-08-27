@@ -46,7 +46,7 @@ export class MultimediaNegocioComponent implements OnInit {
 
   // Toast
   public toastMessage: string | null = null;
-  public toastType: 'success' | 'danger' | 'info' = 'success';
+  public toastType: 'success' | 'danger' | 'info' | 'warning' = 'success';
 
   // Delete confirmation modal
   public showDeleteModal = signal<boolean>(false);
@@ -169,6 +169,10 @@ export class MultimediaNegocioComponent implements OnInit {
   // ── GALERÍA ─────────────────────────────────────────────
 
   triggerGaleriaInput(): void {
+    if (this.galleryImages().length >= 20) {
+      this.showToast('Has alcanzado el límite máximo de 20 imágenes en la galería.', 'warning');
+      return;
+    }
     this.galeriaInput?.nativeElement?.click();
   }
 
@@ -176,6 +180,11 @@ export class MultimediaNegocioComponent implements OnInit {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files[0]) {
       const file = input.files[0];
+
+      if (this.galleryImages().length >= 20) {
+        this.showToast('Has alcanzado el límite máximo de 20 imágenes en la galería.', 'warning');
+        return;
+      }
 
       if (!file.type.startsWith('image/')) {
         this.showToast('Solo se permiten archivos de imagen (JPG, PNG, WebP).', 'danger');
@@ -290,6 +299,10 @@ export class MultimediaNegocioComponent implements OnInit {
       };
       reader.readAsDataURL(file);
     } else {
+      if (this.galleryImages().length >= 20) {
+        this.showToast('Has alcanzado el límite máximo de 20 imágenes en la galería.', 'warning');
+        return;
+      }
       this.isUploadingGallery.set(true);
       this.multimediaService.uploadGalleryImage(this.businessId, file).subscribe({
         next: () => {
@@ -322,7 +335,7 @@ export class MultimediaNegocioComponent implements OnInit {
     return `${url}?t=${this.portadaCacheBuster()}`;
   }
 
-  showToast(msg: string, type: 'success' | 'danger' | 'info' = 'success'): void {
+  showToast(msg: string, type: 'success' | 'danger' | 'info' | 'warning' = 'success'): void {
     this.toastMessage = msg;
     this.toastType = type;
     setTimeout(() => {

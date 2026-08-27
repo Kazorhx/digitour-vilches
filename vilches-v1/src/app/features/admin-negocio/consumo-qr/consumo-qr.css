@@ -1,4 +1,6 @@
+.card,
 .qr-card {
+  border-radius: 13px !important;
   transition: all 0.3s ease;
 }
 

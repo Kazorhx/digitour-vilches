@@ -18,7 +18,7 @@
             </div>
         </div>
         <div class="col-sm-12">
-            <div class="card">
+            <div class="card shadow-sm border-0" style="border-radius: 13px !important;">
                 <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <div class="header-title">
                         <h4 class="card-title mb-0">Próximos Eventos Activos</h4>
@@ -80,7 +80,7 @@
               
               <!-- Asistentes Dinámico -->
               <div class="collapse" id="collapseAsistentes" data-bs-parent="#accordionAsistentes">
-                <div class="card mt-2">
+                <div class="card mt-2 shadow-sm border-0" style="border-radius: 13px !important;">
                   <div class="card-header d-flex justify-content-between align-items-center">
                     <div class="header-title">
                       <h4 class="card-title mb-0">
@@ -147,9 +147,9 @@
         <!-- Imagen principal -->
         <div class="text-center mb-4" *ngIf="eventoSeleccionado.imagenPrincipalUrl">
           <img [src]="eventoSeleccionado.imagenPrincipalUrl" alt="Imagen del evento"
-            class="img-fluid rounded-4 shadow-sm" style="max-height: 300px; object-fit: cover; width: 100%;">
+            class="img-fluid shadow-sm" style="max-height: 300px; object-fit: cover; width: 100%; border-radius: 13px !important;">
         </div>
-        <div class="text-center mb-4 p-4 rounded-4" style="background: #f8f9fa;" *ngIf="!eventoSeleccionado.imagenPrincipalUrl">
+        <div class="text-center mb-4 p-4" style="background: #f8f9fa; border-radius: 13px !important;" *ngIf="!eventoSeleccionado.imagenPrincipalUrl">
           <i class="ri-image-line text-secondary" style="font-size: 3rem;"></i>
           <p class="text-muted mb-0 mt-2">Sin imagen disponible</p>
         </div>

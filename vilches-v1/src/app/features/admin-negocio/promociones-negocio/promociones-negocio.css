@@ -1,5 +1,16 @@
+/* Card border radius */
+.card {
+  border-radius: 13px !important;
+}
+
+.card img,
+.card-img-wrapper img {
+  border-radius: 13px !important;
+}
+
 /* Card vacía para agregar */
 .admin-add-card {
+  border-radius: 13px !important;
   border: 2px dashed #dee2e6 !important;
   background: #f8f9fa;
 }

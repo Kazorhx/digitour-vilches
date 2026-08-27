@@ -1,3 +1,13 @@
+/* Card border radius */
+.card {
+  border-radius: 13px !important;
+}
+
+.card img,
+.card-img-wrapper img {
+  border-radius: 13px !important;
+}
+
 /* Zona de carga (upload) */
 .admin-upload-zone {
   border: 2px dashed #dee2e6;

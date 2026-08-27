@@ -22,7 +22,7 @@
   </div>
 
   <!-- Nota explicativa sutil y elegante (alineación de tipos) -->
-  <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-white" style="border: 1px solid rgba(0,0,0,0.06) !important;">
+  <div class="card border-0 shadow-sm p-3 mb-4 bg-white" style="border: 1px solid rgba(0,0,0,0.06) !important; border-radius: 13px !important;">
     <div class="d-flex gap-3 align-items-start" style="font-size: 0.88rem;">
       <div class="text-primary mt-0.5">
         <i class="ri-information-line fs-5"></i>
@@ -78,7 +78,7 @@
       <!-- CARDS PROMOCIONES -->
       @for (promo of listaPromociones(); track promo.id) {
         <div class="col-md-4">
-          <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
+          <div class="card bg-white shadow-sm border-0 mb-4" style="border-radius: 13px !important;">
             <div class="card-body p-4">
               <div class="d-flex justify-content-between mb-2">
                 @if (promo.promotion_type === 'gift') {
@@ -93,9 +93,9 @@
               </div>
               
               <div class="text-center mb-3" *ngIf="promo.imagenPrincipalUrl">
-                <img [src]="promo.imagenPrincipalUrl" alt="Imagen de la promoción" class="img-fluid rounded-4 shadow-sm" style="height: 180px; object-fit: cover; width: 100%;">
+                <img [src]="promo.imagenPrincipalUrl" alt="Imagen de la promoción" class="img-fluid shadow-sm" style="height: 180px; object-fit: cover; width: 100%; border-radius: 13px !important;">
               </div>
-              <div class="text-center mb-3 p-4 rounded-4" style="background: #f8f9fa;" *ngIf="!promo.imagenPrincipalUrl">
+              <div class="text-center mb-3 p-4" style="background: #f8f9fa; border-radius: 13px !important;" *ngIf="!promo.imagenPrincipalUrl">
                 <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
               </div>
 
@@ -248,34 +248,32 @@
         <div class="row g-3">
           
           <!-- Card Descuento -->
-          <div class="col-md-6">
-            <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-4 pointer hover-action-card border-hover-primary"
-                 (click)="seleccionarTipoYCrear('discount')"
-                 style="cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease; border: 2px solid transparent;">
-              <div class="mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center" 
-                   style="width: 68px; height: 68px; background: #dcfce7; color: #15803d;">
-                <i class="ri-price-tag-3-line fs-1"></i>
+          <div class="col-md-6 mb-3 mb-md-0">
+            <div class="card h-100 border-0 shadow-sm text-center p-4 pointer hover-action-card border-hover-primary" 
+                 style="border-radius: 13px !important; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease; border: 2px solid transparent;"
+                 (click)="seleccionarTipoYCrear('discount')">
+              <div class="mb-3">
+                <div class="bg-success bg-opacity-10 text-success mx-auto d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 13px;">
+                  <i class="ri-price-tag-3-line fs-2"></i>
+                </div>
               </div>
               <h5 class="fw-bold text-dark mb-2">Descuento</h5>
-              <p class="text-secondary small mb-0" style="line-height: 1.4;">
-                Descuento monetario sobre el precio de un servicio. Los puntos y textos destacados se calculan automáticamente.
-              </p>
+              <p class="text-muted small mb-0">Crea una promoción basada en un porcentaje de descuento directo sobre el precio original de un producto o servicio.</p>
             </div>
           </div>
           
           <!-- Card Flexible -->
           <div class="col-md-6">
-            <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-4 pointer hover-action-card border-hover-purple"
-                 (click)="seleccionarTipoYCrear('gift')"
-                 style="cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease; border: 2px solid transparent;">
-              <div class="mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center" 
-                   style="width: 68px; height: 68px; background: #f3e8ff; color: #6b21a8;">
-                <i class="ri-gift-line fs-1"></i>
+            <div class="card h-100 border-0 shadow-sm text-center p-4 pointer hover-action-card border-hover-purple" 
+                 style="border-radius: 13px !important; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease; border: 2px solid transparent;"
+                 (click)="seleccionarTipoYCrear('gift')">
+              <div class="mb-3">
+                <div class="mx-auto d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 13px; background-color: rgba(147, 51, 234, 0.1); color: #9333ea;">
+                  <i class="ri-gift-line fs-2"></i>
+                </div>
               </div>
-              <h5 class="fw-bold text-dark mb-2">Flexible</h5>
-              <p class="text-secondary small mb-0" style="line-height: 1.4;">
-                Canje flexible de beneficios o productos que no depende de un precio. Los puntos requeridos se definen manualmente.
-              </p>
+              <h5 class="fw-bold text-dark mb-2">Flexible / Regalo</h5>
+              <p class="text-muted small mb-0">Crea promociones como 2x1, regalos por compra, cortesías o beneficios libres configurados por ti.</p>
             </div>
           </div>
           

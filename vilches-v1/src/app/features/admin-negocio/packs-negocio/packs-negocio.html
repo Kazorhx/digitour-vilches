@@ -49,7 +49,7 @@
       <!-- CARDS DE PACKS -->
       @for (pack of listaPacks(); track pack.id) {
         <div class="col-12 col-md-6 col-lg-4">
-          <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
+          <div class="card bg-white shadow-sm border-0 mb-4" style="border-radius: 13px !important;">
             <div class="card-body p-4">
               <div class="d-flex justify-content-between mb-2">
                 <span class="badge" style="background:#f3e8ff;color:#7c3aed">Pack</span>
@@ -60,9 +60,9 @@
               </div>
               
               <div class="text-center mb-3" *ngIf="pack.imagenPrincipalUrl">
-                <img [src]="pack.imagenPrincipalUrl" alt="Imagen del pack" class="img-fluid rounded-4 shadow-sm" style="height: 180px; object-fit: cover; width: 100%;">
+                <img [src]="pack.imagenPrincipalUrl" alt="Imagen del pack" class="img-fluid shadow-sm" style="height: 180px; object-fit: cover; width: 100%; border-radius: 13px !important;">
               </div>
-              <div class="text-center mb-3 p-4 rounded-4" style="background: #f8f9fa;" *ngIf="!pack.imagenPrincipalUrl">
+              <div class="text-center mb-3 p-4" style="background: #f8f9fa; border-radius: 13px !important;" *ngIf="!pack.imagenPrincipalUrl">
                 <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
               </div>
               <h5 class="fw-bold mt-2 mb-1">{{ pack.titulo }}</h5>

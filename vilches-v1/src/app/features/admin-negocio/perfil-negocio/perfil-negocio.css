@@ -1,3 +1,7 @@
+.card {
+    border-radius: 13px !important;
+}
+
 .row.animate-change {
     animation: slideCardContent 0.55s ease;
 }

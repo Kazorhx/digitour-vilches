@@ -57,7 +57,7 @@
       <!-- Grilla de Servicios (Cards) -->
       @for (servicio of listaServicios(); track servicio.id) {
         <div class="col-12 col-md-6 col-lg-4">
-          <div class="card bg-white shadow-sm border-0 rounded-4 mb-4">
+          <div class="card bg-white shadow-sm border-0 mb-4" style="border-radius: 13px !important;">
             <div class="card-body p-4">
               <div class="d-flex justify-content-between mb-2">
                 <span class="badge" style="background:#e6f4ea;color:#137333">Servicio</span>
@@ -68,9 +68,9 @@
               </div>
               
               <div class="text-center mb-3" *ngIf="servicio.imagenPrincipalUrl">
-                <img [src]="servicio.imagenPrincipalUrl" alt="Imagen del servicio" class="img-fluid rounded-4 shadow-sm" style="height: 180px; object-fit: cover; width: 100%;">
+                <img [src]="servicio.imagenPrincipalUrl" alt="Imagen del servicio" class="img-fluid shadow-sm" style="height: 180px; object-fit: cover; width: 100%; border-radius: 13px !important;">
               </div>
-              <div class="text-center mb-3 p-4 rounded-4" style="background: #f8f9fa;" *ngIf="!servicio.imagenPrincipalUrl">
+              <div class="text-center mb-3 p-4" style="background: #f8f9fa; border-radius: 13px !important;" *ngIf="!servicio.imagenPrincipalUrl">
                 <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
               </div>
               

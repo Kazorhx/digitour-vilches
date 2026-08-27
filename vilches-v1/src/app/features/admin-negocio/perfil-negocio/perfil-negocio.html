@@ -9,7 +9,7 @@
                     </div>
                 </div>
             }
-            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="card shadow-sm border-0 overflow-hidden" style="border-radius: 13px !important;">
                 <div class="card-header d-flex flex-wrap justify-content-between align-items-center bg-primary py-3 px-4 gap-2">
                     <div class="header-title">
                         <h4 class="card-title text-white mb-0 fw-bold">Cabecera de Perfil Administrador</h4>
@@ -36,8 +36,9 @@
                                 <input type="text" formControlName="name" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese su nombre de usuario...">
                             </div>
                             <div class="form-group mb-3">
-                                <label class="form-label fw-semibold" for="exampleInputPlaceholder">Correo</label>
-                                <input type="text" formControlName="email" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese su correo...">
+                                <label class="form-label fw-semibold" for="exampleInputPlaceholder">Correo (Personal)</label>
+                                <input type="text" formControlName="email" class="form-control" id="exampleInputPlaceholder" placeholder="Ingrese su correo personal...">
+                                <small class="form-text text-muted">Correo de acceso y administración de la cuenta.</small>
                             </div>
                             <div class="form-group mb-3">
                                 <label class="form-label fw-semibold" for="exampleInputPlaceholder">Teléfono</label>
@@ -57,8 +58,9 @@
                                 <input type="text" formControlName="name" class="form-control" [class.is-invalid]="Form_Group_Perfil.get('name')?.invalid && Form_Group_Perfil.get('name')?.touched" id="exampleInputPlaceholder" placeholder="Ingrese su nombre de usuario...">
                             </div>
                             <div class="form-group mb-3">
-                                <label class="form-label fw-semibold" for="exampleInputPlaceholder">Correo</label>
-                                <input type="text" formControlName="email" class="form-control" [class.is-invalid]="Form_Group_Perfil.get('email')?.invalid && Form_Group_Perfil.get('email')?.touched" id="exampleInputPlaceholder" placeholder="Ingrese su correo...">
+                                <label class="form-label fw-semibold" for="exampleInputPlaceholder">Correo (Personal)</label>
+                                <input type="text" formControlName="email" class="form-control" [class.is-invalid]="Form_Group_Perfil.get('email')?.invalid && Form_Group_Perfil.get('email')?.touched" id="exampleInputPlaceholder" placeholder="Ingrese su correo personal...">
+                                <small class="form-text text-muted">Correo de acceso y administración de la cuenta.</small>
                             </div>
                             <div class="form-group mb-3">
                                 <label class="form-label fw-semibold" for="exampleInputPlaceholder">Teléfono</label>

@@ -1,3 +1,11 @@
+.card {
+    border-radius: 13px !important;
+}
+
+.card img {
+    border-radius: 13px !important;
+}
+
 .card:hover {
     transform: translateY(-3px);
     transition: transform 0.2s ease;

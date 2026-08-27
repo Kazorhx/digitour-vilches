@@ -1,4 +1,8 @@
 /* info-negocio.css - Estilo Turístico y Cálido */
+.card {
+    border-radius: 13px !important;
+}
+
 .custom-label {
     font-size: 0.95rem;
     font-weight: 600;
@@ -71,3 +75,86 @@
 .tourist-card-header {
     border-bottom: 2px solid #f1f5f9;
 }
+
+/* Botón / Círculo tipo warning para ayuda */
+.btn-warning-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50% !important;
+  background-color: #fef3c7;
+  color: #d97706;
+  border: 1px solid #fde68a;
+  font-size: 0.85rem;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-warning-info:hover,
+.btn-warning-info:focus {
+  background-color: #f59e0b;
+  color: #ffffff;
+  border-color: #d97706;
+  transform: scale(1.12);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+  outline: none;
+}
+
+/* Popover informativo */
+.info-popover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: -10px;
+  left: auto;
+  width: 320px;
+  max-width: 82vw;
+  background-color: #ffffff;
+  border: 1px solid #fed7aa;
+  border-radius: 13px !important;
+  z-index: 1060;
+  animation: fadeInPopover 0.2s ease-out;
+  box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.18), 0 8px 12px -4px rgba(0, 0, 0, 0.08);
+}
+
+.info-popover::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 14px;
+  border-width: 6px;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+}
+
+@keyframes fadeInPopover {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-close-sm {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s;
+}
+
+.btn-close-sm:hover {
+  color: #dc2626;
+}
+

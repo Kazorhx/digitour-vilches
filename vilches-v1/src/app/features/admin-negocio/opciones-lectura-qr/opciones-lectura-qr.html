@@ -20,10 +20,10 @@
     <div class="col-md-8 col-lg-6">
       
       <!-- Card Estilo Original Centrada -->
-      <div class="card bg-white border-0 shadow-sm rounded-4 px-4 py-5 text-center qr-card">
+      <div class="card bg-white border-0 shadow-sm px-4 py-5 text-center qr-card" style="border-radius: 13px !important;">
         
         <!-- Entrada del Código y Nombre del Turista (Input) -->
-        <div class="mb-4 text-start bg-light p-3 rounded-4 border">
+        <div class="mb-4 text-start bg-light p-3 border" style="border-radius: 13px !important;">
           <div class="row g-2 align-items-end">
             <!-- Input Código -->
             <div class="col-12 col-sm-5">
@@ -31,7 +31,7 @@
               <input 
                 type="text" 
                 class="form-control fw-bold border-2" 
-                style="height: 42px; font-size: 1rem;" 
+                style="height: 42px; font-size: 1rem; border-radius: 13px !important;" 
                 [(ngModel)]="touristCode" 
                 (input)="onTouristCodeChange()" 
                 placeholder="Ej: VLT1"
@@ -41,7 +41,7 @@
             <!-- Display Nombre -->
             <div class="col-12 col-sm-7">
               <label class="form-label fw-bold text-secondary mb-1 small text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.5px;">Nombre Turista</label>
-              <div class="p-2 border bg-white rounded fw-bold text-truncate text-primary" style="height: 42px; line-height: 24px; font-size: 0.95rem;">
+              <div class="p-2 border bg-white fw-bold text-truncate text-primary" style="height: 42px; line-height: 24px; font-size: 0.95rem; border-radius: 13px !important;">
                 <div class="spinner-border spinner-border-sm text-primary me-1" role="status" *ngIf="cargandoTurista" style="width: 1rem; height: 1rem;"></div>
                 {{ touristName }}
               </div>
@@ -59,37 +59,37 @@
         <div class="d-flex flex-column gap-3">
           
           <!-- Botón Consumo -->
-          <button class="btn btn-lg btn-outline-primary bg-white text-primary w-100 rounded-4 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="font-size: 1.15rem;"
+          <button class="btn btn-lg btn-outline-primary bg-white text-primary w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="font-size: 1.15rem; border-radius: 13px !important;"
                   (click)="selectView('consumo')">
             <i class="ri-restaurant-2-line fs-3"></i> CONSUMO
           </button>
           
           <!-- Botón Promociones -->
-          <button class="btn btn-lg btn-outline-info bg-white text-info w-100 rounded-4 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="font-size: 1.15rem;"
+          <button class="btn btn-lg btn-outline-info bg-white text-info w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="font-size: 1.15rem; border-radius: 13px !important;"
                   (click)="selectView('promociones')">
             <i class="ri-price-tag-3-fill fs-3"></i> PROMOCIONES
           </button>
 
           <!-- Botón Referido Enviado -->
-          <button class="btn btn-lg btn-outline-success bg-white text-success w-100 rounded-4 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="font-size: 1.15rem;"
+          <button class="btn btn-lg btn-outline-success bg-white text-success w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="font-size: 1.15rem; border-radius: 13px !important;"
                   (click)="abrirModalReferido()">
             <i class="ri-user-shared-line fs-3"></i> REFERIDO ENVIADO
           </button>
 
           <!-- Sección de Eventos -->
-          <div class="eventos-section border rounded-4 p-3 bg-light bg-opacity-50 mt-1">
+          <div class="eventos-section border p-3 bg-light bg-opacity-50 mt-1" style="border-radius: 13px !important;">
             <h5 class="fw-bold text-dark mb-3 text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">Eventos</h5>
             <div class="d-flex gap-3 justify-content-center">
               
               <!-- Botón Inscripción -->
-              <button class="btn border shadow-sm w-100 bg-white text-success border-success rounded-3 py-2.5 fw-bold action-btn"
+              <button class="btn border shadow-sm w-100 bg-white text-success border-success py-2.5 fw-bold action-btn" style="border-radius: 13px !important;"
                       (click)="selectView('inscripcion')">
                 <i class="ri-file-edit-line mb-1 d-block fs-4"></i>
                 Inscripción
               </button>
               
               <!-- Botón Asignación de Puntos -->
-              <button class="btn border shadow-sm w-100 bg-white text-warning border-warning rounded-3 py-2.5 fw-bold action-btn"
+              <button class="btn border shadow-sm w-100 bg-white text-warning border-warning py-2.5 fw-bold action-btn" style="border-radius: 13px !important;"
                       (click)="selectView('puntos-evento')">
                 <i class="ri-star-line mb-1 d-block fs-4"></i>
                 Asignar Puntos
@@ -119,7 +119,7 @@
       </nav>
 
       <!-- Cabecera de la Subpantalla con botón de Volver -->
-      <div class="card bg-white border-0 shadow-sm rounded-4 p-4 mb-4">
+      <div class="card bg-white border-0 shadow-sm p-4 mb-4" style="border-radius: 13px !important;">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3 border-bottom pb-3">
           <div>
             <h3 class="fw-bold text-dark mb-0 d-flex align-items-center">
@@ -147,7 +147,7 @@
         <div *ngIf="vistaActual === 'consumo'" class="tab-animated text-center py-3">
           <h5 class="fw-bold text-dark mb-4 text-start"><i class="ri-restaurant-2-line text-primary me-2"></i>Registrar Consumo</h5>
           
-          <div class="card border-0 bg-light rounded-4 p-4 p-sm-5 shadow-sm mx-auto border-top border-primary border-4" style="max-width: 480px; border-top-width: 5px !important;">
+          <div class="card border-0 bg-light p-4 p-sm-5 shadow-sm mx-auto border-top border-primary border-4" style="max-width: 480px; border-top-width: 5px !important; border-radius: 13px !important;">
             <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px;">
               <span class="fw-bold text-white" style="font-size: 2.2rem; line-height: 1;">$</span>
             </div>
@@ -193,7 +193,7 @@
 
           <div class="row g-3" *ngIf="!isLoadingPromos() && listaPromociones().length > 0">
             <div class="col-md-6" *ngFor="let promo of listaPromociones()">
-              <div class="card h-100 border rounded-4 hover-shadow transition-all pointer" (click)="abrirCanjePromo(promo)">
+              <div class="card h-100 border hover-shadow transition-all pointer" style="border-radius: 13px !important;" (click)="abrirCanjePromo(promo)">
                 <div class="card-body p-4 d-flex flex-column justify-content-between">
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
@@ -261,7 +261,7 @@
 
           <div class="row g-3" *ngIf="!isLoadingEventos() && listaEventos().length > 0">
             <div class="col-md-6" *ngFor="let evento of listaEventos()">
-              <div class="card h-100 border rounded-4 hover-shadow transition-all pointer" (click)="abrirInscribirEvento(evento)">
+              <div class="card h-100 border hover-shadow transition-all pointer" style="border-radius: 13px !important;" (click)="abrirInscribirEvento(evento)">
                 <div class="card-body p-4 d-flex flex-column justify-content-between">
                   <div>
                     <span class="badge mb-2" style="background:#f0fdf4;color:#166534">
@@ -273,7 +273,7 @@
 
                   <div class="d-flex align-items-center justify-content-between border-top pt-3 mt-2">
                     <span class="text-muted small">
-                      <i class="ri-time-line me-1"></i>{{ evento.fechaHoraEvento | date:'dd MMM, HH:mm' }}
+                      <i class="ri-time-line me-1"></i>{{ evento.fechaHoraEvento | date:'dd MMM, HH:mm':'':'es-CL' }}
                     </span>
                     <button class="btn btn-sm btn-outline-success px-3 rounded-pill fw-semibold">Inscribir</button>
                   </div>
@@ -283,28 +283,42 @@
           </div>
         </div>
 
-        <!-- SUB-COMPONENTE: ASIGNAR PUNTOS EVENTO -->
+        <!-- SUB-COMPONENTE: ASIGNAR PUNTOS EVENTO (SOLO EVENTOS INSCRITOS) -->
         <div *ngIf="vistaActual === 'puntos-evento'" class="tab-animated">
-          <div class="text-center py-4" *ngIf="isLoadingEventos()">
+          <div class="text-center py-4" *ngIf="isLoadingEventos() || cargandoEventosInscritos()">
             <div class="spinner-border text-warning" role="status"></div>
-            <p class="text-muted mt-2">Cargando eventos...</p>
+            <p class="text-muted mt-2">Verificando eventos inscritos del turista...</p>
           </div>
 
-          <div class="text-center py-5 text-muted border border-dashed rounded-4" *ngIf="!isLoadingEventos() && listaEventos().length === 0">
-            <i class="ri-star-line fs-1 mb-2 d-block text-warning opacity-50"></i>
-            No hay eventos activos registrados en tu negocio.
+          <!-- Estado vacío: Sin eventos inscritos -->
+          <div class="text-center py-5 text-muted border border-dashed rounded-4 p-4" *ngIf="!isLoadingEventos() && !cargandoEventosInscritos() && eventosInscritosTurista().length === 0">
+            <i class="ri-calendar-close-line fs-1 mb-2 d-block text-warning opacity-75"></i>
+            <h6 class="fw-bold text-dark mb-1">El turista no tiene eventos inscritos</h6>
+            <p class="text-secondary small mb-3">Solo se pueden asignar puntos en los eventos en los cuales el turista se haya inscrito previamente.</p>
+            <button class="btn btn-sm btn-outline-success px-4 py-2 rounded-pill fw-bold shadow-sm" (click)="selectView('inscripcion')">
+              <i class="ri-file-edit-line me-1"></i>Ir a Inscribir Turista en un Evento
+            </button>
           </div>
 
-          <div class="row g-3" *ngIf="!isLoadingEventos() && listaEventos().length > 0">
-            <div class="col-md-6" *ngFor="let evento of listaEventos()">
-              <div class="card h-100 border rounded-4 hover-shadow transition-all pointer" (click)="abrirAsignarPuntosEvento(evento)">
+          <!-- Listado de eventos en los que sí está inscrito -->
+          <div class="row g-3" *ngIf="!isLoadingEventos() && !cargandoEventosInscritos() && eventosInscritosTurista().length > 0">
+            <div class="col-md-6" *ngFor="let evento of eventosInscritosTurista()">
+              <div class="card h-100 border hover-shadow transition-all pointer" style="border-radius: 13px !important;" (click)="abrirAsignarPuntosEvento(evento)">
                 <div class="card-body p-4 d-flex flex-column justify-content-between">
                   <div>
-                    <span class="badge mb-2" style="background:#fff7ed;color:#c2410c">
-                      <i class="ri-star-line me-1"></i>Asignación de Puntos
-                    </span>
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="badge" style="background:#fff7ed;color:#c2410c">
+                        <i class="ri-star-line me-1"></i>Asignación de Puntos
+                      </span>
+                      <span class="badge bg-success bg-opacity-10 text-success">
+                        <i class="ri-checkbox-circle-line me-1"></i>Inscrito
+                      </span>
+                    </div>
                     <h5 class="fw-bold mt-2 text-dark mb-1">{{ evento.titulo }}</h5>
-                    <p class="text-secondary small mb-3">Otorga los puntos de este evento por asistencia.</p>
+                    <p class="text-secondary small mb-2">{{ evento.texto1 || 'Sin descripción' }}</p>
+                    <div class="text-muted small mb-3">
+                      <i class="ri-time-line me-1"></i>{{ evento.fechaHoraEvento | date:'dd MMM yyyy, HH:mm':'':'es-CL' }} hrs
+                    </div>
                   </div>
 
                   <div class="d-flex align-items-center justify-content-between border-top pt-3 mt-2">
@@ -329,8 +343,13 @@
 <!-- ========================================== -->
 
 <!-- MODAL 1: VERIFICACIÓN CONSUMO -->
-<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showConsumoModal">
-  <div class="modal-card bg-white rounded-4 shadow-lg p-4 mx-3" style="max-width: 450px; width: 100%;">
+<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showConsumoModal" (click)="showConsumoModal = false">
+  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative" style="max-width: 450px; width: 100%; border-radius: 13px !important;" (click)="$event.stopPropagation()">
+    <!-- Botón X Cerrar -->
+    <button type="button" class="btn-close-modal" (click)="showConsumoModal = false" aria-label="Cerrar">
+      <i class="ri-close-line"></i>
+    </button>
+
     <div class="text-center mb-3">
       <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px;">
         <span class="fw-bold text-white" style="font-size: 2.2rem; line-height: 1;">$</span>
@@ -385,8 +404,13 @@
 </div>
 
 <!-- MODAL 2: VERIFICACIÓN CANJE PROMOCIÓN -->
-<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showPromoModal">
-  <div class="modal-card bg-white rounded-4 shadow-lg p-4 mx-3" style="max-width: 450px; width: 100%;">
+<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showPromoModal" (click)="showPromoModal = false">
+  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative" style="max-width: 450px; width: 100%; border-radius: 13px !important;" (click)="$event.stopPropagation()">
+    <!-- Botón X Cerrar -->
+    <button type="button" class="btn-close-modal" (click)="showPromoModal = false" aria-label="Cerrar">
+      <i class="ri-close-line"></i>
+    </button>
+
     <div class="text-center mb-3" *ngIf="selectedPromo">
       <div class="icon-circle mx-auto mb-3" 
            [ngClass]="selectedPromo.promotion_type === 'gift' ? 'bg-purple bg-opacity-10 text-purple' : 'bg-warning bg-opacity-10 text-warning'"
@@ -491,8 +515,13 @@
 </div>
 
 <!-- MODAL 3: INSCRIBIR EVENTO -->
-<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showInscribirModal">
-  <div class="modal-card bg-white rounded-4 shadow-lg p-4 mx-3" style="max-width: 420px; width: 100%;">
+<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showInscribirModal" (click)="showInscribirModal = false">
+  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative" style="max-width: 420px; width: 100%; border-radius: 13px !important;" (click)="$event.stopPropagation()">
+    <!-- Botón X Cerrar -->
+    <button type="button" class="btn-close-modal" (click)="showInscribirModal = false" aria-label="Cerrar">
+      <i class="ri-close-line"></i>
+    </button>
+
     <div class="text-center mb-3" *ngIf="selectedEvento">
       <div class="icon-circle bg-success bg-opacity-10 text-success mx-auto mb-3">
         <i class="ri-user-add-line fs-1"></i>
@@ -522,7 +551,7 @@
       </div>
       <div class="d-flex justify-content-between">
         <span class="text-secondary small">Fecha:</span>
-        <span class="fw-semibold text-secondary small">{{ selectedEvento.fechaHoraEvento | date:'dd MMM yyyy, HH:mm' }} hrs</span>
+        <span class="fw-semibold text-secondary small">{{ selectedEvento.fechaHoraEvento | date:'dd MMM yyyy, HH:mm':'':'es-CL' }} hrs</span>
       </div>
     </div>
 
@@ -534,8 +563,13 @@
 </div>
 
 <!-- MODAL 4: ASIGNAR PUNTOS EVENTO -->
-<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showAsignarPuntosModal">
-  <div class="modal-card bg-white rounded-4 shadow-lg p-4 mx-3" style="max-width: 420px; width: 100%;">
+<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showAsignarPuntosModal" (click)="showAsignarPuntosModal = false">
+  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative" style="max-width: 420px; width: 100%; border-radius: 13px !important;" (click)="$event.stopPropagation()">
+    <!-- Botón X Cerrar -->
+    <button type="button" class="btn-close-modal" (click)="showAsignarPuntosModal = false" aria-label="Cerrar">
+      <i class="ri-close-line"></i>
+    </button>
+
     <div class="text-center mb-3" *ngIf="selectedEvento">
       <div class="icon-circle bg-warning bg-opacity-10 text-warning mx-auto mb-3">
         <i class="ri-star-line fs-1"></i>
@@ -577,8 +611,13 @@
 </div>
 
 <!-- MODAL 5: REFERIDO ENVIADO -->
-<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showReferidoModal">
-  <div class="modal-card bg-white rounded-4 shadow-lg p-4 mx-3" style="max-width: 440px; width: 100%;">
+<div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showReferidoModal" (click)="showReferidoModal = false">
+  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative" style="max-width: 440px; width: 100%; border-radius: 13px !important;" (click)="$event.stopPropagation()">
+    <!-- Botón X Cerrar -->
+    <button type="button" class="btn-close-modal" (click)="showReferidoModal = false" aria-label="Cerrar">
+      <i class="ri-close-line"></i>
+    </button>
+
     <div class="text-center mb-3">
       <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px;">
         <i class="ri-user-shared-line text-white fs-1"></i>

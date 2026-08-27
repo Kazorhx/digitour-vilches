@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { InfoNegocioService } from './services/info-negocio.service';
 import { Auth } from '../../../core/services/auth';
+import { WysiwygEditorComponent } from '../../../shared/components/wysiwyg-editor/wysiwyg-editor';
 
 declare var Swal: any;
 
@@ -12,7 +13,8 @@ export interface InfoNegocioModel {
   slogan: string;
   descripcion: string;
   otrosServicios: string;
-  telefono: string;
+  whatsapp: string;
+  telefonoContacto: string;
   correo: string;
   instagram: string;
   facebook: string;
@@ -25,7 +27,7 @@ export interface InfoNegocioModel {
 @Component({
   selector: 'app-info-negocio',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, WysiwygEditorComponent],
   templateUrl: './info-negocio.html',
   styleUrl: './info-negocio.css'
 })
@@ -36,6 +38,12 @@ export class InfoNegocioComponent implements OnInit {
   private idNegocio: number = 1;
 
   public alertMessage = signal<{ text: string; type: 'success' | 'danger' | 'warning' | 'info'; icon: string } | null>(null);
+  public mostrarAyudaMapa = signal<boolean>(false);
+
+  toggleAyudaMapa(event: MouseEvent): void {
+    event.stopPropagation();
+    this.mostrarAyudaMapa.update(val => !val);
+  }
 
   mostrarAlerta(text: string, type: 'success' | 'danger' | 'warning' | 'info' = 'success'): void {
     const icons = {
@@ -61,7 +69,8 @@ export class InfoNegocioComponent implements OnInit {
     slogan: '',
     descripcion: '',
     otrosServicios: '',
-    telefono: '',
+    whatsapp: '',
+    telefonoContacto: '',
     correo: '',
     instagram: '',
     facebook: '',
@@ -73,6 +82,19 @@ export class InfoNegocioComponent implements OnInit {
   
   // Signal holding the active state of the business info form
   public infoNegocio = signal<InfoNegocioModel>(this.formModel);
+
+  private extraer8Digitos(tel: string): string {
+    if (!tel) return '';
+    let clean = tel.replace(/\s+/g, '').replace(/\D/g, '');
+    if (clean.startsWith('569') && clean.length >= 11) {
+      clean = clean.substring(3);
+    } else if (clean.startsWith('56') && clean.length >= 10) {
+      clean = clean.substring(2);
+    } else if (clean.startsWith('9') && clean.length === 9) {
+      clean = clean.substring(1);
+    }
+    return clean.substring(0, 8);
+  }
 
   ngOnInit(): void {
     const user = this.auth.getUser()();
@@ -141,32 +163,21 @@ export class InfoNegocioComponent implements OnInit {
             }
           }
 
-          // Mapear contact_details (telefono | correo)
-          let telefonoText = '';
+          // Mapear contact_details (phone: WhatsApp | call_phone: Teléfono llamadas | email: correo)
+          let whatsappText = '';
+          let telefonoContactoText = '';
           let correoText = '';
           if (profile.contact_details) {
             if (typeof profile.contact_details === 'object') {
-              telefonoText = profile.contact_details.phone || '';
+              whatsappText = this.extraer8Digitos(profile.contact_details.phone || '');
+              telefonoContactoText = this.extraer8Digitos(profile.contact_details.call_phone || '');
               correoText = profile.contact_details.email || '';
             } else if (typeof profile.contact_details === 'string') {
               const contactParts = profile.contact_details.split('|');
-              telefonoText = contactParts[0] || '';
+              whatsappText = this.extraer8Digitos(contactParts[0] || '');
               correoText = contactParts[1] || '';
             }
           }
-
-          // Estandarizar telefonoText quitando el prefijo +569, +56 o 569 para mostrar solo el número de 8 dígitos en el input
-          let cleanPhone = telefonoText.replace(/\s+/g, '');
-          if (cleanPhone.startsWith('+569')) {
-            cleanPhone = cleanPhone.substring(4);
-          } else if (cleanPhone.startsWith('+56')) {
-            cleanPhone = cleanPhone.substring(3);
-          } else if (cleanPhone.startsWith('569')) {
-            cleanPhone = cleanPhone.substring(3);
-          } else if (cleanPhone.startsWith('9') && cleanPhone.length === 9) {
-            cleanPhone = cleanPhone.substring(1);
-          }
-          telefonoText = cleanPhone;
 
           // Mapear social_media (instagram | facebook)
           let instagramText = '';
@@ -188,7 +199,8 @@ export class InfoNegocioComponent implements OnInit {
             slogan: profile.header || raw.header || '',
             descripcion: profile.text_1 || raw.text_1 || '',
             otrosServicios: otrosServiciosText,
-            telefono: telefonoText,
+            whatsapp: whatsappText,
+            telefonoContacto: telefonoContactoText,
             correo: correoText,
             instagram: instagramText,
             facebook: facebookText,
@@ -205,10 +217,17 @@ export class InfoNegocioComponent implements OnInit {
     });
   }
 
-  onPhoneInput(event: any): void {
+  onWhatsAppInput(event: any): void {
     const val = event.target.value;
     const clean = val.replace(/\D/g, '').substring(0, 8);
-    this.formModel.telefono = clean;
+    this.formModel.whatsapp = clean;
+    event.target.value = clean;
+  }
+
+  onTelefonoContactoInput(event: any): void {
+    const val = event.target.value;
+    const clean = val.replace(/\D/g, '').substring(0, 8);
+    this.formModel.telefonoContacto = clean;
     event.target.value = clean;
   }
 
@@ -228,11 +247,9 @@ export class InfoNegocioComponent implements OnInit {
       case 'Viñedos': catId = 8; break;
     }
 
-    // Estandarizar el teléfono para enviarlo al backend siempre con +569 y 8 dígitos adicionales
-    let phoneVal = info.telefono ? info.telefono.replace(/\D/g, '') : '';
-    if (phoneVal.length > 0) {
-      phoneVal = '+569' + phoneVal;
-    }
+    // Estandarizar teléfonos para enviarlos al backend con 569 y 8 dígitos
+    const whatsappVal = info.whatsapp ? info.whatsapp.replace(/\D/g, '') : '';
+    const callPhoneVal = info.telefonoContacto ? info.telefonoContacto.replace(/\D/g, '') : '';
 
     // Construir el payload del backend usando la estructura de objetos
     const payload = {
@@ -247,8 +264,9 @@ export class InfoNegocioComponent implements OnInit {
         physical_address: info.ubicacionFisica || ''
       },
       contact_details: {
-        phone: phoneVal,
-        email: info.correo || ''
+        phone: whatsappVal.length > 0 ? ('569' + whatsappVal) : null,
+        call_phone: callPhoneVal.length > 0 ? ('569' + callPhoneVal) : null,
+        email: info.correo ? info.correo.trim() : null
       },
       social_media: {
         instagram: info.instagram || '',

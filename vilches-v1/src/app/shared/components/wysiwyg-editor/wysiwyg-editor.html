@@ -1,0 +1,88 @@
+<div class="wysiwyg-container">
+  <!-- Toolbar Superior -->
+  <div class="wysiwyg-toolbar" role="toolbar" aria-label="Herramientas de formato">
+    
+    <!-- Selector de Formato / Encabezado -->
+    <div class="wysiwyg-group">
+      <select class="wysiwyg-select form-select-sm" 
+              [value]="activeHeading" 
+              (change)="changeHeading($event)"
+              [disabled]="disabled"
+              title="Estilo de texto">
+        <option value="p">Normal</option>
+        <option value="h2">Título Grande (H2)</option>
+        <option value="h3">Título Mediano (H3)</option>
+        <option value="h4">Subtítulo (H4)</option>
+      </select>
+    </div>
+
+    <div class="wysiwyg-divider"></div>
+
+    <!-- Estilos de Texto -->
+    <div class="wysiwyg-group">
+      <button type="button" class="wysiwyg-btn" (mousedown)="execCmd('bold', undefined, $event)" title="Negrita (Ctrl+B)">
+        <strong class="format-letter">B</strong>
+      </button>
+      <button type="button" class="wysiwyg-btn" (mousedown)="execCmd('italic', undefined, $event)" title="Cursiva (Ctrl+I)">
+        <em class="format-letter">I</em>
+      </button>
+      <button type="button" class="wysiwyg-btn" (mousedown)="execCmd('underline', undefined, $event)" title="Subrayado (Ctrl+U)">
+        <u class="format-letter">U</u>
+      </button>
+      <button type="button" class="wysiwyg-btn" (mousedown)="execCmd('strikeThrough', undefined, $event)" title="Tachado">
+        <s class="format-letter">S</s>
+      </button>
+    </div>
+
+    <div class="wysiwyg-divider"></div>
+
+    <!-- Listas -->
+    <div class="wysiwyg-group">
+      <button type="button" class="wysiwyg-btn" (mousedown)="execCmd('insertUnorderedList', undefined, $event)" title="Lista con viñetas">
+        <i class="ri-list-unordered fs-6"></i>
+      </button>
+      <button type="button" class="wysiwyg-btn" (mousedown)="execCmd('insertOrderedList', undefined, $event)" title="Lista numerada">
+        <i class="ri-list-ordered fs-6"></i>
+      </button>
+    </div>
+
+    <div class="wysiwyg-divider"></div>
+
+    <!-- Alineación -->
+    <div class="wysiwyg-group">
+      <button type="button" class="wysiwyg-btn" (mousedown)="execCmd('justifyLeft', undefined, $event)" title="Alinear a la izquierda">
+        <i class="ri-align-left fs-6"></i>
+      </button>
+      <button type="button" class="wysiwyg-btn" (mousedown)="execCmd('justifyCenter', undefined, $event)" title="Centrar">
+        <i class="ri-align-center fs-6"></i>
+      </button>
+      <button type="button" class="wysiwyg-btn" (mousedown)="execCmd('justifyRight', undefined, $event)" title="Alinear a la derecha">
+        <i class="ri-align-right fs-6"></i>
+      </button>
+    </div>
+
+    <div class="wysiwyg-divider"></div>
+
+    <!-- Enlace y Limpiar Formato -->
+    <div class="wysiwyg-group">
+      <button type="button" class="wysiwyg-btn" (mousedown)="promptLink($event)" title="Insertar enlace">
+        <i class="ri-link fs-6"></i>
+      </button>
+      <button type="button" class="wysiwyg-btn" (mousedown)="execCmd('removeFormat', undefined, $event)" title="Limpiar formato">
+        <i class="ri-format-clear fs-6"></i>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Área de Contenido Editable -->
+  <div #editorContent
+       class="wysiwyg-content"
+       contenteditable="true"
+       [attr.data-placeholder]="placeholder"
+       [style.min-height]="minHeight"
+       [style.max-height]="maxHeight"
+       (input)="onContentInput()"
+       (blur)="onContentInput()">
+  </div>
+</div>

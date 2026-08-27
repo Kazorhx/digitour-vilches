@@ -21,7 +21,7 @@
     <div class="row">
       <!-- Columna Izquierda: Carga de Imagen de Portada -->
       <div class="col-lg-6 mb-3">
-        <div class="card bg-white border-0 shadow-sm rounded-4 h-100">
+        <div class="card bg-white border-0 shadow-sm h-100" style="border-radius: 13px !important;">
           <div class="card-header bg-white border-0 pt-4 pb-2">
             <h5 class="card-title fw-bold m-0">
               <i class="ri-image-edit-line text-primary me-2"></i>Imagen de portada
@@ -53,12 +53,12 @@
               </div>
             } @else {
               <!-- Preview de imagen seleccionada -->
-              <div class="position-relative rounded-4 overflow-hidden shadow-sm my-auto" 
-                   style="aspect-ratio: 1200/480;">
+              <div class="position-relative overflow-hidden shadow-sm my-auto" 
+                   style="aspect-ratio: 1200/480; border-radius: 13px !important;">
                 <img [src]="portadaPreviewUrl()" 
                      alt="Preview portada" 
                      class="w-100 h-100" 
-                     style="object-fit: cover;">
+                     style="object-fit: cover; border-radius: 13px !important;">
                 <div class="position-absolute top-0 end-0 m-2">
                   <span class="badge bg-warning text-dark px-2 py-1" style="font-size: 0.7rem;">
                     <i class="ri-upload-cloud-2-line me-1"></i>Pendiente de subir
@@ -104,7 +104,7 @@
 
       <!-- Columna Derecha: Vista Previa de la Portada -->
       <div class="col-lg-6 mb-3">
-        <div class="card bg-white border-0 shadow-sm rounded-4 h-100 overflow-hidden preview-device">
+        <div class="card bg-white border-0 shadow-sm h-100 overflow-hidden preview-device" style="border-radius: 13px !important;">
           <div class="card-header bg-white border-0 pt-4 pb-2">
             <h5 class="card-title fw-bold m-0">
               <i class="ri-eye-line text-primary me-2"></i>Vista previa de portada
@@ -113,11 +113,11 @@
 
           <div class="card-body p-4 d-flex flex-column justify-content-center">
             <!-- Portada de Negocio Simulada (Diseño Vitrina Real) -->
-            <div class="position-relative overflow-hidden rounded-4 shadow-sm" style="aspect-ratio: 1200/520; min-height: 220px;">
+            <div class="position-relative overflow-hidden shadow-sm" style="aspect-ratio: 1200/520; min-height: 220px; border-radius: 13px !important;">
               <img [src]="getDisplayPortadaUrl()"
                    alt="Imagen de portada"
                    class="w-100 h-100 preview-img"
-                   style="object-fit: cover; transition: transform 0.5s;">
+                   style="object-fit: cover; transition: transform 0.5s; border-radius: 13px !important;">
                    
               <!-- Gradiente de fondo oscuro y textos simulando la vitrina real -->
               <div class="position-absolute w-100 h-100 d-flex flex-column justify-content-end p-4 text-start"
@@ -150,23 +150,29 @@
       
       <!-- Galería de Imágenes -->
       <div class="col-12 mt-2">
-        <div class="card bg-white border-0 shadow-sm mb-4 rounded-4">
+        <div class="card bg-white border-0 shadow-sm mb-4" style="border-radius: 13px !important;">
           <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center border-0 pt-4 pb-2 gap-2">
             <div class="iq-header-title">
-              <h5 class="card-title fw-bold m-0">
-                <i class="ri-gallery-line text-primary me-2"></i>Galería de imágenes
-                @if (galleryImages().length > 0) {
-                  <span class="badge bg-primary-subtle text-primary ms-2" style="font-size: 0.7rem;">
-                    {{ galleryImages().length }} {{ galleryImages().length === 1 ? 'imagen' : 'imágenes' }}
-                  </span>
-                }
+              <h5 class="card-title fw-bold m-0 d-flex align-items-center flex-wrap gap-2">
+                <span><i class="ri-gallery-line text-primary me-2"></i>Galería de imágenes</span>
+                <span class="badge" 
+                      [class.bg-primary-subtle]="galleryImages().length < 20" 
+                      [class.text-primary]="galleryImages().length < 20" 
+                      [class.bg-warning-subtle]="galleryImages().length >= 20" 
+                      [class.text-warning]="galleryImages().length >= 20" 
+                      style="font-size: 0.75rem;">
+                  {{ galleryImages().length }}/20 imágenes (Máx. 20)
+                </span>
               </h5>
+              <p class="text-muted small mb-0 mt-1">Puedes agregar hasta un máximo de 20 imágenes en tu galería.</p>
             </div>
             <button type="button" class="btn btn-outline-primary btn-sm px-3" 
                     (click)="triggerGaleriaInput()"
-                    [disabled]="isUploadingGallery()">
+                    [disabled]="isUploadingGallery() || galleryImages().length >= 20">
               @if (isUploadingGallery()) {
                 <span class="spinner-border spinner-border-sm me-1" role="status"></span>Subiendo...
+              } @else if (galleryImages().length >= 20) {
+                <i class="ri-forbid-line me-1"></i>Límite alcanzado
               } @else {
                 <i class="ri-add-line me-1"></i>Agregar imagen
               }
@@ -190,9 +196,9 @@
                    (drop)="onDrop($event, 'gallery')">
                 <i class="ri-gallery-upload-line text-primary" style="font-size: 3rem; opacity: 0.7;"></i>
                 <h6 class="fw-semibold mt-3 mb-1">Tu galería está vacía</h6>
-                <p class="text-muted small mb-3">Arrastra imágenes aquí o haz clic para subir la primera foto de tu galería</p>
+                <p class="text-muted small mb-3">Arrastra imágenes aquí o haz clic para subir la primera foto de tu galería (Máximo 20 fotos)</p>
                 <span class="admin-upload-badge">
-                  JPG, PNG, WebP · Máx 5MB por imagen
+                  JPG, PNG, WebP · Máx 5MB por imagen · Hasta 20 fotos
                 </span>
               </div>
             } @else {
@@ -221,20 +227,22 @@
                   </div>
                 }
                 
-                <!-- Slot para agregar nueva imagen -->
-                <div class="col-lg-2 col-md-3 col-sm-4 col-6">
-                  <div class="admin-gallery-thumb admin-gallery-add" 
-                       (click)="triggerGaleriaInput()"
-                       [class.admin-upload-zone-active]="isDraggingGallery()">
-                    @if (isUploadingGallery()) {
-                      <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                      <small class="fw-semibold">Subiendo...</small>
-                    } @else {
-                      <i class="ri-add-circle-line text-primary" style="font-size: 1.8rem;"></i>
-                      <small class="fw-semibold">Subir Foto</small>
-                    }
+                <!-- Slot para agregar nueva imagen si no supera el límite de 20 -->
+                @if (galleryImages().length < 20) {
+                  <div class="col-lg-2 col-md-3 col-sm-4 col-6">
+                    <div class="admin-gallery-thumb admin-gallery-add" 
+                         (click)="triggerGaleriaInput()"
+                         [class.admin-upload-zone-active]="isDraggingGallery()">
+                      @if (isUploadingGallery()) {
+                        <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                        <small class="fw-semibold">Subiendo...</small>
+                      } @else {
+                        <i class="ri-add-circle-line text-primary" style="font-size: 1.8rem;"></i>
+                        <small class="fw-semibold">Subir Foto</small>
+                      }
+                    </div>
                   </div>
-                </div>
+                }
               </div>
             }
           </div>
@@ -248,7 +256,7 @@
     @if (showDeleteModal()) {
       <div class="modal-backdrop-custom" (click)="cancelarEliminar()"></div>
       <div class="modal-custom">
-        <div class="card border-0 shadow-lg rounded-4 overflow-hidden" style="max-width: 420px; width: 90vw;">
+        <div class="card border-0 shadow-lg overflow-hidden" style="max-width: 420px; width: 90vw; border-radius: 13px !important;">
           <div class="card-body p-4 text-center">
             <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
                  style="width: 60px; height: 60px; border-radius: 50%; background: rgba(220,53,69,0.1);">
@@ -272,12 +280,15 @@
       <div class="toast-notification" 
            [class.toast-success]="toastType === 'success'"
            [class.toast-danger]="toastType === 'danger'"
+           [class.toast-warning]="toastType === 'warning'"
            [class.toast-info]="toastType === 'info'">
         <div class="d-flex align-items-center gap-2">
           @if (toastType === 'success') {
             <i class="ri-checkbox-circle-fill"></i>
           } @else if (toastType === 'danger') {
             <i class="ri-error-warning-fill"></i>
+          } @else if (toastType === 'warning') {
+            <i class="ri-alert-fill"></i>
           } @else {
             <i class="ri-information-fill"></i>
           }

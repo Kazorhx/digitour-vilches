@@ -19,7 +19,7 @@
     <div class="row">
       <!-- Columna Principal -->
       <div class="col-lg-7">
-        <div class="card bg-white border-0 shadow-sm mb-4 rounded-4 overflow-hidden">
+        <div class="card bg-white border-0 shadow-sm mb-4 overflow-hidden" style="border-radius: 13px !important;">
           <div class="card-header bg-white pt-4 pb-3 px-4">
             <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-file-list-3-line text-success me-2 fs-5 align-middle"></i>Datos Principales</h5>
             <p class="text-muted small mt-1 mb-0">Esta información es la clave para que te encuentren más rápido.</p>
@@ -62,16 +62,42 @@
                 <div class="form-text text-muted mt-2"><i class="ri-magic-line text-warning me-1"></i>Aparece justo bajo tu nombre para enamorar al turista.</div>
               </div>
 
-              <!-- Descripción -->
+              <!-- Descripción (WYSIWYG) -->
               <div class="col-md-12">
-                <label class="custom-label">Descripción completa para el viajero</label>
-                <textarea class="form-control custom-input" rows="5" [(ngModel)]="formModel.descripcion" name="descripcion" placeholder="Cuenta la historia de tu lugar y por qué elegirte..."></textarea>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="custom-label mb-0">Descripción completa para el viajero</label>
+                  <span class="badge bg-light text-muted fw-normal" style="font-size: 0.75rem;">
+                    <i class="ri-edit-2-line me-1"></i>Editor con formato
+                  </span>
+                </div>
+                <app-wysiwyg-editor 
+                  [(ngModel)]="formModel.descripcion" 
+                  name="descripcion" 
+                  placeholder="Cuenta la historia de tu lugar, comodidades y por qué elegirte con texto enriquecido..."
+                  minHeight="180px">
+                </app-wysiwyg-editor>
+                <div class="form-text text-muted mt-1">
+                  <i class="ri-sparkling-line text-success me-1"></i>Puedes dar formato con negrita, listas, títulos y enlaces.
+                </div>
               </div>
 
-              <!-- Otros Servicios (Texto 2) -->
+              <!-- Otros Servicios (WYSIWYG) -->
               <div class="col-md-12">
-                <label class="custom-label">Otros servicios que ofrecen</label>
-                <textarea class="form-control custom-input" rows="4" [(ngModel)]="formModel.otrosServicios" name="otrosServicios" placeholder="Detalla otros servicios que ofreces a tus clientes..."></textarea>
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="custom-label mb-0">Otros servicios que ofrecen</label>
+                  <span class="badge bg-light text-muted fw-normal" style="font-size: 0.75rem;">
+                    <i class="ri-edit-2-line me-1"></i>Editor con formato
+                  </span>
+                </div>
+                <app-wysiwyg-editor 
+                  [(ngModel)]="formModel.otrosServicios" 
+                  name="otrosServicios" 
+                  placeholder="Detalla otros servicios que ofreces, amenidades, estacionamiento, etc..."
+                  minHeight="150px">
+                </app-wysiwyg-editor>
+                <div class="form-text text-muted mt-1">
+                  <i class="ri-list-check-2 text-primary me-1"></i>Ideal para viñetas, amenidades y detalles de servicios adicionales.
+                </div>
               </div>
             </div>
           </div>
@@ -82,25 +108,38 @@
       <div class="col-lg-5">
         
         <!-- Tarjeta de Contacto -->
-        <div class="card bg-white border-0 shadow-sm mb-4 rounded-4 overflow-hidden">
+        <div class="card bg-white border-0 shadow-sm mb-4 overflow-hidden" style="border-radius: 13px !important;">
           <div class="card-header bg-white pt-4 pb-3 px-4">
             <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-contacts-book-2-line text-warning me-2 fs-5 align-middle"></i>Contacto</h5>
           </div>
           <div class="card-body p-4 pt-3">
             <div class="row g-3">
+              <!-- WhatsApp de Contacto (phone) -->
               <div class="col-md-12 mt-2">
-                <label class="custom-label">Teléfono de contacto (Prefijo +569)</label>
+                <label class="custom-label"><i class="ri-whatsapp-line text-success me-1"></i>WhatsApp de contacto (Prefijo +569)</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon bg-light fw-bold text-success" style="font-size: 0.95rem;">+56 9</span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.telefono" name="telefono" placeholder="12345678" maxlength="8" (input)="onPhoneInput($event)">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.whatsapp" name="whatsapp" placeholder="12345678" maxlength="8" (input)="onWhatsAppInput($event)">
                 </div>
+                <div class="form-text text-muted mt-1"><i class="ri-information-line text-success me-1"></i>Para chats y reservas directas por WhatsApp.</div>
+              </div>
+
+              <!-- Teléfono de Contacto / Llamadas (call_phone) -->
+              <div class="col-md-12">
+                <label class="custom-label"><i class="ri-phone-line text-primary me-1"></i>Teléfono de contacto (Prefijo +569)</label>
+                <div class="input-group">
+                  <span class="input-group-text custom-addon bg-light fw-bold text-success" style="font-size: 0.95rem;">+56 9</span>
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.telefonoContacto" name="telefonoContacto" placeholder="87654321" maxlength="8" (input)="onTelefonoContactoInput($event)">
+                </div>
+                <div class="form-text text-muted mt-1"><i class="ri-information-line text-primary me-1"></i>Para llamadas telefónicas directas de turistas.</div>
               </div>
               <div class="col-md-12">
-                <label class="custom-label">Correo electrónico</label>
+                <label class="custom-label">Correo (Negocio)</label>
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-mail-line text-primary"></i></span>
-                  <input type="email" class="form-control custom-input with-addon" [(ngModel)]="formModel.correo" name="correo" placeholder="ejemplo@negocio.com">
+                  <input type="email" class="form-control custom-input with-addon" [(ngModel)]="formModel.correo" name="correo" placeholder="contacto@negocio.com">
                 </div>
+                <div class="form-text text-muted mt-1"><i class="ri-information-line text-success me-1"></i>Correo público visible para el contacto con los turistas.</div>
               </div>
               <div class="col-md-12">
                 <label class="custom-label">Instagram (Opcional)</label>
@@ -121,7 +160,7 @@
         </div>
 
         <!-- Tarjeta de Horarios y Ubicación -->
-        <div class="card bg-white border-0 shadow-sm mb-4 rounded-4 overflow-hidden">
+        <div class="card bg-white border-0 shadow-sm mb-4" style="border-radius: 13px !important;">
           <div class="card-header bg-white pt-4 pb-3 px-4">
             <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-map-pin-line text-success me-2 fs-5 align-middle"></i>Ubicación y Horarios</h5>
             <p class="text-muted small mt-1 mb-0">Ayuda a los turistas a saber cuándo y cómo llegar.</p>
@@ -145,12 +184,48 @@
               
               <!-- Referencia de Geolocalización (Única) -->
               <div class="col-md-12 mt-3">
-                <label class="custom-label mb-1">Referencia de geolocalización</label>
+                <div class="d-flex align-items-center justify-content-between mb-1">
+                  <div class="d-flex align-items-center gap-2">
+                    <label class="custom-label mb-0">Referencia de geolocalización</label>
+                    
+                    <!-- Círculo interactivo tipo warning con información -->
+                    <div class="position-relative d-inline-block">
+                      <button type="button" 
+                              class="btn-warning-info" 
+                              (click)="toggleAyudaMapa($event)"
+                              (mouseenter)="mostrarAyudaMapa.set(true)"
+                              (mouseleave)="mostrarAyudaMapa.set(false)"
+                              aria-label="Ayuda para geolocalización">
+                        <i class="ri-error-warning-line"></i>
+                      </button>
+
+                      <!-- Popover flotante explicativo -->
+                      @if (mostrarAyudaMapa()) {
+                        <div class="info-popover shadow-lg p-3" (mouseenter)="mostrarAyudaMapa.set(true)" (mouseleave)="mostrarAyudaMapa.set(false)">
+                          <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                            <div class="d-flex align-items-center gap-1 text-warning fw-bold small">
+                              <i class="ri-map-pin-2-fill"></i> ¿Cómo agregar la localización?
+                            </div>
+                            <button type="button" class="btn-close-sm" (click)="mostrarAyudaMapa.set(false)" aria-label="Cerrar">
+                              <i class="ri-close-line"></i>
+                            </button>
+                          </div>
+                          <p class="mb-0 text-dark small" style="line-height: 1.45; font-size: 0.82rem;">
+                            Para mostrar tu mapa, ve a <strong>Google Maps</strong>, busca tu negocio y haz clic en 
+                            <span class="badge bg-light text-dark border">Compartir &gt; Incrustar un mapa</span>. 
+                            Copia solo el enlace que aparece después de <code>src="..."</code> y pégalo aquí.
+                          </p>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+
                 <div class="input-group">
                   <span class="input-group-text custom-addon"><i class="ri-map-pin-2-line text-success"></i></span>
-                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.geolocalizacion" name="geolocalizacion" placeholder="Ej: Cerca de la Cascada o sector Los Coihues">
+                  <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.geolocalizacion" name="geolocalizacion" placeholder="https://www.google.com/maps/embed?pb=...">
                 </div>
-                <div class="form-text text-muted small mt-1">Punto de referencia claro para ayudar al turista a ubicar tu establecimiento.</div>
+                <div class="form-text text-muted small mt-1">Punto de referencia o enlace incrustado de Google Maps para tu negocio.</div>
               </div>
             </div>
           </div>

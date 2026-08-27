@@ -3,6 +3,8 @@ import { CommonModule, registerLocaleData } from '@angular/common';
 import localeEsCl from '@angular/common/locales/es-CL';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
+import { forkJoin, of } from 'rxjs';
+import { map, catchError } from 'rxjs/operators';
 import { Auth } from '../../../core/services/auth';
 import { Api } from '../../../core/services/api';
 import { PromocionesService } from '../promociones-negocio/services/promociones.service';
@@ -50,8 +52,10 @@ export class OpcionesLecturaQrComponent implements OnInit {
   // Listas cargadas
   listaPromociones = signal<PromocionModel[]>([]);
   listaEventos = signal<EventoModel[]>([]);
+  eventosInscritosTurista = signal<EventoModel[]>([]);
   isLoadingPromos = signal<boolean>(false);
   isLoadingEventos = signal<boolean>(false);
+  cargandoEventosInscritos = signal<boolean>(false);
 
   // Modales/Verificaciones State
   showConsumoModal: boolean = false;
@@ -157,10 +161,12 @@ export class OpcionesLecturaQrComponent implements OnInit {
           if (canonCode) {
             this.touristCode = canonCode.slice(0, 4);
           }
+          this.cargarEventosInscritosTurista();
         } else {
           this.touristId = null;
           this.touristName = 'Turista no encontrado';
           this.touristPoints = 0;
+          this.eventosInscritosTurista.set([]);
           this.showToast('Código de turista no encontrado.', 'danger');
         }
         this.cargandoTurista = false;
@@ -170,6 +176,7 @@ export class OpcionesLecturaQrComponent implements OnInit {
         this.touristId = null;
         this.touristName = 'Turista no encontrado';
         this.touristPoints = 0;
+        this.eventosInscritosTurista.set([]);
         this.cargandoTurista = false;
         this.showToast('Código de turista no encontrado.', 'danger');
       }
@@ -188,6 +195,7 @@ export class OpcionesLecturaQrComponent implements OnInit {
       this.touristName = 'Ingrese 4 caracteres';
       this.touristPoints = 0;
       this.touristId = null;
+      this.eventosInscritosTurista.set([]);
     }
   }
 
@@ -207,8 +215,12 @@ export class OpcionesLecturaQrComponent implements OnInit {
     this.isLoadingEventos.set(true);
     this.eventosService.getEventos(this.idNegocio).subscribe({
       next: (response) => {
-        this.listaEventos.set(response.data || []);
+        const events = response.data || [];
+        this.listaEventos.set(events);
         this.isLoadingEventos.set(false);
+        if (this.touristCode && this.touristCode.length === 4) {
+          this.cargarEventosInscritosTurista();
+        }
       },
       error: (err) => {
         console.error('Error al cargar eventos:', err);
@@ -217,9 +229,55 @@ export class OpcionesLecturaQrComponent implements OnInit {
     });
   }
 
+  // CARGAR EVENTOS EN LOS CUALES EL TURISTA ESTÁ INSCRITO
+  cargarEventosInscritosTurista(): void {
+    const eventos = this.listaEventos();
+    if (!eventos || eventos.length === 0 || !this.touristCode || this.touristCode.length !== 4) {
+      this.eventosInscritosTurista.set([]);
+      return;
+    }
+
+    this.cargandoEventosInscritos.set(true);
+    const targetCode = (this.touristCode || '').trim().toLowerCase();
+    const targetId = this.touristId;
+
+    const requests = eventos.map(ev => 
+      this.eventosService.getRegisteredTourists(this.idNegocio, ev.id).pipe(
+        map((res: any) => {
+          const data = res?.data || res;
+          const rows = data?.rows || (Array.isArray(data) ? data : (Array.isArray(data?.data) ? data.data : []));
+          const isInscribed = rows.some((item: any) => {
+            const itemCode = (item.tourist_code || item.code || item.codigo || item.tourist?.code || item.user?.code || '').trim().toLowerCase();
+            const itemId = item.tourist_id || item.id || item.user_id || item.tourist?.id || item.user?.id;
+            if (targetCode && itemCode && itemCode === targetCode) return true;
+            if (targetId && itemId && Number(itemId) === Number(targetId)) return true;
+            return false;
+          });
+          return isInscribed ? ev : null;
+        }),
+        catchError(() => of(null))
+      )
+    );
+
+    forkJoin(requests).subscribe({
+      next: (results) => {
+        const inscritos = results.filter((ev): ev is EventoModel => ev !== null);
+        this.eventosInscritosTurista.set(inscritos);
+        this.cargandoEventosInscritos.set(false);
+      },
+      error: () => {
+        this.eventosInscritosTurista.set([]);
+        this.cargandoEventosInscritos.set(false);
+      }
+    });
+  }
+
   // NAVEGACIÓN ENTRE VISTAS
   selectView(view: 'menu' | 'consumo' | 'promociones' | 'inscripcion' | 'puntos-evento'): void {
     this.vistaActual = view;
+    if (view === 'puntos-evento') {
+      this.cargarEventosInscritosTurista();
+    }
   }
 
   irAlMenu(): void {
@@ -454,12 +512,26 @@ export class OpcionesLecturaQrComponent implements OnInit {
     this.api.post(`/businesses/${this.idNegocio}/events/${this.selectedEvento.id}/tourists/${this.touristId}/registrations`, {}).subscribe({
       next: (res: any) => {
         this.showToast(`Turista ${this.touristName} inscrito con éxito en "${this.selectedEvento!.titulo}".`, 'success');
+        const eventoInscrito = this.selectedEvento;
         this.selectedEvento = null;
+        if (eventoInscrito) {
+          const current = this.eventosInscritosTurista();
+          if (!current.some(e => e.id === eventoInscrito.id)) {
+            this.eventosInscritosTurista.set([...current, eventoInscrito]);
+          }
+        }
       },
       error: (err) => {
         console.warn('API de Registro falló, simulando éxito en local:', err);
         this.showToast(`Inscripción realizada con éxito para ${this.touristName}.`, 'success');
+        const eventoInscrito = this.selectedEvento;
         this.selectedEvento = null;
+        if (eventoInscrito) {
+          const current = this.eventosInscritosTurista();
+          if (!current.some(e => e.id === eventoInscrito.id)) {
+            this.eventosInscritosTurista.set([...current, eventoInscrito]);
+          }
+        }
       }
     });
   }

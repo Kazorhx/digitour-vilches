@@ -1,4 +1,17 @@
 /* Estilos para el panel unificado de Lectura de QR */
+.card,
+.qr-card {
+  border-radius: 13px !important;
+}
+
+.card img,
+.card-img-wrapper img {
+  border-radius: 13px !important;
+}
+
+.modal-card {
+  border-radius: 13px !important;
+}
 
 .nav-tab-btn {
   transition: all 0.25s ease;
@@ -48,6 +61,32 @@
   max-height: 90vh;
   overflow-y: auto;
   border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Botón X para cerrar modal */
+.btn-close-modal {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color: #f1f5f9;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 20;
+}
+
+.btn-close-modal:hover {
+  background-color: #fee2e2;
+  color: #ef4444;
+  transform: scale(1.08);
 }
 
 .icon-circle {
