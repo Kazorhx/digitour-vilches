@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { DomSanitizer, SafeResourceUrl, SafeHtml } from '@angular/platform-browser';
 import { finalize } from 'rxjs';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 import { Auth } from '../../core/services/auth';
@@ -51,6 +51,8 @@ export class NegocioComponent implements OnInit, OnDestroy {
   public horariosAtencion: string = '';
   public ubicacionFisica: string = '';
   public referenciasGeograficas: string = '';
+  public descripcionSegura1: SafeHtml = '';
+  public descripcionSegura2: SafeHtml = '';
 
   public isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
@@ -118,6 +120,12 @@ export class NegocioComponent implements OnInit, OnDestroy {
             if (profile.text_3) {
               this.horariosAtencion = profile.text_3.opening_hours || '';
               this.ubicacionFisica = profile.text_3.physical_address || '';
+              if (profile.text_1) {
+                this.descripcionSegura1 = this.sanitizer.bypassSecurityTrustHtml(profile.text_1);
+              }
+              if (profile.text_2) {
+                this.descripcionSegura2 = this.sanitizer.bypassSecurityTrustHtml(profile.text_2);
+              }
               this.referenciasGeograficas = profile.text_3.geolocation_reference || 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3244.2329300801252!2d-71.20658327335408!3d-35.597320410651236!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96659d66992a3bd3%3A0xd8be32504c7bbb24!2sVilches%2C%20San%20Clemente%2C%20Maule%2C%20Chile!5e0!3m2!1ses!2sus!4v1781628458306!5m2!1ses!2sus';
               urlMapa = this.referenciasGeograficas;
             } else {

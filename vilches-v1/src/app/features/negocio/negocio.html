@@ -3,7 +3,7 @@
     <app-breadcrumbs></app-breadcrumbs>
     
     @if (negocio(); as n) {
-    <div class="container-fluid px-3 px-lg-3 iq-mb-3 position-relative card-banner">
+    <div class="container px-3 px-lg-3 iq-mb-3 position-relative card-banner">
         <div class="card border-0 mb-4 bg-transparent shadow-lg hero-card m-0">
 
             <img [src]="n.profile.header_image_url" class="card-img-top w-100 hero-img" [alt]="n.profile.title">
@@ -41,8 +41,8 @@
     @if (telefonoUrl) {
     <h3 class="container-fluid px-3 px-lg-5 mt-4 mb-4 fw-bold text-dark"><i class="ri-star-fill text-warning me-2"></i>Comunicate con Nosotros</h3>
     <div class="my-4 mx-3 mx-lg-5 px-3 py-3 rounded-4 contact-banner">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center align-items-md-center mx-auto px-4 contact-inner">
-    
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center align-items-md-start mx-0 px-2 contact-inner">
+        
             <div class="d-flex flex-column align-items-start w-100 mb-3 mb-md-0">
                 @if (correoUrl) {
                 <p class="lead text-secondary mb-2 text-start fw-bold contact-col-1">
@@ -61,8 +61,8 @@
                 }
             </div>
                     
-            <div class="lead text-secondary mb-0 text-start text-md-center fw-bold d-flex flex-column align-items-start align-items-md-center contact-col-2 w-100">
-                <span class="text-contact-title">Contáctanos Aquí</span>
+            <div class="lead text-secondary mb-0 fw-bold d-flex flex-column align-items-start contact-col-2 w-100">
+                <span class="text-contact-title text-center">Redes:</span>
                 <div class="d-flex gap-3 mt-2 social-icons-wrap">
                     @if (facebookUrl) {
                         <a [href]="facebookUrl" target="_blank" class="text-secondary hover-success"><i class="ri-facebook-box-fill social-fb"></i></a>
@@ -160,7 +160,7 @@
             <h2 class="fw-bold text-dark mb-4 about-title">
                 Sobre nosotros
             </h2>
-            <div class="lead mx-auto text-secondary mb-0 about-text" [innerHTML]="n.profile.text_1"></div>
+            <div class="text-start text-secondary custom-text-width" [innerHTML]="descripcionSegura1"></div>
         </div>
 
         @if (negocioevento().length > 0) {
@@ -206,7 +206,7 @@
             <h2 class="fw-bold text-dark mb-4 mx-auto text-start custom-title-width">
                 También te ofrecemos...
             </h2>
-            <div class="lead text-start text-secondary mb-0 mx-auto custom-text-width" [innerHTML]="n.profile.text_2"></div>
+            <div class="text-start text-secondary custom-text-width" [innerHTML]="descripcionSegura2"></div>
         </div>
         }
 
