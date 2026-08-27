@@ -6,6 +6,7 @@
 @import "swiper/css/pagination";
 @import "swiper/css/effect-fade";
 @import "datatables.net-bs5/css/dataTables.bootstrap5.css";
+@import "./app/features/admin-negocio/admin-negocio-common.css";
 /* ── Banner Unificado: estilos globales ─────────────────── */
 .unified-banner {
   width: 100%;

@@ -1,4 +1,4 @@
-<div class="container pb-5" style="margin-top: 30px;">
+<div class="container pb-5 admin-page-container">
     
     <!-- Alertas Estandarizadas de Feedback -->
     @if (alertMessage(); as alert) {
@@ -19,7 +19,7 @@
     <div class="row">
       <!-- Columna Principal -->
       <div class="col-lg-7">
-        <div class="card bg-white border-0 shadow-sm mb-4 overflow-hidden" style="border-radius: 13px !important;">
+        <div class="card bg-white border-0 shadow-sm mb-4 overflow-hidden">
           <div class="card-header bg-white pt-4 pb-3 px-4">
             <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-file-list-3-line text-success me-2 fs-5 align-middle"></i>Datos Principales</h5>
             <p class="text-muted small mt-1 mb-0">Esta información es la clave para que te encuentren más rápido.</p>
@@ -38,7 +38,7 @@
               <!-- Categoría -->
               <div class="col-md-12">
                 <label class="custom-label">Categoría Principal</label>
-                <select class="form-select custom-input" style="cursor: pointer;" [(ngModel)]="formModel.categoria" name="categoria">
+                <select class="form-select custom-input pointer" [(ngModel)]="formModel.categoria" name="categoria">
                   <option value="Hostales">Hostales</option>
                   <option value="Refugios">Refugios</option>
                   <option value="Cabañas">Cabañas</option>
@@ -52,12 +52,7 @@
 
               <!-- Eslogan -->
               <div class="col-md-12">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <label class="custom-label mb-0">Eslogan</label>
-                  <span class="badge bg-light text-muted fw-normal" style="font-size: 0.75rem;">
-                    {{ formModel.slogan.length || 0 }}/80 caracteres
-                  </span>
-                </div>
+                <label class="custom-label">Eslogan</label>
                 <input type="text" class="form-control custom-input" [(ngModel)]="formModel.slogan" name="slogan" placeholder="Ej: Tu refugio en medio del bosque maulino..." maxlength="80">
                 <div class="form-text text-muted mt-2"><i class="ri-magic-line text-warning me-1"></i>Aparece justo bajo tu nombre para enamorar al turista.</div>
               </div>
@@ -66,7 +61,7 @@
               <div class="col-md-12">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                   <label class="custom-label mb-0">Descripción completa para el viajero</label>
-                  <span class="badge bg-light text-muted fw-normal" style="font-size: 0.75rem;">
+                  <span class="badge bg-light text-muted fw-normal char-counter-badge">
                     <i class="ri-edit-2-line me-1"></i>Editor con formato
                   </span>
                 </div>
@@ -85,7 +80,7 @@
               <div class="col-md-12">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                   <label class="custom-label mb-0">Otros servicios que ofrecen</label>
-                  <span class="badge bg-light text-muted fw-normal" style="font-size: 0.75rem;">
+                  <span class="badge bg-light text-muted fw-normal char-counter-badge">
                     <i class="ri-edit-2-line me-1"></i>Editor con formato
                   </span>
                 </div>
@@ -108,7 +103,7 @@
       <div class="col-lg-5">
         
         <!-- Tarjeta de Contacto -->
-        <div class="card bg-white border-0 shadow-sm mb-4 overflow-hidden" style="border-radius: 13px !important;">
+        <div class="card bg-white border-0 shadow-sm mb-4 overflow-hidden">
           <div class="card-header bg-white pt-4 pb-3 px-4">
             <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-contacts-book-2-line text-warning me-2 fs-5 align-middle"></i>Contacto</h5>
           </div>
@@ -118,7 +113,7 @@
               <div class="col-md-12 mt-2">
                 <label class="custom-label"><i class="ri-whatsapp-line text-success me-1"></i>WhatsApp de contacto (Prefijo +569)</label>
                 <div class="input-group">
-                  <span class="input-group-text custom-addon bg-light fw-bold text-success" style="font-size: 0.95rem;">+56 9</span>
+                  <span class="input-group-text custom-addon bg-light fw-bold text-success phone-prefix-addon">+56 9</span>
                   <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.whatsapp" name="whatsapp" placeholder="12345678" maxlength="8" (input)="onWhatsAppInput($event)">
                 </div>
                 <div class="form-text text-muted mt-1"><i class="ri-information-line text-success me-1"></i>Para chats y reservas directas por WhatsApp.</div>
@@ -128,7 +123,7 @@
               <div class="col-md-12">
                 <label class="custom-label"><i class="ri-phone-line text-primary me-1"></i>Teléfono de contacto (Prefijo +569)</label>
                 <div class="input-group">
-                  <span class="input-group-text custom-addon bg-light fw-bold text-success" style="font-size: 0.95rem;">+56 9</span>
+                  <span class="input-group-text custom-addon bg-light fw-bold text-success phone-prefix-addon">+56 9</span>
                   <input type="text" class="form-control custom-input with-addon" [(ngModel)]="formModel.telefonoContacto" name="telefonoContacto" placeholder="87654321" maxlength="8" (input)="onTelefonoContactoInput($event)">
                 </div>
                 <div class="form-text text-muted mt-1"><i class="ri-information-line text-primary me-1"></i>Para llamadas telefónicas directas de turistas.</div>
@@ -160,7 +155,7 @@
         </div>
 
         <!-- Tarjeta de Horarios y Ubicación -->
-        <div class="card bg-white border-0 shadow-sm mb-4" style="border-radius: 13px !important;">
+        <div class="card bg-white border-0 shadow-sm mb-4">
           <div class="card-header bg-white pt-4 pb-3 px-4">
             <h5 class="card-title fw-bold text-dark mb-0"><i class="ri-map-pin-line text-success me-2 fs-5 align-middle"></i>Ubicación y Horarios</h5>
             <p class="text-muted small mt-1 mb-0">Ayuda a los turistas a saber cuándo y cómo llegar.</p>
@@ -210,10 +205,10 @@
                               <i class="ri-close-line"></i>
                             </button>
                           </div>
-                          <p class="mb-0 text-dark small" style="line-height: 1.45; font-size: 0.82rem;">
+                          <p class="mb-0 text-dark small info-popover-text">
                             Para mostrar tu mapa, ve a <strong>Google Maps</strong>, busca tu negocio y haz clic en 
                             <span class="badge bg-light text-dark border">Compartir &gt; Incrustar un mapa</span>. 
-                            Copia solo el enlace que aparece después de <code>src="..."</code> y pégalo aquí.
+                            Copia solo el enlace que aparece entre las comillas de: <code>src=" "</code> y pégalo aquí.
                           </p>
                         </div>
                       }
@@ -238,7 +233,7 @@
       <div class="col-12 text-center">
         <hr class="border-secondary opacity-25 mb-4">
         <h5 class="mb-3 fw-bold text-dark">¿Terminaste de afinar la información de tu negocio?</h5>
-        <button (click)="guardarPerfil()" class="btn px-3 px-sm-5 py-3 rounded-pill shadow fw-bold text-white mb-2" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); font-size: 1.1rem; transition: transform 0.2s; max-width: 100%; white-space: normal;">
+        <button (click)="guardarPerfil()" class="btn px-3 px-sm-5 py-3 rounded-pill shadow fw-bold text-white mb-2 btn-gradient-success btn-save-profile">
           <i class="ri-check-double-line me-2"></i>Guardar Perfil y Publicar
         </button>
         <p class="text-muted small">Los cambios se reflejarán inmediatamente en la aplicación turística principal.</p>

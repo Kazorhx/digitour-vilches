@@ -1,4 +1,4 @@
-<div class="container pb-5" style="margin-top: 30px;">
+<div class="container pb-5 admin-page-container">
     <!-- Cabecera de Bienvenida -->
     <div class="row mb-4">
       @if (message_role) {
@@ -12,25 +12,24 @@
         </div>
       }
       <div class="col-sm-12">
-        <div class="card border-0 shadow-sm overflow-hidden position-relative mb-3" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); min-height: 180px; border-radius: 13px !important;">
+        <div class="card border-0 shadow-sm overflow-hidden position-relative mb-3 admin-hero-card">
           <!-- Fondo difuminado decorativo -->
-          <div class="position-absolute end-0 bottom-0 top-0 w-50 d-none d-lg-block" style="opacity: 0.15; background: url('assets/images/page-img/profile-bg1.jpg') no-repeat center center; background-size: cover; pointer-events: none;"></div>
+          <div class="position-absolute end-0 bottom-0 top-0 w-50 d-none d-lg-block admin-hero-bg-overlay"></div>
           
-          <div class="card-body p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between position-relative" style="z-index: 2;">
-            <div class="d-flex align-items-center gap-3 gap-md-4 w-100 me-md-3" style="min-width: 0;">
+          <div class="card-body p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between position-relative z-index-2">
+            <div class="d-flex align-items-center gap-3 gap-md-4 w-100 me-md-3 min-w-0">
               <img [src]="negocioData()?.profile?.header_image_url || negocioData()?.profile?.logo || 'assets/images/page-img/profile-bg1.jpg'" 
-                   class="rounded-circle border border-3 border-success shadow flex-shrink-0" 
-                   style="width: 80px; height: 80px; object-fit: cover; background: #fff;" 
+                   class="rounded-circle border border-3 border-success shadow flex-shrink-0 admin-hero-avatar" 
                    alt="Logo Negocio">
-              <div class="flex-grow-1" style="min-width: 0;">
+              <div class="flex-grow-1 min-w-0">
                 @if (negocioData()?.category) {
-                  <span class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill fw-semibold mb-2 d-inline-block" style="font-size: 0.8rem; max-width: 100%; white-space: normal;">
+                  <span class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill fw-semibold mb-2 d-inline-block admin-badge-category">
                     <i class="ri-store-2-line me-1"></i>Negocio Activo: {{ negocioData()?.category }}
                   </span>
                 }
                 <h2 class="welcome-title fw-black text-white mb-1">¡Bienvenido{{ negocioData()?.profile?.title ? ', ' + negocioData()?.profile?.title : '' }}!</h2>
                 @if (negocioData()?.profile?.header) {
-                  <p class="text-white-50 mb-0 d-none d-md-block" style="font-size: 0.95rem; max-width: 600px;">
+                  <p class="text-white-50 mb-0 d-none d-md-block admin-hero-quote">
                     "{{ negocioData()?.profile?.header }}"
                   </p>
                 }
@@ -40,9 +39,8 @@
             <div class="mt-4 mt-md-0 flex-shrink-0">
               <a [routerLink]="['/vilches/negocio', businessId]" 
                  target="_blank"
-                 class="btn btn-success px-4 py-2.5 rounded-pill fw-bold text-white shadow-lg hover-grow d-inline-flex align-items-center gap-2" 
-                 style="font-size: 0.95rem; letter-spacing: 0.3px; border: none; background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
-                <i class="las la-external-link-alt" style="font-size: 1.1rem;"></i>Ir a mi negocio
+                 class="btn btn-success px-4 py-2.5 rounded-pill fw-bold text-white shadow-lg hover-grow d-inline-flex align-items-center gap-2 btn-gradient-success admin-hero-btn">
+                <i class="las la-external-link-alt fs-5"></i>Ir a mi negocio
               </a>
             </div>
           </div>
@@ -65,61 +63,61 @@
         <div class="row g-4">
           <!-- Eventos -->
           <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/eventos" style="cursor: pointer; transition: transform 0.2s; min-height: 180px; border-radius: 13px !important;">
+            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/eventos">
               <div class="card-body text-center p-4">
-                <div class="quick-icon-wrapper bg-soft-primary mx-auto mb-3" style="width: 60px; height: 60px; line-height: 60px; border-radius: 13px; font-size: 1.5rem;"><i class="ri-calendar-event-line"></i></div>
+                <div class="quick-icon-wrapper bg-soft-primary mx-auto mb-3"><i class="ri-calendar-event-line"></i></div>
                 <h4 class="fw-bold mb-2">Eventos</h4>
-                <p class="text-muted mb-0" style="font-size: 0.9rem;">Organiza actividades guiadas, fogones, o música en vivo. Registra a tus turistas.</p>
+                <p class="text-muted mb-0 admin-card-desc">Organiza actividades guiadas, fogones, o música en vivo. Registra a tus turistas.</p>
               </div>
             </div>
           </div>
           <!-- Packs -->
           <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/packs" style="cursor: pointer; transition: transform 0.2s; min-height: 180px; border-radius: 13px !important;">
+            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/packs">
               <div class="card-body text-center p-4">
-                <div class="quick-icon-wrapper bg-soft-success mx-auto mb-3" style="width: 60px; height: 60px; line-height: 60px; border-radius: 13px; font-size: 1.5rem;"><i class="ri-suitcase-line"></i></div>
+                <div class="quick-icon-wrapper bg-soft-success mx-auto mb-3"><i class="ri-suitcase-line"></i></div>
                 <h4 class="fw-bold mb-2">Packs Turísticos</h4>
-                <p class="text-muted mb-0" style="font-size: 0.9rem;">Agrupa de forma inteligente alojamiento, alimentación y experiencias.</p>
+                <p class="text-muted mb-0 admin-card-desc">Agrupa de forma inteligente alojamiento, alimentación y experiencias.</p>
               </div>
             </div>
           </div>
           <!-- Promociones -->
           <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/promociones" style="cursor: pointer; transition: transform 0.2s; min-height: 180px; border-radius: 13px !important;">
+            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/promociones">
               <div class="card-body text-center p-4">
-                <div class="quick-icon-wrapper bg-soft-warning mx-auto mb-3" style="width: 60px; height: 60px; line-height: 60px; border-radius: 13px; font-size: 1.5rem;"><i class="ri-price-tag-3-line"></i></div>
+                <div class="quick-icon-wrapper bg-soft-warning mx-auto mb-3"><i class="ri-price-tag-3-line"></i></div>
                 <h4 class="fw-bold mb-2">Promociones</h4>
-                <p class="text-muted mb-0" style="font-size: 0.9rem;">Crea descuentos exclusivos como 2x1 o beneficios para fechas especiales.</p>
+                <p class="text-muted mb-0 admin-card-desc">Crea descuentos exclusivos como 2x1 o beneficios para fechas especiales.</p>
               </div>
             </div>
           </div>
           <!-- Multimedia -->
           <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/multimedia" style="cursor: pointer; transition: transform 0.2s; min-height: 180px; border-radius: 13px !important;">
+            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/multimedia">
               <div class="card-body text-center p-4">
-                <div class="quick-icon-wrapper bg-soft-info mx-auto mb-3" style="width: 60px; height: 60px; line-height: 60px; border-radius: 13px; font-size: 1.5rem;"><i class="ri-image-line"></i></div>
+                <div class="quick-icon-wrapper bg-soft-info mx-auto mb-3"><i class="ri-image-line"></i></div>
                 <h4 class="fw-bold mb-2">Multimedia</h4>
-                <p class="text-muted mb-0" style="font-size: 0.9rem;">Actualiza tu portada, galería de fotos y logo oficial en cualquier momento.</p>
+                <p class="text-muted mb-0 admin-card-desc">Actualiza tu portada, galería de fotos y logo oficial en cualquier momento.</p>
               </div>
             </div>
           </div>
           <!-- Servicios -->
           <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/servicios" style="cursor: pointer; transition: transform 0.2s; min-height: 180px; border-radius: 13px !important;">
+            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/servicios">
               <div class="card-body text-center p-4">
-                <div class="quick-icon-wrapper bg-soft-danger mx-auto mb-3" style="width: 60px; height: 60px; line-height: 60px; border-radius: 13px; font-size: 1.5rem;"><i class="las la-concierge-bell"></i></div>
+                <div class="quick-icon-wrapper bg-soft-danger mx-auto mb-3"><i class="las la-concierge-bell"></i></div>
                 <h4 class="fw-bold mb-2">Servicios</h4>
-                <p class="text-muted mb-0" style="font-size: 0.9rem;">Define los servicios que ofreces para que los turistas conozcan tu propuesta.</p>
+                <p class="text-muted mb-0 admin-card-desc">Define los servicios que ofreces para que los turistas conozcan tu propuesta.</p>
               </div>
             </div>
           </div>
           <!-- Mi Cuenta -->
           <div class="col-lg-4 col-md-6 mb-4">
-            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/perfil" style="cursor: pointer; transition: transform 0.2s; min-height: 180px; border-radius: 13px !important;">
+            <div class="card bg-white quick-card h-100 border-0 shadow-sm" routerLink="/vilches/admin-negocio/perfil">
               <div class="card-body text-center p-4">
-                <div class="quick-icon-wrapper mx-auto mb-3" style="width: 60px; height: 60px; line-height: 60px; border-radius: 13px; font-size: 1.5rem; background: rgba(99, 102, 241, 0.1); color: #6366f1;"><i class="ri-user-settings-line"></i></div>
+                <div class="quick-icon-wrapper bg-soft-indigo mx-auto mb-3"><i class="ri-user-settings-line"></i></div>
                 <h4 class="fw-bold mb-2">Mi Cuenta</h4>
-                <p class="text-muted mb-0" style="font-size: 0.9rem;">Actualiza tus datos de contacto, nombre de usuario y contraseña.</p>
+                <p class="text-muted mb-0 admin-card-desc">Actualiza tus datos de contacto, nombre de usuario y contraseña.</p>
               </div>
             </div>
           </div>

@@ -1,6 +1,6 @@
-<div class="container pb-5" style="margin-top: 30px;">
+<div class="container pb-5 admin-page-container">
   <!-- Toast / Alerta de Notificaciones Estandarizada -->
-  <div class="position-fixed top-0 end-0 p-3" style="z-index: 9999; max-width: 450px; width: 100%;">
+  <div class="position-fixed top-0 end-0 p-3 qr-toast-container">
     <div class="alert alert-{{ toastType === 'danger' ? 'danger' : (toastType === 'success' ? 'success' : 'info') }} d-flex align-items-center alert-dismissible fade show rounded-3 shadow-lg mb-0" 
          role="alert" *ngIf="toastMessage">
       <i class="ri-checkbox-circle-fill fs-4 me-2" *ngIf="toastType === 'success'"></i>
@@ -20,18 +20,17 @@
     <div class="col-md-8 col-lg-6">
       
       <!-- Card Estilo Original Centrada -->
-      <div class="card bg-white border-0 shadow-sm px-4 py-5 text-center qr-card" style="border-radius: 13px !important;">
+      <div class="card bg-white border-0 shadow-sm px-4 py-5 text-center qr-card">
         
         <!-- Entrada del Código y Nombre del Turista (Input) -->
-        <div class="mb-4 text-start bg-light p-3 border" style="border-radius: 13px !important;">
+        <div class="mb-4 text-start bg-light p-3 border qr-turista-header-box">
           <div class="row g-2 align-items-end">
             <!-- Input Código -->
             <div class="col-12 col-sm-5">
-              <label class="form-label fw-bold text-secondary mb-1 small text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.5px;">Cód. Turista</label>
+              <label class="form-label fw-bold text-secondary mb-1 small text-uppercase qr-code-label">Cód. Turista</label>
               <input 
                 type="text" 
-                class="form-control fw-bold border-2" 
-                style="height: 42px; font-size: 1rem; border-radius: 13px !important;" 
+                class="form-control fw-bold border-2 qr-code-input" 
                 [(ngModel)]="touristCode" 
                 (input)="onTouristCodeChange()" 
                 placeholder="Ej: VLT1"
@@ -40,9 +39,9 @@
             </div>
             <!-- Display Nombre -->
             <div class="col-12 col-sm-7">
-              <label class="form-label fw-bold text-secondary mb-1 small text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.5px;">Nombre Turista</label>
-              <div class="p-2 border bg-white fw-bold text-truncate text-primary" style="height: 42px; line-height: 24px; font-size: 0.95rem; border-radius: 13px !important;">
-                <div class="spinner-border spinner-border-sm text-primary me-1" role="status" *ngIf="cargandoTurista" style="width: 1rem; height: 1rem;"></div>
+              <label class="form-label fw-bold text-secondary mb-1 small text-uppercase qr-code-label">Nombre Turista</label>
+              <div class="p-2 border bg-white fw-bold text-truncate text-primary qr-name-display">
+                <div class="spinner-border spinner-border-sm text-primary me-1 qr-spinner-sm" role="status" *ngIf="cargandoTurista"></div>
                 {{ touristName }}
               </div>
             </div>
@@ -59,37 +58,37 @@
         <div class="d-flex flex-column gap-3">
           
           <!-- Botón Consumo -->
-          <button class="btn btn-lg btn-outline-primary bg-white text-primary w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="font-size: 1.15rem; border-radius: 13px !important;"
+          <button class="btn btn-lg btn-outline-primary bg-white text-primary w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 qr-main-btn"
                   (click)="selectView('consumo')">
             <i class="ri-restaurant-2-line fs-3"></i> CONSUMO
           </button>
           
           <!-- Botón Promociones -->
-          <button class="btn btn-lg btn-outline-info bg-white text-info w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="font-size: 1.15rem; border-radius: 13px !important;"
+          <button class="btn btn-lg btn-outline-info bg-white text-info w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 qr-main-btn"
                   (click)="selectView('promociones')">
             <i class="ri-price-tag-3-fill fs-3"></i> PROMOCIONES
           </button>
 
           <!-- Botón Referido Enviado -->
-          <button class="btn btn-lg btn-outline-success bg-white text-success w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="font-size: 1.15rem; border-radius: 13px !important;"
+          <button class="btn btn-lg btn-outline-success bg-white text-success w-100 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 qr-main-btn"
                   (click)="abrirModalReferido()">
             <i class="ri-user-shared-line fs-3"></i> REFERIDO ENVIADO
           </button>
 
           <!-- Sección de Eventos -->
-          <div class="eventos-section border p-3 bg-light bg-opacity-50 mt-1" style="border-radius: 13px !important;">
-            <h5 class="fw-bold text-dark mb-3 text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">Eventos</h5>
+          <div class="eventos-section border p-3 bg-light bg-opacity-50 mt-1">
+            <h5 class="fw-bold text-dark mb-3 text-uppercase eventos-section-title">Eventos</h5>
             <div class="d-flex gap-3 justify-content-center">
               
               <!-- Botón Inscripción -->
-              <button class="btn border shadow-sm w-100 bg-white text-success border-success py-2.5 fw-bold action-btn" style="border-radius: 13px !important;"
+              <button class="btn border shadow-sm w-100 bg-white text-success border-success py-2.5 fw-bold action-btn qr-action-btn"
                       (click)="selectView('inscripcion')">
                 <i class="ri-file-edit-line mb-1 d-block fs-4"></i>
                 Inscripción
               </button>
               
               <!-- Botón Asignación de Puntos -->
-              <button class="btn border shadow-sm w-100 bg-white text-warning border-warning py-2.5 fw-bold action-btn" style="border-radius: 13px !important;"
+              <button class="btn border shadow-sm w-100 bg-white text-warning border-warning py-2.5 fw-bold action-btn qr-action-btn"
                       (click)="selectView('puntos-evento')">
                 <i class="ri-star-line mb-1 d-block fs-4"></i>
                 Asignar Puntos
@@ -119,7 +118,7 @@
       </nav>
 
       <!-- Cabecera de la Subpantalla con botón de Volver -->
-      <div class="card bg-white border-0 shadow-sm p-4 mb-4" style="border-radius: 13px !important;">
+      <div class="card bg-white border-0 shadow-sm p-4 mb-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3 border-bottom pb-3">
           <div>
             <h3 class="fw-bold text-dark mb-0 d-flex align-items-center">
@@ -147,9 +146,9 @@
         <div *ngIf="vistaActual === 'consumo'" class="tab-animated text-center py-3">
           <h5 class="fw-bold text-dark mb-4 text-start"><i class="ri-restaurant-2-line text-primary me-2"></i>Registrar Consumo</h5>
           
-          <div class="card border-0 bg-light p-4 p-sm-5 shadow-sm mx-auto border-top border-primary border-4" style="max-width: 480px; border-top-width: 5px !important; border-radius: 13px !important;">
-            <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px;">
-              <span class="fw-bold text-white" style="font-size: 2.2rem; line-height: 1;">$</span>
+          <div class="card border-0 bg-light p-4 p-sm-5 shadow-sm mx-auto border-top border-primary border-4 consumo-calc-card">
+            <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle">
+              <span class="fw-bold text-white currency-symbol-lg">$</span>
             </div>
             <h5 class="fw-bold text-dark mb-1">Monto de Compra</h5>
             <p class="text-secondary small mb-4">Ingrese el valor total consumido por el turista</p>
@@ -157,8 +156,7 @@
             <div class="mb-4">
               <input 
                 type="text" 
-                class="form-control form-control-lg text-center fw-bold rounded-3 bg-white shadow-sm border-2 text-primary mx-auto" 
-                style="font-size: 2.2rem; height: 68px; max-width: 280px; border-color: var(--bs-primary-border-subtle);"
+                class="form-control form-control-lg text-center fw-bold rounded-3 bg-white shadow-sm border-2 text-primary mx-auto monto-large-input" 
                 [value]="montoVisual" 
                 (input)="onMontoChange($event)"
                 placeholder="$0"
@@ -166,13 +164,12 @@
               >
             </div>
 
-            <button class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold shadow transition-all text-uppercase" 
-                    style="font-size: 0.95rem; letter-spacing: 0.5px;" 
+            <button class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold shadow transition-all text-uppercase btn-accept-consumo" 
                     (click)="triggerConsumo()">
               <i class="ri-check-line me-1 fs-5 align-middle"></i> Aceptar Consumo
             </button>
             
-            <div class="mt-4 p-3 bg-white rounded-3 border text-start text-muted small" style="font-size: 0.8rem; line-height: 1.4;">
+            <div class="mt-4 p-3 bg-white rounded-3 border text-start text-muted small consumo-hint-box">
               <i class="ri-information-line me-1 text-primary"></i>
               Cada $1.000 consumidos equivale a <strong>1 punto</strong> (redondeado hacia arriba a favor del turista, ej: $1.001 ➔ 2 Puntos).
             </div>
@@ -193,16 +190,16 @@
 
           <div class="row g-3" *ngIf="!isLoadingPromos() && listaPromociones().length > 0">
             <div class="col-md-6" *ngFor="let promo of listaPromociones()">
-              <div class="card h-100 border hover-shadow transition-all pointer" style="border-radius: 13px !important;" (click)="abrirCanjePromo(promo)">
+              <div class="card h-100 border hover-shadow transition-all pointer" (click)="abrirCanjePromo(promo)">
                 <div class="card-body p-4 d-flex flex-column justify-content-between">
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
                       @if (promo.promotion_type === 'gift') {
-                        <span class="badge" style="background:#f3e8ff;color:#6b21a8">
+                        <span class="badge badge-tipo-flexible">
                           <i class="ri-gift-line me-1"></i>Flexible
                         </span>
                       } @else {
-                        <span class="badge" style="background:#e0f2fe;color:#0369a1">
+                        <span class="badge badge-tipo-promocion">
                           <i class="ri-price-tag-3-line me-1"></i>Promoción
                         </span>
                       }
@@ -216,15 +213,15 @@
 
                     <!-- Detalles del precio (Solo para tipo descuento) -->
                     <div class="p-3 mb-3 rounded-3 bg-light border-start border-primary border-3" *ngIf="promo.promotion_type === 'discount' || (!promo.promotion_type && promo.service_price)">
-                      <div class="d-flex justify-content-between mb-1" style="font-size: 0.82rem;">
+                      <div class="d-flex justify-content-between mb-1 promo-price-detail-row">
                         <span class="text-muted">Precio original:</span>
                         <span class="fw-semibold text-dark">${{ promo.service_price | number:'1.0-0':'es-CL' }}</span>
                       </div>
-                      <div class="d-flex justify-content-between mb-1" style="font-size: 0.82rem;">
+                      <div class="d-flex justify-content-between mb-1 promo-price-detail-row">
                         <span class="text-muted">Descuento ({{ promo.discount_percentage }}%):</span>
                         <span class="fw-semibold text-success">-${{ promo.discount_amount | number:'1.0-0':'es-CL' }}</span>
                       </div>
-                      <div class="d-flex justify-content-between border-top pt-1 mt-1" style="font-size: 0.82rem;">
+                      <div class="d-flex justify-content-between border-top pt-1 mt-1 promo-price-detail-row">
                         <span class="text-dark fw-bold">Por pagar en efectivo:</span>
                         <span class="fw-bold text-primary">${{ promo.cash_amount_to_pay | number:'1.0-0':'es-CL' }}</span>
                       </div>
@@ -236,7 +233,7 @@
                   </div>
                   
                   <div class="d-flex align-items-center justify-content-between border-top pt-3 mt-2">
-                    <span class="fw-bold text-warning" style="font-size: 1.1rem;">
+                    <span class="fw-bold text-warning promo-points-display">
                       <i class="ri-copper-coin-fill me-1"></i>{{ promo.required_points || promo.texto3 || 0 }} Puntos
                     </span>
                     <button class="btn btn-sm btn-outline-info px-3 rounded-pill fw-semibold">Canjear</button>
@@ -261,10 +258,10 @@
 
           <div class="row g-3" *ngIf="!isLoadingEventos() && listaEventos().length > 0">
             <div class="col-md-6" *ngFor="let evento of listaEventos()">
-              <div class="card h-100 border hover-shadow transition-all pointer" style="border-radius: 13px !important;" (click)="abrirInscribirEvento(evento)">
+              <div class="card h-100 border hover-shadow transition-all pointer" (click)="abrirInscribirEvento(evento)">
                 <div class="card-body p-4 d-flex flex-column justify-content-between">
                   <div>
-                    <span class="badge mb-2" style="background:#f0fdf4;color:#166534">
+                    <span class="badge mb-2 badge-tipo-evento">
                       <i class="ri-calendar-event-line me-1"></i>Evento
                     </span>
                     <h5 class="fw-bold mt-2 text-dark mb-1">{{ evento.titulo }}</h5>
@@ -303,11 +300,11 @@
           <!-- Listado de eventos en los que sí está inscrito -->
           <div class="row g-3" *ngIf="!isLoadingEventos() && !cargandoEventosInscritos() && eventosInscritosTurista().length > 0">
             <div class="col-md-6" *ngFor="let evento of eventosInscritosTurista()">
-              <div class="card h-100 border hover-shadow transition-all pointer" style="border-radius: 13px !important;" (click)="abrirAsignarPuntosEvento(evento)">
+              <div class="card h-100 border hover-shadow transition-all pointer" (click)="abrirAsignarPuntosEvento(evento)">
                 <div class="card-body p-4 d-flex flex-column justify-content-between">
                   <div>
                     <div class="d-flex justify-content-between align-items-start mb-2">
-                      <span class="badge" style="background:#fff7ed;color:#c2410c">
+                      <span class="badge badge-tipo-puntos">
                         <i class="ri-star-line me-1"></i>Asignación de Puntos
                       </span>
                       <span class="badge bg-success bg-opacity-10 text-success">
@@ -322,7 +319,7 @@
                   </div>
 
                   <div class="d-flex align-items-center justify-content-between border-top pt-3 mt-2">
-                    <span class="fw-bold text-success" style="font-size: 1.1rem;">
+                    <span class="fw-bold text-success evento-points-display">
                       <i class="ri-star-fill me-1"></i>+{{ evento.texto3 || 0 }} Pts
                     </span>
                     <button class="btn btn-sm btn-outline-warning px-3 rounded-pill fw-semibold text-dark">Asignar Pts</button>
@@ -344,22 +341,22 @@
 
 <!-- MODAL 1: VERIFICACIÓN CONSUMO -->
 <div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showConsumoModal" (click)="showConsumoModal = false">
-  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative" style="max-width: 450px; width: 100%; border-radius: 13px !important;" (click)="$event.stopPropagation()">
+  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative modal-card-custom" (click)="$event.stopPropagation()">
     <!-- Botón X Cerrar -->
     <button type="button" class="btn-close-modal" (click)="showConsumoModal = false" aria-label="Cerrar">
       <i class="ri-close-line"></i>
     </button>
 
     <div class="text-center mb-3">
-      <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px;">
-        <span class="fw-bold text-white" style="font-size: 2.2rem; line-height: 1;">$</span>
+      <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle">
+        <span class="fw-bold text-white currency-symbol-lg">$</span>
       </div>
       <h4 class="fw-bold text-dark mb-1">Confirmar Consumo</h4>
       <p class="text-secondary small">Por favor, verifique el monto y el turista para evitar errores.</p>
     </div>
 
     <!-- Advertencia de Tipado -->
-    <div class="alert alert-warning d-flex align-items-center rounded-3 shadow-sm border-0 mb-3 py-2 px-3" style="font-size: 0.82rem;">
+    <div class="alert alert-warning d-flex align-items-center rounded-3 shadow-sm border-0 mb-3 py-2 px-3 modal-alert-warning">
       <i class="ri-error-warning-line fs-4 me-2 text-warning flex-shrink-0"></i>
       <p class="mb-0 fw-semibold text-dark">Confirme que el monto ingresado corresponde a lo pagado por este turista.</p>
     </div>
@@ -377,20 +374,20 @@
     </div>
 
     <!-- Conversión monetaria y puntos -->
-    <div class="p-3 rounded-3 mb-4" style="background-color: #f0fdf4; border: 1px solid #bcf0da;">
+    <div class="p-3 rounded-3 mb-4 conversion-points-box">
       <div class="d-flex justify-content-between mb-2">
         <span class="text-secondary small">Monto Consumo:</span>
-        <span class="fw-bold text-success" style="font-size: 1.25rem;">
+        <span class="fw-bold text-success conversion-monto-value">
           ${{ montoConsumoConfirmar | number:'1.0-0':'es-CL' }} CLP
         </span>
       </div>
       <div class="d-flex justify-content-between align-items-center">
         <span class="text-secondary small">Puntos a Asignar:</span>
-        <span class="badge bg-success px-3 py-2 rounded-pill fw-bold" style="font-size: 1.05rem;">
+        <span class="badge bg-success px-3 py-2 rounded-pill fw-bold conversion-points-badge">
           +{{ puntosConsumoConfirmar }} Puntos
         </span>
       </div>
-      <div class="mt-2 border-top pt-2 text-muted small" style="font-size: 0.8rem;">
+      <div class="mt-2 border-top pt-2 text-muted small conversion-formula-text">
         <i class="ri-information-line me-1"></i>
         Fórmula: ${{ montoConsumoConfirmar | number:'1.0-0':'es-CL' }} / $1.000 = {{ (montoConsumoConfirmar / 1000) | number:'1.1-3' }} ➔ redondeado = <strong>{{ puntosConsumoConfirmar }} Puntos</strong>.
       </div>
@@ -405,7 +402,7 @@
 
 <!-- MODAL 2: VERIFICACIÓN CANJE PROMOCIÓN -->
 <div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showPromoModal" (click)="showPromoModal = false">
-  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative" style="max-width: 450px; width: 100%; border-radius: 13px !important;" (click)="$event.stopPropagation()">
+  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative modal-card-custom" (click)="$event.stopPropagation()">
     <!-- Botón X Cerrar -->
     <button type="button" class="btn-close-modal" (click)="showPromoModal = false" aria-label="Cerrar">
       <i class="ri-close-line"></i>
@@ -413,17 +410,16 @@
 
     <div class="text-center mb-3" *ngIf="selectedPromo">
       <div class="icon-circle mx-auto mb-3" 
-           [ngClass]="selectedPromo.promotion_type === 'gift' ? 'bg-purple bg-opacity-10 text-purple' : 'bg-warning bg-opacity-10 text-warning'"
-           style="width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+           [ngClass]="selectedPromo.promotion_type === 'gift' ? 'badge-tipo-flexible' : 'badge-tipo-puntos'">
         <i class="ri-gift-line fs-2" *ngIf="selectedPromo.promotion_type === 'gift'"></i>
         <i class="ri-price-tag-3-line fs-2" *ngIf="selectedPromo.promotion_type !== 'gift'"></i>
       </div>
       <h4 class="fw-bold text-dark mb-1">Confirmar Canje</h4>
-      <p class="text-secondary small text-truncate" style="max-width: 350px;">Canjeando "{{ selectedPromo.titulo }}".</p>
+      <p class="text-secondary small text-truncate modal-subtitle-truncate">Canjeando "{{ selectedPromo.titulo }}".</p>
     </div>
 
     <!-- Advertencia -->
-    <div class="alert alert-warning d-flex align-items-center rounded-3 shadow-sm border-0 mb-3 py-2 px-3" style="font-size: 0.82rem;">
+    <div class="alert alert-warning d-flex align-items-center rounded-3 shadow-sm border-0 mb-3 py-2 px-3 modal-alert-warning">
       <i class="ri-error-warning-line fs-4 me-2 text-warning flex-shrink-0"></i>
       <p class="mb-0 fw-semibold text-dark">Confirme que el turista desea realizar este canje.</p>
     </div>
@@ -450,7 +446,7 @@
       <!-- Switch principal de Personalización -->
       <div class="form-check form-switch mb-3 p-0 ps-5 text-start">
         <input class="form-check-input ms-n5" type="checkbox" role="switch" id="customPricingSwitch" [(ngModel)]="customPricingActive">
-        <label class="form-check-label fw-bold text-secondary text-uppercase small" for="customPricingSwitch" style="letter-spacing: 0.5px;">Personalizar precio / descuento</label>
+        <label class="form-check-label fw-bold text-secondary text-uppercase small custom-switch-label" for="customPricingSwitch">Personalizar precio / descuento</label>
       </div>
 
       <div class="border rounded-3 p-3 bg-light" *ngIf="customPricingActive">
@@ -479,7 +475,7 @@
             Definir cambios como permanentes
           </label>
         </div>
-        <small class="text-muted d-block text-start" style="font-size: 0.78rem; line-height: 1.3;">
+        <small class="text-muted d-block text-start permanent-hint-text">
           Si lo marcas, este nuevo precio se guardará para siempre. Si lo dejas desmarcado, solo se aplicará a este canje.
         </small>
       </div>
@@ -516,7 +512,7 @@
 
 <!-- MODAL 3: INSCRIBIR EVENTO -->
 <div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showInscribirModal" (click)="showInscribirModal = false">
-  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative" style="max-width: 420px; width: 100%; border-radius: 13px !important;" (click)="$event.stopPropagation()">
+  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative modal-card-custom" (click)="$event.stopPropagation()">
     <!-- Botón X Cerrar -->
     <button type="button" class="btn-close-modal" (click)="showInscribirModal = false" aria-label="Cerrar">
       <i class="ri-close-line"></i>
@@ -531,7 +527,7 @@
     </div>
 
     <!-- Advertencia de Tipado -->
-    <div class="alert alert-warning d-flex align-items-center rounded-3 shadow-sm border-0 mb-3 py-2 px-3" style="font-size: 0.82rem;">
+    <div class="alert alert-warning d-flex align-items-center rounded-3 shadow-sm border-0 mb-3 py-2 px-3 modal-alert-warning">
       <i class="ri-error-warning-line fs-4 me-2 text-warning flex-shrink-0"></i>
       <p class="mb-0 fw-semibold text-dark">Confirme que desea registrar la inscripción del turista en este evento.</p>
     </div>
@@ -547,7 +543,7 @@
       </div>
       <div class="d-flex justify-content-between mb-2">
         <span class="text-secondary small">Evento:</span>
-        <span class="fw-bold text-dark text-end text-truncate" style="max-width: 220px;">{{ selectedEvento.titulo }}</span>
+        <span class="fw-bold text-dark text-end text-truncate evento-title-truncate">{{ selectedEvento.titulo }}</span>
       </div>
       <div class="d-flex justify-content-between">
         <span class="text-secondary small">Fecha:</span>
@@ -564,7 +560,7 @@
 
 <!-- MODAL 4: ASIGNAR PUNTOS EVENTO -->
 <div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showAsignarPuntosModal" (click)="showAsignarPuntosModal = false">
-  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative" style="max-width: 420px; width: 100%; border-radius: 13px !important;" (click)="$event.stopPropagation()">
+  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative modal-card-custom" (click)="$event.stopPropagation()">
     <!-- Botón X Cerrar -->
     <button type="button" class="btn-close-modal" (click)="showAsignarPuntosModal = false" aria-label="Cerrar">
       <i class="ri-close-line"></i>
@@ -579,7 +575,7 @@
     </div>
 
     <!-- Advertencia de Tipado -->
-    <div class="alert alert-warning d-flex align-items-center rounded-3 shadow-sm border-0 mb-3 py-2 px-3" style="font-size: 0.82rem;">
+    <div class="alert alert-warning d-flex align-items-center rounded-3 shadow-sm border-0 mb-3 py-2 px-3 modal-alert-warning">
       <i class="ri-error-warning-line fs-4 me-2 text-warning flex-shrink-0"></i>
       <p class="mb-0 fw-semibold text-dark">Confirme que el turista asistió físicamente y merece recibir el puntaje del evento.</p>
     </div>
@@ -595,7 +591,7 @@
       </div>
       <div class="d-flex justify-content-between mb-2">
         <span class="text-secondary small">Evento:</span>
-        <span class="fw-bold text-dark text-end text-truncate" style="max-width: 220px;">{{ selectedEvento.titulo }}</span>
+        <span class="fw-bold text-dark text-end text-truncate evento-title-truncate">{{ selectedEvento.titulo }}</span>
       </div>
       <div class="d-flex justify-content-between border-top pt-2 mt-2">
         <span class="text-secondary small fw-bold">Puntos a Asignar:</span>
@@ -612,21 +608,21 @@
 
 <!-- MODAL 5: REFERIDO ENVIADO -->
 <div class="modal-overlay d-flex align-items-center justify-content-center" *ngIf="showReferidoModal" (click)="showReferidoModal = false">
-  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative" style="max-width: 440px; width: 100%; border-radius: 13px !important;" (click)="$event.stopPropagation()">
+  <div class="modal-card bg-white shadow-lg p-4 mx-3 position-relative modal-card-custom" (click)="$event.stopPropagation()">
     <!-- Botón X Cerrar -->
     <button type="button" class="btn-close-modal" (click)="showReferidoModal = false" aria-label="Cerrar">
       <i class="ri-close-line"></i>
     </button>
 
     <div class="text-center mb-3">
-      <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle" style="width: 64px; height: 64px;">
+      <div class="icon-circle bg-primary text-white mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle">
         <i class="ri-user-shared-line text-white fs-1"></i>
       </div>
       <h4 class="fw-bold text-dark mb-1">Referido Enviado</h4>
     </div>
 
     <!-- Recuadro explicativo azul -->
-    <div class="alert alert-primary d-flex align-items-center rounded-3 shadow-sm border-0 mb-3 py-2.5 px-3" style="font-size: 0.85rem;">
+    <div class="alert alert-primary d-flex align-items-center rounded-3 shadow-sm border-0 mb-3 py-2.5 px-3 modal-alert-info">
       <i class="ri-information-line fs-4 me-2 text-primary flex-shrink-0"></i>
       <p class="mb-0 fw-semibold text-dark">Asigne los puntos correspondientes a este turista ingresando su código de referido.</p>
     </div>

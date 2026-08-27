@@ -1,5 +1,36 @@
+/* ==========================================================================
+   PERFIL NEGOCIO - ESTILOS
+   ========================================================================== */
+
 .card {
     border-radius: 13px !important;
+}
+
+.change-password-hint {
+    font-size: 0.95rem;
+}
+
+.link-cyan-bold {
+    color: #00B4D8 !important;
+    text-decoration: none !important;
+    font-weight: bold;
+}
+
+.modal-header-cyan {
+    background-color: #00B4D8 !important;
+}
+
+.btn-cyan {
+    background-color: #00B4D8 !important;
+    color: #ffffff !important;
+}
+
+.modal-desc-text {
+    font-size: 1.1rem;
+}
+
+.btn-send-mail {
+    font-size: 1.2rem;
 }
 
 .row.animate-change {

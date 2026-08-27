@@ -1,4 +1,4 @@
-<div class="container pb-5" style="margin-top: 30px;">
+<div class="container pb-5 admin-page-container">
     
     <!-- Alertas Estandarizadas de Feedback -->
     @if (alertMessage(); as alert) {
@@ -18,7 +18,7 @@
             </div>
         </div>
         <div class="col-sm-12">
-            <div class="card shadow-sm border-0" style="border-radius: 13px !important;">
+            <div class="card shadow-sm border-0">
                 <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <div class="header-title">
                         <h4 class="card-title mb-0">Próximos Eventos Activos</h4>
@@ -80,7 +80,7 @@
               
               <!-- Asistentes Dinámico -->
               <div class="collapse" id="collapseAsistentes" data-bs-parent="#accordionAsistentes">
-                <div class="card mt-2 shadow-sm border-0" style="border-radius: 13px !important;">
+                <div class="card mt-2 shadow-sm border-0">
                   <div class="card-header d-flex justify-content-between align-items-center">
                     <div class="header-title">
                       <h4 class="card-title mb-0">
@@ -147,10 +147,10 @@
         <!-- Imagen principal -->
         <div class="text-center mb-4" *ngIf="eventoSeleccionado.imagenPrincipalUrl">
           <img [src]="eventoSeleccionado.imagenPrincipalUrl" alt="Imagen del evento"
-            class="img-fluid shadow-sm" style="max-height: 300px; object-fit: cover; width: 100%; border-radius: 13px !important;">
+            class="img-fluid shadow-sm evento-detail-img">
         </div>
-        <div class="text-center mb-4 p-4" style="background: #f8f9fa; border-radius: 13px !important;" *ngIf="!eventoSeleccionado.imagenPrincipalUrl">
-          <i class="ri-image-line text-secondary" style="font-size: 3rem;"></i>
+        <div class="text-center mb-4 evento-detail-img-placeholder" *ngIf="!eventoSeleccionado.imagenPrincipalUrl">
+          <i class="ri-image-line text-secondary fs-1"></i>
           <p class="text-muted mb-0 mt-2">Sin imagen disponible</p>
         </div>
 
@@ -166,8 +166,6 @@
               </div>
             </div>
           </div>
-
-
 
         <div class="mb-3" *ngIf="eventoSeleccionado.texto2">
           <small class="text-muted d-block mb-1">Dirección / Ubicación</small>
@@ -185,7 +183,7 @@
           <div class="d-flex flex-wrap gap-2">
             @for (id of eventoSeleccionado.colaboradorIds; track id) {
               @if (getSocioNameById(id); as name) {
-                <span class="badge colab-badge" style="font-size: 0.95rem;">
+                <span class="badge colab-badge">
                   {{ name }}
                 </span>
               }
@@ -195,13 +193,13 @@
 
         <div class="row">
           <div class="col-6">
-            <div class="p-3 rounded-3 text-center" style="background: #e8f5e9;">
+            <div class="p-3 rounded-3 text-center evento-stat-box-success">
               <span class="fw-bold text-success" *ngIf="eventoSeleccionado.capacity !== null && eventoSeleccionado.capacity !== undefined">Cupo: {{ eventoSeleccionado.capacity }}</span>
               <span class="fw-bold text-success" *ngIf="eventoSeleccionado.capacity === null || eventoSeleccionado.capacity === undefined">Cupo: Ilimitado</span>
             </div>
           </div>
           <div class="col-6">
-            <div class="p-3 rounded-3 text-center" style="background: #e3f2fd;">
+            <div class="p-3 rounded-3 text-center evento-stat-box-info">
               <span class="fw-bold text-primary">Puntos: {{ eventoSeleccionado.reward_points || 0 }}</span>
             </div>
           </div>
@@ -269,8 +267,8 @@
                 <div class="invalid-feedback">Ingresa el cupo máximo.</div>
               </div>
               <div class="form-check mb-3">
-                <input class="form-check-input" type="checkbox" id="eventoCupoIlimitadoCheckbox" [(ngModel)]="isCupoIlimitado" name="isCupoIlimitado" style="cursor: pointer;">
-                <label class="form-check-label small fw-semibold" for="eventoCupoIlimitadoCheckbox" style="cursor: pointer;">Cupo Ilimitado</label>
+                <input class="form-check-input pointer" type="checkbox" id="eventoCupoIlimitadoCheckbox" [(ngModel)]="isCupoIlimitado" name="isCupoIlimitado">
+                <label class="form-check-label small fw-semibold pointer" for="eventoCupoIlimitadoCheckbox">Cupo Ilimitado</label>
               </div>
             </div>
             <div class="col-6">
@@ -287,8 +285,8 @@
           </div>
           <!-- Colaboración en conjunto -->
           <div class="form-check form-switch mb-3">
-            <input class="form-check-input" type="checkbox" id="esColaboracionCheckbox" [(ngModel)]="esColaboracion" name="esColaboracion" style="cursor: pointer;">
-            <label class="form-check-label fw-semibold" for="esColaboracionCheckbox" style="cursor: pointer;">¿Es un evento en colaboración?</label>
+            <input class="form-check-input pointer" type="checkbox" id="esColaboracionCheckbox" [(ngModel)]="esColaboracion" name="esColaboracion">
+            <label class="form-check-label fw-semibold pointer" for="esColaboracionCheckbox">¿Es un evento en colaboración?</label>
           </div>
 
           <div class="form-group mb-3" *ngIf="esColaboracion">
@@ -304,7 +302,7 @@
             <div class="d-flex flex-wrap gap-2 mt-2">
               @for (id of colaboradoresSeleccionadosIds; track id) {
                 @if (getSocioNameById(id); as name) {
-                  <span class="badge colab-badge gap-2" style="font-size: 0.9rem;">
+                  <span class="badge colab-badge gap-2">
                     {{ name }}
                     <button type="button" class="btn-close" (click)="removeColaborador(id)"></button>
                   </span>
@@ -374,16 +372,13 @@
   </div>
 </div>
 
-
-
-
 <!-- Modal: Compartir Evento -->
 <div class="modal fade" id="modalCompartirEvento" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
       <div class="modal-header border-0 bg-light pt-4 px-4 pb-2">
         <div class="d-flex align-items-center">
-          <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3 text-primary d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+          <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3 text-primary d-flex align-items-center justify-content-center modal-share-icon-circle">
             <i class="ri-share-forward-line fs-3"></i>
           </div>
           <div>
@@ -399,9 +394,9 @@
         @if (eventoCompartir(); as evt) {
           <div class="p-3 bg-light rounded-3 border mb-4 d-flex align-items-center gap-3">
             @if (evt.imagenPrincipalUrl) {
-              <img [src]="evt.imagenPrincipalUrl" alt="Miniatura" class="rounded-3 shadow-sm" style="width: 60px; height: 60px; object-fit: cover;">
+              <img [src]="evt.imagenPrincipalUrl" alt="Miniatura" class="rounded-3 shadow-sm modal-share-preview-thumb">
             } @else {
-              <div class="rounded-3 bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center text-secondary" style="width: 60px; height: 60px;">
+              <div class="rounded-3 bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center text-secondary modal-share-preview-thumb">
                 <i class="ri-calendar-event-line fs-3"></i>
               </div>
             }
@@ -417,7 +412,7 @@
         <!-- URL Input & Copy Button -->
         <label class="form-label fw-semibold text-secondary small text-uppercase tracking-wider">Enlace del evento</label>
         <div class="input-group mb-3">
-          <input type="text" class="form-control bg-light border-end-0 text-dark fw-medium" [value]="urlCompartir()" readonly style="font-size: 0.88rem;">
+          <input type="text" class="form-control bg-light border-end-0 text-dark fw-medium modal-share-url-input" [value]="urlCompartir()" readonly>
           <button class="btn px-3 fw-bold" [class.btn-success]="copiadoExito()" [class.btn-primary]="!copiadoExito()" (click)="copiarEnlace()">
             <i [class.ri-check-line]="copiadoExito()" [class.ri-file-copy-line]="!copiadoExito()" class="me-1"></i>
             {{ copiadoExito() ? '¡Copiado!' : 'Copiar' }}

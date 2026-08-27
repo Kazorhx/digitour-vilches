@@ -1,18 +1,42 @@
+/* ==========================================================================
+   CONSUMO QR - ESTILOS CENTRALIZADOS
+   ========================================================================== */
+
 .card,
 .qr-card {
   border-radius: 13px !important;
   transition: all 0.3s ease;
 }
 
-#montoInput:focus {
+.monto-label {
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+.monto-input-main {
+  max-width: 280px;
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  height: 80px;
+  color: var(--bs-primary);
+  border: 2px solid var(--bs-primary-border-subtle);
+  border-radius: 13px !important;
+}
+
+.monto-input-main:focus {
   outline: none;
   border-color: var(--bs-primary) !important;
   box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
 }
 
+.btn-accept-main {
+  letter-spacing: 1px;
+  border-radius: 13px !important;
+}
+
 .action-btn {
   transition: all 0.2s ease;
   background-color: #fff;
+  border-radius: 13px !important;
 }
 
 .action-btn:hover {

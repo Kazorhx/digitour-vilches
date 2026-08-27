@@ -1,4 +1,4 @@
-<div class="container pb-5" style="margin-top: 70px;">
+<div class="container pb-5 admin-page-container-offset">
     <div class="row">
         <div class="col-sm-12 col-lg-6">
             @if (Success_Message()) {
@@ -9,7 +9,7 @@
                     </div>
                 </div>
             }
-            <div class="card shadow-sm border-0 overflow-hidden" style="border-radius: 13px !important;">
+            <div class="card shadow-sm border-0 overflow-hidden">
                 <div class="card-header d-flex flex-wrap justify-content-between align-items-center bg-primary py-3 px-4 gap-2">
                     <div class="header-title">
                         <h4 class="card-title text-white mb-0 fw-bold">Cabecera de Perfil Administrador</h4>
@@ -76,9 +76,9 @@
                         }
                 </form>
                 <div class="col-12 mt-3 text-center">
-                    <span class="text-secondary" style="font-size: 0.95rem;">
+                    <span class="text-secondary change-password-hint">
                     ¿Quieres cambiar tu contraseña? Has click
-                    <a href="#" style="color: #00B4D8; text-decoration: none; font-weight: bold;" data-bs-toggle="modal"
+                    <a href="#" class="link-cyan-bold" data-bs-toggle="modal"
                         data-bs-target="#changeModal">aquí</a>
                     </span>
                 </div>
@@ -91,19 +91,18 @@
 <div class="modal fade" id="changeModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered p-3">
     <div class="modal-content border-0 rounded-4 shadow-lg">
-        <div class="modal-header border-0 text-white p-4" style="background-color: #00B4D8;">
+        <div class="modal-header border-0 text-white p-4 modal-header-cyan">
         <h5 class="modal-title fw-bold">
             <i class="ri-lock-password-line me-2"></i>Cambiar Contraseña
         </h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" [disabled]="isLoading()"></button>
         </div>
         <div class="modal-body p-4 text-center">
-        <p class="text-secondary mb-4" style="font-size: 1.1rem;">
+        <p class="text-secondary mb-4 modal-desc-text">
             Para cambiar su contraseña, le enviaremos un correo electrónico con un pequeño formulario que deberá
             completar.
         </p>
-            <button type="button" class="btn w-100 py-2 rounded-pill fw-bold text-white shadow-sm d-flex align-items-center justify-content-center"
-            style="background-color: #00B4D8; font-size: 1.2rem;" 
+            <button type="button" class="btn w-100 py-2 rounded-pill fw-bold text-white shadow-sm d-flex align-items-center justify-content-center btn-cyan btn-send-mail"
             (click)="enviarCorreoRecuperacion()"
             data-bs-dismiss="modal">
             Enviar mail

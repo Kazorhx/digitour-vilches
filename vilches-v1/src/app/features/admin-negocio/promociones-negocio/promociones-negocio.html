@@ -1,4 +1,4 @@
-<div class="container pb-5" style="margin-top: 30px;">
+<div class="container pb-5 admin-page-container">
   <!-- Alertas Estandarizadas de Feedback -->
   @if (alertMessage(); as alert) {
     <div class="alert alert-{{ alert.type }} d-flex align-items-center alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
@@ -22,16 +22,16 @@
   </div>
 
   <!-- Nota explicativa sutil y elegante (alineación de tipos) -->
-  <div class="card border-0 shadow-sm p-3 mb-4 bg-white" style="border: 1px solid rgba(0,0,0,0.06) !important; border-radius: 13px !important;">
-    <div class="d-flex gap-3 align-items-start" style="font-size: 0.88rem;">
+  <div class="card border-0 shadow-sm p-3 mb-4 bg-white promo-info-card">
+    <div class="d-flex gap-3 align-items-start">
       <div class="text-primary mt-0.5">
         <i class="ri-information-line fs-5"></i>
       </div>
       <div class="w-100">
         <!-- Flexible -->
         <div class="d-flex align-items-center mb-2 flex-wrap flex-sm-nowrap">
-          <div style="min-width: 110px;" class="me-3">
-            <span class="badge rounded-pill d-inline-block text-center w-100" style="background:#f3e8ff;color:#6b21a8; font-size: 0.75rem; padding: 0.35em 0.75em;">
+          <div class="promo-badge-container me-3">
+            <span class="badge rounded-pill d-inline-block text-center w-100 badge-tipo-flexible promo-badge-pill">
               <i class="ri-gift-line me-1"></i>Flexible
             </span>
           </div>
@@ -40,8 +40,8 @@
         
         <!-- Descuento -->
         <div class="d-flex align-items-center flex-wrap flex-sm-nowrap">
-          <div style="min-width: 110px;" class="me-3">
-            <span class="badge rounded-pill d-inline-block text-center w-100" style="background:#dcfce7;color:#15803d; font-size: 0.75rem; padding: 0.35em 0.75em;">
+          <div class="promo-badge-container me-3">
+            <span class="badge rounded-pill d-inline-block text-center w-100 badge-tipo-descuento promo-badge-pill">
               <i class="ri-price-tag-3-line me-1"></i>Descuento
             </span>
           </div>
@@ -62,10 +62,10 @@
     } @else if (listaPromociones().length === 0) {
       <!-- Mensaje vacío (se mostrará cuando no haya promociones) -->
       <div class="col-12 text-center py-5">
-        <div class="p-5 rounded-4 shadow-sm" style="background: linear-gradient(145deg, #fffbeb 0%, #ffffff 100%); border: 1px solid rgba(217, 119, 6, 0.15);">
-          <i class="ri-price-tag-3-line" style="font-size: 4rem; color: #d97706; opacity: 0.3;"></i>
+        <div class="admin-empty-state admin-empty-state-warning">
+          <i class="ri-price-tag-3-line admin-empty-state-icon warning"></i>
           <h4 class="fw-bold text-dark mt-3">Aún no tienes promociones creadas</h4>
-          <p class="text-muted mb-4" style="max-width: 500px; margin: 0 auto;">
+          <p class="text-muted mb-4 admin-empty-state-text">
             Las promociones te ayudan a incentivar a tus clientes ofreciendo ofertas a cambio de puntos. 
             Crea tu primera promoción para fidelizar a tus visitantes.
           </p>
@@ -78,13 +78,13 @@
       <!-- CARDS PROMOCIONES -->
       @for (promo of listaPromociones(); track promo.id) {
         <div class="col-md-4">
-          <div class="card bg-white shadow-sm border-0 mb-4" style="border-radius: 13px !important;">
+          <div class="card bg-white shadow-sm border-0 mb-4">
             <div class="card-body p-4">
               <div class="d-flex justify-content-between mb-2">
                 @if (promo.promotion_type === 'gift') {
-                  <span class="badge" style="background:#f3e8ff;color:#6b21a8"><i class="ri-gift-line me-1"></i>Flexible</span>
+                  <span class="badge badge-tipo-flexible"><i class="ri-gift-line me-1"></i>Flexible</span>
                 } @else {
-                  <span class="badge" style="background:#dcfce7;color:#15803d"><i class="ri-price-tag-3-line me-1"></i>Descuento</span>
+                  <span class="badge badge-tipo-descuento"><i class="ri-price-tag-3-line me-1"></i>Descuento</span>
                 }
                 <div class="d-flex gap-1">
                   <button class="btn btn-primary btn-sm" (click)="abrirModalEditar(promo)"><i class="ri-edit-line"></i></button>
@@ -93,17 +93,17 @@
               </div>
               
               <div class="text-center mb-3" *ngIf="promo.imagenPrincipalUrl">
-                <img [src]="promo.imagenPrincipalUrl" alt="Imagen de la promoción" class="img-fluid shadow-sm" style="height: 180px; object-fit: cover; width: 100%; border-radius: 13px !important;">
+                <img [src]="promo.imagenPrincipalUrl" alt="Imagen de la promoción" class="img-fluid shadow-sm admin-catalog-img">
               </div>
-              <div class="text-center mb-3 p-4" style="background: #f8f9fa; border-radius: 13px !important;" *ngIf="!promo.imagenPrincipalUrl">
-                <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
+              <div class="text-center mb-3 p-4 admin-catalog-img-placeholder" *ngIf="!promo.imagenPrincipalUrl">
+                <i class="ri-image-line text-secondary fs-2"></i>
               </div>
 
               <h5 class="fw-bold mt-2 mb-1">{{ promo.titulo }}</h5>
-              <p class="text-secondary mb-3 text-truncate" style="font-size: 0.9rem; line-height: 1.5; min-height: 40px;" title="{{ promo.texto1 }}">{{ promo.texto1 }}</p>
+              <p class="text-secondary mb-3 text-truncate promo-desc-text" title="{{ promo.texto1 }}">{{ promo.texto1 }}</p>
 
-              <div class="p-3 mb-2 rounded-3" style="background:#f8f9fa; border-left: 4px solid #10b981;" *ngIf="promo.texto2">
-                <p class="text-dark mb-0 fw-medium" style="font-size: 0.85rem;">{{ promo.texto2 }}</p>
+              <div class="p-3 mb-2 rounded-3 promo-texto2-box" *ngIf="promo.texto2">
+                <p class="text-dark mb-0 fw-medium promo-texto2-text">{{ promo.texto2 }}</p>
               </div>
 
               <div class="d-flex align-items-center justify-content-between mt-3 flex-wrap gap-2">
@@ -134,21 +134,19 @@
         <div class="modal-body p-4 modal-animated">
           
           <!-- Tipo de Promoción (Informativo y Estilizado) -->
-          <div class="mb-3 p-3 rounded-3" 
-               [style.background]="promotionType() === 'gift' ? '#faf5ff' : '#f0fdf4'" 
-               [style.border]="promotionType() === 'gift' ? '1px solid #e9d5ff' : '1px solid #bbf7d0'">
+          <div class="mb-3 p-3 rounded-3 promo-mode-box" 
+               [ngClass]="promotionType() === 'gift' ? 'promo-mode-gift' : 'promo-mode-discount'">
             <div class="d-flex align-items-center gap-3">
-              <div class="rounded-circle d-flex align-items-center justify-content-center" 
-                   [style.background]="promotionType() === 'gift' ? '#f3e8ff' : '#dcfce7'" 
-                   style="width: 42px; height: 42px; min-width: 42px;">
-                <i class="ri-gift-line text-purple fs-4" *ngIf="promotionType() === 'gift'" style="color: #6b21a8;"></i>
-                <i class="ri-price-tag-3-line text-success fs-4" *ngIf="promotionType() === 'discount'" style="color: #15803d;"></i>
+              <div class="rounded-circle d-flex align-items-center justify-content-center promo-mode-icon-circle"
+                   [ngClass]="promotionType() === 'gift' ? 'gift' : 'discount'">
+                <i class="ri-gift-line fs-4" *ngIf="promotionType() === 'gift'"></i>
+                <i class="ri-price-tag-3-line fs-4" *ngIf="promotionType() === 'discount'"></i>
               </div>
               <div>
-                <span class="d-block fw-bold" [style.color]="promotionType() === 'gift' ? '#6b21a8' : '#15803d'">
+                <span class="d-block fw-bold" [ngClass]="promotionType() === 'gift' ? 'text-purple' : 'text-success'">
                   Modo: {{ promotionType() === 'gift' ? 'Promoción Flexible' : 'Promoción de Descuento de Servicio' }}
                 </span>
-                <span class="text-secondary small d-block" style="font-size: 0.78rem;">
+                <span class="text-secondary small d-block promo-subtext">
                   {{ promotionType() === 'gift' ? 'Permite al turista realizar un canje flexible de un beneficio o producto por puntos.' : 'Aplica un descuento porcentual sobre el precio del servicio.' }}
                 </span>
               </div>
@@ -174,14 +172,14 @@
             <label class="control-label fw-bold text-secondary mb-1">Texto Llamativo</label>
             <input class="form-control" id="promoHighlightInput" placeholder="Ej: Canjea un café de bienvenida por 100 puntos." [required]="promotionType() === 'gift'" #promoHighlight>
             <div class="invalid-feedback">Debes ingresar un texto llamativo.</div>
-            <small class="text-muted" style="font-size: 0.75rem;">
+            <small class="text-muted promo-hint">
               Evita la palabra "descuento" o sus derivados.
             </small>
           </div>
 
           <!-- Sección dinámica para DESCUENTO -->
           <div [hidden]="promotionType() !== 'discount'" class="border rounded-3 p-3 bg-light mb-3">
-            <h6 class="fw-bold text-primary mb-2" style="font-size: 0.9rem;"><i class="ri-price-tag-3-line me-1"></i>Detalles de Descuento</h6>
+            <h6 class="fw-bold text-primary mb-2 promo-section-title"><i class="ri-price-tag-3-line me-1"></i>Detalles de Descuento</h6>
             
             <div class="form-group mb-3">
               <label class="control-label mb-1">Precio del Servicio</label>
@@ -204,7 +202,7 @@
 
           <!-- Sección dinámica para FLEXIBLE -->
           <div [hidden]="promotionType() !== 'gift'" class="border rounded-3 p-3 bg-light mb-3">
-            <h6 class="fw-bold text-purple mb-2" style="font-size: 0.9rem;"><i class="ri-gift-line me-1"></i>Detalles de Flexible</h6>
+            <h6 class="fw-bold text-purple mb-2 promo-section-title"><i class="ri-gift-line me-1"></i>Detalles de Flexible</h6>
 
             <div class="form-group">
               <label class="control-label mb-1">Puntos Requeridos</label>
@@ -238,7 +236,7 @@
 
 <!-- Modal: Seleccionar Tipo de Promoción -->
 <div class="modal fade" id="modalSeleccionarTipoPromo" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered" style="max-width: 600px;">
+  <div class="modal-dialog modal-dialog-centered promo-select-modal-dialog">
     <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
       <div class="modal-header bg-light border-0 py-3 px-4">
         <h5 class="modal-title fw-bold text-dark"><i class="ri-add-line me-1 text-primary"></i>Selecciona el tipo de promoción</h5>
@@ -250,10 +248,9 @@
           <!-- Card Descuento -->
           <div class="col-md-6 mb-3 mb-md-0">
             <div class="card h-100 border-0 shadow-sm text-center p-4 pointer hover-action-card border-hover-primary" 
-                 style="border-radius: 13px !important; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease; border: 2px solid transparent;"
                  (click)="seleccionarTipoYCrear('discount')">
               <div class="mb-3">
-                <div class="bg-success bg-opacity-10 text-success mx-auto d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 13px;">
+                <div class="promo-select-icon-box promo-select-icon-discount mx-auto d-flex align-items-center justify-content-center">
                   <i class="ri-price-tag-3-line fs-2"></i>
                 </div>
               </div>
@@ -265,10 +262,9 @@
           <!-- Card Flexible -->
           <div class="col-md-6">
             <div class="card h-100 border-0 shadow-sm text-center p-4 pointer hover-action-card border-hover-purple" 
-                 style="border-radius: 13px !important; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease; border: 2px solid transparent;"
                  (click)="seleccionarTipoYCrear('gift')">
               <div class="mb-3">
-                <div class="mx-auto d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 13px; background-color: rgba(147, 51, 234, 0.1); color: #9333ea;">
+                <div class="promo-select-icon-box promo-select-icon-gift mx-auto d-flex align-items-center justify-content-center">
                   <i class="ri-gift-line fs-2"></i>
                 </div>
               </div>
@@ -282,16 +278,3 @@
     </div>
   </div>
 </div>
-
-<style>
-  .hover-action-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08) !important;
-  }
-  .border-hover-primary:hover {
-    border-color: var(--bs-primary) !important;
-  }
-  .border-hover-purple:hover {
-    border-color: #8b5cf6 !important;
-  }
-</style>

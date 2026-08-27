@@ -1,4 +1,4 @@
-<div class="container pb-5" style="margin-top: 30px;">
+<div class="container pb-5 admin-page-container">
   
   <!-- Alertas Estandarizadas de Feedback -->
   @if (alertMessage(); as alert) {
@@ -41,10 +41,10 @@
     } @else if (listaServicios().length === 0) {
       <!-- Mensaje vacío (se mostrará cuando no haya servicios) -->
       <div class="col-12 text-center py-5">
-        <div class="p-5 rounded-4 shadow-sm" style="background: linear-gradient(145deg, #f0fdf4 0%, #ffffff 100%); border: 1px solid rgba(25, 135, 84, 0.15);">
-          <i class="las la-concierge-bell" style="font-size: 4rem; color: #198754; opacity: 0.3;"></i>
+        <div class="admin-empty-state admin-empty-state-success">
+          <i class="las la-concierge-bell admin-empty-state-icon success"></i>
           <h4 class="fw-bold text-dark mt-3">Aún no tienes servicios registrados</h4>
-          <p class="text-muted mb-4" style="max-width: 500px; margin: 0 auto;">
+          <p class="text-muted mb-4 admin-empty-state-text">
             Los servicios permiten a los turistas conocer exactamente qué ofreces. 
             Agrega tus servicios para atraer más visitantes a tu negocio.
           </p>
@@ -57,10 +57,10 @@
       <!-- Grilla de Servicios (Cards) -->
       @for (servicio of listaServicios(); track servicio.id) {
         <div class="col-12 col-md-6 col-lg-4">
-          <div class="card bg-white shadow-sm border-0 mb-4" style="border-radius: 13px !important;">
+          <div class="card bg-white shadow-sm border-0 mb-4">
             <div class="card-body p-4">
               <div class="d-flex justify-content-between mb-2">
-                <span class="badge" style="background:#e6f4ea;color:#137333">Servicio</span>
+                <span class="badge badge-tipo-servicio">Servicio</span>
                 <div class="d-flex gap-1">
                   <button class="btn btn-primary btn-sm" (click)="abrirModalEditar(servicio)"><i class="ri-edit-line"></i></button>
                   <button class="btn btn-danger btn-sm" (click)="eliminarServicio(servicio.id)"><i class="ri-delete-bin-line"></i></button>
@@ -68,14 +68,14 @@
               </div>
               
               <div class="text-center mb-3" *ngIf="servicio.imagenPrincipalUrl">
-                <img [src]="servicio.imagenPrincipalUrl" alt="Imagen del servicio" class="img-fluid shadow-sm" style="height: 180px; object-fit: cover; width: 100%; border-radius: 13px !important;">
+                <img [src]="servicio.imagenPrincipalUrl" alt="Imagen del servicio" class="img-fluid shadow-sm admin-catalog-img">
               </div>
-              <div class="text-center mb-3 p-4" style="background: #f8f9fa; border-radius: 13px !important;" *ngIf="!servicio.imagenPrincipalUrl">
-                <i class="ri-image-line text-secondary" style="font-size: 2rem;"></i>
+              <div class="text-center mb-3 p-4 admin-catalog-img-placeholder" *ngIf="!servicio.imagenPrincipalUrl">
+                <i class="ri-image-line text-secondary fs-2"></i>
               </div>
               
               <h5 class="fw-bold mt-2 mb-1">{{ servicio.titulo }}</h5>
-              <p class="text-secondary mb-0" style="font-size: 0.9rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: normal;">
+              <p class="text-secondary mb-0 servicio-desc-clamp">
                 {{ servicio.descripcion }}
               </p>
             </div>

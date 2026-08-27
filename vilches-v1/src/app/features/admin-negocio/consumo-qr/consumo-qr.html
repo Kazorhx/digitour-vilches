@@ -1,16 +1,15 @@
-<div class="container pb-5" style="margin-top: 30px;">
+<div class="container pb-5 admin-page-container">
   <div class="row justify-content-center">
     <div class="col-md-8 col-lg-6">
-      <div class="card bg-white border-0 shadow-sm px-3 px-sm-4 py-4 py-sm-5 text-center qr-card" style="border-radius: 13px !important;">
+      <div class="card bg-white border-0 shadow-sm px-3 px-sm-4 py-4 py-sm-5 text-center qr-card">
         
         <div class="mb-4 text-center">
-          <label for="montoInput" class="form-label fw-bold text-muted text-uppercase mb-3" style="letter-spacing: 1px; font-size: 0.9rem;">Ingrese Monto</label>
+          <label for="montoInput" class="form-label fw-bold text-muted text-uppercase mb-3 monto-label">Ingrese Monto</label>
           <div class="d-flex justify-content-center">
             <input 
               id="montoInput" 
               type="text" 
-              class="form-control form-control-lg text-center fw-bold shadow-sm" 
-              style="max-width: 280px; font-size: clamp(1.8rem, 6vw, 2.5rem); height: 80px; color: var(--bs-primary); border: 2px solid var(--bs-primary-border-subtle); border-radius: 13px !important;"
+              class="form-control form-control-lg text-center fw-bold shadow-sm monto-input-main" 
               [value]="montoVisual" 
               (input)="onMontoChange($event)"
               placeholder="$0"
@@ -20,7 +19,7 @@
         </div>
 
         <div class="mb-4 mt-2">
-          <button class="btn btn-primary btn-lg w-100 py-3 fw-bold shadow-sm text-uppercase" style="letter-spacing: 1px; border-radius: 13px !important;" (click)="aceptarConsumo()">
+          <button class="btn btn-primary btn-lg w-100 py-3 fw-bold shadow-sm text-uppercase btn-accept-main" (click)="aceptarConsumo()">
             <i class="ri-check-line me-1 fs-5 align-middle"></i> Aceptar
           </button>
         </div>
@@ -32,19 +31,19 @@
         </div>
 
         <div class="d-flex flex-wrap gap-2 gap-sm-3 justify-content-center mb-4">
-          <button class="btn btn-white border shadow-sm w-100 py-4 fw-bold text-dark action-btn" style="border-radius: 13px !important;" (click)="abrirPromo(1)">
+          <button class="btn btn-white border shadow-sm w-100 py-4 fw-bold text-dark action-btn" (click)="abrirPromo(1)">
             <i class="ri-price-tag-3-fill mb-2 d-block fs-2 text-info"></i>
             PROMO 1
           </button>
-          <button class="btn btn-white border shadow-sm w-100 py-4 fw-bold text-dark action-btn" style="border-radius: 13px !important;" (click)="abrirPromo(2)">
+          <button class="btn btn-white border shadow-sm w-100 py-4 fw-bold text-dark action-btn" (click)="abrirPromo(2)">
             <i class="ri-price-tag-3-fill mb-2 d-block fs-2 text-info"></i>
             PROMO 2
           </button>
         </div>
 
-        <div class="alert alert-info d-flex align-items-center rounded-3 shadow-sm border-0 mb-0 text-start" style="font-size: 0.85rem;">
+        <div class="alert alert-info d-flex align-items-center rounded-3 shadow-sm border-0 mb-0 text-start">
           <i class="ri-information-line fs-4 me-3 text-info flex-shrink-0"></i>
-          <p class="mb-0 fw-medium text-dark">El sistema ya conoce el valor en pesos y el descuento asociado, por lo tanto, asigna automáticamente los puntos correspondientes a la compra.</p>
+          <p class="mb-0 fw-medium text-dark small">El sistema ya conoce el valor en pesos y el descuento asociado, por lo tanto, asigna automáticamente los puntos correspondientes a la compra.</p>
         </div>
 
       </div>

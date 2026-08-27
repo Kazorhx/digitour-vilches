@@ -1,4 +1,7 @@
-/* info-negocio.css - Estilo Turístico y Cálido */
+/* ==========================================================================
+   INFO NEGOCIO - ESTILOS
+   ========================================================================== */
+
 .card {
     border-radius: 13px !important;
 }
@@ -41,6 +44,18 @@
     border-left: none;
     padding-left: 0.5rem;
     background-color: #ffffff;
+}
+
+.char-counter-badge {
+    font-size: 0.75rem;
+}
+
+.phone-prefix-addon {
+    font-size: 0.95rem;
+}
+
+.pointer {
+    cursor: pointer;
 }
 
 /* Service tag estilo naturaleza */
@@ -129,6 +144,11 @@
   border-color: #ffffff transparent transparent transparent;
 }
 
+.info-popover-text {
+  line-height: 1.45;
+  font-size: 0.82rem;
+}
+
 @keyframes fadeInPopover {
   from {
     opacity: 0;
@@ -158,3 +178,8 @@
   color: #dc2626;
 }
 
+.btn-save-profile {
+  font-size: 1.1rem;
+  max-width: 100%;
+  white-space: normal;
+}

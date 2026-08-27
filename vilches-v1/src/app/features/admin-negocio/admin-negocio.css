@@ -1,9 +1,51 @@
-/* admin-negocio.css */
-
+/* ==========================================================================
+   ADMIN NEGOCIO - PANEL DE CONTROL
+   ========================================================================== */
 
 /* Cards de acceso rápido y generales */
 .card {
   border-radius: 13px !important;
+}
+
+/* Tarjeta Hero de Bienvenida */
+.admin-hero-card {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  min-height: 180px;
+  border-radius: 13px !important;
+}
+
+.admin-hero-bg-overlay {
+  opacity: 0.15;
+  background: url('/assets/images/page-img/profile-bg1.jpg') no-repeat center center;
+  background-size: cover;
+  pointer-events: none;
+}
+
+.admin-hero-avatar {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  background: #ffffff;
+}
+
+.admin-badge-category {
+  font-size: 0.8rem;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.admin-hero-quote {
+  font-size: 0.95rem;
+  max-width: 600px;
+}
+
+.admin-hero-btn {
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+.admin-card-desc {
+  font-size: 0.9rem;
 }
 
 .quick-card {
@@ -11,6 +53,7 @@
   border-radius: 13px !important;
   border: 1px solid rgba(0,0,0,0.05);
   cursor: pointer;
+  min-height: 180px;
 }
 
 /* Titulo de bienvenida responsivo en movil */
@@ -31,18 +74,21 @@
 .quick-icon-wrapper {
   width: 60px;
   height: 60px;
-  border-radius: 12px;
+  line-height: 60px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   margin-bottom: 1rem;
 }
 
 .bg-soft-primary { background: rgba(71, 136, 255, 0.1); color: var(--iq-primary, #4788ff); }
 .bg-soft-success { background: rgba(0, 208, 148, 0.1); color: #00d094; }
 .bg-soft-warning { background: rgba(255, 151, 119, 0.1); color: #ff9777; }
-.bg-soft-info { background: rgba(61, 213, 243, 0.1); color: #3dd5f3; }
+.bg-soft-info    { background: rgba(61, 213, 243, 0.1); color: #3dd5f3; }
+.bg-soft-danger  { background: rgba(235, 87, 87, 0.1); color: #eb5757; }
+.bg-soft-indigo  { background: rgba(99, 102, 241, 0.1); color: #6366f1; }
 
 /* Micro-animaciones y Utilidades */
 .hover-grow {
@@ -52,20 +98,6 @@
   transform: scale(1.03) !important;
 }
 
-/* Vista Previa Estilo Ventana de Navegador */
-.preview-device {
-  border: 1px solid rgba(0,0,0,0.08) !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  background: #ffffff;
+.z-index-2 {
+  z-index: 2;
 }
-
-.preview-device:hover {
-  transform: translateY(-4px) !important;
-  box-shadow: 0 16px 32px rgba(16, 185, 129, 0.12) !important;
-  border-color: rgba(16, 185, 129, 0.2) !important;
-}
-
-.preview-device:hover .preview-img {
-  transform: scale(1.05) !important;
-}
-
