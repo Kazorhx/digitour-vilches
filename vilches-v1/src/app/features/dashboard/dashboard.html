@@ -23,62 +23,76 @@
             <div class="card custom-card border-primary mb-3">
                 <div class="card-body">
                     <h5 class="card-title text-dark"><b>Edad Frecuente</b></h5>
-                    @for (age of ages(); track $index)
+                    @if (Metrics_Ages_is_Loading())
                     {
-                        @if ($first)
-                        {
-                            <!-- DESTACADO -->
-                            <div class="featured-age">
-
-                                <h1 class="featured-age-value">
-                                    {{ age.percentage }}%
-                                </h1>
-
-                                <div class="featured-age-label">
-                                    {{ age.label }}
-                                </div>
-
-                                <small class="featured-age-range">
-                                    {{ age.range }}
-                                </small>
-
-                                <div class="featured-age-total">
-                                    Total: {{ age.total }}
-                                </div>
-
+                        <div class="d-flex justify-content-center align-items-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        }
+                        </div>
+                        <div class="d-flex justify-content-center text-primary">
+                            Cargando Edad Frecuente...
+                        </div>
                     }
-                    <!-- RESTANTES -->
-                    <div class="mini-grid">
-
+                    @else
+                    {
+                        
                         @for (age of ages(); track $index)
                         {
-                            @if (!$first)
+                            @if ($first)
                             {
-                                <div class="mini-box">
-
-                                    <div class="mini-box-label">
+                                <!-- DESTACADO -->
+                                <div class="featured-age">
+    
+                                    <h1 class="featured-age-value">
+                                        {{ age.percentage }}%
+                                    </h1>
+    
+                                    <div class="featured-age-label">
                                         {{ age.label }}
                                     </div>
-
+    
                                     <small class="featured-age-range">
                                         {{ age.range }}
                                     </small>
-                                    
-                                    <div class="mini-box-value">
-                                        {{ age.percentage }}%
-                                    </div>
-
-                                    <small class="mini-box-total">
+    
+                                    <div class="featured-age-total">
                                         Total: {{ age.total }}
-                                    </small>
-
+                                    </div>
+    
                                 </div>
                             }
                         }
-
-                    </div>
+                        <!-- RESTANTES -->
+                        <div class="mini-grid">
+    
+                            @for (age of ages(); track $index)
+                            {
+                                @if (!$first && $index >= 1 && $index <= 2)
+                                {
+                                    <div class="mini-box">
+    
+                                        <div class="mini-box-label">
+                                            {{ age.label }}
+                                        </div>
+    
+                                        <small class="featured-age-range">
+                                            {{ age.range }}
+                                        </small>
+                                        
+                                        <div class="mini-box-value">
+                                            {{ age.percentage }}%
+                                        </div>
+    
+                                        <small class="mini-box-total">
+                                            Total: {{ age.total }}
+                                        </small>
+    
+                                    </div>
+                                }
+                            }
+                        </div>
+                    }
                 </div>
             </div>
         </div>
@@ -87,53 +101,67 @@
             <div class="card custom-card border-secondary mb-3">
                 <div class="card-body">
                     <h5 class="card-title text-dark"><b>Género Frecuente</b></h5>
-                    @for (gender of genders(); track $index)
+                    @if (Metrics_Genders_is_Loading())
                     {
-                        @if ($first)
-                        {
-                            <!-- DESTACADO -->
-                            <div class="featured-gender">
-
-                                <h1 class="featured-gender-value">
-                                    {{ gender.percentage }}%
-                                </h1>
-
-                                <div class="featured-gender-label">
-                                    {{ gender.label }}
-                                </div>
-
-                                <div class="featured-gender-total">
-                                    Total: {{ gender.total }}
-                                </div>
-
+                        <div class="d-flex justify-content-center align-items-center py-5">
+                            <div class="spinner-border text-secondary" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        }
+                        </div>
+                        <div class="d-flex justify-content-center text-secondary">
+                            Cargando Género Frecuente...
+                        </div>
                     }
-                    <!-- RESTANTES -->
-                    <div class="mini-grid">
-
+                    @else
+                    {
                         @for (gender of genders(); track $index)
                         {
-                            @if (!$first)
+                            @if ($first)
                             {
-                                <div class="mini-gender-box">
+                                <!-- DESTACADO -->
+                                <div class="featured-gender">
 
-                                    <div class="mini-gender-box-label">
+                                    <h1 class="featured-gender-value">
+                                        {{ gender.percentage }}%
+                                    </h1>
+
+                                    <div class="featured-gender-label">
                                         {{ gender.label }}
                                     </div>
 
-                                    <div class="mini-gender-box-value">
-                                        {{ gender.percentage }}%
-                                    </div>
-
-                                    <small class="mini-gender-box-total">
+                                    <div class="featured-gender-total">
                                         Total: {{ gender.total }}
-                                    </small>
+                                    </div>
 
                                 </div>
                             }
                         }
-                    </div>
+                        <!-- RESTANTES -->
+                        <div class="mini-grid">
+
+                            @for (gender of genders(); track $index)
+                            {
+                                @if (!$first && $index >= 1 && $index <= 2)
+                                {
+                                    <div class="mini-gender-box">
+
+                                        <div class="mini-gender-box-label">
+                                            {{ gender.label }}
+                                        </div>
+
+                                        <div class="mini-gender-box-value">
+                                            {{ gender.percentage }}%
+                                        </div>
+
+                                        <small class="mini-gender-box-total">
+                                            Total: {{ gender.total }}
+                                        </small>
+
+                                    </div>
+                                }
+                            }
+                        </div>
+                    }
                 </div>
             </div>
         </div>
@@ -142,53 +170,67 @@
             <div class="card custom-card border-success mb-3">
                 <div class="card-body">
                     <h5 class="card-title text-dark"><b>Comuna Frecuente</b></h5>
-                    @for (commune of communes(); track $index)
+                    @if (Metrics_Communes_is_Loading())
                     {
-                        @if ($first)
-                        {
-                            <!-- DESTACADO -->
-                            <div class="featured-commune">
-
-                                <h1 class="featured-commune-value">
-                                    {{ commune.percentage }}%
-                                </h1>
-
-                                <div class="featured-commune-label">
-                                    {{ commune.commune }}
-                                </div>
-
-                                <div class="featured-commune-total">
-                                    Total: {{ commune.total }}
-                                </div>
-
+                        <div class="d-flex justify-content-center align-items-center py-5">
+                            <div class="spinner-border text-success" role="status">
+                                <span class="visually-hidden">Loading...</span>
                             </div>
-                        }
+                        </div>
+                        <div class="d-flex justify-content-center text-success">
+                            Cargando Comuna Frecuente...
+                        </div>
                     }
-                    
-                    <!-- RESTANTES -->
-                    <div class="mini-grid">
+                    @else
+                    {
                         @for (commune of communes(); track $index)
                         {
-                            @if (!$first)
+                            @if ($first)
                             {
-                                <div class="mini-commune-box">
-    
-                                    <div class="mini-commune-box-label">
+                                <!-- DESTACADO -->
+                                <div class="featured-commune">
+
+                                    <h1 class="featured-commune-value">
+                                        {{ commune.percentage }}%
+                                    </h1>
+
+                                    <div class="featured-commune-label">
                                         {{ commune.commune }}
                                     </div>
-    
-                                    <div class="mini-commune-box-value">
-                                        {{ commune.percentage }}%
-                                    </div>
-    
-                                    <small class="mini-commune-box-total">
+
+                                    <div class="featured-commune-total">
                                         Total: {{ commune.total }}
-                                    </small>
-    
+                                    </div>
+
                                 </div>
                             }
                         }
-                    </div>
+                        
+                        <!-- RESTANTES -->
+                        <div class="mini-grid">
+                            @for (commune of communes(); track $index)
+                            {
+                                @if (!$first && $index >= 1 && $index <= 2)
+                                {
+                                    <div class="mini-commune-box">
+        
+                                        <div class="mini-commune-box-label">
+                                            {{ commune.commune }}
+                                        </div>
+        
+                                        <div class="mini-commune-box-value">
+                                            {{ commune.percentage }}%
+                                        </div>
+        
+                                        <small class="mini-commune-box-total">
+                                            Total: {{ commune.total }}
+                                        </small>
+        
+                                    </div>
+                                }
+                            }
+                        </div>
+                    }
                 </div>
             </div>
         </div>
@@ -230,43 +272,57 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <div id="table" class="table-responsive">
-                        <table id="datatable" class="table table-striped table-bordered">
-                            <thead>
-                                <tr>
-                                    @for (column_business of columns_business(); track $index)
-                                    {
-                                        <th class="text-center">{{ column_business.label }}</th>
-                                    }
-                                </tr>
-                                <tr>
-                                    @for (column_business of columns_business(); track $index)
-                                    {
-                                        <th class="text-center">{{ column_business.label }}</th>
-                                    }
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @for (row_business of rows_business(); track $index)
-                                {
-                                    <tr>
-                                        <td class="text-center">{{ row_business.business_name }}</td>
-                                        <td class="text-center">{{ row_business.active_events }}</td>
-                                        <td class="text-center">{{ row_business.active_packs }}</td>
-                                        <td class="text-center">{{ row_business.active_promotions }}</td>
-                                    </tr>
-                                }
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    @for (column_business of columns_business(); track $index)
-                                    {
-                                        <th class="text-center">{{ column_business.label }}</th>
-                                    }
-                                </tr>
-                            </tfoot>
-                        </table>
+                @if (DashboardBusiness_is_Loading())
+                {
+                    <div class="d-flex justify-content-center align-items-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
                     </div>
+                    <div class="d-flex justify-content-center text-dark">
+                        Cargando Métricas Administradores de Negocios...
+                    </div>
+                }
+                @else
+                {
+                        <div id="table" class="table-responsive">
+                            <table id="datatable" class="table table-striped table-bordered">
+                                <thead>
+                                    <tr>
+                                        @for (column_business of columns_business(); track $index)
+                                        {
+                                            <th class="text-center">{{ column_business.label }}</th>
+                                        }
+                                    </tr>
+                                    <tr>
+                                        @for (column_business of columns_business(); track $index)
+                                        {
+                                            <th class="text-center">{{ column_business.label }}</th>
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (row_business of rows_business(); track $index)
+                                    {
+                                        <tr>
+                                            <td class="text-center">{{ row_business.business_name }}</td>
+                                            <td class="text-center">{{ row_business.active_events }}</td>
+                                            <td class="text-center">{{ row_business.active_packs }}</td>
+                                            <td class="text-center">{{ row_business.active_promotions }}</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        @for (column_business of columns_business(); track $index)
+                                        {
+                                            <th class="text-center">{{ column_business.label }}</th>
+                                        }
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    }
                 </div>
             </div>
         </div>
@@ -278,43 +334,57 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <div id="table" class="table-responsive">
-                        <table id="datatable-pts" class="table table-striped table-bordered">
-                            <thead>
-                                <tr>
-                                    @for (column_points_assignments of columns_points_assignments(); track $index)
-                                    {
-                                        <th class="text-center">{{ column_points_assignments.label }}</th>
-                                    }
-                                </tr>
-                                <tr>
-                                    @for (column_points_assignments of columns_points_assignments(); track $index)
-                                    {
-                                        <th class="text-center">{{ column_points_assignments.label }}</th>
-                                    }
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @for (row_points_assignments of rows_points_assignments(); track $index)
-                                {
+                    @if (PointsAssignments_is_Loading())
+                    {
+                        <div class="d-flex justify-content-center align-items-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-center text-dark">
+                            Cargando Asignación de puntos a turistas...
+                        </div>
+                    }
+                    @else
+                    {
+                        <div id="table" class="table-responsive">
+                            <table id="datatable-pts" class="table table-striped table-bordered">
+                                <thead>
                                     <tr>
-                                        <td class="text-center">{{ row_points_assignments.business_name }}</td>
-                                        <td class="text-center">{{ row_points_assignments.movement_type }}</td>
-                                        <td class="text-center">{{ row_points_assignments.tourist_name }}</td>
-                                        <td class="text-center">{{ row_points_assignments.points }}</td>
+                                        @for (column_points_assignments of columns_points_assignments(); track $index)
+                                        {
+                                            <th class="text-center">{{ column_points_assignments.label }}</th>
+                                        }
                                     </tr>
-                                }
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    @for (column_points_assignments of columns_points_assignments(); track $index)
+                                    <tr>
+                                        @for (column_points_assignments of columns_points_assignments(); track $index)
+                                        {
+                                            <th class="text-center">{{ column_points_assignments.label }}</th>
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (row_points_assignments of rows_points_assignments(); track $index)
                                     {
-                                        <th class="text-center">{{ column_points_assignments.label }}</th>
+                                        <tr>
+                                            <td class="text-center">{{ row_points_assignments.business_name }}</td>
+                                            <td class="text-center">{{ row_points_assignments.movement_type }}</td>
+                                            <td class="text-center">{{ row_points_assignments.tourist_name }}</td>
+                                            <td class="text-center">{{ row_points_assignments.points }}</td>
+                                        </tr>
                                     }
-                                </tr>
-                            </tfoot>
-                        </table>
-                    </div>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        @for (column_points_assignments of columns_points_assignments(); track $index)
+                                        {
+                                            <th class="text-center">{{ column_points_assignments.label }}</th>
+                                        }
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    }
                 </div>
             </div>
         </div>

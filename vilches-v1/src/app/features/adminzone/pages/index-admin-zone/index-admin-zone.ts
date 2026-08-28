@@ -29,7 +29,8 @@ export class IndexAdminZone{
 
   public users_columns = signal<Columns[]>([]);
   public users_rows = signal<Rows[]>([]);
-  public isLoading = signal<boolean>(true);
+  public Socios_isLoading = signal<boolean>(true);
+  public Details_Socios_isLoading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
   public user = signal<RowsDetails | null>(null); // SEÑAL PARA EL GET BY ID....
   public statuses = signal<Statuses[]>([]);
@@ -104,6 +105,12 @@ export class IndexAdminZone{
     this.Bridge_Index.TriggerEdit(user);
   }
   
+  ResetDetailsUser(): void
+  {
+    this.user.set(null);
+    this.Details_Socios_isLoading.set(true);
+  }
+  
   DetailsUser(id: number): void
   {
     this.Admin_Zone_Service.getUsersById(id).subscribe({
@@ -111,8 +118,9 @@ export class IndexAdminZone{
 
         if (getid_response.success)
         {
-          console.log(getid_response);
+          // console.log(getid_response);
           this.user.set(getid_response.data);
+          this.Details_Socios_isLoading.set(false);
         }
         else
         {
@@ -121,6 +129,8 @@ export class IndexAdminZone{
       },
       error: (getid_response_error) => {
         console.log(getid_response_error);
+
+        this.Details_Socios_isLoading.set(false);
 
         const modalElement = document.getElementById('exampleModalCenter');
 
@@ -148,32 +158,31 @@ export class IndexAdminZone{
   
   loadUsers(): void
   {
-    this.isLoading.set(true);
+    this.Socios_isLoading.set(true);
     
     this.Admin_Zone_Service.getUsers().subscribe({
       next: (response) => {
         if (response.success)
-          {
-            this.users_rows.set(response.data.rows);
-            this.users_columns.set(response.data.columns);
-            // console.log(this.users_rows());
-            // console.log(this.users_columns());
-            // this.Success_Message = 'Administradores Listados';
-            // setTimeout(() => {
-            //   this.Success_Message = '';
-            // }, 4000);
-          }
-          else
-          {
-            this.errorMessage.set(response.message);
-          }
-
-        this.isLoading.set(false);
+        {
+          this.users_rows.set(response.data.rows);
+          this.users_columns.set(response.data.columns);
+          // console.log(this.users_rows());
+          // console.log(this.users_columns());
+          // this.Success_Message = 'Administradores Listados';
+          // setTimeout(() => {
+          //   this.Success_Message = '';
+          // }, 4000);
+          this.Socios_isLoading.set(false);
+        }
+        else
+        {
+          this.errorMessage.set(response.message);
+        }
       },
       error: (err) => {
         this.errorMessage.set('Error al cargar usuarios!');
         console.log(err);
-        this.isLoading.set(false);
+        this.Socios_isLoading.set(false);
       }
     });
   }

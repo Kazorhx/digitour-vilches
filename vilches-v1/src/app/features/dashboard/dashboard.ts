@@ -30,7 +30,11 @@ export class Dashboard {
   public columns_points_assignments = signal<PointsAssignmentsColumns[]>([]);
   public rows_points_assignments = signal<PointsAssignmentsRows[]>([]);
 
-  public isLoading = signal<boolean>(true);
+  public Metrics_Ages_is_Loading = signal<boolean>(true);
+  public Metrics_Genders_is_Loading = signal<boolean>(true);
+  public Metrics_Communes_is_Loading = signal<boolean>(true);
+  public DashboardBusiness_is_Loading = signal<boolean>(true);
+  public PointsAssignments_is_Loading = signal<boolean>(true);
   public errorMessage = signal<string | null>(null);
   
   constructor()
@@ -75,11 +79,9 @@ export class Dashboard {
 
   loadMetricsDashboard(): void
   {
-    this.isLoading.set(true);
-
     this.Dashboard_Service.getDashboardMetrics().subscribe({
       next: (response_ages) => {
-        if (response_ages.success)
+        if (response_ages.success === true)
         {
           this.ages.set(response_ages.data.age_distribution);
           // console.log(this.ages());
@@ -90,18 +92,21 @@ export class Dashboard {
           this.communes.set(response_ages.data.top_communes);
           // console.log(this.communes());
           // console.log(response_ages);
+          this.Metrics_Ages_is_Loading.set(false);
+          this.Metrics_Genders_is_Loading.set(false);
+          this.Metrics_Communes_is_Loading.set(false);
         }
         else
         {
           this.errorMessage.set(response_ages.message);
         }
 
-        this.isLoading.set(false);
+        // this.Metrics_Ages_is_Loading.set(false);
       },
       error: (err) => {
         this.errorMessage.set('Error al cargar usuarios!');
         console.log(err);
-        this.isLoading.set(false);
+        this.Metrics_Ages_is_Loading.set(false);
       }
     });
   }
@@ -117,6 +122,8 @@ export class Dashboard {
 
           this.rows_business.set(get_business_dashboard.data.rows);
           // console.log(this.rows_business());
+
+          this.DashboardBusiness_is_Loading.set(false);
         }
       },
       error: (error_get_business_dashboard) => { console.log(error_get_business_dashboard); },
@@ -134,6 +141,7 @@ export class Dashboard {
 
           this.rows_points_assignments.set(get_points_assignments.data.rows);
           // console.log(this.rows_points_assignments());
+          this.PointsAssignments_is_Loading.set(false);
         }
       },
       error: (error_get_points_assignments) => { console.log(error_get_points_assignments); },
