@@ -1,8 +1,15 @@
 // LOGIN USER ADMIN....
 export interface ResponsesAuthUser
 {
+    id: number;
     name: string;
-    role_id: number;
+    email: string;
+    phone: string;
+    role_id?: number;
+    softdeleted: string;
+    created_at: string;
+    updated_at: string;
+    role: UserRoleAutenticated;
 }
 
 export interface AuthAdminResponse
@@ -12,12 +19,12 @@ export interface AuthAdminResponse
     user: ResponsesAuthUser;
 }
 
-export interface APIAuthAdminResponseBase
+export interface APIAuthAdminResponseBase<AuthAdminResponse>
 {
     success: boolean;
     message: string;
     code: number;
-    data: AuthAdminResponse | null;
+    data: AuthAdminResponse;
 }
 
 // LOGIN TURISTA....

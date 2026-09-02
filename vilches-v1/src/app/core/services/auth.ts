@@ -2,10 +2,10 @@ import { Injectable, inject } from '@angular/core';
 import { Router, NavigationStart } from '@angular/router';
 import { Api } from './api';
 import { Observable } from 'rxjs';
-import { APIAuthResponseBase, APIAuthTouristResponseBase, AdminAutenticated, AuthAdminResponse, AuthUser, ForgotPassword } from '../models/auth.model';
+import { APIAuthResponseBase, APIAuthTouristResponseBase, AdminAutenticated, AuthAdmin, AuthUser, ForgotPassword } from '../models/auth.model';
 import { Signal, signal } from '@angular/core';
 import { ResponsesBase } from '../responses/responses-base';
-import { ResponseAdminAutenticated, RegisterTouristResponseBase } from '../responses/auth-responses';
+import { ResponseAdminAutenticated, RegisterTouristResponseBase, AuthAdminResponse, APIAuthAdminResponseBase } from '../responses/auth-responses';
 import { AuthMappers } from '../mappers/auth-mappers';
 import { AuthLoginRequest, RequestRegisterTourist } from '../requests/auth-requests';
 import { map } from 'rxjs/operators';
@@ -144,7 +144,7 @@ export class Auth {
     return localStorage.getItem('token');
   }
 
-  sessionToken(auth_response: APIAuthResponseBase<AuthAdminResponse>)
+  sessionToken(auth_response: APIAuthResponseBase<AuthAdmin>)
   {
     localStorage.setItem('token', auth_response!.data!.token);
   }
@@ -168,9 +168,15 @@ export class Auth {
     );
   }
 
-  loginAdmin(data: AuthLoginRequest): Observable<APIAuthResponseBase<AuthAdminResponse>>
+  loginAdmin(data: AuthLoginRequest): Observable<APIAuthResponseBase<AuthAdmin>>
   {
-    return this.api.post<APIAuthResponseBase<AuthAdminResponse>>('/login-admin', data); // URI FALSA: users/authenticated
+    return this.api.post<APIAuthAdminResponseBase<AuthAdminResponse>>('/login-admin', data)
+    .pipe(
+      map(admin_auth_login => ({
+          ...admin_auth_login, data: AuthMappers.FromResponseToModelAuthAdminLogin(admin_auth_login.data)
+        })
+      )
+    ); // URI FALSA: users/authenticated
   }
 
   loginTourists(data: AuthLoginRequest): Observable<APIAuthTouristResponseBase>

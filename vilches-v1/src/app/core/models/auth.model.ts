@@ -8,19 +8,19 @@ export interface AuthUser
     role_id?: number;
 }
 
-export interface AuthAdminResponse
+export interface AuthAdmin
 {
     user_type: string;
     token: string;
     user: AuthUser;
 }
 
-export interface APIAuthResponseBase<AuthAdminResponse>
+export interface APIAuthResponseBase<AuthAdmin>
 {
     success: boolean;
     message: string;
     code: number;
-    data: AuthAdminResponse | null;
+    data: AuthAdmin | null;
 }
 
 // LOGIN TURISTA....
