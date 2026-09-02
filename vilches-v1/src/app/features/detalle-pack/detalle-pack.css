@@ -7,8 +7,8 @@
   height: 420px;
   overflow: hidden;
   border-radius: 1.5rem;
-  margin-left: 12px;
-  margin-right: 12px;
+  margin-left: 190px;
+  margin-right: 190px;
   box-sizing: border-box;
 }
 
@@ -46,6 +46,13 @@
 .dp-tab-btn {
   flex: 0 0 auto;
   white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .dp-hero {
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
 
 @media (max-width: 400px) {

@@ -1,8 +1,11 @@
 // LOGIN USER ADMIN....
 export interface AuthUser
 {
+    id: number;
     name: string;
-    role_id: number;
+    email: string;
+    phone: string;
+    role_id?: number;
 }
 
 export interface AuthAdminResponse
@@ -12,7 +15,7 @@ export interface AuthAdminResponse
     user: AuthUser;
 }
 
-export interface APIAuthResponseBase
+export interface APIAuthResponseBase<AuthAdminResponse>
 {
     success: boolean;
     message: string;

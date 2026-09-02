@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Router, NavigationStart } from '@angular/router';
 import { Api } from './api';
 import { Observable } from 'rxjs';
-import { APIAuthResponseBase, APIAuthTouristResponseBase, AdminAutenticated, ForgotPassword } from '../models/auth.model';
+import { APIAuthResponseBase, APIAuthTouristResponseBase, AdminAutenticated, AuthAdminResponse, AuthUser, ForgotPassword } from '../models/auth.model';
 import { Signal, signal } from '@angular/core';
 import { ResponsesBase } from '../responses/responses-base';
 import { ResponseAdminAutenticated, RegisterTouristResponseBase } from '../responses/auth-responses';
@@ -42,8 +42,10 @@ export class Auth {
 
   // Para el nombre del administrador logueado....
   private user = signal<any>(this.loadUser());
+  private user_signal = signal<AuthUser | null>(this.loadUserAuth());
   private user_type = signal<string | null>(null);
   private tourist = signal<any>(this.loadTourist());
+  private tourist_signal = signal<any>(this.loadTourist());
 
   loadUserType()
   {
@@ -67,10 +69,27 @@ export class Auth {
     const user = localStorage.getItem('user');
     return user ? JSON.parse(user) : null;
   }
+
+  loadUserAuth(): AuthUser | null
+  {
+    const user = localStorage.getItem('user');
+
+    if (!user)
+    {
+      return null;
+    }
+
+    return JSON.parse(user);
+  }
   
   getUser()
   {
     return this.user;
+  }
+
+  getUserAuthSignal(): Signal<AuthUser | null>
+  {
+    return this.user_signal;
   }
   
   setUser(user: any)
@@ -78,12 +97,19 @@ export class Auth {
     localStorage.setItem('user', JSON.stringify(user));
     this.user.set(user);
   }
+  
+  setUserAuth(user_auth: AuthUser)
+  {
+    localStorage.setItem('user', JSON.stringify(user_auth));
+    this.user_signal.set(user_auth);
+  }
 
   clearUser() {
     // localStorage.removeItem('user');
     // localStorage.removeItem('token');
     // localStorage.removeItem('user_type');
     this.user.set(null);
+    this.user_signal.set(null);
     localStorage.clear();
   }
   
@@ -118,11 +144,9 @@ export class Auth {
     return localStorage.getItem('token');
   }
 
-  sessionToken(auth_response: APIAuthResponseBase)
+  sessionToken(auth_response: APIAuthResponseBase<AuthAdminResponse>)
   {
-    const data_token = auth_response.data;
-
-    localStorage.setItem('token', data_token!.token);
+    localStorage.setItem('token', auth_response!.data!.token);
   }
 
   sessionTokenTourist(auth_response: APIAuthTouristResponseBase)
@@ -144,9 +168,9 @@ export class Auth {
     );
   }
 
-  loginAdmin(data: AuthLoginRequest): Observable<APIAuthResponseBase>
+  loginAdmin(data: AuthLoginRequest): Observable<APIAuthResponseBase<AuthAdminResponse>>
   {
-    return this.api.post<APIAuthResponseBase>('/login-admin', data); // URI FALSA: users/authenticated
+    return this.api.post<APIAuthResponseBase<AuthAdminResponse>>('/login-admin', data); // URI FALSA: users/authenticated
   }
 
   loginTourists(data: AuthLoginRequest): Observable<APIAuthTouristResponseBase>

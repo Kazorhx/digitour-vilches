@@ -77,7 +77,7 @@ export class Login {
           this.Auth_Login.sessionToken(login_response);
 
           // Name Administrador Logueado
-          this.Auth_Login.setUser(login_response.data?.user);
+          this.Auth_Login.setUserAuth(login_response.data?.user);
           this.Auth_Login.setUserType(login_response.data?.user_type);
           
           console.log(login_response);
@@ -106,7 +106,7 @@ export class Login {
 
           this.Auth_Login.sessionToken(login_response);
           // Name Administrador Logueado
-          this.Auth_Login.setUser(login_response.data?.user);
+          this.Auth_Login.setUserAuth(login_response.data?.user);
           this.Auth_Login.setUserType(login_response.data?.user_type);
           
           // console.log(login_response);

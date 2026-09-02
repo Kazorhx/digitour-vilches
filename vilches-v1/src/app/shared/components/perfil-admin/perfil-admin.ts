@@ -3,7 +3,7 @@ import { AdminZoneService } from '../../../features/adminzone/services/admin-zon
 import { Auth } from '../../../core/services/auth';
 import { Inject, inject } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { AdminAutenticated } from '../../../core/models/auth.model';
+import { AdminAutenticated, AuthUser } from '../../../core/models/auth.model';
 import { ActivatedRoute } from '@angular/router';
 import { PerfilService } from '../../../features/perfil/services/perfil-services';
 import { finalize } from 'rxjs';
@@ -25,7 +25,8 @@ export class PerfilAdmin {
   private perfilService = inject(PerfilService);
   
   // public user: any;
-  public user = this.authService.getUser();
+  // public user = this.authService.getUser();
+  public user_auth_perfil = this.authService.getUserAuthSignal();
 
   public user_login = signal<AdminAutenticated | null>(null);
   public user_login_id = signal<number>(0);
@@ -89,7 +90,7 @@ export class PerfilAdmin {
 
   Edit(): void
   {
-    this.Admin_Zone_Service.updateUser(this.user().id, this.Form_Group_Perfil_Admin.value).subscribe({
+    this.Admin_Zone_Service.updateUser(this.user_auth_perfil()!.id, this.Form_Group_Perfil_Admin.value).subscribe({
       next: (put_perfil_admin) => {
         if (put_perfil_admin.success === true)
         {
@@ -109,10 +110,11 @@ export class PerfilAdmin {
             phone: put_perfil_admin.data.phone,
           });
 
-          const current_user = this.authService.loadUser();
+          const current_user = this.authService.loadUserAuth();
 
           const updated_user = {
             ...current_user,
+            id: put_perfil_admin.data.id,
             name: put_perfil_admin.data.name,
             email: put_perfil_admin.data.email,
             phone: put_perfil_admin.data.phone,
@@ -120,7 +122,7 @@ export class PerfilAdmin {
 
           this.email_user.set(put_perfil_admin.data.email);
 
-          this.authService.setUser(updated_user);
+          this.authService.setUserAuth(updated_user);
 
           this.Form_Group_Perfil_Admin.get('name')?.disable();
           this.Form_Group_Perfil_Admin.get('email')?.disable();

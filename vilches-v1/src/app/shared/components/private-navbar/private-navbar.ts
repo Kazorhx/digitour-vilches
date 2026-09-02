@@ -1,6 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Auth } from '../../../core/services/auth';
+import { AuthUser } from '../../../core/models/auth.model';
 
 @Component({
   selector: 'app-private-navbar',
@@ -13,7 +14,8 @@ export class PrivateNavbar {
   private authService = inject(Auth);
   private Private_Navbar_Route = inject(Router);
 
-  user = this.authService.getUser();
+  // user = this.authService.getUser();
+  public user = this.authService.getUserAuthSignal();
 
   // líneas de arriba para el Administrador logueado
   
