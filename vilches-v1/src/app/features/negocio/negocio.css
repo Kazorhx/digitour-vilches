@@ -6,8 +6,15 @@
 }
 
 .card-banner {
-    max-width: 1550px;
+    width: 80% !important;
+    max-width: none !important;
     margin-inline: auto;
+}
+
+@media (max-width: 500px) {
+    .card-banner {
+        width: 100% !important;
+    }
 }
 
 .hero-card {
@@ -70,6 +77,8 @@
     color: #000000;
     border-radius: 8px;
     font-size: 1.2rem;
+    padding: 0.5rem 1rem; 
+    white-space: nowrap;
     letter-spacing: 0.5px;
     text-transform: uppercase;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
