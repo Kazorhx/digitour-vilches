@@ -80,7 +80,7 @@
                         <a style="cursor: pointer;" class="   d-flex align-items-center dropdown-toggle" id="drop-down-arrow" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <i class="fa fa-user-circle nav-user-icon" alt="user"></i>
                             <div class="caption">
-                                <h6 class="mb-0 line-height">{{ user()?.name }}</h6>
+                                <h6 class="mb-0 line-height">{{ user()?.name || user()?.email }}</h6>
                             </div>
                         </a>
                         <div class="sub-drop dropdown-menu caption-menu" aria-labelledby="drop-down-arrow">
