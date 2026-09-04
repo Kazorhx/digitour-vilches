@@ -193,6 +193,26 @@ export class OrganizacionComponent implements OnInit, AfterViewInit {
     });
   }
 
+  getDescriptionPreview(description: string | null | undefined): string
+  {
+    if (!description)
+    {
+      return 'Sin descripción';
+    }
+
+    const textContent = new DOMParser()
+    .parseFromString(description, 'text/html')
+    .body
+    .textContent || '';
+
+    if (textContent.length <= 95)
+    {
+      return description;
+    }
+
+    return textContent.substring(0, 95) + '...';
+  }
+
   loadTouristRankingPoints(): void
   {
     this.organizacionService.getTouristRanking().subscribe({
