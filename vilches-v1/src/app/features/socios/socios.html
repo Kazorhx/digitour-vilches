@@ -31,20 +31,24 @@
             <div class="position-relative">
               <img [src]="socio.main_image_url" class="card-img-top custom-card-img card-img" alt="Negocio">
             </div>
+            <!-- card-body configurado como flex column para empujar los elementos hacia abajo -->
             <div class="card-body d-flex flex-column p-3">
               <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ socio.business_name || 'Sin negocio' }}</h5>
-              <p class="card-text flex-grow-1 text-secondary custom-card-text">
-                {{ socio.description || 'Sin descripción ' | slice:0:95 }}...
-              </p>
-              <div class="text-center mt-2 mb-3">
-                <span class="badge bg-success px-3 py-2 shadow-sm custom-badge">
-                  {{ socio.category_name || 'Sin categoría' }}
-                </span>
+              
+              <div class="text-start text-secondary custom-text-width text-style" [innerHTML]="socio.descripcionSegura"></div>
+              
+              <!-- mt-auto empuja esta sección y el botón hacia el borde inferior de forma fija -->
+              <div class="mt-auto pt-3">
+                <div class="text-center mb-3">
+                  <span class="badge bg-success px-3 py-2 shadow-sm custom-badge">
+                    {{ socio.category_name || 'Sin categoría' }}
+                  </span>
+                </div>
+                <button class="btn btn-outline-success w-100 rounded-pill fw-bold border-2 py-2"
+                  [routerLink]="['/vilches/negocio', socio.id]" [state]="{ deSocios: true }">
+                  Conocer negocio
+                </button>
               </div>
-              <button class="btn btn-outline-success w-100 rounded-pill fw-bold border-2 py-2"
-                [routerLink]="['/vilches/negocio', socio.id]" [state]="{ deSocios: true }">
-                Conocer negocio
-              </button>
             </div>
           </div>
         </div>

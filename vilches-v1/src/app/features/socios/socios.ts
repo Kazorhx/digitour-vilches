@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Breadcrumbs } from '../../shared/components/breadcrumbs/breadcrumbs';
 import { SociosService } from './services/socios-services';
 import { SociosModel } from './models/socios.model';
@@ -12,17 +13,22 @@ export interface PestañaCategoria {
   name: string;
 }
 
+export interface SocioConHtml extends SociosModel {
+  descripcionSegura?: SafeHtml;
+}
+
 @Component({
   selector: 'app-socios',
   standalone: true,
   imports: [CommonModule, Breadcrumbs, RouterLink, RouterOutlet],
-  templateUrl: './socios.html',
-  styleUrl: './socios.css',
+  templateUrl: './Socios.html',
+  styleUrl: './Socios.css',
 })
 export class Socios implements OnInit {
   private sociosServices = inject(SociosService);
+  private sanitizer = inject(DomSanitizer);
 
-  public listaSocios = signal<SociosModel[]>([]);
+  public listaSocios = signal<SocioConHtml[]>([]);
   public listaCategoriasBackend = signal<CategoriaModel[]>([]);
   public isLoading = signal<boolean>(true);
 
@@ -33,7 +39,7 @@ export class Socios implements OnInit {
     return [{ id: 'Todos', name: 'Todos' }, ...delBackend];
   });
 
-  public sociosFiltrados = computed<SociosModel[]>(() => {
+  public sociosFiltrados = computed<SocioConHtml[]>(() => {
     const seleccionada = this.categoriaSeleccionada();
     const socios = this.listaSocios();
 
@@ -59,7 +65,25 @@ export class Socios implements OnInit {
       categorias: this.sociosServices.getCategoriasSocios()
     }).subscribe({
       next: ({ socios, categorias }) => {
-        this.listaSocios.set(socios.data);
+        const sociosMapeados: SocioConHtml[] = socios.data.map(socio => {
+          const tieneDescripcion = socio.description && socio.description.trim().length > 0;
+
+          let textoFinal = '';
+          if (tieneDescripcion) {
+            textoFinal = socio.description!.length > 80 
+              ? socio.description!.substring(0, 80) + '...' 
+              : socio.description!;
+          } else {
+            textoFinal = '<span class="text-muted">El negocio no posee una descripción actualmente.</span>';
+          }
+
+          return {
+            ...socio,
+            descripcionSegura: this.sanitizer.bypassSecurityTrustHtml(textoFinal)
+          };
+        });
+
+        this.listaSocios.set(sociosMapeados);
         this.listaCategoriasBackend.set(categorias.data);
         this.isLoading.set(false);
       },
