@@ -15,6 +15,7 @@ export class Navbar {
   
   tourist = this.authService.getTourist();
   user = this.authService.getUser();
+  public user_auth = this.authService.getUserAuthSignal();
   user_type = this.authService.loadUserType();
   
   CerrarSesionTourist(): void

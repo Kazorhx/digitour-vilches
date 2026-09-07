@@ -15,7 +15,8 @@ export class Breadcrumbs {
   private authService = inject(Auth);
   get isUserLoggedIn(): boolean {
     const isAdmin = this.authService.getUser()();
+    const isAdmin_Auth = this.authService.getUserAuthSignal()();
     const isTourist = this.authService.getTourist()();
-    return !!isAdmin || !!isTourist;
+    return !!isAdmin || !!isTourist || !!isAdmin_Auth;
   }
 }

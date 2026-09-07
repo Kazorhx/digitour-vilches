@@ -6,6 +6,14 @@ export interface AuthUser
     email: string;
     phone: string;
     role_id?: number;
+    business?: AuthUserBusiness;
+}
+
+// BUSINESS NULL....
+export interface AuthUserBusiness
+{
+    id?: number;
+    responsible_user_id?: number;
 }
 
 export interface AuthAdmin

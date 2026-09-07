@@ -4,7 +4,7 @@
 
   <!--  BANNER PRINCIPAL  -->
 
-  @if (message_expired && !user() && !tourist())
+  @if (message_expired && !user() && !tourist() && !user_auth())
   {
     <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
       <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
@@ -64,7 +64,7 @@
             {{ cartel_vilches()?.display_config?.main_activities }}
           </p>
 
-          @if (!user() && !tourist())
+          @if (!user() && !tourist() && !user_auth())
           {
             <!-- FRASES ANIMADAS -->
             <div class="promo-slider mt-3">
@@ -93,7 +93,7 @@
           }
         </div>
 
-        @if (!user() && !tourist())
+        @if (!user() && !tourist() && !user_auth())
         {
           <!-- Botón "Regístrate aquí" -->
           <div class="position-absolute" style="top: 1.5rem; right: 1.5rem; z-index: 10;">

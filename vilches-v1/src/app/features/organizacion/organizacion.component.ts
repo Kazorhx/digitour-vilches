@@ -52,6 +52,7 @@ export class OrganizacionComponent implements OnInit, AfterViewInit {
   
   tourist = this.authService.getTourist();
   user = this.authService.getUser();
+  public user_auth = this.authService.getUserAuthSignal();
 
   constructor(private organizacionService: OrganizacionService) { }
 

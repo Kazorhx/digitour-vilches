@@ -25,6 +25,10 @@ export class AuthMappers
                 phone: response_auth_admin_login.user.phone,
                 email: response_auth_admin_login.user.email,
                 role_id: response_auth_admin_login.user.role_id,
+                business: {
+                    id: response_auth_admin_login.user.business?.id,
+                    responsible_user_id: response_auth_admin_login.user.business?.responsible_user_id,
+                }
             },
         };
     }

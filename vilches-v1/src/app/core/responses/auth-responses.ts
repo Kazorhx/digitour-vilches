@@ -10,6 +10,13 @@ export interface ResponsesAuthUser
     created_at: string;
     updated_at: string;
     role: UserRoleAutenticated;
+    business?: AuthUserBusinessResponses;
+}
+
+export interface AuthUserBusinessResponses
+{
+    id?: number;
+    responsible_user_id?: number;
 }
 
 export interface AuthAdminResponse

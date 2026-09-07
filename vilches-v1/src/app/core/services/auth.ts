@@ -144,9 +144,9 @@ export class Auth {
     return localStorage.getItem('token');
   }
 
-  sessionToken(auth_response: APIAuthResponseBase<AuthAdmin>)
+  sessionToken(auth_response_token: string)
   {
-    localStorage.setItem('token', auth_response!.data!.token);
+    localStorage.setItem('token', auth_response_token);
   }
 
   sessionTokenTourist(auth_response: APIAuthTouristResponseBase)
