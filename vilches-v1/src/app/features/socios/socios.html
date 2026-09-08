@@ -35,7 +35,7 @@
             <div class="card-body d-flex flex-column p-3">
               <h5 class="card-title text-dark fw-bold mb-2 fs-5">{{ socio.business_name || 'Sin negocio' }}</h5>
               
-              <div class="text-start text-secondary custom-text-width text-style" [innerHTML]="socio.descripcionSegura"></div>
+              <div class="text-start text-secondary custom-text-width text-style clamp-description" [innerHTML]="socio.descripcionSegura"></div>
               
               <!-- mt-auto empuja esta sección y el botón hacia el borde inferior de forma fija -->
               <div class="mt-auto pt-3">

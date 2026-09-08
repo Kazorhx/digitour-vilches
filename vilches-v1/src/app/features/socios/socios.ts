@@ -68,14 +68,9 @@ export class Socios implements OnInit {
         const sociosMapeados: SocioConHtml[] = socios.data.map(socio => {
           const tieneDescripcion = socio.description && socio.description.trim().length > 0;
 
-          let textoFinal = '';
-          if (tieneDescripcion) {
-            textoFinal = socio.description!.length > 80 
-              ? socio.description!.substring(0, 80) + '...' 
-              : socio.description!;
-          } else {
-            textoFinal = '<span class="text-muted">El negocio no posee una descripción actualmente.</span>';
-          }
+          const textoFinal = tieneDescripcion 
+            ? socio.description! 
+            : '<span class="text-muted">El negocio no posee una descripción actualmente.</span>';
 
           return {
             ...socio,
