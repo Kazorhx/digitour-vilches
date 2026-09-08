@@ -21,8 +21,8 @@ export interface SocioConHtml extends SociosModel {
   selector: 'app-socios',
   standalone: true,
   imports: [CommonModule, Breadcrumbs, RouterLink, RouterOutlet],
-  templateUrl: './Socios.html',
-  styleUrl: './Socios.css',
+  templateUrl: './socios.html',
+  styleUrl: './socios.css',
 })
 export class Socios implements OnInit {
   private sociosServices = inject(SociosService);
