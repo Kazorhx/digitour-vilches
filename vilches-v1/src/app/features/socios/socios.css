@@ -72,7 +72,8 @@
 .clamp-description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2; /* Número máximo de líneas que deseas mostrar (puedes cambiarlo a 2 o 4) */
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
   text-overflow: ellipsis;
 }
